@@ -168,5 +168,5 @@ A stepper with $Q = 0.45\ \text{N·m}$ peak torque on a 20-tooth 2GT pulley ($d_
 - Formulas 5–6: $T_T = 80.8\ \text{N}$, $T_S = 10.1\ \text{N}$ (ratio 8.0). From the installed-tension balance with $T_{st} = 42.8\ \text{N}$: $T_T = 78.1\ \text{N}$, $T_S = 7.4\ \text{N}$.
 - Ratcheting-free torque at the general tensions: 0.47 N·m (6 mm), 0.80 N·m (9 mm), 1.12 N·m (12 mm) on a 20-tooth pulley.
 - Teeth in mesh: 180° wrap on 20 teeth gives 10 (16 teeth: 8); a 90° wrap gives 5 on 20 teeth (derate to 0.8) and 4 on 16 teeth (0.6).
-- Stretch of a 1.4 m `components/belts/gates-2gt-6mm-ll` loop ($EA = 15500\ \text{N}$) at 44.5 N: $44.5\times1.4/15500 = 4.0\ \text{mm}$ (0.29 % strain).
+- Stretch of a 1.4 m `components/belts/gates-2gt-6mm-ll` loop ($EA = 16900\ \text{N}$) at 44.5 N: $44.5\times1.4/16900 = 3.7\ \text{mm}$ (0.26 % strain).
 - Shaft load at a 180° idler: $2\times44.5 = 89\ \text{N}$; at a 90° corner: $63\ \text{N}$.

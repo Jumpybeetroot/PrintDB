@@ -62,6 +62,10 @@ constants:
   igus_lead_screw_pitch_accuracy_mm_per_300mm: 0.1
   steel_bronze_oiled_thread_friction_min_ratio: 0.1
   steel_bronze_oiled_thread_friction_max_ratio: 0.16
+  delrin_unfilled_on_steel_dry_static_friction_ratio: 0.2
+  delrin_unfilled_on_steel_dry_dynamic_friction_ratio: 0.35
+  delrin_500cl_on_steel_dry_static_friction_ratio: 0.1
+  delrin_af_on_steel_dry_static_friction_ratio: 0.08
 related_ids:
   - components/z_drives/generic-tr8x4-pom
   - components/z_drives/generic-tr8x8-pom
@@ -89,6 +93,13 @@ sources:
     url: https://www.igus.co.uk/info/lead-screw-technology-faq
     accessed: "2026-11-26"
     notes: Pitch accuracy 0.1 mm per 300 mm, DIN 103 tolerance class 7e, drive torque formula M = F P / (2000 pi eta), self-locking stated to depend on pitch and coefficient of friction.
+  - type: datasheet
+    title: DuPont, Delrin acetal resin Design Guide - Module III (Table 9, Coefficient of Friction)
+    url: https://www-eng.lbl.gov/~shuman/NEXT/CURRENT_DESIGN/TP/MATERIALS/delrin_props.pdf
+    archive_url: https://web.archive.org/web/20240708204924/https://www-eng.lbl.gov/~shuman/NEXT/CURRENT_DESIGN/TP/MATERIALS/delrin_props.pdf
+    sha256: 5c84b5c06f319cbb9cebf54c527b37261561b36404ea7f129055d6937ba90d12
+    accessed: "2026-11-26"
+    notes: "Printed p. 37, Table 9: Delrin on steel, thrust washer test, nonlubricated, 23 C, 2.1 MPa, 3 m/min. University-hosted copy; the live URL returned 404 on the access date, so it was read from the archived copy."
 updated: "2026-11-26"
 ---
 
@@ -147,7 +158,7 @@ and the pattern repeats every $l/h$ layers. A laterally wobbling screw that drag
 ## Assumptions & Valid Domain
 
 - Mean diameter of a metric trapezoidal thread is taken as $d_m = d - p/2$ and the flank half-angle as $15^\circ$ (standard thread geometry, not read from an opened standard).
-- Friction of polymer (POM, iglidur) nuts on steel is not tabulated in the opened sources; treat $\mu$ as a calibration parameter (the cited table gives 0.10–0.16 for oiled steel on bronze). Self-locking near the threshold is unreliable under vibration.
+- Polymer-nut friction depends strongly on grade and lubrication. DuPont's Delrin design guide (Table 9, unlubricated thrust-washer test on steel at 23 °C, 2.1 MPa, 3 m/min) gives static / dynamic coefficients of 0.20 / 0.35 for unfilled Delrin 100/500/900, 0.10 / 0.20 for the chemically lubricated 500CL grade and 0.08 / 0.14 for PTFE-filled Delrin AF; the cited thread table gives 0.10–0.16 for oiled steel on bronze. No value was found for a greased POM nut or for iglidur, so treat $\mu$ as a calibration parameter there. Self-locking near the threshold is unreliable under vibration.
 - Whirl and buckling use the root diameter and ignore the nut's guiding effect and any axial tension; fixity factors assume ideal bearing supports. The vendor fixity values for fixed–simple and fixed–fixed (1.47, 2.23) are slightly below the exact beam ratios (1.56, 2.27).
 - Backlash (`backlash_um`) is taken up by gravity on a Z axis as long as downward acceleration stays below $g$; it reappears on fast Z-hop reversals of very light gantries.
 
@@ -160,7 +171,7 @@ and the pattern repeats every $l/h$ layers. A laterally wobbling screw that drag
 ## Worked Example
 
 `components/z_drives/generic-tr8x4-pom` (TR8, pitch 2 mm, 2 starts, $l = 4\ \text{mm}$, $d_m = 7\ \text{mm}$, $A_r = 23.8\ \text{mm}^2 \Rightarrow d_r = 5.50\ \text{mm}$), one of three screws carrying $F = 1.5\ \text{kg}\times9.81 = 14.7\ \text{N}$:
-- $\tan\lambda = 4/(\pi\times7) = 0.182$ ($\lambda = 10.3^\circ$). Self-locking needs $\mu > \tan\lambda\cos15^\circ = 0.176$; a single-start TR8×2 needs only $\mu > 0.088$, a TR8×8 needs $\mu > 0.351$.
+- $\tan\lambda = 4/(\pi\times7) = 0.182$ ($\lambda = 10.3^\circ$). Self-locking needs $\mu > \tan\lambda\cos15^\circ = 0.176$; a single-start TR8×2 needs only $\mu > 0.088$, a TR8×8 needs $\mu > 0.351$. Against DuPont's static values, a dry unfilled-acetal nut on TR8×4 (0.20) holds with about 14 % margin, while a lubricated or PTFE-filled nut (0.10 / 0.08) back-drives; TR8×8 back-drives with every listed grade.
 - $\mu = 0.10$: $T_{\text{raise}} = 15.0\ \text{mN·m}$, $\eta = 0.63$, $T_{\text{lower}} = -4.0\ \text{mN·m}$ (back-drives). $\mu = 0.20$: $T_{\text{raise}} = 20.8\ \text{mN·m}$, $\eta = 0.45$, $T_{\text{lower}} = +1.3\ \text{mN·m}$ (holds).
 - SFU1204 at the same load: $T_{\text{drive}} = 14.7\times0.004/(2\pi\times0.9) = 10.4\ \text{mN·m}$, $T_{\text{back}} = 8.4\ \text{mN·m}$.
 - Whirl, $L = 0.40\ \text{m}$, steel ($E = 200\ \text{GPa}$, $\rho = 7850\ \text{kg/m}^3$): simple–simple $n_{cr} = 4090\ \text{rev/min}$ (vendor formula: 4160); fixed–free $1470\ \text{rev/min}$, i.e. $0.8\times1470/60\times4\ \text{mm} = 79\ \text{mm/s}$ of Z feed.

@@ -77,7 +77,7 @@ When the user drops a downloaded vendor PDF datasheet, bench scale log, or messy
 ### Hotends, Extruders, Sensors, Boards, Profiles, Z-Drives & Bed Mounts
 - **Hotends:** `max_temp_c`, `max_flow_mm3_per_s`, `heater_power_w`, `nozzle_standard`, `meltzone_length_mm`, `overall_length_mm`, `mount_pattern`, `tip_stiffness_n_per_mm`, `block_mass_g`, `mass_g`
 - **Extruders:** `drive_type`, `gear_ratio`, `filament_diameter_mm`, `max_push_force_n`, `mass_without_motor_g`, `mass_with_motor_g`, `default_motor_id`
-- **Sensors:** `sensor_type` (`probe | thermistor | accelerometer | loadcell | endstop`), `interface`, `kalico_sensor_type`, `mass_g` (plus `__rt.csv` for thermistors)
+- **Sensors:** `sensor_type` (`probe | thermistor | rtd | accelerometer | loadcell | endstop`; use `rtd` for platinum PT100/PT1000 elements), `interface`, `kalico_sensor_type`, `mass_g` (plus `__rt.csv` for thermistors and RTDs)
 - **Boards:** `board_type` (`mcu | toolhead_board | driver`), `mcu`, `bus`, `onboard_driver`, `onboard_accel`, `mass_g`
 - **Profiles:** `profile_type`, `outer_width_mm`, `outer_height_mm`, `wall_thickness_mm`, `area_mm2`, `iy_mm4`, `iz_mm4`, `j_mm4`, `mass_g_per_m`, `default_material_id`
 - **Z-Drives:** `drive_kind` (`leadscrew | ballscrew | belted_z`), `lead_mm`, `diameter_mm`, `root_area_mm2`, `nut_stiffness_n_per_um`, `thrust_stiffness_n_per_um`, `drive_stiffness_n_per_um`, `backlash_um`, `mass_g_per_m`

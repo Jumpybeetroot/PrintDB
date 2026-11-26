@@ -13,7 +13,7 @@ tags:
   - awd
   - aramid
   - printsim
-verification: measured
+verification: unverified
 used_by:
   - printsim
 variables:
@@ -46,11 +46,17 @@ sources:
     title: Wang, Si, Chadha, Allison & Patterson (2018), Nominal Stiffness of GT-2 Rubber-Fiberglass Timing Belts for Dynamic System Modeling and Design, Robotics 7(4), 75
     url: https://doi.org/10.3390/robotics7040075
     accessed: "2026-11-26"
-    notes: Title and DOI corrected 2026-11-26 from DOI registry metadata (previously a search URL with a paraphrased title).
+    notes: "Title and DOI corrected 2026-11-26 from DOI registry metadata (previously a search URL with a paraphrased title). Full text read 2026-11-26 (open access): it reports quasi-static tensile tests of 400 mm and 760 mm GT-2 rubber-fiberglass belts with cubic / quadratic / linear stress-strain fits (Table 1) and models span stiffness as k = C_sp b / L. It contains no dynamic-to-static stiffness factor and no tooth shear or tooth-mesh stiffness, so neither gates_2gt_dynamic_factor_ratio nor gates_2gt_tooth_shear_n_per_m_mm can be traced to it. Its reference 26 is Gerbert et al. (1978), below."
   - type: paper
-    title: Gerbert (1972/1981) & Koyama (1979), Synchronous Belt Tooth Load Distribution and Flexural Wrap Mechanics
-    url: https://scholar.google.com/scholar?q=Gerbert+Koyama+synchronous+belt+tooth+load+distribution
+    title: Gerbert, Jonsson, Persson & Stensson (1978), Load Distribution in Timing Belts, ASME Journal of Mechanical Design 100(2), 208-215
+    url: https://doi.org/10.1115/1.3453902
     accessed: "2026-11-26"
+    notes: "Replaces (2026-11-26) the former combined entry 'Gerbert (1972/1981) & Koyama (1979), Synchronous Belt Tooth Load Distribution and Flexural Wrap Mechanics', which pointed at a Scholar search. Bibliographic details and DOI taken from Crossref; no Gerbert synchronous-belt tooth-load paper dated 1972 or 1981 was found in Crossref. Closed access — only the registered abstract was read: tooth load and belt tension distribute exponentially along the wrap, governed by the ratio of tooth spring constant to cord spring constant, with the tooth spring constant found by test and by FEM for a steel-cord urethane belt and a glass-cord neoprene belt. No numeric tooth stiffness could be checked."
+  - type: paper
+    title: Koyama, Kagotani, Shibata & Hoshiro (1979), A Study on Strength of Toothed Belt (2nd Report, Influence of Pitch Difference on Load Distribution), Bulletin of the JSME 22(169), 982-987
+    url: https://doi.org/10.1299/jsme1958.22.982
+    accessed: "2026-11-26"
+    notes: "Added 2026-11-26 (open access on J-STAGE, full text read; DOI and details from Crossref). Tooth-by-tooth load distribution with belt/pulley pitch difference, tooth deflection modelled by an experimentally fitted tooth compliance f(K), plus land friction and cord modulus. Numerical study uses a 19 mm wide belt with tooth compliance varied parametrically from 0.01 to 0.10 mm/kgf (Fig. 11). It does not treat Gates 2GT belts and does not give the 55000 N/m per mm tooth-shear constant."
   - type: measurement
     title: Monolith Discord Matched-Tension 10mm Belt Core Shootout (CloakedWayne — Road to 50k)
     accessed: "2026-11-26"
@@ -65,6 +71,14 @@ Beyond simple $k = EA / L$ linear-spring theory, real 3D printer belt resonance 
 1. **Decomposed Belt Modulus:** $EA_{\text{dyn}} = EA_{\text{static}} \times \beta_{\text{dyn}}$ (Gates 2GT uses $\beta_{\text{dyn}} \approx 2.0$ for small-amplitude high-frequency oscillations).
 2. **Low-Tension Toe Softening:** Width-normalized line tension $q_0 = T_0 / w$ governs cord crimp straightening, Euler–Bernoulli pulley/idler wrap flexural-fillet seating, Ernst catenary sag, and Gerbert tooth-flank engagement compliance.
 3. **2-DOF Rotor–Carriage Eigenproblem:** Coupling electromagnetic motor holding stiffness $k_{\text{em}} = p T_{\text{hold}} / r_p^2$ to $m_{\text{rot}}$ and belt/bracket stiffness $k_{\text{belt}}$ to $m_{\text{car}} + m_{\text{belt,eff}}$ accurately separates 2WD vs. AWD drive resonance and strain-energy shares.
+
+## Source Traceability (2026-11-26 audit)
+
+This record is marked `verification: unverified` (previously `measured`) because the two constants below have no traceable source. The matched-tension belt shootout data remain community-reported measurements.
+
+- `gates_2gt_dynamic_factor_ratio: 2.0` ($\beta_{\text{dyn}}$) is **unsourced**: it does not appear in Wang et al. (2018), which reports static tensile tests only, nor in the other opened sources.
+- `gates_2gt_tooth_shear_n_per_m_mm: 55000.0` is **unsourced**: no opened source gives a 2GT tooth-mesh stiffness. For scale only, Koyama et al.'s parametric tooth compliances of 0.01–0.10 mm/kgf on a 19 mm belt convert to roughly 52,000–5,200 N/m per mm of width per tooth ($9.807\ \text{N} / 0.01\ \text{mm} / 19\ \text{mm}$), for a larger-pitch belt.
+- The "Gerbert" and "Koyama" labels in this file refer to the tooth-load-distribution models of Gerbert et al. (1978) and Koyama et al. (1979); neither paper was used to derive a numeric constant here.
 
 ## Empirical 10 mm Belt Core Shootout (`CloakedWayne`, ~20 lbf / 89 N Matched Tension)
 | Belt Construction | 150 mm Pluck (Hz) | Measured ZV Shaper (Hz) | Notes |

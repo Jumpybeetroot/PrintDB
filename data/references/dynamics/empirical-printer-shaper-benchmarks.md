@@ -53,6 +53,7 @@ related_ids:
   - assemblies/toolheads/voron-stealthburner-cw2-dragon-hf
   - assemblies/toolheads/ahi-xol-2-sherpa-mini-rapido
   - assemblies/gantries/carbonara-300-cf-x-beam-kit
+  - references/dynamics/klipper-resonance-measurement-shaper-autotune
 sources:
   - type: measurement
     title: Voron Design, Klipper Discourse, RatRig, VzBoT & Monolith Discord SHAPER_CALIBRATE Archive
@@ -65,6 +66,11 @@ sources:
   - type: measurement
     title: Multi-Server Discord Raw ADXL345 PSD CSV & Shake&Tune Harvest (VORONDesign, ANNEX, Monolith, Klipper, Kalico — 2026-11-26)
     accessed: "2026-11-26"
+  - type: github
+    title: Klipper klippy/extras/shaper_calibrate.py — find_shaper_max_accel and _get_shaper_smoothing
+    url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/shaper_calibrate.py
+    accessed: "2026-11-26"
+    notes: Used 2026-11-26 to cross-check the listed max_accel limits (TARGET_SMOOTHING 0.12, scv 5 mm/s, damping ratio 0.1).
 updated: "2026-11-26"
 ---
 
@@ -88,6 +94,8 @@ Real-world ADXL345 / Shake&Tune input-shaper logs serve as ground-truth calibrat
 | **Prusa MK4S Input Shaper** | 3030 / Sheet Metal | 2WD, 6 mm GT2 | Nextruder + moving Y bed | MZV @ **54.0 Hz** (<=8,600) | MZV @ **42.0 Hz** (<=5,200) |
 | **FLSUN V400 Klipper** | 3-Column Delta | 6–10 mm GT2 | Carbon arms, direct-drive effector | MZV @ **68.0 Hz** (<=13,600) | MZV @ **67.0 Hz** (<=13,200) |
 | **Doron Velta** | 2020 3-Tower Delta | 6 mm GT2 | Lightweight carbon arms | MZV @ **88.0 Hz** (<=22,800) | MZV @ **86.0 Hz** (<=21,800) |
+
+The parenthesised acceleration limits are reproduced as recorded in the source archive. For the MZV rows they agree, to rounding, with the `max_accel` suggestion that Klipper's `shaper_calibrate.py` computes from shaper type and frequency alone (smoothing target 0.12 at `square_corner_velocity` 5 mm/s, about $2.95\,f^2$ for MZV). Three rows do not: the same formula gives about 63,900 mm/s² for ZV @ 128.0 Hz (listed 40,000), about 78,600 mm/s² for ZV @ 142.0 Hz (listed 48,000), and about 2,600 mm/s² for EI @ 37.5 Hz (listed 3,400). Treat those three as reported build limits of unknown derivation rather than Klipper-computed suggestions; see `references/dynamics/klipper-resonance-measurement-shaper-autotune` for the formula.
 
 ## 2. Monolith Discord High-Stiffness & AWD Builds
 | Build | Frame | Drive & Belts | Gantry / Panels | Measured X Shaper | Measured Y Shaper |

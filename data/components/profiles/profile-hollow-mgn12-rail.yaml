@@ -1,0 +1,48 @@
+id: components/profiles/profile-hollow-mgn12-rail
+schema_version: 1
+record_type: component
+category: profiles
+name: Monolith Revised Hollow MGN12 Linear Rail (12x8mm)
+manufacturer: Monolith / ULS
+model: PROFILE-HOLLOW-MGN12-RAIL
+aliases:
+  - mgn12_hollow_rail
+  - Monolith Hollow MGN12 Rail
+tags:
+  - profile
+  - rail
+  - hollow-rail
+  - mgn12
+  - lightweight
+  - monolith
+verification: cad_estimate
+specs:
+  profile_type: rail
+  outer_width_mm: 12.0
+  outer_height_mm: 8.0
+  area_mm2: 56.0
+  iy_mm4: 410.0
+  iz_mm4: 940.0
+  j_mm4: 690.0
+  mass_g_per_m: 440.0
+  default_material_id: materials/steel-4140
+relations:
+  - rel: variant_of
+    target_id: components/profiles/profile-mgn12-rail
+    notes: Internally hollowed MGN12R rail cutting linear rail mass from 650 g/m to 440 g/m (-32.3%) while preserving outer raceway stiffness.
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Hollow steel rail cross-section A, Iy, Iz, J govern composite X-beam bending and torsional stiffness.
+sources:
+  - type: github
+    title: Monolith3D MISC Hollow MGN12 Rails Specification & CAD
+    url: https://github.com/Monolith3D/MISC/tree/main/Hollow_MGN12_rails
+    accessed: "2026-11-26"
+    notes: Revised Monolith/ULS hollow MGN12 rail section (12x8 mm envelope, A = 56.0 mm^2, Iy = 410.0 mm^4, Iz = 940.0 mm^4, J = 690.0 mm^4, 440.0 g/m).
+  - type: product_page
+    title: Monolith3D Hollow MGN12 Rail Development Updates
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Weight-reduced X-axis MGN12 steel rail preserving ball raceway wall thickness and preload stability.
+notes: Monolith/ULS revised hollow MGN12 linear rail cross-section reducing moving X-axis steel rail mass by ~32% (440 g/m vs 650 g/m solid MGN12R).
+updated: "2026-11-26"

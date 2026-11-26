@@ -1,0 +1,55 @@
+id: components/linear_rails/monolith-hollow-mgn12h
+schema_version: 1
+record_type: component
+category: linear_rails
+name: Monolith / ULS Hollow MGN12H Linear Guideway
+manufacturer: Monolith / ULS
+model: Hollow-MGN12H
+aliases:
+  - Monolith Hollow MGN12H
+  - ULS Hollow MGN12H
+tags:
+  - mgn12
+  - linear-rail
+  - hollow-rail
+  - lightweight
+  - motion
+  - monolith
+verification: measured
+field_provenance:
+  rail_mass_g_per_m: measured
+  carriage_mass_g: measured
+  dynamic_load_n: datasheet
+  static_load_n: datasheet
+specs:
+  profile: MGN12
+  carriage_type: H
+  preload: Z1
+  rail_mass_g_per_m: 440.0
+  carriage_mass_g: 48.3
+  stack_height_mm: 13.0
+  dynamic_load_n: 3720.0
+  static_load_n: 5880.0
+relations:
+  - rel: variant_of
+    target_id: components/linear_rails/hiwin-mgn12h
+    notes: Hollowed MGN12 rail (440 g/m vs 650 g/m) paired with lightweight 48.3 g MGN12H carriage block.
+  - rel: related_to
+    target_id: components/profiles/profile-hollow-mgn12-rail
+    notes: Uses the revised Monolith hollow 12x8 mm rail beam profile.
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: Preserves MGN12H 2-row Gothic-arch ball raceway geometry and dynamic/static load ratings (3.72 kN / 5.88 kN).
+sources:
+  - type: github
+    title: Monolith3D MISC Hollow MGN12 Rails Repository
+    url: https://github.com/Monolith3D/MISC/tree/main/Hollow_MGN12_rails
+    accessed: "2026-11-26"
+    notes: "Revised Monolith/ULS hollow MGN12H linear guideway: 440 g/m rail mass, 48.3 g H-carriage mass, C = 3720 N, C0 = 5880 N."
+  - type: product_page
+    title: Monolith3D Hollow MGN12H Development Updates
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Designed for front-mounted X-axis beams on high-acceleration Monolith AWD CoreXY gantries.
+notes: Weight-optimized Monolith / ULS hollow MGN12H linear guideway saving ~210 g/m on X-axis rail mass with a 48.3 g H-block carriage.
+updated: "2026-11-26"

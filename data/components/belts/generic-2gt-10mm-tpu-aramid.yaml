@@ -14,14 +14,17 @@ tags:
 - awd
 - monolith
 - aramid
-verification: community_reported
+verification: measured
+field_provenance:
+  mass_g_per_m: measured
+  tensile_stiffness_n_per_strain: community_reported
 specs:
   profile: 2GT
   pitch_mm: 2.0
   width_mm: 10.0
   core_material: aramid
   body_material: tpu
-  mass_g_per_m: 14.2
+  mass_g_per_m: 12.88
   tensile_stiffness_n_per_strain: 35400.0
   dynamic_stiffening_ratio: 2.0
   tooth_stiffness_n_per_m_mm: 55000.0
@@ -37,6 +40,12 @@ sources:
   accessed: '2026-11-26'
   notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): TPU + Kevlar 2GT achieved
     120.4 Hz ZV @ 277 Hz pluck at ambient, but loses tension at 60-70 C heated chamber temperatures.'
-notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): TPU + Kevlar 2GT achieved 120.4
-  Hz ZV @ 277 Hz pluck at ambient, but loses tension at 60-70 C heated chamber temperatures.'
+- type: measurement
+  title: Monolith3D 10mm Belt Pair Weigh-In & Matched-Tension Shootout
+  url: https://monolith3d.xyz
+  accessed: '2026-11-26'
+  notes: Scale-weighed 2x1658 mm (3.316 m) pair at 42.7 g (12.88 g/m); achieved 277 Hz pluck @ 150 mm -> 120.4 Hz
+    ZV at room temp, but TPU body softens and fails to hold tension at 60-70 C heated chamber temperatures.
+notes: 'Monolith3D scale-weighed at 12.88 g/m (42.7 g / 3.316 m). Achieved 277 Hz pluck -> 120.4 Hz ZV at ambient
+  (~89 N), but fails at 60-70 C heated chamber temperatures due to TPU creep.'
 updated: '2026-11-26'

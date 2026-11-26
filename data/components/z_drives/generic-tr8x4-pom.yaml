@@ -13,6 +13,11 @@ tags:
 - leadscrew
 - motion
 verification: datasheet
+field_provenance:
+  backlash_um: unverified
+  mass_g_per_m: unverified
+  nut_stiffness_n_per_um: unverified
+  thrust_stiffness_n_per_um: unverified
 specs:
   drive_kind: leadscrew
   lead_mm: 4.0
@@ -27,11 +32,46 @@ relations:
   target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
   notes: Z-drive axial stiffness acts in series with bed carrier and bed mounts during nozzle probing and Z-axis
     dynamics.
+- rel: governed_by
+  target_id: references/materials_mechanics/leadscrew-ballscrew-z-axis
+  notes: Self-locking threshold mu > tan(lambda) cos(15 deg) = 0.176 for lead 4 mm on 7 mm mean diameter; raising and
+    lowering torque, whirl and buckling.
 sources:
 - type: datasheet
-  title: ISO 2901 TR8x4 Leadscrew & Voron Trident POM Nut Spec
-  url: https://www.iso.org/standard/7922.html
+  title: ISO 2901:2016, ISO metric trapezoidal screw threads - Basic and design profiles (ISO catalogue entry)
+  url: https://www.iso.org/standard/68337.html
   accessed: '2026-11-26'
-  notes: Voron Trident standard 2-start 4 mm lead screw with anti-backdrive POM flanged nut
-notes: Voron Trident standard 2-start 4 mm lead screw with anti-backdrive POM flanged nut
+  notes: Catalogue entry only; the standard text is paywalled and was not opened. It identifies the thread standard
+    behind the Tr8x4 (P2) designation and contains no nut stiffness, thrust stiffness, backlash, mass or friction
+    data. The URL previously cited on this record (.../standard/7922.html) resolves to ISO 2897-1:1990 (impact-resistant
+    polystyrene moulding materials), not to a thread standard.
+- type: datasheet
+  title: DuPont, Delrin acetal resin Design Guide - Module III
+  url: https://www-eng.lbl.gov/~shuman/NEXT/CURRENT_DESIGN/TP/MATERIALS/delrin_props.pdf
+  archive_url: https://web.archive.org/web/20240708204924/https://www-eng.lbl.gov/~shuman/NEXT/CURRENT_DESIGN/TP/MATERIALS/delrin_props.pdf
+  sha256: 5c84b5c06f319cbb9cebf54c527b37261561b36404ea7f129055d6937ba90d12
+  accessed: '2026-11-26'
+  notes: 'Table 9 "Coefficient of Friction" (printed p. 37, PDF p. 40), Delrin on steel, thrust washer test, nonlubricated,
+    23 C, P = 2.1 MPa (300 psi), V = 3 m/min (10 ft/min): Delrin 100/500/900 static 0.20, dynamic 0.35; Delrin 500CL
+    (chemically lubricated grade) static 0.10, dynamic 0.20; Delrin AF (PTFE-fibre filled) static 0.08, dynamic 0.14.
+    The text notes that static friction is lower than dynamic for Delrin. University-hosted copy of the DuPont guide;
+    the live URL returned 404 on the access date, so it was read from the archived copy (sha256 is of that file).'
+- type: product_page
+  title: igus, DryLin Trapezoidal lead screw nut - Technical data
+  url: https://www.igus.com/linear-bearings/lead-screw-units-trapezoid-spindle-technical-data
+  accessed: '2026-11-26'
+  notes: 'Section "Self-locking": single-start trapezoidal lead screw units are self-locking, multi-start trapezoidal
+    units have only a "residual self-locking" feature, and high helix units are not self-locking; self-locking ends
+    once static friction is exceeded. Written for igus iglide polymer nuts, not POM, and gives no friction coefficients.'
+notes: Voron Trident standard Tr8x4 lead screw (2-start, pitch 2 mm, lead 4 mm) with POM (acetal) flanged nut. Self-locking
+  is marginal, not assured. With a 7 mm mean diameter and 15 deg flank half-angle the load holds without motor torque
+  only if thread friction mu exceeds tan(lambda) cos(15 deg) = 0.176. DuPont lists unlubricated Delrin 100/500/900
+  on steel at 0.20 static (0.35 dynamic), about 14 % above that threshold, but 0.10 static for the chemically lubricated
+  500CL grade and 0.08 for PTFE-filled Delrin AF, both well below it. A dry unfilled-acetal nut is therefore expected
+  to hold with little margin, while a lubricated or PTFE-filled nut is expected to back-drive; the opened sources
+  give no value for a greased screw or for generic POM of unknown grade. igus describes multi-start trapezoidal
+  screws as having only residual self-locking. The earlier wording "anti-backdrive" is not supported by these sources,
+  so do not assume the bed holds position with motors off. Nut stiffness, thrust stiffness, backlash and mass per
+  metre have no supporting citation (the ISO link previously cited pointed at an unrelated standard) and are marked
+  unverified.
 updated: '2026-11-26'

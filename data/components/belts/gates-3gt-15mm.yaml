@@ -14,6 +14,10 @@ tags:
 - 15mm
 - theoretical
 verification: calculated
+field_provenance:
+  tensile_stiffness_n_per_strain: datasheet
+  max_working_tension_n: datasheet
+  breaking_strength_n: datasheet
 specs:
   profile: 3GT
   pitch_mm: 3.0
@@ -21,11 +25,12 @@ specs:
   core_material: fiberglass
   body_material: epdm
   mass_g_per_m: 30.0
-  tensile_stiffness_n_per_strain: 78750.0
+  tensile_stiffness_n_per_strain: 73400.0
   dynamic_stiffening_ratio: 2.0
   tooth_stiffness_n_per_m_mm: 78000.0
   min_pulley_diameter_mm: 20.0
-  max_working_tension_n: 300.0
+  max_working_tension_n: 627.2
+  breaking_strength_n: 2846.9
 relations:
 - rel: governed_by
   target_id: references/dynamics/belt-stiffness-resonance
@@ -39,5 +44,14 @@ sources:
   url: https://www.gates.com/us/en/power-transmission/synchronous-belts.html
   accessed: '2026-11-26'
   notes: Theoretical (datasheet-extrapolated from Gates 3GT catalogs; unproven on real CoreXY printers).
+- type: datasheet
+  title: Gates Light Power & Precision Drive Design Manual (Table 6, PowerGrip Long-Length Belting Specifications)
+  url: https://www.maxiparts.com.au/Documents/Supplier/Gates/light-power-and-precision-manual.pdf
+  sha256: ef9f602173dbaec8483c81e17f4a9c90046ccd5f737c5cb10f1bf41c40912cdc
+  accessed: '2026-11-26'
+  notes: "Printed p. 59, Table 6, row 3MGT GT3 15 mm, code LL3MGT15, fiberglass cord: rated working tension Ta 141 lb at 16 pulley grooves (the smallest pulley rated for 3MGT; 165 lb at 45 grooves), minimum breaking strength 640 lb, tension for 0.1 % elongation 16.5 lb. Converted at 4.44822 N/lb. Distributor-hosted copy of the Gates manual."
 notes: Theoretical (datasheet-extrapolated from Gates 3GT catalogs; unproven on real CoreXY printers).
+  Corrected 2026-11-26 from Gates Table 6 (LL3MGT15), with tensile_stiffness_n_per_strain 78750 -> 73400 N (16.5 lb at 0.1 % elongation),
+  max_working_tension_n 300 -> 627.2 N (rated working tension at 16 grooves), breaking_strength_n 2846.9 N added. Mass, tooth
+  stiffness, dynamic stiffening ratio and minimum pulley diameter remain theoretical estimates.
 updated: '2026-11-26'

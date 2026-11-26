@@ -1,0 +1,50 @@
+id: materials/slm-316l-stainless
+schema_version: 1
+record_type: material
+category: materials
+name: SLM 316L Stainless Steel (Laser Powder Bed Fusion)
+manufacturer: Generic / EOS / JLCPCB
+model: SLM-316L
+aliases:
+  - SLM 316L
+  - DMLS 316L Stainless
+tags:
+  - metal
+  - steel
+  - stainless
+  - slm
+  - additive-metal
+  - monolith
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: SLM 316L Stainless Steel
+  density_g_per_cm3: 7.97
+  tensile_modulus_mpa: 185000.0
+  shear_modulus_mpa: 71200.0
+  poissons_ratio: 0.30
+  yield_strength_mpa: 470.0
+  thermal_conductivity_w_per_mk: 15.0
+  specific_heat_j_per_kgk: 500.0
+  cte_um_per_mk: 15.8
+  damping_ratio: 0.010
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: High-stiffness (185 GPa XY / 180 GPa Z) additive stainless alloy used for thin-wall SLM belt clamps, double Z-joints, and chamber heater ducts.
+  - rel: governed_by
+    target_id: references/materials_mechanics/slm-lpbf-metals-vs-cnc-billet
+    notes: Columnar <001> LPBF texture lowers E (~185 GPa XY, 180 GPa Z) slightly vs wrought 316L (193 GPa) while nearly doubling yield strength (~470-530 MPa vs 215 MPa wrought annealed).
+sources:
+  - type: datasheet
+    title: EOS StainlessSteel 316L SLM Material Data Sheet
+    url: https://www.eos.info/
+    accessed: "2026-11-26"
+    notes: "As-built SLM 316L: density >=7.97 g/cm^3, E = 185 GPa XY / 180 GPa Z (columnar <001> texture), nu = 0.30, Rp0.2 yield ~530 MPa XY / ~470 MPa Z, k ~ 15.0 W/(m*K), cp = 500 J/(kg*K), ASTM E228 CTE = 15.7-16.0 um/(m*K) (25-100 C)."
+  - type: product_page
+    title: Monolith3D SLM 316L Belt Clamps & Chamber Heater Ducts
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Used in Monolith single-piece belt clamps, SLM Z-joints, and 100W/500W PTC chamber heater housings.
+notes: Selective Laser Melted (SLM) 316L stainless steel exhibiting higher yield strength (~470 MPa) than wrought annealed 316L, used in Monolith belt clamps and PTC heater housings.
+updated: "2026-11-26"

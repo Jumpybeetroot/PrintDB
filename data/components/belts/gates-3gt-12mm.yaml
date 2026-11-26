@@ -42,4 +42,7 @@ sources:
     3D printers).
 notes: Theoretical (datasheet-extrapolated from Gates 3GT tensile ratios; not empirically validated on CoreXY 3D
   printers).
+  Gates Table 6 (Light Power & Precision manual, p. 59) lists 3MGT long-length belting only in 6, 9 and 15 mm widths, so this 12 mm
+  record's stiffness and working tension remain width-scaled estimates on the older basis; they are not consistent with the 9 mm
+  and 15 mm records, which were corrected to the Gates table on 2026-11-26.
 updated: '2026-11-26'

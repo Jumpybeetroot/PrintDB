@@ -1,0 +1,34 @@
+id: materials/ldo-monolith-purple-abs
+schema_version: 1
+record_type: material
+category: materials
+name: LDO Monolith Purple ABS
+manufacturer: LDO Motors
+model: Monolith Purple ABS
+aliases:
+  - LDO Monolith ABS
+  - Monolith Purple ABS
+tags:
+  - filament
+  - abs
+  - monolith
+  - enclosed
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ABS
+  density_g_per_cm3: 1.04
+  tensile_modulus_mpa: 2100.0
+  hd_temp_c: 90.0
+  glass_transition_c: 100.0
+  print_temp_c: 245.0
+  bed_temp_c: 100.0
+sources:
+  - type: product_page
+    title: LDO Motors x Monolith3D Purple ABS Filament Specification
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: "Monolith signature purple pure ABS filament: density 1.04 g/cm^3, tensile modulus 2100 MPa, HDT 90 C, Tg 100 C, print temp 245 C, bed temp 100 C."
+notes: Official LDO x Monolith3D signature purple ABS filament formulated for structural enclosed printer parts.
+updated: "2026-11-26"

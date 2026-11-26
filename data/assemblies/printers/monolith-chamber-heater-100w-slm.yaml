@@ -1,0 +1,48 @@
+id: assemblies/printers/monolith-chamber-heater-100w-slm
+schema_version: 1
+record_type: assembly
+category: printers
+name: Monolith 100W SLM PTC Chamber Heater Duct Kit
+manufacturer: Monolith3D
+aliases:
+  - Monolith 100W Chamber Heater
+  - Monolith 100W SLM PTC Duct
+tags:
+  - chamber-heater
+  - ptc
+  - 100w
+  - slm-316l
+  - thermal
+  - monolith
+verification: cad_estimate
+specs:
+  mount_interface: 2020-extrusion-chamber-wall
+  printed_mass_g: 85.0
+  hardware_mass_g: 64.0
+  misc_mass_g: 46.0
+  dressed_mass_g: 195.0
+printed_parts:
+  - name: Monolith 100W SLM Metal Chamber Heater Duct Housing
+    material_id: materials/slm-316l-stainless
+    mass_g: 85.0
+    verification: cad_estimate
+    notes: Fireproof SLM 316L stainless steel diffuser housing immune to PTC radiant/conductive softening.
+bom:
+  - component_id: components/fans/generic-3628-24v-axial
+    qty: 2
+    notes: 2x 3628 24V high-static-pressure axial fans (64.0 g pair)
+relations:
+  - rel: governed_by
+    target_id: references/thermal/stepper-ptfe-thermal-isolation-and-chamber-heaters
+    notes: Compact 100W active PTC chamber heater for small-volume enclosed printers (e.g. Monolith Zero / 250 mm builds).
+  - rel: governed_by
+    target_id: references/thermal/enclosure-chamber-heat-balance
+    notes: Paired with 10-20 mm PIR insulation to maintain elevated chamber equilibrium without polymer duct creep.
+sources:
+  - type: product_page
+    title: Monolith3D 100W SLM PTC Chamber Heater Project
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: SLM metal duct housing paired with 2x 3628 24V high-static-pressure axial fans and 100W PTC element.
+notes: Compact 100W SLM metal-housed PTC active chamber heater kit utilizing dual 3628 24V high-static-pressure axial fans.
+updated: "2026-11-26"

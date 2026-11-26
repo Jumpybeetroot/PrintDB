@@ -1,0 +1,61 @@
+id: assemblies/toolheads/monolith-toolhead-cpap-baseline
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Monolith Front-Rail MGN12H Belt-Coplanar CPAP Toolhead (Baseline)
+manufacturer: Monolith3D
+aliases:
+  - Monolith CPAP Toolhead
+  - Monolith Front-Rail CPAP Baseline
+tags:
+  - toolhead
+  - cpap
+  - front-rail
+  - mgn12h
+  - ultra-lightweight
+  - monolith
+verification: cad_estimate
+specs:
+  mount_interface: mgn12h-front-rail
+  printed_mass_g: 14.0
+  hardware_mass_g: 176.0
+  misc_mass_g: 5.0
+  dressed_mass_g: 195.0
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm: [0.0, -9.5, -10.5]
+printed_parts:
+  - name: Monolith CPAP Nozzle Duct & Front-Rail Shroud (PC-PBT-GF)
+    material_id: materials/treed-pc-pbt-gf
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 14.0
+    verification: cad_estimate
+bom:
+  - component_id: components/hotends/monolith-50mm-hf-hotend
+    qty: 1
+    notes: Monolith 50mm+V6 80W HF hotend (52.0 g)
+  - component_id: components/extruders/monolith-37-1-worm-extruder
+    qty: 1
+    notes: Monolith 37:1 double-start worm extruder with LDO-36STH20-1004AHG motor (108.0 g)
+  - component_id: assemblies/gantries/monolith-belt-clamp-slm
+    qty: 1
+    notes: Single-piece SLM 316L MGN12H clip-on belt clamp (16.0 g)
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/monolith-hollow-mgn12h
+    notes: Front-mounted MGN12H carriage with belt-coplanar clamp minimizing X-beam torsional moment.
+  - rel: compatible_with
+    target_id: components/fans/ws7040-24-v200-cpap
+    notes: Remote CPAP part cooling delivered via 15 mm HT flexible hose.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: ~195 g dressed moving mass maximizes X-axis resonance and acceleration ceiling.
+sources:
+  - type: product_page
+    title: Monolith3D Front-Rail Belt-Coplanar CPAP Toolhead Project
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Combines Monolith 50mm+V6 HF hotend (52 g), 37:1 worm extruder (108 g), single-piece SLM belt clamp (16 g), PC-PBT-GF CPAP duct (14 g), and fasteners/wiring (~5 g) for ~195 g dressed mass.
+notes: Ultra-compact ~195 g dressed front-rail MGN12H CPAP toolhead aligning the belt drive plane directly with the carriage CoG to suppress pitch/yaw coupling.
+updated: "2026-11-26"

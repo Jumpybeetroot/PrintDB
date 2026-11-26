@@ -14,14 +14,17 @@ tags:
 - awd
 - monolith
 - aramid
-verification: community_reported
+verification: measured
+field_provenance:
+  mass_g_per_m: measured
+  tensile_stiffness_n_per_strain: community_reported
 specs:
   profile: 2GT
   pitch_mm: 2.0
   width_mm: 10.0
   core_material: aramid
   body_material: epdm
-  mass_g_per_m: 13.2
+  mass_g_per_m: 13.99
   tensile_stiffness_n_per_strain: 34700.0
   dynamic_stiffening_ratio: 2.0
   tooth_stiffness_n_per_m_mm: 55000.0
@@ -37,6 +40,12 @@ sources:
   accessed: '2026-11-26'
   notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): Rubber + Aramid (Kevlar) 2GT
     achieved 119.4 Hz ZV @ 266 Hz pluck (~+5% higher resonance than fiberglass at matched tension).'
-notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): Rubber + Aramid (Kevlar) 2GT
-  achieved 119.4 Hz ZV @ 266 Hz pluck (~+5% higher resonance than fiberglass at matched tension).'
+- type: measurement
+  title: Monolith3D 10mm Belt Pair Weigh-In & Matched-Tension Shootout
+  url: https://monolith3d.xyz
+  accessed: '2026-11-26'
+  notes: Scale-weighed 2x1658 mm (3.316 m) pair at 46.4 g (13.99 g/m); achieved 266 Hz pluck @ 150 mm -> 119.4 Hz
+    ZV while retaining stability in heated chambers.
+notes: 'Monolith3D scale-weighed at 13.99 g/m (46.4 g / 3.316 m). Achieved 266 Hz pluck -> 119.4 Hz ZV (~+5% higher
+  resonance than fiberglass at matched ~89 N tension) with EPDM high-temp chamber stability.'
 updated: '2026-11-26'

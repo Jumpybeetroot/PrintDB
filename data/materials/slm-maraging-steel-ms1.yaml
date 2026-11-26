@@ -1,0 +1,52 @@
+id: materials/slm-maraging-steel-ms1
+schema_version: 1
+record_type: material
+category: materials
+name: SLM Maraging Steel MS1 (1.2709 / 18Ni300)
+manufacturer: Generic / EOS
+model: SLM-MS1-1.2709
+aliases:
+  - SLM MS1
+  - Maraging Steel 1.2709
+  - 18Ni300 SLM
+tags:
+  - metal
+  - steel
+  - maraging-steel
+  - slm
+  - additive-metal
+  - high-strength
+  - monolith
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: SLM Maraging Steel MS1 (1.2709)
+  density_g_per_cm3: 8.05
+  tensile_modulus_mpa: 180000.0
+  shear_modulus_mpa: 69200.0
+  poissons_ratio: 0.30
+  yield_strength_mpa: 1000.0
+  thermal_conductivity_w_per_mk: 20.0
+  specific_heat_j_per_kgk: 450.0
+  cte_um_per_mk: 10.3
+  damping_ratio: 0.009
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/thermal-expansion-mixed-material-frame
+    notes: Low CTE (10.3 um/m*K) closely matches hardened bearing steel (~11.5 um/m*K), eliminating press-fit thermal loosening in heated chambers.
+  - rel: governed_by
+    target_id: references/materials_mechanics/slm-lpbf-metals-vs-cnc-billet
+    notes: Ultra-high-strength low-CTE additive tool steel for high-load SLM brackets, belt clamps, and bearing housings.
+sources:
+  - type: datasheet
+    title: EOS MaragingSteel MS1 (DIN 1.2709) Material Data Sheet
+    url: https://www.eos.info/
+    accessed: "2026-11-26"
+    notes: "As-built SLM MS1 (1.2709): density 8.05 g/cm^3, E = 180 GPa, nu = 0.30, as-built yield ~1000 MPa (up to ~1900 MPa age-hardened), k = 20.0 W/(m*K), cp = 450 J/(kg*K), CTE = 10.3 um/(m*K)."
+  - type: product_page
+    title: Monolith3D High-Stiffness SLM Steel Hardware Exploration
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: High-strength, low-CTE additive tool steel evaluated for ultra-stiff SLM belt clamps, XY-joints, and bearing-matched housings.
+notes: Laser powder-bed fusion Maraging Steel MS1 (1.2709) combining 1000+ MPa yield strength with low 10.3 um/(m*K) CTE closely matched to steel linear rails and bearings.
+updated: "2026-11-26"

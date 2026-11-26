@@ -1,0 +1,48 @@
+id: components/hotends/khaymkhaym-forja-fuego
+schema_version: 1
+record_type: component
+category: hotends
+name: Forja Fuego Hotend (Pre-Beta Custom High-Flow Conduction Hotend)
+manufacturer: KhaymKhaym & Ingstronmentalist
+model: Forja Fuego (Pre-Beta)
+aliases:
+  - Forja Fuego
+  - El Fuego Hotend
+tags:
+  - hotend
+  - pre-beta
+  - ultra-high-flow
+  - conduction-cooled
+  - monolith
+  - el-fuego
+verification: community_reported
+field_provenance:
+  max_temp_c: community_reported
+  mass_g: community_reported
+  overall_length_mm: community_reported
+  tip_stiffness_n_per_mm: calculated
+  mount_pattern: community_reported
+specs:
+  max_temp_c: 500.0
+  overall_length_mm: 66.0
+  mount_pattern: El Fuego / Chube-compatible conduction mount (pre-beta)
+  tip_stiffness_n_per_mm: 1019.0
+  mass_g: 80.0
+relations:
+  - rel: compatible_with
+    target_id: assemblies/toolheads/khaymkhaym-el-fuego-chube
+    notes: Confirmed by Ingstronmentalist (2026-11-21) to fit directly into the El Fuego toolhead.
+  - rel: related_to
+    target_id: components/hotends/lukes-lab-chube-conduction
+    notes: "Creator simulation targets vs Chube: +60% conductivity, +60-70% theoretical top-end volumetric flow, +25% rigidity (~1,019 N/mm vs Chube Conduction 815 N/mm), target MSRP <= $100."
+  - rel: related_to
+    target_id: components/hotends/tricorn-long
+    notes: Uses a heatblock alloy claimed stronger and more thermally conductive than Tricorn's Glidcop AL-60.
+sources:
+  - type: product_page
+    title: Monolith Discord #user-projects "El Fuego Toolhead" — Forja Fuego Pre-Beta Updates (KhaymKhaym & Ingstronmentalist)
+    url: https://discord.com/channels/1227971059764953230/1382552084490096670/1530283848599076904
+    accessed: "2026-11-26"
+    notes: "2026-07-24 & 2026-11-20 creator posts: pre-beta prototype undergoing verification prior to open beta release. Simulated targets vs Chube: +60% thermal conductivity, +60-70% theoretical top-end flow, +25% structural rigidity, material stronger/more conductive than Glidcop AL-60, target price <= $100. Exact production mass_g, meltzone_length_mm, heater_power_w, and CAD STEP are NOT yet published (mass_g=80 g and overall_length_mm=66 mm are placeholder estimates aligned to El Fuego's Chube envelope)."
+notes: "PRE-BETA / UNRELEASED PROTOTYPE as of 2026-11-26. All numeric specs except relative simulation targets (+60% conductivity, +60-70% theoretical flow, +25% rigidity vs Chube, <=$100 price) are provisional placeholders pending open beta CAD and bench test release; do not treat mass_g or max_temp_c as measured."
+updated: "2026-11-26"

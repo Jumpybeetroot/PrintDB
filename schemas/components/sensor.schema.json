@@ -167,6 +167,7 @@
           "enum": [
             "probe",
             "thermistor",
+            "rtd",
             "accelerometer",
             "loadcell",
             "endstop",

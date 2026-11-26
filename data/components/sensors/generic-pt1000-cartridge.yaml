@@ -9,15 +9,15 @@ aliases:
   - PT1000 Cartridge
   - PT1000 500C
 tags:
-  - thermistor
   - rtd
+  - temperature-sensor
   - pt1000
   - high-temp
   - klipper
   - kalico
 verification: datasheet
 specs:
-  sensor_type: thermistor
+  sensor_type: rtd
   interface: analog
   kalico_sensor_type: PT1000
   nominal_resistance_ohm: 1000.0

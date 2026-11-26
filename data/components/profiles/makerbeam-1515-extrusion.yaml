@@ -1,0 +1,50 @@
+id: components/profiles/makerbeam-1515-extrusion
+schema_version: 1
+record_type: component
+category: profiles
+name: 1515 T-Slot Extrusion (15x15mm)
+manufacturer: MakerBeam / LDO Motors
+model: 1515-EXTRUSION
+aliases:
+  - extrusion_1515
+  - 1515 Extrusion
+  - MakerBeam XL 1515
+tags:
+  - profile
+  - extrusion
+  - "1515"
+  - structure
+  - voron-0
+  - monolith-zero
+verification: datasheet
+specs:
+  profile_type: extrusion
+  outer_width_mm: 15.0
+  outer_height_mm: 15.0
+  wall_thickness_mm: 1.1
+  area_mm2: 85.0
+  iy_mm4: 1980.0
+  iz_mm4: 1980.0
+  j_mm4: 320.0
+  mass_g_per_m: 230.0
+  default_material_id: materials/aluminum-6063-t5
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Cross-sectional area A and moments Iy, Iz, J govern Euler-Bernoulli/Timoshenko frame bending and torsion.
+  - rel: governed_by
+    target_id: references/materials_mechanics/aluminium-extrusion-frame-stiffness
+    notes: Compact 15x15 mm frame member used in Monolith Zero (M0) and Voron 0.2 architectures.
+sources:
+  - type: datasheet
+    title: MakerBeam XL / LDO 1515 Aluminum T-Slot Extrusion Section Specification
+    url: https://www.makerbeam.com/
+    accessed: "2026-11-26"
+    notes: 15x15 mm aluminum 6063-T5 T-slot extrusion, 1.1 mm nominal wall, A = 85.0 mm^2, Iy = Iz = 1980.0 mm^4, J = 320.0 mm^4, 230.0 g/m.
+  - type: product_page
+    title: Monolith3D Monolith Zero (M0) 1515 Frame Architecture
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Primary structural frame extrusion for Monolith Zero (M0) compact AWD/2WD builds.
+notes: Standard 15x15 mm aluminum 6063-T5 T-slot extrusion used in Voron 0.2 and Monolith Zero (M0) compact frames.
+updated: "2026-11-26"

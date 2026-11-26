@@ -54,6 +54,22 @@ sources:
     title: Fundamentals of Heat and Mass Transfer (Incropera & DeWitt) — Lumped Capacitance Method
     url: https://www.wiley.com/
     accessed: "2026-11-26"
+    notes: Textbook pointer only (publisher homepage); not opened in the 2026-11-26 audit. The lumped-capacitance and Biot-number content was checked against the open textbook listed next.
+  - type: paper
+    title: Lienhard & Lienhard (2024), A Heat Transfer Textbook, 6th ed. (v6.00) — section 1.3, lumped-capacity solution
+    url: https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf
+    accessed: "2026-11-26"
+    notes: "Added 2026-11-26. Eq. 1.19-1.23 (printed pp. 21-22): d/dt[rho c V (T - T_ref)] = -h A (T - T_inf), solution (T - T_inf)/(T_i - T_inf) = exp(-t/T) with time constant rho c V / (h A) = m c / (h A); Bi = h L / k_b << 1 as the validity condition, accurate within about 3 % for Bi up to roughly 0.1 (printed pp. 22-24). Supports the single-node energy balance form and section 3."
+  - type: paper
+    title: Thermistor (Wikipedia) — B-parameter equation; Steinhart–Hart equation (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Thermistor
+    accessed: "2026-11-26"
+    notes: "Added 2026-11-26. 1/T = 1/T_0 + (1/B) ln(R/R_0) with T_0 = 298.15 K and R_0 the resistance at T_0; the companion page https://en.wikipedia.org/wiki/Steinhart%E2%80%93Hart_equation gives 1/T = A + B ln R + C (ln R)^3 with T in kelvin and the three-point solution for the coefficients. Supports section 4."
+  - type: github
+    title: Klipper klippy/extras/thermistor.py — Steinhart-Hart and beta coefficient setup
+    url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/thermistor.py
+    accessed: "2026-11-26"
+    notes: "Added 2026-11-26. setup_coefficients solves c1, c2, c3 from three (temperature, resistance) points; setup_coefficients_beta sets c3 = 0, c2 = 1/beta, c1 = 1/T1 - c2 ln(r1); calc_temp evaluates 1/T = c1 + c2 ln r + c3 (ln r)^3 with a 273.15 K offset. The Kalico main-branch copy (https://raw.githubusercontent.com/KalicoCrew/kalico/main/klippy/extras/thermistor.py) was fetched the same day and uses the same formulas."
   - type: github
     title: Kalico Model Predictive Control (MPC) Thermal Model Documentation
     url: https://docs.kalico.gg/MPC.html

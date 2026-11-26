@@ -1,0 +1,45 @@
+id: components/extruders/monolith-37-1-worm-extruder
+schema_version: 1
+record_type: component
+category: extruders
+name: Monolith 37:1 Double-Start Worm Extruder
+manufacturer: Monolith3D
+model: Monolith-Worm-37-1
+aliases:
+  - Monolith Worm Extruder
+  - Monolith 37:1 Extruder
+tags:
+  - extruder
+  - worm-drive
+  - direct-drive
+  - lightweight
+  - monolith
+verification: community_reported
+field_provenance:
+  drive_type: datasheet
+  gear_ratio: datasheet
+  filament_diameter_mm: datasheet
+  max_push_force_n: community_reported
+  mass_without_motor_g: cad_estimate
+  mass_with_motor_g: cad_estimate
+  default_motor_id: datasheet
+specs:
+  drive_type: single_gear
+  gear_ratio: "37:1"
+  filament_diameter_mm: 1.75
+  max_push_force_n: 72.0
+  mass_without_motor_g: 42.0
+  mass_with_motor_g: 108.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 37:1 double-start worm reduction driving an LGX/HGX large filament gear (rotation_distance 55) with 15.8 mm OD grooved idler.
+sources:
+  - type: product_page
+    title: Monolith3D 37:1 Double-Start Worm Extruder Project Updates
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Double-start worm gear drive (37:1 ratio, Klipper rotation_distance 55), LGX/HGX large filament gear paired with 15.8 mm OD grooved idler, ~72 N push force, 42 g without motor / 108 g with LDO-36STH20-1004AHG pancake stepper.
+notes: Compact 37:1 double-start worm-drive direct extruder using an LGX/HGX drive gear and 15.8 mm OD grooved idler (Klipper rotation_distance = 55; 42 g bare, 108 g with LDO-36STH20-1004AHG).
+updated: "2026-11-26"

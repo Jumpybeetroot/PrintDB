@@ -1,0 +1,35 @@
+id: materials/treed-pc-pbt-gf
+schema_version: 1
+record_type: material
+category: materials
+name: TreeD PC-PBT-GF (Glass-Fiber Reinforced)
+manufacturer: TreeD Filaments
+model: PC-PBT-GF
+aliases:
+  - TreeD PC-PBT-GF
+  - PC-PBT-GF
+tags:
+  - filament
+  - pc-pbt
+  - glass-fiber
+  - high-temp
+  - monolith
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PC-PBT-GF
+  density_g_per_cm3: 1.32
+  tensile_modulus_mpa: 4600.0
+  hd_temp_c: 132.0
+  glass_transition_c: 138.0
+  print_temp_c: 280.0
+  bed_temp_c: 110.0
+sources:
+  - type: product_page
+    title: Monolith3D High-Temp Printed Gantry & Toolhead Material Selection (TreeD PC-PBT-GF)
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: "Glass-fiber reinforced PC-PBT engineering filament tested on Monolith heated-chamber toolheads and motor mounts: density 1.32 g/cm^3, E = 4600 MPa, HDT 132 C, Tg 138 C, print 280 C, bed 110 C."
+notes: High-HDT (132 C) glass-fiber reinforced PC-PBT filament used in Monolith high-temperature chamber toolheads and structural brackets.
+updated: "2026-11-26"

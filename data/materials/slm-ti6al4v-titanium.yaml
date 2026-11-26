@@ -1,0 +1,62 @@
+id: materials/slm-ti6al4v-titanium
+schema_version: 1
+record_type: material
+category: materials
+name: SLM Titanium Ti-6Al-4V (Grade 5 / Grade 23 ELI, Stress-Relieved)
+manufacturer: Generic / EOS / SLM Solutions / JLCPCB
+model: SLM-Ti6Al4V
+aliases:
+  - SLM Ti64
+  - SLM Ti-6Al-4V
+  - DMLS Ti64
+  - LPBF Titanium TC4
+  - JLC3DP TC4 Titanium
+tags:
+  - metal
+  - titanium
+  - slm
+  - lpbf
+  - additive-metal
+  - toolhead
+  - gantry
+  - low-cte
+  - thermal-barrier
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: Ti-6Al-4V (Grade 5 / Grade 23 ELI) Laser Powder Bed Fusion
+  density_g_per_cm3: 4.41
+  tensile_modulus_mpa: 110000.0
+  shear_modulus_mpa: 41000.0
+  poissons_ratio: 0.34
+  yield_strength_mpa: 960.0
+  thermal_conductivity_w_per_mk: 6.8
+  specific_heat_j_per_kgk: 526.0
+  cte_um_per_mk: 8.8
+  damping_ratio: 0.012
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/slm-lpbf-metals-vs-cnc-billet
+    notes: Captures SLM Ti-6Al-4V high yield strength (960 MPa), low CTE (8.8 um/m*K), ultra-low thermal conductivity (6.8 W/m*K), and mild LPBF build anisotropy vs wrought billet.
+  - rel: governed_by
+    target_id: references/materials_mechanics/bearing-press-fit-cte-thermal-loss
+    notes: CTE (8.8 um/(m*K)) is lower than hardened bearing steel (11.5 um/(m*K)), completely eliminating heated-chamber press-fit loosening.
+sources:
+  - type: datasheet
+    title: EOS Titanium Ti64 / Ti64 Grade 23 Material Data Sheet (Stress-Relieved)
+    url: https://www.eos.info/en/additive-manufacturing/3d-printing-metal/dmls-metal-materials/titanium-ti64
+    accessed: "2026-11-26"
+    notes: "Stress-relieved SLM Ti64: density ~4.41 g/cm^3 (>=99.7% relative), E ~ 110 GPa (XY ~110-114 GPa, Z ~106-110 GPa), Rp0.2 = 945-1010 MPa (as-built 970-1070 MPa), elongation 13-15% heat-treated, k = 6.7-7.2 W/(m*K), CTE = 8.6-9.2 um/(m*K)."
+  - type: product_page
+    title: JLC3DP / JLCPCB SLM TC4 (Ti6Al4V) Mechanical Properties
+    url: https://jlc3dp.com/
+    accessed: "2026-11-26"
+    notes: "Commercial SLM TC4 titanium: tensile 950-1100 MPa, yield 850-950 MPa, elongation 10-15%, density >=99.5%."
+notes: >-
+  Laser powder-bed fusion (SLM/DMLS) Ti-6Al-4V (TC4) in stress-relieved/annealed condition.
+  Widely used in high-performance 3D printers for thin-wall toolhead hotend crowns, nozzle shields,
+  lower hotend braces (Microwaved Bowden / Tricorn), extruder mounting plates (El Fuego), and
+  thermally isolating rigid mounts. Offers 1.6x the stiffness of AlSi10Mg at ~24x lower thermal
+  conductivity (6.8 vs 140-167 W/(m*K)) and sub-steel CTE (8.8 um/(m*K)), preventing heat soak
+  from hotends/steppers and eliminating heated-chamber bearing press-fit loss.
+updated: "2026-11-26"

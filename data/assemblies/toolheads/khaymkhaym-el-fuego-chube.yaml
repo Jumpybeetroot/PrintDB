@@ -1,0 +1,93 @@
+id: assemblies/toolheads/khaymkhaym-el-fuego-chube
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: El Fuego SLM Toolhead — Aire Fuego / Agua Fuego (Chube Conduction + Sherpa Micro + Beacon)
+manufacturer: KhaymKhaym
+model: El Fuego Rev1 / Aire Fuego GS1
+aliases:
+  - El Fuego Toolhead
+  - Aire Fuego
+  - Aire Fuego GS1
+  - Agua Fuego
+tags:
+  - toolhead
+  - slm-aluminum
+  - cpap
+  - direct-drive
+  - chube
+  - tricorn
+  - beacon
+  - monolith
+  - cad-cms
+verification: cad_estimate
+field_provenance:
+  dressed_mass_g: cad_estimate
+  hardware_mass_g: cad_estimate
+  cg_offset_mm: community_reported
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 94.24
+  hardware_mass_g: 246.6
+  misc_mass_g: 11.16
+  dressed_mass_g: 352.0
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm:
+    - 0.0
+    - -10.5
+    - 2.0
+printed_parts:
+  - name: El Fuego Main Body (SLM AlSi10Mg, 31.37 cm3)
+    material_id: materials/aluminum-6061-t6
+    mass_g: 83.75
+    verification: cad_estimate
+    notes: 1-piece SLM AlSi10Mg wishbone CPAP shroud + conduction center plate (rho=2.67 g/cm3; 0.01% porosity pre-HIP).
+  - name: El Fuego Belt Plate Rev1 (CNC/SLM Aluminum, 2.54 cm3)
+    material_id: materials/aluminum-6061-t6
+    mass_g: 6.87
+    verification: cad_estimate
+    notes: Monolith MGN12H 4x M3 carriage belt clamp plate (6.87 g in Al; 19.97 g if laser-cut/CNC steel).
+  - name: El Fuego Extruder Thermal-Break Plate for Burgo Sherpa Micro (Ti-6Al-4V, 0.82 cm3)
+    material_id: materials/titanium-grade5-ti6al4v
+    mass_g: 3.62
+    verification: cad_estimate
+    notes: Titanium heatbreak plate coupling Chube/Tricorn conduction block to Burgo Sherpa Micro extruder.
+bom:
+  - component_id: components/hotends/lukes-lab-chube-conduction
+    qty: 1
+    notes: Dual hole pattern in conduction center plate fits both Chube (6x M3 18 mm PCD) and Tricorn (Dragon 4-bolt).
+  - component_id: components/extruders/annex-sherpa-micro
+    qty: 1
+    notes: Burgo SLM Sherpa Micro bolted to 3.62 g Ti-6Al-4V thermal-break extruder plate.
+  - component_id: components/linear_rails/ldo-mgn12h
+    qty: 1
+    notes: 4x M3 20x20 mm direct-bolt mount through 2.23 mm Belt Plate Rev1 (6.87 g Al / 19.97 g steel).
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Rear-mounted Beacon/Cartographer eddy probe (~35 mm XY offset).
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/ldo-mgn12h
+  - rel: compatible_with
+    target_id: components/hotends/lukes-lab-chube-air
+    notes: Native 6x M3 18 mm PCD conduction boss on underside of AlSi10Mg center plate.
+  - rel: compatible_with
+    target_id: components/hotends/tricorn-long
+    notes: Dual hole pattern in mounting plate supports Tricorn Long/Short without swapping plates.
+  - rel: compatible_with
+    target_id: components/hotends/khaymkhaym-forja-fuego
+    notes: Target toolhead platform for the upcoming pre-beta Forja Fuego hotend.
+  - rel: compatible_with
+    target_id: components/fans/wm7575-220vac-cpap
+    notes: Aire Fuego GS1 steals CPAP airflow via 2.5 mm internal channel (50 mm path, 8x 3.0-3.4 mm jet ports) to actively cool conduction plate (70->43.6 C @ 30 C chamber; 100->73.6 C @ 80 C chamber).
+  - rel: governed_by
+    target_id: references/dynamics/craig-bampton-cms-superelements
+    notes: "241,890-elem Tet4 CMS on 3-part release STLs (AlSi10Mg 68 GPa): 93.85 g bare (83.75 g body + 6.87 g Al belt plate + 3.62 g Ti ext plate), Port 1 [-0.32, -19.93, +2.28] mm k=[42,319, 127,968, 21,366] N/mm, 1,007 N/mm projected at 66 mm nozzle, f1=798 Hz, rb_max=0.0117 Hz."
+sources:
+  - type: cad
+    title: Monolith Discord #user-projects "El Fuego Toolhead" Pinned Release STLs (Rev1) & GOM Scan 1 MV200 Metrology Report
+    url: https://discord.com/channels/1227971059764953230/1382552084490096670
+    accessed: "2026-11-26"
+    notes: "Exact STL solid volumes: Main Body 31.37 cm3 (83.75 g SLM AlSi10Mg), Belt Plate Rev1 2.54 cm3 (6.87 g Al / 19.97 g steel), Titanium Extruder Plate 0.82 cm3 (3.62 g Ti-6Al-4V) = 94.24 g bare CAD. GOM Scan 1 MV200 pre-machine scan of Aire Fuego GS1: <=20 um contact-face deviation, 7.23 mm center plate, 50.67 mm mount-to-duct height, 8x 3.00-3.41 mm jet ports. Creator modal estimates: body torsion 180-260 Hz, motor rocking 250-400 Hz, extruder flex 300-450 Hz, hotend bending 350-600 Hz."
+notes: "3-part SLM metal CPAP toolhead (Agua Fuego water-cooled / Aire Fuego GS1 CPAP bleed-cooled) for Monolith MGN12H steel-plate gantries (~262 g excl. hotend, ~352 g dressed with Chube Conduction; nozzle offset [-0.3, -27.7, -63.7] mm, 1.92 mm nozzle clearance below halo ring). SLM body ~$45+$23 shipping / ~60 EUR Aire Fuego. Note: minor bug flagged in 2025-09-13 pinned STLs; updated GitHub release pending."
+updated: "2026-11-26"

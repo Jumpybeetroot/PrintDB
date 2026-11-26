@@ -161,7 +161,7 @@ class ExtruderSpecs(BaseModel):
 class SensorSpecs(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    sensor_type: Literal["probe", "thermistor", "accelerometer", "loadcell", "endstop", "other"]
+    sensor_type: Literal["probe", "thermistor", "rtd", "accelerometer", "loadcell", "endstop", "other"]
     interface: Literal["usb", "can", "spi", "i2c", "analog", "gpio", "other"]
     kalico_sensor_type: str | None = None
     nominal_resistance_ohm: float | None = Field(default=None, gt=0)

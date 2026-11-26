@@ -1,0 +1,40 @@
+id: assemblies/gantries/ldo-monolith-milled-z-joints-v2
+schema_version: 1
+record_type: assembly
+category: gantries
+name: LDO Monolith Milled Z-Joint Kit for Voron V2.4 (Set of 4)
+manufacturer: LDO Motors / Monolith3D
+aliases:
+  - LDO Milled Z-Joints V2
+  - Monolith CNC Z-Joint Kit
+tags:
+  - gantry
+  - z-joint
+  - cnc-aluminum
+  - voron-2-4
+  - flying-gantry
+  - monolith
+verification: community_reported
+specs:
+  mount_interface: voron-v2-flying-gantry
+  printed_mass_g: 0.0
+  hardware_mass_g: 98.0
+  misc_mass_g: 12.0
+  dressed_mass_g: 110.0
+printed_parts: []
+bom: []
+relations:
+  - rel: made_of
+    target_id: materials/aluminum-6061-t6
+    notes: 4x CNC-milled 6061-T6 aluminum flying-gantry Z-joint brackets with compliant isolation spacers.
+  - rel: governed_by
+    target_id: references/dynamics/monolith-awd-scaling-and-m0-benchmarks
+    notes: Rigid metal Z-joints stiffen Voron V2.4 flying-gantry corner boundary conditions toward fixed-gantry parity.
+sources:
+  - type: product_page
+    title: LDO Motors x Monolith3D Milled Z-Joint Kit for V2.4
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Set of 4 CNC-milled 6061-T6 aluminum Z-joints plus compliant spacers and mounting fasteners (~110 g complete set).
+notes: CNC-milled 6061-T6 aluminum Z-joint kit (set of 4 with compliant spacers, ~110 g total) engineered by Monolith3D and LDO Motors to eliminate printed Z-joint compliance on Voron V2.4 flying gantries.
+updated: "2026-11-26"

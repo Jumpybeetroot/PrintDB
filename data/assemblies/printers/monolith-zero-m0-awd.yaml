@@ -1,0 +1,70 @@
+id: assemblies/printers/monolith-zero-m0-awd
+schema_version: 1
+record_type: assembly
+category: printers
+name: Monolith Zero (M0) 1515 AWD 6mm CoreXY Printer
+manufacturer: Monolith3D
+aliases:
+  - Monolith Zero
+  - Monolith M0 AWD
+  - M0 1515 AWD
+tags:
+  - printer
+  - corexy
+  - awd
+  - "1515"
+  - 6mm
+  - compact
+  - monolith
+  - monolith-zero
+verification: measured
+field_provenance:
+  dressed_mass_g: cad_estimate
+specs:
+  mount_interface: 1515-corexy-frame
+  printed_mass_g: 280.0
+  hardware_mass_g: 2470.8
+  misc_mass_g: 1449.2
+  dressed_mass_g: 4200.0
+printed_parts:
+  - name: Monolith Zero M0 Frame Joints, Motor Mounts & Gantry Parts (ABS)
+    material_id: materials/ldo-monolith-purple-abs
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 280.0
+    verification: cad_estimate
+bom:
+  - component_id: components/motors/ldo-42sth48-2504ah-s80
+    qty: 4
+    notes: 4x Monolith Zero LDO 2504AH-S80 80 mm shaft AWD steppers (1540.0 g)
+  - component_id: components/profiles/makerbeam-1515-extrusion
+    qty: 12
+    mass_override_g: 57.5
+    notes: 12x ~250 mm 1515 T-slot aluminum frame extrusions (690.0 g total)
+  - component_id: components/profiles/al-tube-12x12x1
+    qty: 1
+    mass_override_g: 23.8
+    notes: ~200 mm 12x12x1.0 mm aluminum square tube X-beam (23.8 g)
+  - component_id: components/belts/gates-2gt-6mm-ll
+    qty: 1
+    mass_override_g: 22.0
+    notes: ~2.6 m Gates 2GT 6 mm AWD timing belt pair (22.0 g)
+  - component_id: assemblies/toolheads/monolith-toolhead-cpap-baseline
+    qty: 1
+    notes: Lightweight front-rail CPAP toolhead baseline (195.0 g)
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/monolith-awd-scaling-and-m0-benchmarks
+    notes: Achieves 54,000-63,000 mm/s^2 MZV input-shaper benchmarks with 500-600 g total moving Y-axis mass on 6 mm belts.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Compact 1515 CoreXY frame configurable for AWD or 2WD 6 mm belt drives.
+sources:
+  - type: measurement
+    title: Monolith3D Monolith Zero (M0) Project Updates & Input-Shaper Benchmarks
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Compact 1515 extrusion AWD/2WD 6 mm belt printer with 500-600 g moving gantry mass achieving 54k-63k mm/s^2 MZV recommended accelerations.
+notes: Compact 1515-extrusion Monolith Zero (M0) AWD/2WD CoreXY printer utilizing 6 mm belts and 80 mm shaft LDO 2504AH-S80 steppers. Total moving Y-axis mass is 500-600 g, achieving 54,000-63,000 mm/s^2 MZV benchmarks.
+updated: "2026-11-26"

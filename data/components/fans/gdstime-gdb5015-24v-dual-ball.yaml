@@ -40,5 +40,15 @@ sources:
     url: https://www.gdstime.com/
     accessed: "2026-11-26"
     notes: "Static pressure converted from vendor-published 1.21 inH2O (30.7 mmH2O * 9.80665 = 301.4 Pa; often rounded to 30 mmH2O / 294.2 Pa). Note: an earlier 0.19 inH2O (47.1 Pa) figure circulating on some third-party stores is a typo; however, GDSTIME's non-AMCA 301 Pa rating at 6000 RPM is also optimistic compared to AMCA-rated 5015 blowers at similar speed (Sunon MF50152VX 189.3 Pa @ 6000 RPM, Delta BFB0524HH 215.7 Pa @ 6500 RPM)."
+  - type: product_page
+    title: Newegg marketplace listing, GDSTIME 2Pcs 50mm 5015 Blower Fan 24V Brushless Dual Ball Bearing (item 3C6-05XF-001M1)
+    url: https://www.newegg.com/p/3C6-05XF-001M1
+    accessed: "2026-11-26"
+    notes: "Bullet '5015 Blower Specs': rated voltage 24V DC, current 0.1 A, power 2.2 W, airflow 5.36 CFM, static pressure 1.21 In H2O (x 249.089 = 301.4 Pa), fan speed 6000 RPM; other bullets: noise 38.7 dBA, dual ball bearings, operating voltage range 14 to 26 V, outlet 19.5 x 15 mm. Third-party marketplace seller listing carrying GDSTIME-branded copy, not a manufacturer datasheet; this is the page on which the 1.21 inH2O figure was actually read. gdstime.com itself could not be opened on the access date (TLS certificate error), so the manufacturer page above was not re-verified."
+  - type: product_page
+    title: West3D, 5015 GDSTIME DC 24V 50x50x15 Centrifugal Blower Fan GDB5015 Dual Ball Bearing 6000RPM 2.2W .1A XH2.54
+    url: https://west3d.com/products/gdstime-dc-24v-50x50x15-centrifugal-blower-fan-gdb5015dual-ball-bearing-6000rpm-2-2w-1a-xh2-54
+    accessed: "2026-11-26"
+    notes: "Description block: brand GDSTIME, model GDB5015, centrifugal blower, airflow 5.36 cfm, weight 27 g, noise 38.7 dBA, speed 6000 RPM, DC 24V 2.2W 0.1A, 50 x 50 x 15 mm, XH2.54 connector. No static pressure is listed on this page."
 notes: "Standard 2-pin 24V 6000 RPM 5015 centrifugal blower commonly used in Voron StealthBurner and similar part-cooling ducts. See also the high-speed 8200 RPM variant (components/fans/gdstime-gdb5015-24v-8200rpm-dual-ball)."
 updated: "2026-11-26"

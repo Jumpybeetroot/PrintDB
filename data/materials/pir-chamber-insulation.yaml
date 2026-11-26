@@ -1,0 +1,46 @@
+id: materials/pir-chamber-insulation
+schema_version: 1
+record_type: material
+category: materials
+name: Polyisocyanurate (PIR) Rigid Foam Chamber Insulation
+manufacturer: Generic
+model: PIR-Foam-Board
+aliases:
+  - PIR Insulation
+  - PIR Rigid Foam
+tags:
+  - polymer
+  - foam
+  - pir
+  - insulation
+  - chamber
+  - thermal
+  - monolith
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: Polyisocyanurate (PIR) Rigid Foam
+  density_g_per_cm3: 0.032
+  thermal_conductivity_w_per_mk: 0.023
+  specific_heat_j_per_kgk: 1450.0
+  hd_temp_c: 120.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/enclosure-chamber-heat-balance
+    notes: Ultra-low thermal conductivity (0.023 W/m*K) in 10-20 mm foil-faced PIR panels dramatically cuts heated-chamber conduction losses.
+  - rel: governed_by
+    target_id: references/thermal/stepper-ptfe-thermal-isolation-and-chamber-heaters
+    notes: Evaluated in 10 mm and 20 mm wall thicknesses on Monolith heated-chamber enclosures.
+sources:
+  - type: datasheet
+    title: Foil-Faced Polyisocyanurate (PIR) Rigid Insulation Thermal Reference
+    url: https://www.engineeringtoolbox.com/thermal-conductivity-d_429.html
+    accessed: "2026-11-26"
+    notes: Density 32 kg/m^3 (0.032 g/cm^3), k = 0.022-0.024 W/(m*K) (0.023 nominal), cp = 1450 J/(kg*K), continuous temperature rating ~120 C.
+  - type: product_page
+    title: Monolith3D Heated Chamber Insulation Updates (10mm & 20mm PIR Panels)
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Foil-faced 10 mm and 20 mm PIR rigid foam panels used to maintain 70-80+ C chamber temperatures with low heater duty cycle.
+notes: Foil-faced Polyisocyanurate (PIR) rigid closed-cell foam insulation (0.023 W/m*K, 120 C rated) used in 10 mm and 20 mm thicknesses for high-temperature printer enclosures.
+updated: "2026-11-26"

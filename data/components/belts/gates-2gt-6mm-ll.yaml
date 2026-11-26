@@ -17,8 +17,10 @@ tags:
   - voron
 verification: datasheet
 field_provenance:
-  tensile_stiffness_n_per_strain: calculated
+  tensile_stiffness_n_per_strain: datasheet
   mass_g_per_m: community_reported
+  max_working_tension_n: datasheet
+  breaking_strength_n: datasheet
 specs:
   profile: 2GT
   pitch_mm: 2.0
@@ -27,18 +29,24 @@ specs:
   tooth_height_mm: 0.75
   core_material: fiberglass
   mass_g_per_m: 8.4
-  tensile_stiffness_n_per_strain: 15500.0
-  max_working_tension_n: 27.5
-  breaking_strength_n: 550.0
+  tensile_stiffness_n_per_strain: 16900.0
+  max_working_tension_n: 169.0
+  breaking_strength_n: 556.0
 relations:
   - rel: governed_by
     target_id: references/dynamics/belt-stiffness-resonance
-    notes: Specific axial rigidity EA (~15500 N) governs CoreXY span spring stiffness k = EA / L and fundamental resonance frequency
+    notes: Specific axial rigidity EA (~16900 N) governs CoreXY span spring stiffness k = EA / L and fundamental resonance frequency
 sources:
   - type: datasheet
     title: Gates PowerGrip GT2 2M Synchronous Belt Engineering Data
     url: https://www.gates.com/us/en/power-transmission/synchronous-belts.html
     accessed: "2026-11-26"
     notes: Nominal 1-inch (25.4 mm) 2M PowerGrip tensile modulus is ~18000 lbf (~80068 N). Scaling linearly to 6 mm (0.2362 in) with Gates narrow-width reduction factor (~0.82) yields EA ~ 15500 N.
-notes: Standard 6 mm wide fiberglass-corded 2GT belt for 3D printer motion systems. Typical installed span tension is 15-28 N (roughly 110 Hz over a 150 mm free span).
+  - type: datasheet
+    title: "Gates Light Power & Precision Drive Design Manual (Table 6 long-length belting specifications; Tables 7-8 static belt tension)"
+    url: https://www.maxiparts.com.au/Documents/Supplier/Gates/light-power-and-precision-manual.pdf
+    sha256: ef9f602173dbaec8483c81e17f4a9c90046ccd5f737c5cb10f1bf41c40912cdc
+    accessed: "2026-11-26"
+    notes: "Printed p. 59 (PDF p. 61), Table 6 'PowerGrip Long-Length Belting Specifications', row 2MGT GT3 6 mm, code LL2MGT06, fiberglass cord: rated working tension Ta 38 lb at 12 pulley grooves and 39 lb at 14-45 grooves (169.0 N / 173.5 N); minimum breaking strength 125 lb (556.0 N); tension for 0.1 % elongation 3.8 lb (16.9 N, i.e. EA = 16900 N). Printed p. 65 (PDF p. 67): Table 7 minimum static tension 2.1 lb (9.3 N) per span and Table 8 general static tension 10 lb (44.5 N) per span for 6 mm 2MGT; registration drives start from 1.5-2.0 x the Table 8 value. Distributor-hosted copy of the Gates manual; lb converted at 4.44822 N/lb."
+notes: "Standard 6 mm wide fiberglass-corded 2GT belt for 3D printer motion systems. max_working_tension_n is Gates' rated working tension Ta for LL2MGT06 long-length belting at the smallest tabulated pulley (38 lb = 169.0 N at 12 grooves; 39 lb = 173.5 N at 14-45 grooves). It replaced 27.5 N, which had no source, equalled 5 % of the 550 N breaking strength previously recorded, and lay below Gates' own general installation tension. breaking_strength_n is Gates' minimum breaking strength (125 lb = 556.0 N, previously 550 N). Gates static (installed) tension per span for 6 mm 2MGT: minimum 2.1 lb (9.3 N), general 10 lb (44.5 N), registration drives 1.5-2.0 x general (67-89 N). The earlier line 'typical installed span tension 15-28 N (roughly 110 Hz over a 150 mm free span)' was unsourced and self-inconsistent: T = 4 mu L^2 f^2 with 8.4 g/m gives 9.1 N at 110 Hz over 150 mm, about the Gates minimum. The Gates tables are for PowerGrip GT3 2MGT belting (code LL2MGT06); this record's LL-2GT-6 designation is taken to be the same belting, which the opened manual does not itself confirm. tensile_stiffness_n_per_strain is Gates Table 6 tension for 0.1 % elongation (3.8 lb, EA = 16900 N); it replaced a calculated 15500 N scaled from 1-inch belt modulus on 2026-11-26. The Gates figure is a low-strain secant value and the belt response is non-linear (Wang et al. 2018), so stiffness at working tension may differ."
 updated: "2026-11-26"

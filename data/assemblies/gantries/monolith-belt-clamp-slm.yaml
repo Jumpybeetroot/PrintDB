@@ -1,0 +1,44 @@
+id: assemblies/gantries/monolith-belt-clamp-slm
+schema_version: 1
+record_type: assembly
+category: gantries
+name: Monolith Single-Piece SLM Metal Belt Clamp (MGN12H)
+manufacturer: Monolith3D
+aliases:
+  - Monolith SLM Belt Clamp
+  - Monolith Clip-On MGN12H Belt Clamp
+tags:
+  - gantry
+  - belt-clamp
+  - slm-316l
+  - mgn12h
+  - monolith
+verification: cad_estimate
+specs:
+  mount_interface: mgn12h-carriage
+  printed_mass_g: 14.0
+  hardware_mass_g: 0.0
+  misc_mass_g: 2.0
+  dressed_mass_g: 16.0
+printed_parts:
+  - name: Monolith Single-Piece SLM Belt Clamp Body (316L Stainless)
+    material_id: materials/slm-316l-stainless
+    mass_g: 14.0
+    verification: cad_estimate
+    notes: Single-piece metal additive clamp engaging >=6 timing belt teeth per side for up to 12 mm wide belts; clips directly onto MGN12H carriage.
+bom: []
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/monolith-hollow-mgn12h
+    notes: Direct clip-on MGN12H belt-coplanar clamping interface minimizing pitch moment arm on X-rail.
+  - rel: governed_by
+    target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+    notes: Engages >=6 belt teeth per termination for rigid slip-free belt retention up to 12 mm belt width.
+sources:
+  - type: product_page
+    title: Monolith3D Single-Piece SLM Belt Clamp Product & Development Notes
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: ~16 g single-piece metal belt clamp, >=6 teeth engaged, supports 6/9/10/12 mm belts, MGN12H clip-on mount.
+notes: Ultra-compact ~16 g single-piece SLM metal belt clamp clipping directly onto an MGN12H carriage with >=6 engaged belt teeth and support for belts up to 12 mm wide.
+updated: "2026-11-26"

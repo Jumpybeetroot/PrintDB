@@ -45,20 +45,23 @@ constants:
 related_ids:
   - components/fans/gdstime-gdb5015-24v-dual-ball
   - references/thermal/hotend-lumped-thermal-model
+  - references/fluid_cooling/duct-pressure-loss-system-curve
 sources:
   - type: paper
     title: ASHRAE Handbook — Fundamentals & HVAC Systems and Equipment (Fans)
     url: https://www.ashrae.org/
     accessed: "2026-11-26"
+    notes: Handbook pointer only (publisher homepage); not opened in the 2026-11-26 audit.
   - type: paper
     title: Fluid Mechanics (Frank M. White) — Turbomachinery & Duct Loss Coefficients
     url: https://www.mheducation.com/
     accessed: "2026-11-26"
+    notes: Textbook pointer only (publisher homepage); not opened in the 2026-11-26 audit.
   - type: paper
     title: Turner (1996), All You Need to Know About Fans, Electronics Cooling
     url: https://www.electronics-cooling.com/1996/05/all-you-need-to-know-about-fans/
     accessed: "2026-11-26"
-    notes: Openly readable source added 2026-11-26 covering the fan-curve / system-resistance operating point, the fan laws for speed, diameter and density, and series and parallel fan combinations.
+    notes: "Openly readable source added 2026-11-26 covering the fan-curve / system-resistance operating point, the fan laws for speed, diameter and density, and series and parallel fan combinations. Re-read 2026-11-26 for the equation audit: system curve dP = K rho G^N with N from 1 (laminar) to 2 (turbulent); fan laws G = K_q N D^3, P = K_p rho N^2 D^2, power = K_HP rho N^3 D^5 (the density row of Table 1 as rendered on the web page shows exponents 2 and 5 on the density ratio, which contradicts these equations and is read as a transcription error); a fan is a constant-volume machine (volumetric flow independent of density, mass flow proportional to it); multi-fan curves are built by scaling the flow axis (parallel) or pressure axis (series) by the number of fans, the delivered gain being a doubling only at free delivery or shut-off respectively. It does not give the linear P-Q approximation of section 3 or any loss-coefficient value."
 updated: "2026-11-26"
 ---
 
@@ -73,6 +76,7 @@ For turbulent flow through compact 3D-printed cooling ducts (bends, area contrac
 $$
 \Delta P_{\text{sys}}(Q) = R_{\text{duct}}\,Q^2, \qquad R_{\text{duct}} = \frac{\rho_{\text{air}}\,K_{\text{loss}}}{2\,A_{\text{nozzle}}^2}
 $$
+This is the fully turbulent case of the general system curve $\Delta P = K \rho\,Q^N$ (Turner 1996), where $N$ runs from 1 for laminar to 2 for turbulent flow. How $K_{\text{loss}}$ is assembled from friction and minor-loss coefficients is covered in `references/fluid_cooling/duct-pressure-loss-system-curve`.
 
 ### 2. Operating Point & Exit Jet Velocity
 The steady operating point $(Q^*, \Delta P^*)$ solves:
@@ -87,7 +91,7 @@ When a full `__pq.csv` curve is unavailable and only $(Q_{\max}, \Delta P_{\max}
 $$
 \Delta P_{\text{fan}}(Q) \approx \Delta P_{\max}\left(1 - \frac{Q}{Q_{\max}}\right)
 $$
-*(Note: Centrifugal blowers like 5015s often have a flatter or slightly humped mid-curve; prefer digitized `__pq.csv` curves when available.)*
+*(Note: Centrifugal blowers like 5015s often have a flatter or slightly humped mid-curve; prefer digitized `__pq.csv` curves when available.)* The straight line is a modelling shortcut of this reference, not a relation taken from a cited source.
 
 ### 4. Fan Affinity Laws (PWM / Speed Scaling & Chamber Density)
 For a fixed duct geometry at constant air density:
@@ -101,9 +105,11 @@ When chamber temperature rises (e.g., $20^\circ\text{C} \to 60^\circ\text{C}$), 
 - **Parallel fans (e.g., dual 5015 blowers feeding one plenum):** Airflow doubles at fixed $\Delta P$, $Q_{\text{par}}(\Delta P) = 2\,Q_{\text{single}}(\Delta P)$ (helps most in low-impedance ducts).
 - **Series fans:** Static pressure doubles at fixed $Q$, $\Delta P_{\text{ser}}(Q) = 2\,\Delta P_{\text{single}}(Q)$ (helps most in very restrictive narrow ducts).
 
+These are the ideal combined-curve constructions. At the actual operating point the gain is smaller: Turner (1996) notes that parallel fans double the flow only at free delivery and series fans double the pressure only at shut-off.
+
 ## Assumptions & Valid Domain
 
-- Assumes incompressible flow ($\text{Ma} \ll 0.3$) and fully turbulent duct losses ($\Delta P \propto Q^2$).
+- Assumes incompressible flow ($\text{Ma} \ll 0.3$) and fully turbulent duct losses ($\Delta P \propto Q^2$). At 5015-class flow rates short printed ducts can be laminar or transitional (see the worked example in `references/fluid_cooling/duct-pressure-loss-system-curve`), in which case the exponent lies between 1 and 2.
 - Small axial fans suffer severe stall dips in high-resistance part-cooling ducts; centrifugal blowers (5015, 4020) maintain far higher static pressure per gram.
 
 ## Simulation Notes (`printsim` / `kalico`)
@@ -113,6 +119,8 @@ When chamber temperature rises (e.g., $20^\circ\text{C} \to 60^\circ\text{C}$), 
 
 ## Worked Example
 
-For `components/fans/gdstime-gdb5015-24v-dual-ball` ($Q_{\max} = 5.36\ \text{CFM} = 2.53 \times 10^{-3}\ \text{m}^3/\text{s}$, $\Delta P_{\max} = 47.1\ \text{Pa}$) feeding a duct with $A_{\text{nozzle}} = 40\ \text{mm}^2 = 4 \times 10^{-5}\ \text{m}^2$ and $K_{\text{loss}} = 2.5$ at $20^\circ\text{C}$:
+For `components/fans/gdstime-gdb5015-24v-dual-ball` ($Q_{\max} = 5.36\ \text{CFM} = 2.53 \times 10^{-3}\ \text{m}^3/\text{s}$, $\Delta P_{\max} = 301.4\ \text{Pa}$, linear P–Q approximation) feeding a duct with $A_{\text{nozzle}} = 40\ \text{mm}^2 = 4 \times 10^{-5}\ \text{m}^2$ and $K_{\text{loss}} = 2.5$ at $20^\circ\text{C}$:
 - $R_{\text{duct}} = \frac{1.204 \times 2.5}{2 \times (4 \times 10^{-5})^2} = 9.41 \times 10^8\ \text{Pa}/(\text{m}^3/\text{s})^2$.
-- Solving $47.1(1 - Q / 0.00253) = 9.41 \times 10^8\,Q^2$ gives $Q^* \approx 2.13 \times 10^{-4}\ \text{m}^3/\text{s}$ ($0.45\ \text{CFM}$) at $\Delta P^* \approx 43.1\ \text{Pa}$, yielding $v_{\text{exit}} \approx 5.3\ \text{m/s}$ — illustrating why high static pressure matters far more than free-air CFM on restrictive part-cooling ducts.
+- Solving $301.4(1 - Q / 0.00253) = 9.41 \times 10^8\,Q^2$ gives $Q^* \approx 5.06 \times 10^{-4}\ \text{m}^3/\text{s}$ ($1.07\ \text{CFM}$) at $\Delta P^* \approx 241\ \text{Pa}$, yielding $v_{\text{exit}} \approx 12.7\ \text{m/s}$. The fan delivers only 20 % of its free-air flow while using 80 % of its shut-off pressure — illustrating why static pressure matters far more than free-air CFM on restrictive part-cooling ducts.
+- $K_{\text{loss}} = 2.5$ is an assumed, illustrative value, not a measured or sourced one. The summed friction and minor-loss estimate for a comparable duct in `references/fluid_cooling/duct-pressure-loss-system-curve` gives $K_{\text{loss}} \approx 1.1\text{–}1.5$; with $K_{\text{loss}} = 1.19$ the same solve gives $Q^* \approx 6.98 \times 10^{-4}\ \text{m}^3/\text{s}$ ($1.48\ \text{CFM}$), $\Delta P^* \approx 218\ \text{Pa}$ and $v_{\text{exit}} \approx 17.5\ \text{m/s}$. Prefer a measured $(Q, \Delta P)$ pair when one exists.
+- The fan record's shut-off pressure was corrected from 47.1 Pa to 301.4 Pa on 2026-11-26 and is `community_reported` (a reseller listing, not a manufacturer curve). With the old value this example gave $Q^* \approx 2.14 \times 10^{-4}\ \text{m}^3/\text{s}$, $43.1\ \text{Pa}$ and $5.35\ \text{m/s}$; results scale strongly with this one input.

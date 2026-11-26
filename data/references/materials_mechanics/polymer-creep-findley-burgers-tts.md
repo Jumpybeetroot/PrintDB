@@ -167,7 +167,7 @@ No fitted Findley or Burgers constants for printed ABS, ASA, PC or PA-CF were fo
 
 **Stiffness retained by printed PLA (Burgers, 0°, 100 % infill, within the fitted hour).** $J(0) = 1/1.53 = 0.654\ \text{GPa}^{-1}$. At $t = 3600\ \text{s}$: $J = 0.654 + 3600/25200 + (1/12.2)(1 - e^{-12.2\times3600/1880}) = 0.654 + 0.143 + 0.082 = 0.878\ \text{GPa}^{-1}$, so $r = 0.744$ (at 600 s: $r = 0.863$). Retardation time $\eta_2/E_2 = 154\ \text{s}$.
 
-**Retention.** With $r = 0.744$: a belt of stiffness $EA/L = 15500/1.4 = 1.1\times10^{4}\ \text{N/m}$ on a mount of $2\times10^{5}\ \text{N/m}$ has $C_0 = 0.052$ and keeps $0.744/(0.744\times0.948 + 0.052) = 98.2\,\%$ of its tension. An M3 screw clamping a 6 mm printed lug ($C_0 = 0.93$) keeps only $75.8\,\%$; at $r = 0.5$ the two cases keep 95 % and 52 %.
+**Retention.** With $r = 0.744$: a belt of stiffness $EA/L = 16900/1.4 = 1.2\times10^{4}\ \text{N/m}$ on a mount of $2\times10^{5}\ \text{N/m}$ has $C_0 = 0.057$ and keeps $0.744/(0.744\times0.943 + 0.057) = 98.1\,\%$ of its tension. An M3 screw clamping a 6 mm printed lug ($C_0 = 0.93$) keeps only $75.8\,\%$; at $r = 0.5$ the two cases keep 95 % and 52 %.
 
 **Power-law time scale.** With $n = 0.27$ the time-dependent strain grows by $10^{0.27} = 1.86$ per decade; doubling it takes $2^{1/0.27} = 13\times$ longer.
 

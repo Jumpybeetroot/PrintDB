@@ -1,0 +1,42 @@
+id: materials/ptfe-gasket-sheet
+schema_version: 1
+record_type: material
+category: materials
+name: PTFE Thermal-Isolation Gasket Sheet
+manufacturer: Generic
+model: PTFE-Sheet
+aliases:
+  - PTFE Gasket Sheet
+  - Polytetrafluoroethylene Sheet
+tags:
+  - polymer
+  - ptfe
+  - thermal-isolation
+  - gasket
+  - monolith
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: PTFE
+  density_g_per_cm3: 2.16
+  tensile_modulus_mpa: 500.0
+  thermal_conductivity_w_per_mk: 0.25
+  specific_heat_j_per_kgk: 1010.0
+  hd_temp_c: 250.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/stepper-ptfe-thermal-isolation-and-chamber-heaters
+    notes: 2 mm PTFE gasket spacer thermally decouples NEMA17 steppers from heated-chamber mounts, cutting mount temperatures by ~13-14 C at 25 W in an 80 C chamber.
+sources:
+  - type: datasheet
+    title: MatWeb Virgin PTFE (Polytetrafluoroethylene) Reference Properties
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Density 2.16 g/cm^3, E = 500 MPa, k = 0.25 W/(m*K), cp = 1010 J/(kg*K), continuous service / HDT up to 250 C.
+  - type: measurement
+    title: Monolith3D Stepper Mount PTFE Thermal Isolation Bench Test
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: 2 mm PTFE spacer tested between 25 W stepper and mount in an 80 C heated chamber.
+notes: Low-conductivity (0.25 W/m*K) virgin PTFE sheet used as 2 mm thermal isolation gaskets under stepper motors and chamber-wall hardware.
+updated: "2026-11-26"

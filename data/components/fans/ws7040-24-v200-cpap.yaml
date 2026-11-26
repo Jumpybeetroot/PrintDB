@@ -1,0 +1,54 @@
+id: components/fans/ws7040-24-v200-cpap
+schema_version: 1
+record_type: component
+category: fans
+name: WS7040-24-V200 24V Brushless CPAP Blower (Monolith Ducted Kit)
+manufacturer: Wonsmart
+model: WS7040-24-V200
+aliases:
+  - WS7040-24-V200 CPAP
+  - Monolith WS7040 CPAP Blower
+tags:
+  - fan
+  - blower
+  - cpap
+  - brushless
+  - 24v
+  - part-cooling
+  - monolith
+verification: measured
+field_provenance:
+  size_code: datasheet
+  fan_type: datasheet
+  voltage_v: datasheet
+  max_airflow_cfm: measured
+  max_static_pressure_pa: datasheet
+  pwm_control: datasheet
+  mass_g: measured
+specs:
+  size_code: "7040"
+  fan_type: blower
+  dimensions_mm: [70.0, 70.0, 40.0]
+  voltage_v: 24.0
+  max_airflow_cfm: 12.29
+  max_static_pressure_pa: 6500.0
+  pwm_control: true
+  mass_g: 215.0
+relations:
+  - rel: variant_of
+    target_id: components/fans/wonsmart-ws7040-24-v200
+    notes: Monolith ducted CPAP characterization of the WS7040-24-V200 blower assembly (215 g with driver/hardware vs 85 g bare turbine; 5.8 dm^3/s ducted max vs 15.0 CFM free-air).
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Ducted CPAP operating point through 15 mm high-temperature hose and Monolith toolhead nozzle.
+  - rel: governed_by
+    target_id: references/fluid_cooling/duct-pressure-loss-system-curve
+    notes: Paired with 15 mm HT flexible CPAP hose; 5.8 dm^3/s (12.29 CFM) measured ducted flow ceiling.
+sources:
+  - type: measurement
+    title: Monolith3D CPAP Blower Bench Shootout (WS7040 vs WM9290 vs WM7575)
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Measured 5.8 dm^3/s (12.29 CFM) ducted max airflow through 15 mm HT CPAP hose, 6500 Pa rated stall pressure, 215 g kit mass, and +5.5 C exhaust air heating at 100% PWM.
+notes: 24V brushless CPAP blower characterized on Monolith3D (5.8 dm^3/s = 12.29 CFM ducted max, 6500 Pa, 215 g). Exhibits +5.5 C exhaust air temperature rise at 100% PWM when paired with 15 mm HT CPAP hose.
+updated: "2026-11-26"

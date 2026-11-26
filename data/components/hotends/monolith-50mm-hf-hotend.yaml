@@ -1,0 +1,56 @@
+id: components/hotends/monolith-50mm-hf-hotend
+schema_version: 1
+record_type: component
+category: hotends
+name: Monolith 50mm+V6 High-Flow Hotend (80W)
+manufacturer: Monolith3D
+model: Monolith-50mm-V6-HF
+aliases:
+  - Monolith 50mm HF Hotend
+  - Monolith 50mm+V6 Hotend
+tags:
+  - hotend
+  - v6
+  - high-flow
+  - uhf
+  - pt1000
+  - monolith
+verification: measured
+field_provenance:
+  max_temp_c: datasheet
+  max_flow_mm3_per_s: measured
+  heater_power_w: datasheet
+  heater_voltage_v: datasheet
+  meltzone_length_mm: datasheet
+  overall_length_mm: datasheet
+  tip_stiffness_n_per_mm: cad_estimate
+  block_mass_g: measured
+  mass_g: measured
+specs:
+  max_temp_c: 350.0
+  max_flow_mm3_per_s: 83.0
+  heater_power_w: 80.0
+  heater_voltage_v: 24.0
+  thermistor_type: PT1000
+  nozzle_standard: V6
+  meltzone_length_mm: 50.0
+  overall_length_mm: 68.0
+  mount_pattern: Monolith Rigid Direct Flange
+  tip_stiffness_n_per_mm: 920.0
+  block_mass_g: 22.0
+  mass_g: 52.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: 80 W 24V heater on a 22 g thermal block with PT1000 sensing rated to 350 C.
+  - rel: governed_by
+    target_id: references/thermal/polymer-extrusion-rheology-graetz
+    notes: Extended 50 mm melt zone within a compact 68 mm overall length delivers up to 83 mm^3/s volumetric flow.
+sources:
+  - type: measurement
+    title: Monolith3D 50mm+V6 High-Flow Hotend Development & Flow Benchmarks
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: 50 mm melt zone using standard V6 nozzles, 68 mm overall length, 80 W 24V heater, PT1000 sensor, 350 C max, 83 mm^3/s peak measured flow, 22 g heater block, 52 g total mass, ~920 N/mm rigid tip stiffness.
+notes: Compact ultra-stiff 68 mm OAL high-flow hotend packing a 50 mm melt zone for standard V6 nozzles (83 mm^3/s peak flow, 80 W 24V, 52 g dressed).
+updated: "2026-11-26"

@@ -1,0 +1,54 @@
+id: materials/slm-cucrzr-copper
+schema_version: 1
+record_type: material
+category: materials
+name: SLM Copper Alloy CuCrZr (Laser Powder Bed Fusion, Aged)
+manufacturer: Generic / EOS / JLCPCB
+model: SLM-CuCrZr
+aliases:
+  - SLM CuCrZr
+  - DMLS CuCrZr
+  - LPBF CuCr1Zr
+  - SLM Copper
+tags:
+  - metal
+  - copper
+  - slm
+  - lpbf
+  - additive-metal
+  - hotend
+  - thermal
+  - conformal-cooling
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: CuCr1Zr (Cu-0.8Cr-0.1Zr) Laser Powder Bed Fusion
+  density_g_per_cm3: 8.86
+  tensile_modulus_mpa: 120000.0
+  shear_modulus_mpa: 44800.0
+  poissons_ratio: 0.34
+  yield_strength_mpa: 255.0
+  thermal_conductivity_w_per_mk: 320.0
+  specific_heat_j_per_kgk: 385.0
+  cte_um_per_mk: 17.2
+  damping_ratio: 0.013
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/slm-lpbf-metals-vs-cnc-billet
+    notes: Conformal-cooled additive copper alloy with ~17% lower conductivity than pure wrought C110 copper (320 vs 385 W/(m*K)) but higher yield strength (255-510 MPa aged).
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: High-conductivity additive alloy for SLM hotend heater blocks, internal-channel heatsinks, and water-cooled toolhead jackets.
+sources:
+  - type: datasheet
+    title: EOS CopperAlloy CuCrZr Material Data Sheet (Conductivity-Optimized & Tensile-Optimized Aging)
+    url: https://www.eos.info/en/additive-manufacturing/3d-printing-metal/dmls-metal-materials/copper-cucrzr
+    accessed: "2026-11-26"
+    notes: "Aged SLM CuCrZr: density 8.84-8.89 g/cm^3 (~99% relative), E = 120-130 GPa XY / 115-125 GPa Z, Rp0.2 = 255 MPa XY / 230 MPa Z (conductivity-aged; up to 510 MPa tensile-aged), k = 300-330 W/(m*K) (>85% IACS), CTE = 16.5-18.6 um/(m*K)."
+notes: >-
+  Laser powder-bed fusion CuCr1Zr copper alloy in conductivity-aged condition. Enables internal
+  conformal liquid/air cooling channels and complex monolithic hotend heater blocks or waterblocks
+  impossible to CNC machine. Thermal conductivity (~320 W/(m*K)) is ~17% below pure wrought C110
+  copper (385 W/(m*K)) due to Cr/Zr precipitates and ~0.8% micro-porosity, while retaining strong
+  elevated-temperature softening resistance (>450 C) and higher yield strength than pure copper.
+updated: "2026-11-26"

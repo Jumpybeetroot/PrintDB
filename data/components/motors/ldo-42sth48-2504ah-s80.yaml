@@ -1,0 +1,57 @@
+id: components/motors/ldo-42sth48-2504ah-s80
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH48-2504AH-S80 (Monolith Zero AWD Edition)
+manufacturer: LDO Motors
+model: LDO-42STH48-2504AH-S80
+aliases:
+  - LDO 2504 S80
+  - Monolith Zero 2504 S80
+  - LDO-42STH48-2504AH(S80)
+tags:
+  - nema17
+  - 1-8deg
+  - corexy
+  - awd
+  - high-temp
+  - class-h
+  - monolith
+  - monolith-zero
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.55
+  rated_current_a: 2.5
+  phase_resistance_ohm: 1.2
+  phase_inductance_mh: 1.5
+  rotor_inertia_g_cm2: 84.5
+  max_temp_c: 180.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 80.0
+  mass_g: 385.0
+relations:
+  - rel: variant_of
+    target_id: components/motors/ldo-42sth48-2504ah
+    notes: Extended 80 mm shaft variant of LDO-42STH48-2504AH engineered for Monolith Zero (M0) 1515 AWD stacked drive layout.
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Class H 180 C winding with 1.5 mH inductance for compact high-accel AWD operation.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Primary AWD drive stepper for the Monolith Zero M0 compact CoreXY architecture.
+sources:
+  - type: product_page
+    title: Monolith3D Monolith Zero (M0) AWD LDO 2504-S80 Specification
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Extended 80 mm x 5 mm shaft on Class H LDO-42STH48-2504AH body, 385 g mass.
+  - type: datasheet
+    title: LDO-42STH48-2504AH Official Technical Datasheet
+    url: https://ldomotion.com/p/42sth48-2504ah
+    accessed: "2026-11-26"
+    notes: Base electrical and electromagnetic parameters for the 2504AH winding.
+notes: Extended 80 mm shaft Monolith Zero (M0) AWD edition of the Class H LDO-42STH48-2504AH stepper motor.
+updated: "2026-11-26"

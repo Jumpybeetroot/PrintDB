@@ -1,0 +1,41 @@
+id: components/fans/generic-5032-24v-axial
+schema_version: 1
+record_type: component
+category: fans
+name: Generic 5032 24V High-Static-Pressure Axial Fan
+manufacturer: Generic
+model: 5032-24V-HSP
+aliases:
+  - 5032 24V Axial Fan
+  - 50x50x32mm 24V Fan
+tags:
+  - fan
+  - axial
+  - "5032"
+  - 24v
+  - chamber-heater
+  - high-static-pressure
+  - monolith
+verification: community_reported
+specs:
+  size_code: "5032"
+  fan_type: axial
+  dimensions_mm: [50.0, 50.0, 32.0]
+  voltage_v: 24.0
+  pwm_control: true
+  mass_g: 62.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Deep 32 mm axial impeller delivers high static pressure across dense 500W PTC heater fins.
+  - rel: governed_by
+    target_id: references/thermal/enclosure-chamber-heat-balance
+    notes: Used in pairs (2x) inside the Monolith 500W SLM PTC chamber heater duct.
+sources:
+  - type: product_page
+    title: Monolith3D 500W SLM Chamber Heater Duct BOM
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: 50x50x32 mm 24V high-static-pressure axial fan (62 g nominal); 2x used in Monolith 500W SLM PTC chamber heater duct.
+notes: 50x50x32 mm 24V high-static-pressure axial fan used in pairs (2x) inside the Monolith 500W SLM PTC chamber heater duct for rapid heated-chamber warm-up.
+updated: "2026-11-26"

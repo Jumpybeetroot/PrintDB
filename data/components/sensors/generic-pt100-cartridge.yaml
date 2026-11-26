@@ -9,15 +9,15 @@ aliases:
   - PT100 Cartridge
   - PT100 500C
 tags:
-  - thermistor
   - rtd
+  - temperature-sensor
   - pt100
   - high-temp
   - klipper
   - kalico
 verification: datasheet
 specs:
-  sensor_type: thermistor
+  sensor_type: rtd
   interface: spi
   kalico_sensor_type: MAX31865
   nominal_resistance_ohm: 100.0

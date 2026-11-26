@@ -1,0 +1,64 @@
+id: assemblies/gantries/monolith-sheet-metal-v2-awd-300
+schema_version: 1
+record_type: assembly
+category: gantries
+name: Monolith Sheet Metal V2 AWD 9/10mm 300x300 Gantry Kit
+manufacturer: Monolith3D
+aliases:
+  - Monolith Builder Sheet Metal V2 AWD 300
+  - Monolith V2 Sheet Metal AWD 9-10mm
+tags:
+  - gantry
+  - awd
+  - sheet-metal
+  - 9mm
+  - 10mm
+  - 300mm
+  - monolith
+verification: cad_estimate
+specs:
+  mount_interface: voron-300-awd-frame
+  printed_mass_g: 0.0
+  hardware_mass_g: 2282.9
+  misc_mass_g: 817.1
+  dressed_mass_g: 3100.0
+printed_parts: []
+bom:
+  - component_id: components/motors/ldo-42sth48-2504ah-s45r
+    qty: 4
+    notes: 4x Monolith Edition LDO 2504AH-S45R double-shear AWD drive motors (1488.0 g)
+  - component_id: components/belts/gates-2gt-10mm-ll
+    qty: 1
+    mass_override_g: 41.0
+    notes: 2x1658 mm (3.316 m) Gates 2GT 10 mm belt pair (scale-weighed 41.0 g)
+  - component_id: components/linear_rails/monolith-hollow-mgn12h
+    qty: 1
+    mass_override_g: 202.3
+    notes: 350 mm hollow MGN12 X-rail (154.0 g) + H-carriage (48.3 g)
+  - component_id: components/linear_rails/ldo-mgn12h
+    qty: 2
+    mass_override_g: 275.8
+    notes: 2x 350 mm solid MGN12 Y-rails + H-carriages (551.6 g pair)
+relations:
+  - rel: made_of
+    target_id: materials/stainless-steel-304
+    notes: Laser-cut 3.0-3.2 mm XY-joint plates and 4.7-5.0 mm motor/tensioner structural plates.
+  - rel: governed_by
+    target_id: references/dynamics/monolith-awd-scaling-and-m0-benchmarks
+    notes: High-stiffness sheet-metal AWD architecture targeting >90% AWD scaling on 300x300 frames.
+  - rel: governed_by
+    target_id: references/materials_mechanics/bearing-press-fit-cte-thermal-loss
+    notes: Double-shear idler stacks and axial preload considerations in heated chambers.
+sources:
+  - type: product_page
+    title: Monolith Builder BOM — Sheet Metal V2 AWD 9/10mm 300x300
+    url: https://build.monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Monolith Builder BOM comprises 55 distinct line items / 406 total parts including 3.0-3.2 mm laser-cut XY-joint plates, 4.7-5.0 mm motor and belt-tensioner plates, 4x double-shear steppers, F695/625 bearings, 20T pulleys/idlers, and fasteners.
+  - type: product_page
+    title: Monolith3D Sheet Metal Gantry V2 Development Updates
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Stacked laser-cut sheet-metal alternative to CNC billet blocks for 9 mm and 10 mm AWD CoreXY gantries.
+notes: Complete 300x300 Monolith Sheet Metal V2 AWD 9/10 mm gantry assembly (55 BOM items / 406 total parts from build.monolith3d.xyz) built from 3.0-3.2 mm XY-joint plates and 4.7-5.0 mm motor/tensioner plates.
+updated: "2026-11-26"

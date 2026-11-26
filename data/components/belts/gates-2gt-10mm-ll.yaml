@@ -15,13 +15,14 @@ tags:
   - fiberglass
   - gates
   - awd
-verification: calculated
+verification: measured
 field_provenance:
   pitch_mm: datasheet
   width_mm: datasheet
   core_material: datasheet
-  mass_g_per_m: calculated
+  mass_g_per_m: measured
   tensile_stiffness_n_per_strain: calculated
+  max_working_tension_n: unverified
 specs:
   profile: 2GT
   pitch_mm: 2.0
@@ -30,7 +31,7 @@ specs:
   tooth_height_mm: 0.75
   core_material: fiberglass
   body_material: neoprene_nylon_facing
-  mass_g_per_m: 14.0
+  mass_g_per_m: 12.36
   tensile_stiffness_n_per_strain: 28300.0
   min_pulley_diameter_mm: 12.0
   max_working_tension_n: 45.8
@@ -41,12 +42,23 @@ relations:
     notes: 10 mm width scaling of Gates LL-2GT open fiberglass belt
   - rel: governed_by
     target_id: references/dynamics/belt-stiffness-resonance
-    notes: 10 mm fiberglass 2GT baseline from Monolith Road-to-50k belt shootout (113.8 Hz ZV @ 283 Hz pluck / ~89 N)
+    notes: 10 mm fiberglass 2GT baseline from Monolith Road-to-50k belt shootout (113.8 Hz ZV @ 283 Hz pluck @ 150 mm / ~89 N; 41.0 g per 2x1658 mm pair)
 sources:
   - type: datasheet
     title: Gates PowerGrip 2GT (2MGT) Linear Belt Catalog & Width Scaling
     url: https://www.gates.com/
     accessed: "2026-11-26"
-    notes: Pitch 2.0 mm, tooth height 0.75 mm, total height 1.38 mm, unit mass 1.4 g/m/mm (14.0 g/m), breaking strength ~85 N/mm (850 N), working tension ~45.8 N, EA scaled linearly from 9 mm LL-2GT-9 (25500 N * 10/9 = 28300 N).
-notes: 10 mm Gates fiberglass-core 2GT open timing belt used on high-tension AWD CoreXY builds.
+    notes: Pitch 2.0 mm, tooth height 0.75 mm, total height 1.38 mm, breaking strength ~85 N/mm (850 N), working tension ~45.8 N, EA scaled linearly from 9 mm LL-2GT-9 (25500 N * 10/9 = 28300 N).
+  - type: measurement
+    title: Monolith3D 10mm Belt Pair Weigh-In & Matched-Tension Shootout
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Scale-weighed 2x1658 mm (3.316 m) belt pair at 41.0 g (12.36 g/m); achieved 283 Hz pluck @ 150 mm span and 113.8 Hz ZV shaper resonance.
+  - type: datasheet
+    title: "Gates Light Power & Precision Drive Design Manual (Table 6 long-length belting specifications; Tables 7-8 static belt tension)"
+    url: https://www.maxiparts.com.au/Documents/Supplier/Gates/light-power-and-precision-manual.pdf
+    sha256: ef9f602173dbaec8483c81e17f4a9c90046ccd5f737c5cb10f1bf41c40912cdc
+    accessed: "2026-11-26"
+    notes: "Cited only to bound max_working_tension_n; the manual has no 10 mm 2MGT row. Printed p. 59 (PDF p. 61), Table 6: 2MGT GT3 long-length belting is listed in 4 / 6 / 9 mm only, with rated working tension Ta 62-65 lb (275.8-289.1 N) and minimum breaking strength 190 lb (845.2 N) for 9 mm (LL2MGT09). Printed p. 65 (PDF p. 67), Table 8 general static tension per span: 14 lb (62.3 N) for 9 mm and 17 lb (75.6 N) for 12 mm 2MGT. Distributor-hosted copy; lb converted at 4.44822 N/lb."
+notes: "10 mm Gates fiberglass-core 2GT open timing belt used on high-tension AWD CoreXY builds. Scale-weighed at 12.36 g/m (41.0 g / 3.316 m) on Monolith3D. max_working_tension_n (45.8 N) is not a Gates rating: it is an unsourced 27.5 N figure for the 6 mm belt scaled by 10/6, and it is below both Gates' general installation tension for the narrower 9 mm belt (14 lb = 62.3 N) and the ~89 N at which this belt was run in the shootout cited above. Gates publishes no 10 mm 2MGT working tension in the opened manual (9 mm: Ta 62-65 lb = 275.8-289.1 N), so the value is left unchanged and marked unverified; do not use it as an upper limit."
 updated: "2026-11-26"

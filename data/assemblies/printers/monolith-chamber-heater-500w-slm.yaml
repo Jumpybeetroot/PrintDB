@@ -1,0 +1,48 @@
+id: assemblies/printers/monolith-chamber-heater-500w-slm
+schema_version: 1
+record_type: assembly
+category: printers
+name: Monolith 500W SLM PTC Chamber Heater Duct Kit
+manufacturer: Monolith3D
+aliases:
+  - Monolith 500W Chamber Heater
+  - Monolith 500W SLM PTC Duct
+tags:
+  - chamber-heater
+  - ptc
+  - 500w
+  - slm-316l
+  - thermal
+  - monolith
+verification: cad_estimate
+specs:
+  mount_interface: 2020-extrusion-chamber-wall
+  printed_mass_g: 145.0
+  hardware_mass_g: 124.0
+  misc_mass_g: 111.0
+  dressed_mass_g: 380.0
+printed_parts:
+  - name: Monolith 500W SLM Metal Chamber Heater Duct Housing
+    material_id: materials/slm-316l-stainless
+    mass_g: 145.0
+    verification: cad_estimate
+    notes: High-temperature SLM 316L metal housing supporting 500W PTC core without thermal distortion or fire hazard.
+bom:
+  - component_id: components/fans/generic-5032-24v-axial
+    qty: 2
+    notes: 2x 5032 24V high-static-pressure axial fans (124.0 g pair)
+relations:
+  - rel: governed_by
+    target_id: references/thermal/stepper-ptfe-thermal-isolation-and-chamber-heaters
+    notes: High-output 500W active PTC chamber heater for 300-350+ mm enclosed heated-chamber printers (70-80+ C targets).
+  - rel: governed_by
+    target_id: references/thermal/enclosure-chamber-heat-balance
+    notes: Rapid heat-up and steady-state 80 C chamber regulation when combined with 10-20 mm PIR rigid foam insulation.
+sources:
+  - type: product_page
+    title: Monolith3D 500W SLM PTC Chamber Heater Project
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: SLM metal duct housing paired with 2x 5032 24V high-static-pressure axial fans and 500W PTC heating element.
+notes: High-output 500W SLM metal-housed PTC active chamber heater kit utilizing dual 5032 24V high-static-pressure axial fans for 300-350 mm heated-chamber enclosures.
+updated: "2026-11-26"

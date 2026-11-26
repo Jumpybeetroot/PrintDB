@@ -1,0 +1,62 @@
+id: materials/slm-17-4ph-stainless
+schema_version: 1
+record_type: material
+category: materials
+name: SLM 17-4PH Stainless Steel (Laser Powder Bed Fusion, H900 Aged)
+manufacturer: Generic / EOS / SLM Solutions / JLCPCB
+model: SLM-17-4PH
+aliases:
+  - SLM 17-4PH
+  - DMLS 17-4PH
+  - EOS StainlessSteel GP1
+  - SLM 1.4542
+  - JLC3DP 17-4PH
+tags:
+  - metal
+  - steel
+  - stainless
+  - slm
+  - lpbf
+  - additive-metal
+  - high-strength
+  - low-cte
+  - gantry
+  - toolhead
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: 17-4PH (UNS S17400 / DIN 1.4542) Precipitation-Hardening Stainless SLM
+  density_g_per_cm3: 7.78
+  tensile_modulus_mpa: 190000.0
+  shear_modulus_mpa: 73600.0
+  poissons_ratio: 0.29
+  yield_strength_mpa: 1050.0
+  thermal_conductivity_w_per_mk: 16.5
+  specific_heat_j_per_kgk: 460.0
+  cte_um_per_mk: 10.8
+  damping_ratio: 0.010
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/slm-lpbf-metals-vs-cnc-billet
+    notes: High-stiffness (190 GPa), precipitation-hardened additive stainless steel with near-steel-matched CTE (10.8 um/(m*K)).
+  - rel: governed_by
+    target_id: references/materials_mechanics/bearing-press-fit-cte-thermal-loss
+    notes: CTE (10.8 um/(m*K)) closely matches hardened bearing steel (11.5 um/(m*K)), eliminating thermal press-fit loosening in heated chambers.
+sources:
+  - type: datasheet
+    title: EOS StainlessSteel 17-4PH / GP1 & Nikon SLM Solutions 17-4PH (H900) Material Data Sheets
+    url: https://www.eos.info/en/additive-manufacturing/3d-printing-metal/dmls-metal-materials/stainless-steel-17-4ph
+    accessed: "2026-11-26"
+    notes: "H900 aged SLM 17-4PH: density 7.75-7.80 g/cm^3 (>=99.5% relative), E ~ 180-196 GPa (typical design 190 GPa XY / ~180 GPa Z), Rp0.2 = 1024-1250 MPa H900 (550-860 MPa as-built), k = 16.0-17.9 W/(m*K), CTE = 10.8 um/(m*K) (20-100 C)."
+  - type: product_page
+    title: JLC3DP / JLCPCB SLM 17-4PH Stainless Steel Material Specifications
+    url: https://jlc3dp.com/
+    accessed: "2026-11-26"
+    notes: "Commercial SLM 17-4PH: UTS 900-1300 MPa, yield 800-1100 MPa, hardness 30-42 HRC depending on H900 aging."
+notes: >-
+  Precipitation-hardening martensitic stainless steel (UNS S17400 / 1.4542) processed via SLM/DMLS
+  and aged (H900 typical). Offers ~2.75x the elastic modulus of AlSi10Mg with >1000 MPa yield
+  strength, superior tapped-thread durability vs aluminum, corrosion resistance without coating,
+  and a 10.8 um/(m*K) CTE closely matched to hardened steel linear rails and F695 bearings. Ideal
+  for thin-wall SLM belt clamps, high-load gantry brackets, extruder plates, and double Z-joints.
+updated: "2026-11-26"

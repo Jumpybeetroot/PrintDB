@@ -1,0 +1,54 @@
+id: components/fans/wm9290-24v-cpap
+schema_version: 1
+record_type: component
+category: fans
+name: WM9290-24V 24V Brushless CPAP Blower
+manufacturer: Generic / Wonsmart
+model: WM9290-24V
+aliases:
+  - WM9290 CPAP
+  - WM9290-24V Blower
+tags:
+  - fan
+  - blower
+  - cpap
+  - brushless
+  - 24v
+  - part-cooling
+  - monolith
+verification: measured
+field_provenance:
+  size_code: datasheet
+  fan_type: datasheet
+  voltage_v: datasheet
+  max_airflow_cfm: measured
+  max_static_pressure_pa: datasheet
+  pwm_control: datasheet
+  mass_g: measured
+specs:
+  size_code: "9290"
+  fan_type: blower
+  dimensions_mm: [92.0, 92.0, 90.0]
+  voltage_v: 24.0
+  max_airflow_cfm: 19.49
+  max_static_pressure_pa: 7500.0
+  pwm_control: true
+  mass_g: 395.0
+relations:
+  - rel: related_to
+    target_id: components/fans/wonsmart-ws9290-24-220-x200
+    notes: Lower-pressure, quieter 9290-class 24V CPAP blower (7500 Pa, 395 g) benchmarked alongside WS7040 and WM7575 on Monolith3D.
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 9.2 dm^3/s (19.49 CFM) ducted max airflow at 100% PWM; smooth modulation down to 1.0 dm^3/s at 25% PWM.
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-acoustics-noise-scaling
+    notes: Quietest acoustic spectrum in the Monolith3D 3-blower CPAP shootout.
+sources:
+  - type: measurement
+    title: Monolith3D CPAP Blower Bench Shootout (WS7040 vs WM9290 vs WM7575)
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Measured 9.2 dm^3/s (19.49 CFM) ducted max airflow, 7500 Pa stall pressure, 395 g mass, widest low-end throttle range down to 1.0 dm^3/s at 25% PWM, and quietest acoustic profile.
+notes: 24V brushless 9290-frame CPAP blower preferred in Monolith3D testing for its widest throttle range (down to 1.0 dm^3/s at 25% PWM, up to 9.2 dm^3/s = 19.49 CFM ducted max) and quietest acoustic spectrum.
+updated: "2026-11-26"

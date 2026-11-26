@@ -1,0 +1,72 @@
+id: materials/slm-alsi10mg-aluminum
+schema_version: 1
+record_type: material
+category: materials
+name: SLM Aluminum AlSi10Mg (Laser Powder Bed Fusion, Stress-Relieved)
+manufacturer: Generic / EOS / JLCPCB / IN3DTEC
+model: SLM-AlSi10Mg
+aliases:
+  - SLM AlSi10Mg
+  - DMLS AlSi10Mg
+  - LPBF AlSi10Mg
+  - SLM Aluminum
+  - JLC3DP AlSi10Mg
+tags:
+  - metal
+  - aluminum
+  - slm
+  - lpbf
+  - additive-metal
+  - gantry
+  - toolhead
+  - monolith
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: AlSi10Mg (Al-10Si-0.4Mg) Laser Powder Bed Fusion
+  density_g_per_cm3: 2.67
+  tensile_modulus_mpa: 68000.0
+  shear_modulus_mpa: 25600.0
+  poissons_ratio: 0.33
+  yield_strength_mpa: 240.0
+  thermal_conductivity_w_per_mk: 140.0
+  specific_heat_j_per_kgk: 900.0
+  cte_um_per_mk: 20.5
+  damping_ratio: 0.015
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/slm-lpbf-metals-vs-cnc-billet
+    notes: Captures SLM AlSi10Mg vs CNC 6061-T6 differences in modulus, Z anisotropy, thermal conductivity, CTE, as-sintered roughness, and bolted-joint compliance.
+  - rel: governed_by
+    target_id: references/materials_mechanics/bearing-press-fit-cte-thermal-loss
+    notes: Lower CTE (20.5 vs 23.6 um/(m*K) for 6061-T6) raises F695 steel bearing press-fit zero-interference threshold from ~66 C to ~81 C.
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Effective modulus and density govern SLM XY-joint, toolhead monocoque, and belt-clamp structural compliance.
+sources:
+  - type: datasheet
+    title: EOS Aluminum AlSi10Mg Material Data Sheet (EOS M 290, As-Built & Stress-Relieved)
+    url: https://www.eos.info/en/additive-manufacturing/3d-printing-metal/dmls-metal-materials/aluminium-alsi10mg
+    accessed: "2026-11-26"
+    notes: "Density ~2.67 g/cm^3 (~99.5-99.8% relative); E = 70-75 GPa XY / 60-70 GPa Z (effective design 68 GPa); Rp0.2 = 240-270 MPa as-built (230-250 MPa stress-relieved/T6); k = 103-119 W/(m*K) as-built, 140-165 W/(m*K) stress-relieved (300 C 2h); ASTM E228 CTE = 20-21 um/(m*K) over 25-100 C; Ra ~ 6-15 um as-built."
+  - type: product_page
+    title: JLC3DP / JLCPCB SLM AlSi10Mg Technical Capabilities & Material Properties
+    url: https://jlc3dp.com/
+    accessed: "2026-11-26"
+    notes: "Commercial SLM AlSi10Mg: density >=99.3% (~2.67 g/cm^3), tensile 400-460 MPa, yield 230-270 MPa, elongation 4-8%, as-printed surface roughness Ra 6-15 um (bead-blasted ~4-8 um)."
+  - type: measurement
+    title: Monolith3D SLM AlSi10Mg XY-Joints, Belt Clamps & El Fuego Toolhead Community Weigh-Ins
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: "SLM AlSi10Mg XY-joints + MGN12H weigh 192.4 g/pair vs 248.4 g/pair CNC 6061-T6 (-56 g/pair); El Fuego SLM monocoque main body weighs 83.75 g with internal CPAP bleed channels."
+notes: >-
+  Laser powder-bed fusion (SLM/DMLS) AlSi10Mg aluminum in commercial stress-relieved condition
+  (e.g. 300 C / 2 h, standard for JLCPCB, IN3DTEC, PCBWay, and EOS service bureaus). Compared to
+  CNC-machined wrought 6061-T6: ~1.1% lower bulk density (2.67 vs 2.70 g/cm^3) and 25-45% lower
+  real part mass via hollow/monocoque freedom; slightly lower effective modulus (68 vs 68.9 GPa)
+  and mild Z-build anisotropy (E_z/E_xy ~ 0.93, yield_z/yield_xy ~ 0.90); significantly lower
+  thermal conductivity (140 W/m*K stress-relieved, 105-119 W/m*K as-built vs 167 W/m*K for 6061-T6);
+  13% lower CTE (20.5 vs 23.6 um/(m*K)) improving heated-chamber steel bearing press-fit retention;
+  and rougher as-sintered mating surfaces (Ra 6-15 um vs CNC 0.8-1.6 um) requiring post-machining
+  or Belleville preload on critical bearing/rail datums.
+updated: "2026-11-26"

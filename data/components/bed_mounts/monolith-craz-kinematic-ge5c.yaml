@@ -1,0 +1,38 @@
+id: components/bed_mounts/monolith-craz-kinematic-ge5c
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: Monolith Cra-Z 2+2+2 Double-Wishbone GE5C Kinematic Bed Suspension
+manufacturer: Monolith3D
+model: Cra-Z-GE5C-Kinematic
+aliases:
+  - Monolith Cra-Z Kinematic Bed
+  - Cra-Z 2+2+2 GE5C
+tags:
+  - bed-mount
+  - kinematic
+  - ge5c
+  - double-wishbone
+  - bed
+  - monolith
+verification: cad_estimate
+specs:
+  mount_points_count: 3
+  kinematic_type: kinematic
+  axial_stiffness_n_per_mm: 34000.0
+  lateral_stiffness_n_per_mm: 24000.0
+  thermal_restraint_n_per_mm: 0.0
+  standoff_height_mm: 15.0
+  damping_delta_ratio: 0.002
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+    notes: Zero radial thermal restraint (0 N/mm) via 2+2+2 double-wishbone GE5C spherical linkages eliminates thermally induced taco warping while preserving high 34 kN/mm axial and 24 kN/mm lateral stiffness.
+sources:
+  - type: product_page
+    title: Monolith3D Cra-Z 2+2+2 Double-Wishbone GE5C Kinematic Bed Project
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Exact-constraint 3-point (2+2+2) double-wishbone suspension using GE5C spherical bearings; zero in-plane thermal restraint with high axial (34,000 N/mm) and lateral (24,000 N/mm) rigidity at 15 mm standoff height.
+notes: True kinematic 3-point 2+2+2 double-wishbone GE5C bed suspension engineered for Monolith enclosed builds to decouple radial bed thermal expansion from Z/XY structural stiffness.
+updated: "2026-11-26"

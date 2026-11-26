@@ -116,7 +116,7 @@ def create_mcp_server(root: Path | str | None = None) -> Any:
         driver: TmcDriver = "tmc2209",
         run_current_a: float | None = None,
     ) -> str:
-        """Generate a Kalico / Klipper config snippet for a motor, thermistor sensor, or filament material."""
+        """Generate a Kalico / Klipper config snippet for a motor, thermistor or RTD sensor, or filament material."""
         with open_db(paths.root) as db:
             return export_kalico_snippet(
                 db,

@@ -1,0 +1,51 @@
+id: components/fans/wm7575-220vac-cpap
+schema_version: 1
+record_type: component
+category: fans
+name: WM7575-220VAC 220VAC CPAP Blower
+manufacturer: Generic
+model: WM7575-220VAC
+aliases:
+  - WM7575 CPAP
+  - WM7575 220VAC Blower
+tags:
+  - fan
+  - blower
+  - cpap
+  - 220vac
+  - high-pressure
+  - part-cooling
+  - monolith
+verification: measured
+field_provenance:
+  size_code: datasheet
+  fan_type: datasheet
+  voltage_v: datasheet
+  max_airflow_cfm: measured
+  max_static_pressure_pa: datasheet
+  pwm_control: datasheet
+  mass_g: measured
+specs:
+  size_code: "7575"
+  fan_type: blower
+  dimensions_mm: [75.0, 75.0, 75.0]
+  voltage_v: 220.0
+  max_airflow_cfm: 24.58
+  max_static_pressure_pa: 9000.0
+  pwm_control: true
+  mass_g: 450.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Highest ducted flow (11.6 dm^3/s = 24.58 CFM) and static pressure (9000 Pa) in Monolith3D CPAP testing.
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-acoustics-noise-scaling
+    notes: Characterized by a loud high-frequency acoustic spectrum compared to WM9290-24V.
+sources:
+  - type: measurement
+    title: Monolith3D CPAP Blower Bench Shootout (WS7040 vs WM9290 vs WM7575)
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: Measured 11.6 dm^3/s (24.58 CFM) ducted max airflow, 9000 Pa static pressure, 450 g mass, PWM speed control, loud high-frequency whine/acoustic signature.
+notes: High-output 220VAC CPAP turbine blower delivering 11.6 dm^3/s (24.58 CFM) ducted max airflow at 9000 Pa static pressure, with a noticeably loud high-frequency acoustic spectrum.
+updated: "2026-11-26"

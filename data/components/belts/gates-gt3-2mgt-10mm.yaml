@@ -14,14 +14,17 @@ tags:
 - awd
 - monolith
 - fiberglass
-verification: community_reported
+verification: measured
+field_provenance:
+  mass_g_per_m: measured
+  tensile_stiffness_n_per_strain: community_reported
 specs:
   profile: 2MGT
   pitch_mm: 2.0
   width_mm: 10.0
   core_material: fiberglass
   body_material: epdm
-  mass_g_per_m: 14.0
+  mass_g_per_m: 14.99
   tensile_stiffness_n_per_strain: 31500.0
   dynamic_stiffening_ratio: 2.0
   tooth_stiffness_n_per_m_mm: 55000.0
@@ -37,6 +40,12 @@ sources:
   accessed: '2026-11-26'
   notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): Gates GT3 2MGT achieved 110.6
     Hz ZV @ 257 Hz pluck (vs 113.8 Hz for Gates GT2 EPDM fiberglass).'
-notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): Gates GT3 2MGT achieved 110.6
-  Hz ZV @ 257 Hz pluck (vs 113.8 Hz for Gates GT2 EPDM fiberglass).'
+- type: measurement
+  title: Monolith3D 10mm Belt Pair Weigh-In & Matched-Tension Shootout
+  url: https://monolith3d.xyz
+  accessed: '2026-11-26'
+  notes: Scale-weighed 2x1658 mm (3.316 m) pair at 49.7 g (14.99 g/m); softer base elastomer requires higher tension/elongation
+    and exhibits higher rolling resistance (257 Hz pluck @ 150 mm -> 110.6 Hz ZV).
+notes: 'Monolith3D scale-weighed at 14.99 g/m (49.7 g / 3.316 m). Softer base elastomer requires higher tension/elongation
+  and incurs higher rolling resistance; achieved 257 Hz pluck -> 110.6 Hz ZV at ~89 N matched tension.'
 updated: '2026-11-26'

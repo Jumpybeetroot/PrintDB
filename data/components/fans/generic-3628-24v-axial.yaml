@@ -1,0 +1,41 @@
+id: components/fans/generic-3628-24v-axial
+schema_version: 1
+record_type: component
+category: fans
+name: Generic 3628 24V High-Static-Pressure Axial Fan
+manufacturer: Generic
+model: 3628-24V-HSP
+aliases:
+  - 3628 24V Axial Fan
+  - 36x36x28mm 24V Fan
+tags:
+  - fan
+  - axial
+  - "3628"
+  - 24v
+  - chamber-heater
+  - high-static-pressure
+  - monolith
+verification: community_reported
+specs:
+  size_code: "3628"
+  fan_type: axial
+  dimensions_mm: [36.0, 36.0, 28.0]
+  voltage_v: 24.0
+  pwm_control: true
+  mass_g: 32.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High-static-pressure 28 mm deep axial fan overcomes finned PTC heater core impedance.
+  - rel: governed_by
+    target_id: references/thermal/enclosure-chamber-heat-balance
+    notes: Used in pairs (2x) inside the Monolith 100W SLM PTC chamber heater duct.
+sources:
+  - type: product_page
+    title: Monolith3D 100W SLM Chamber Heater Duct BOM
+    url: https://monolith3d.xyz
+    accessed: "2026-11-26"
+    notes: 36x36x28 mm 24V high-static-pressure axial fan (32 g nominal); 2x used in Monolith 100W SLM PTC chamber heater duct.
+notes: Compact 36x36x28 mm 24V high-static-pressure axial fan used in pairs (2x) to drive air through the Monolith 100W SLM PTC chamber heater core.
+updated: "2026-11-26"
