@@ -26,11 +26,19 @@ specs:
   melt_temp_c: 210.0
   print_temp_c: 280.0
   bed_temp_c: 45.0
+  tensile_strength_mpa: 91.9
+  z_tensile_strength_mpa: 48.3
+  water_absorption_pct: 2.2
 sources:
   - type: datasheet
     title: Polymaker Fiberon PA612-CF15 Technical Data Sheet
     url: https://polymaker.com/
     accessed: "2026-11-26"
     notes: "Dry XY: E 5136 MPa, UTS 91.9 MPa, Flex E 4584 MPa, Flex strength 138.0 MPa; Conditioned XY: E 3991 MPa, UTS 83.1 MPa, Flex E 3888 MPa, Flex strength 118.1 MPa; HDT 114 C @ 1.8 MPa (175 C @ 0.45 MPa), Vicat 206.2 C, Tm 210 C. Print 250-300 C, bed 40-50 C."
-notes: Balanced long-chain nylon 6/12 CF15 offering better moisture retention than PA6-CF with higher stiffness than PA12-CF.
+  - type: datasheet
+    title: Fiberon PA612-CF15 Technical Data Sheet V1.1 (EN)
+    url: https://cdn.shopify.com/s/files/1/0548/7299/7945/files/TDS_FIBERON_PA612-CF15_V1.1_EN.pdf?v=1733846094
+    accessed: "2026-11-26"
+    notes: "Linked from wiki.polymaker.com technical-data-sheets/nylon/fiberon-tm-pa612-cf15. Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. Dry status (annealed 100 C for 16 h), ISO 527 / GB/T 1040: tensile strength X-Y 91.9 +/- 2.0 MPa, Z 48.3 +/- 3.9 MPa; moisture absorption curve at 70 % RH, 23 C gives equilibrium water absorption 2.2 %. Glass transition is listed as N/A. Also confirms density 1.03, E 5136.7, bending modulus 4583.5, Tm 210 C, HDT 114 C @ 1.8 MPa. No CTE, thermal conductivity or specific heat listed."
+notes: Balanced long-chain nylon 6/12 CF15 offering better moisture retention than PA6-CF with higher stiffness than PA12-CF. Added 2026-11-26 from the Fiberon TDS V1.1 (dry, annealed printed specimens, ISO 527) - XY tensile strength 91.9 MPa, Z (interlayer) tensile strength 48.3 MPa, equilibrium water absorption 2.2 % at 70 % RH / 23 C.
 updated: "2026-11-26"

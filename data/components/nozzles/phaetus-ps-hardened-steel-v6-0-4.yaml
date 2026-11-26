@@ -1,0 +1,45 @@
+id: components/nozzles/phaetus-ps-hardened-steel-v6-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: Phaetus Hardened Steel Nozzle PS (V6) 0.4 mm
+manufacturer: Phaetus
+model: PS Hardened Steel 0.4
+aliases:
+- Phaetus hardened steel nozzle
+- Phaetus PS 0.4
+tags:
+- nozzle
+- v6
+- hardened-steel
+- abrasive
+- phaetus
+verification: datasheet
+specs:
+  nozzle_standard: V6
+  orifice_diameter_mm: 0.4
+  material: hardened_steel
+  max_temp_c: 450.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/phaetus-dragon-hf
+  notes: Phaetus PS model = V6-standard nozzle; Dragon HF record uses V6 nozzles
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: Phaetus PS model = V6-standard nozzle
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: product_page
+  title: Phaetus Hardened Steel Nozzle (PS V6 / PH Volcano / PMK8)
+  url: https://www.phaetus.com/en-us/products/hardened-steel-nozzle
+  accessed: '2026-11-26'
+  notes: 'Model PS (V6), 0.4 mm option, 1.75 mm filament. Product infographic: maximum printing temperature 450
+    C (max_temp_c), hardness 7.8 Mohs, thermal conductivity 22 W/m.K, expansion coefficient 8.0 um/m.C.'
+notes: Phaetus V6-standard hardened steel nozzle. Phaetus publishes no dimensioned drawing or thread callout on
+  the product page, so thread and all geometry fields are omitted. No material_id link is set; the manufacturer does not state the alloy grade.
+updated: '2026-11-26'

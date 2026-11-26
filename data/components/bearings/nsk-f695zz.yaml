@@ -1,0 +1,46 @@
+id: components/bearings/nsk-f695zz
+schema_version: 1
+record_type: component
+category: bearings
+name: NSK F695ZZ Flanged Miniature Ball Bearing (5x13x4 mm, Shielded)
+manufacturer: NSK
+model: F695ZZ
+aliases:
+- F695-2Z
+- F695-ZZ
+- F695ZZMC5
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- miniature
+- shielded
+- zz
+- bore-5mm
+- nsk
+- flanged
+verification: datasheet
+specs:
+  bearing_type: flanged_deep_groove
+  designation: F695ZZ
+  bore_mm: 5.0
+  outer_diameter_mm: 13.0
+  width_mm: 4.0
+  flange_diameter_mm: 15.0
+  dynamic_load_n: 1190.0
+  static_load_n: 430.0
+  limiting_speed_rpm: 43000.0
+  seal_type: ZZ (shield on both sides)
+  mass_g: 2.84
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: NSK online catalogue - F695ZZMC5 extra small / miniature ball bearing
+  url: https://www.nsk.com/engineering/f695zzmc5-apn.html
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 5 mm, D 13 mm, B 4 mm, flange diameter 15 mm, flange width 1 mm, Cr 1190 N, C0r 430 N, limiting speed (grease) 43000 min-1, mass (approx.) 0.00284 kg, ZZ shield on both sides.'
+notes: NSK metric miniature ball bearing with pressed steel cage and shields on both sides; ratings and mass are listed against basic designation F695ZZ (page fetched for clearance variant F695ZZMC5). Raw catalogue mass 0.00284 kg (approx.). limiting_speed_rpm is the grease-lubrication limiting speed. Flange width 1 mm.
+updated: '2026-11-26'

@@ -85,7 +85,7 @@ relations:
     notes: "241,890-elem Tet4 CMS on 3-part release STLs (AlSi10Mg 68 GPa): 93.85 g bare (83.75 g body + 6.87 g Al belt plate + 3.62 g Ti ext plate), Port 1 [-0.32, -19.93, +2.28] mm k=[42,319, 127,968, 21,366] N/mm, 1,007 N/mm projected at 66 mm nozzle, f1=798 Hz, rb_max=0.0117 Hz."
 sources:
   - type: cad
-    title: Monolith Discord #user-projects "El Fuego Toolhead" Pinned Release STLs (Rev1) & GOM Scan 1 MV200 Metrology Report
+    title: "Monolith Discord #user-projects \"El Fuego Toolhead\" Pinned Release STLs (Rev1) & GOM Scan 1 MV200 Metrology Report"
     url: https://discord.com/channels/1227971059764953230/1382552084490096670
     accessed: "2026-11-26"
     notes: "Exact STL solid volumes: Main Body 31.37 cm3 (83.75 g SLM AlSi10Mg), Belt Plate Rev1 2.54 cm3 (6.87 g Al / 19.97 g steel), Titanium Extruder Plate 0.82 cm3 (3.62 g Ti-6Al-4V) = 94.24 g bare CAD. GOM Scan 1 MV200 pre-machine scan of Aire Fuego GS1: <=20 um contact-face deviation, 7.23 mm center plate, 50.67 mm mount-to-duct height, 8x 3.00-3.41 mm jet ports. Creator modal estimates: body torsion 180-260 Hz, motor rocking 250-400 Hz, extruder flex 300-450 Hz, hotend bending 350-600 Hz."

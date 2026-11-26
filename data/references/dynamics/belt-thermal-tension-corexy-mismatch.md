@@ -74,7 +74,7 @@ sources:
     accessed: "2026-11-26"
     notes: "A and B responses should overlap; one or two paired peaks are normal. Tightening moves a peak up and to the right with a slight frequency change."
   - type: measurement
-    title: CloakedWayne, Monolith Discord #updates — AWD vs 2WD and stepper-current input-shaper comparisons on one 300 mm testbed (2025)
+    title: "CloakedWayne, Monolith Discord #updates — AWD vs 2WD and stepper-current input-shaper comparisons on one 300 mm testbed (2025)"
     url: https://discord.com/channels/1227971059764953230/1333846047071539324/1417063598223786015
     accessed: "2026-11-26"
     notes: "Controlled same-machine tests, 10 mm Gates EPDM belts at about 20 lbf (89 N), LDO 42STH48-2504AH at 36 V, Beacon, room temperature. AWD at 2.5 A (2025-07-10): X ZV 178.6 Hz, Y ZV 114.4 Hz. 2WD the same day: X ZV 129.0 Hz, Y ZV 83.2 Hz (frequency ratio 1.38 on both axes, i.e. the belt path is twice as compliant in 2WD). Stepper-current sweep in AWD, Y ZV: 97.4 / 104.0 / 107.6 / 110.4 / 111.6 Hz at 1.0 / 1.5 / 2.0 / 2.5 / 2.8 A; 1/f^2 is linear in 1/I, motor share about 19 % at 2.5 A. Values read from the posted Klipper graphs."

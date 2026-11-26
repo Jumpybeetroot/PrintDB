@@ -1,0 +1,51 @@
+id: components/power_supplies/meanwell-lrs-350-48
+schema_version: 1
+record_type: component
+category: power_supplies
+name: Mean Well LRS-350-48 (48 V 7.3 A enclosed PSU)
+manufacturer: Mean Well
+model: LRS-350-48
+aliases:
+  - LRS-350-48
+  - MW LRS-350-48
+tags:
+  - psu
+  - 48v
+  - enclosed
+  - fan-cooled
+  - meanwell
+  - lrs
+verification: datasheet
+specs:
+  output_voltage_v: 48.0
+  rated_current_a: 7.3
+  rated_power_w: 350.4
+  efficiency_pct: 89.0
+  input_voltage_min_v: 90.0
+  input_voltage_max_v: 264.0
+  output_adjust_min_v: 43.2
+  output_adjust_max_v: 52.8
+  fanless: false
+  full_load_max_ambient_c: 50.0
+  dimensions_mm: [215.0, 115.0, 30.0]
+  mass_g: 760.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/heater-power-electronics
+    notes: DC bus supply for heater, bed and driver loads; rated current and derating bound the heater power budget
+sources:
+  - type: datasheet
+    title: MEAN WELL LRS-350 series specification (LRS-350-SPEC, 2025-09-12)
+    url: https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF
+    accessed: "2026-11-26"
+    notes: >-
+      All spec values. LRS-350-48 column: 48 V, 7.3 A, 350.4 W, output adj. 43.2-52.8 V, efficiency 89 % typ.
+      (230 VAC, rated load, 25 C). Voltage range 90-132 VAC / 180-264 VAC by switch. Dimension 215*115*30 mm (L*W*H).
+      Packing 0.76 Kg. Built-in fan with on/off control (RTH3 >= 50 C on, <= 40 C off). Derating curve: 100 % load up
+      to 50 C ambient, falling to 60 % at 70 C.
+notes: >-
+  Raw datasheet weight 0.76 kg (packing line, per unit) converted to 760 g.
+  AC input is switch-selected, not universal: 90-132 VAC or 180-264 VAC (115/230 V slide switch); input_voltage_min_v / input_voltage_max_v are the extremes of the two ranges and the band between 132 and 180 VAC is not covered.
+  Built-in thermostatic fan, so fanless is false. full_load_max_ambient_c read from the derating-curve graph;
+  working range is -25 to +70 C. Datasheet note 7: 150 % peak load for up to 1 s on 12-48 V models. The 48 V model latches off on overload/over-voltage (re-power to recover) instead of hiccup mode.
+updated: "2026-11-26"

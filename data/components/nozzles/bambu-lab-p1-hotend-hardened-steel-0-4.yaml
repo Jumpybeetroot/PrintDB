@@ -1,0 +1,46 @@
+id: components/nozzles/bambu-lab-p1-hotend-hardened-steel-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: Bambu Lab P1 Series Hotend with Hardened Steel Nozzle 0.4 mm
+manufacturer: Bambu Lab
+model: Bambu Hotend - P1 Series (0.4 mm hardened steel)
+aliases:
+- Bambu hardened steel nozzle 0.4
+- Bambu P1 hotend 0.4 hardened steel
+tags:
+- nozzle
+- bambu
+- hardened-steel
+- abrasive
+- integrated-hotend
+verification: datasheet
+specs:
+  nozzle_standard: Bambu X1/P1 Integrated
+  orifice_diameter_mm: 0.4
+  material: hardened_steel
+  overall_length_mm: 47.3
+  max_temp_c: 320.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/bambu-lab-x1c-p1s-hotend
+  notes: Integrated nozzle + heat break + heatsink unit of the X1/P1 hotend family
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: product_page
+  title: Bambu Hotend - P1 Series (Bambu Lab US store)
+  url: https://us.store.bambulab.com/products/bambu-hotend-p1-series
+  accessed: '2026-11-26'
+  notes: 'Product specifications: max. printing temp. 320 C (max_temp_c), length 47.3 mm (overall_length_mm), packaging
+    weight 40 g / 30 g (complete hotend / hotend, not used for mass_g). Page names the hardened steel 0.4 mm nozzle
+    as the option for Bambu PLA-CF / PETG-CF.'
+notes: 'Bambu''s nozzle is not a separate threaded part: the nozzle, heat break and heatsink are one unit, so overall_length_mm
+  is the 47.3 mm length of that hotend unit. Bambu gives only a packaging weight, so mass_g is omitted; no hardness,
+  thread or internal geometry is published on the page. The existing PrintDB hotend record lists 300 C for the X1C/P1S
+  hotend, while this store page states 320 C. No material_id link is set; the manufacturer does not state the alloy grade.'
+updated: '2026-11-26'

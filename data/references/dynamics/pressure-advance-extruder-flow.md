@@ -41,6 +41,7 @@ variables:
     description: Axial filament pushing force supplied by the extruder drive gears
 related_ids:
   - references/thermal/hotend-lumped-thermal-model
+  - references/dynamics/nonlinear-pressure-advance-kalico
   - references/kinematics/motion-planning-junction-deviation
   - components/hotends/e3d-revo-voron
   - components/motors/ldo-36sth20-1004ahg
@@ -125,6 +126,7 @@ To prevent infinite impulse spikes at velocity corners, Klipper/Kalico smooths t
 $$
 e_{\text{smooth}}(t) = \frac{1}{(t_s/2)^2}\int_{t - t_s/2}^{t + t_s/2} e_{\text{cmd}}(x)\,\left(\frac{t_s}{2} - |t - x|\right)dx
 $$
+This is the mainline Klipper and Kalico `main` implementation. Kalico's `bleeding-edge-v2` branch does it differently: it smooths only the filament velocity, with a polynomial window, and leaves the position term unsmoothed; see `references/dynamics/nonlinear-pressure-advance-kalico`.
 
 ### 2. Newtonian Capillary Approximation (Hagen–Poiseuille)
 For constant apparent viscosity $\mu$ through a cylindrical nozzle orifice of radius $R_n$ and land length $L_n$:

@@ -1,0 +1,48 @@
+id: components/nozzles/phaetus-ps-silicon-carbide-v6-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: Phaetus Silicon Carbide Nozzle PS (V6) 0.40 mm
+manufacturer: Phaetus
+model: PS Silicon Carbide 0.40
+aliases:
+- Phaetus SiC nozzle
+- Phaetus silicon carbide nozzle
+tags:
+- nozzle
+- v6
+- silicon-carbide
+- abrasive
+- high-temp
+- phaetus
+verification: datasheet
+specs:
+  nozzle_standard: V6
+  orifice_diameter_mm: 0.4
+  material: silicon_carbide
+  max_temp_c: 550.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/phaetus-dragon-hf
+  notes: Phaetus PS model = V6-standard nozzle; Dragon HF record uses V6 nozzles
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: Phaetus PS model = V6-standard nozzle
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: product_page
+  title: Phaetus Silicon Carbide Nozzle (PS V6 / PH Volcano / PMK8)
+  url: https://www.phaetus.com/en-us/products/silicon-carbide-nozzle
+  accessed: '2026-11-26'
+  notes: Model PS (V6), 0.40 mm option, 1.75 mm filament; 'Up to 550 C high-temperature printing' (max_temp_c),
+    9.8 Mohs wear resistance.
+notes: Phaetus V6-standard silicon carbide nozzle for abrasive and high-temperature filaments. The product photo
+  shows a copper-coloured threaded shank with a dark tip section, but Phaetus does not describe the construction,
+  thread or any dimensions in text, so those fields are omitted. The product image file on Phaetus's store is still
+  named 'tungsten-carbide-nozzle'; no separate tungsten carbide nozzle was listed when accessed.
+updated: '2026-11-26'

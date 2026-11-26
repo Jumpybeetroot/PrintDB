@@ -26,6 +26,12 @@ specs:
   max_temp_c: 130.0
   shaft_diameter_mm: 5.0
   mass_g: 280.0
+curves:
+  torque_speed:
+    path: data/curves/motors/moons-ms17ha2p4200__torque_speed.csv
+    description: "Torque-speed curves from the MS17HA2P4200 panel of MOONS' 'MS17HA Series Torque Speed Curve' sheet (1 page, raster; 'Bipolar Drive', currents in A rms, step mode not stated; RPM axis 0-900 with Steps/Sec at 400 steps/rev): three row groups distinguished by voltage_v - 12 Vdc (175-800 RPM), 24 Vdc (100-850 RPM) and 36 Vdc (230-900 RPM), all at 2 A rms. Points are pixel-traced centres of the black (12 V) and cyan (24 V) lines and, for 36 V, the centres of the plotted diamond markers and green dashes, calibrated on the labelled gridlines (about 0.0013 N.m and 2.4 RPM per pixel). Stretches where a trace is hidden by another curve or a gridline were skipped (all three curves start near 0.30 N.m at low speed); the 24 Vdc / 1.5 A rms curve is not included."
+    conditions:
+      current_a: 2.0
 relations:
   - rel: governed_by
     target_id: references/electromechanical/stepper-torque-bemf
@@ -36,8 +42,14 @@ relations:
 sources:
   - type: datasheet
     title: "MOONS' MS17HA2P4200 NEMA 17 0.9 deg Hybrid Stepper Datasheet"
-    url: https://www.moonsindustries.com/p/nema-17-standard-hybrid-stepper-motors/ms17ha2p4200-000004611110008907
+    url: https://www.moonsindustries.com/p/nema-17-high-precision-hybrid-stepper-motors/ms17ha2p4200-000004611110015919
     accessed: "2026-11-26"
     notes: Holding torque 0.39 N*m (55 oz-in), 2.0 A/phase, 1.05 ohm, 2.8 mH, rotor inertia 57 g*cm^2, 39.8 mm length, 0.28 kg.
+  - type: datasheet
+    title: "MOONS' MS17HA Series Torque Speed Curve sheet"
+    url: https://www.moonsindustries.com/medias/MS17HA-torque-curve.pdf?context=bWFzdGVyfHJvb3R8NjIwNDAxMXxhcHBsaWNhdGlvbi9wZGZ8aGQ5L2gwMC84Nzk4NTg2NDM3NjYyLnBkZnw0ODg2YzM3NzlmMmY1YmJmMTliZGRjMDdiMDk0ZGEzODkxMTRlN2ZmZjQ3NGZkZDY2ZWQ3Zjc1M2NmODg0YWIz&attachment=true
+    sha256: 0abfe2e1a9d4b6fd17a62651b97324fc22f9c88e241a365c74590dfdafaf16c0
+    accessed: "2026-11-26"
+    notes: "Linked as 'MS17HA Series_Torque Speed Curve.pdf' from https://www.moonsindustries.com/p/nema-17-high-precision-hybrid-stepper-motors/ms17ha2p4200-000004611110015919. 24 V / 2 A rms reads 0.293 N.m at 100 RPM, 0.221 at 300 RPM, 0.097 at 850 RPM."
 notes: High-precision 0.9 deg (400 steps/rev, 100 rotor teeth) compact 39.8 mm NEMA17 bipolar stepper motor from MOONS' for low-VFA 3D printer A/B drives.
 updated: "2026-11-26"

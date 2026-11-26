@@ -27,11 +27,18 @@ specs:
   melt_temp_c: 239.0
   print_temp_c: 300.0
   bed_temp_c: 80.0
+  tensile_strength_mpa: 121.0
+  water_absorption_pct: 1.09
 sources:
   - type: datasheet
     title: Siraya Tech Fibreheart PPA-CF Core Technical Data Sheet
     url: https://siraya.tech/
     accessed: "2026-11-26"
     notes: Annealed values (unannealed tensile modulus 9300 MPa, flexural modulus 8700 MPa). HDT 126 C @ 1.80 MPa (199 C @ 0.45 MPa annealed). Print 280-320 C, bed 80 C.
-notes: Co-extruded 25% CF-core polyphthalamide combining high modulus with smoother surface finish.
+  - type: datasheet
+    title: Siraya Tech Fibreheart PPA-CF Core TDS (web page)
+    url: https://siraya.tech/pages/siraya-tech-fibreheart-ppa-cf-core-tds
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa and water_absorption_pct. ASTM D638 tensile stress at break 121 MPa annealed (112 MPa unannealed); the page does not state specimen print orientation and gives no Z value. Water absorption rate 1.09 % per ISO 62 (immersion conditions not given). Also confirms annealed E 10220 MPa, bending modulus 9510 MPa, HDT 126 C @ 1.80 MPa, Tg 80 C, Tm 239 C, density 1.23. No CTE, thermal conductivity or specific heat listed."
+notes: Co-extruded 25% CF-core polyphthalamide combining high modulus with smoother surface finish. Added 2026-11-26 from the Siraya Tech TDS page - annealed tensile stress at break 121 MPa (ASTM D638, print orientation not stated) and water absorption 1.09 % (ISO 62).
 updated: "2026-11-26"

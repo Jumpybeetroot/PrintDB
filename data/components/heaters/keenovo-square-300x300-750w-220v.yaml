@@ -1,0 +1,51 @@
+id: components/heaters/keenovo-square-300x300-750w-220v
+schema_version: 1
+record_type: component
+category: heaters
+name: Keenovo Square Silicone Bed Heater 300x300 mm 750 W 220 V
+manufacturer: Keenovo
+model: Square 300x300 750W 220V
+aliases:
+- Keenovo 300x300 750W 220V
+tags:
+- heater
+- silicone
+- bed-heater
+- 220v
+- 750w
+- voron
+- keenovo
+- mains
+verification: datasheet
+field_provenance:
+  resistance_ohm: calculated
+specs:
+  heater_type: silicone_mat
+  voltage_v: 220.0
+  power_w: 750.0
+  ac_powered: true
+  resistance_ohm: 64.53
+  dimensions_mm:
+  - 300.0
+  - 300.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/heater-power-electronics
+  notes: 'Resistive load: PWM/SSR switching, I = V/R current draw and wiring/MOSFET sizing'
+- rel: governed_by
+  target_id: references/thermal/heated-bed-thermal-model
+  notes: Heater power input term and watt density of the heated-bed thermal model
+sources:
+- type: product_page
+  title: Keenovo Standard Square Silicone Heater 3D Printer Build Plate HeatBed Heating Pad
+  url: https://keenovo.store/products/keenovo-square-silicone-heater-3d-printer-build-plate-heatbed-heating-pad
+  accessed: '2026-11-26'
+  notes: 'Variant ''300mm x 300mm 750W 220V'': dimensions_mm, power_w, voltage_v. 3M adhesive backing, NTC 100K
+    thermistor (Beta 25/50 3950 K, 1 %) included; the same listing also offers this size with a 150 C built-in thermostat
+    or 25 mm cut corners. Page recommends the 300 x 300 mm pad for Voron V1/V2 350.'
+notes: Plain square Keenovo silicone bed heater (no thermostat on this variant); Keenovo recommends this size for
+  the Voron V1/V2 350. resistance_ohm is calculated as V^2/P = 220^2/750 = 64.53 ohm. Mains-voltage pad switched
+  through an SSR (ac_powered true). Keenovo's square-pad listing has no 300 x 300 mm 600 W option (600 W is offered
+  at 240 and 280 mm). Keenovo publishes no pad thickness, mass or maximum temperature on the product page, so those
+  fields are omitted.
+updated: '2026-11-26'

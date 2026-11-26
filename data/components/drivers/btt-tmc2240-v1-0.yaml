@@ -1,0 +1,60 @@
+id: components/drivers/btt-tmc2240-v1-0
+schema_version: 1
+record_type: component
+category: drivers
+name: BigTreeTech TMC2240 V1.0 Driver Module
+manufacturer: BigTreeTech
+model: TMC2240 V1.0
+aliases:
+  - BTT TMC2240 V1.0
+  - BIGTREETECH TMC2240 V1.0
+tags:
+  - stepper-driver
+  - module
+  - stepstick
+  - tmc2240
+  - spi
+  - btt
+verification: datasheet
+specs:
+  driver_ic: TMC2240
+  package_type: module
+  control_interface: spi
+  integrated_mosfets: true
+  supply_voltage_min_v: 4.5
+  supply_voltage_max_v: 36.0
+  max_rms_current_a: 2.1
+  peak_current_a: 3.0
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard2 + StallGuard4
+  kalico_config_section: tmc2240
+relations:
+  - rel: variant_of
+    target_id: components/drivers/trinamic-tmc2240
+    notes: Plug-in stepstick module carrying the TMC2240ATJ+ IC; RDS(on) and chopper features are those of the IC
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction and sense-resistor loss model
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: Sense-resistor (or RREF) full-scale current and chopper regulation
+sources:
+  - type: datasheet
+    title: BIGTREETECH TMC2240 V1.0 User Manual (rev 01.01)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2240/Hardware/BIGTREETECH%20TMC2240%20v1.0%20User%20Manual.pdf
+    accessed: "2026-11-26"
+    notes: "Module specifications: 256 microsteps, supports voltage 4.5-36V DC, maximum current IRMS = 2.1A / IFS = 3A, sensorless homing, Rdson (H+L) = 230 mOhm, SPI or UART (SPI by default), active cooling required above 24 V or 1.2 A; outline 15.24 x 20.32 mm."
+  - type: datasheet
+    title: BIGTREETECH TMC2240 V1.0 schematic (TMC2240_V1.0-SCH.pdf)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2240/Hardware/TMC2240_V1.0-SCH.pdf
+    accessed: "2026-11-26"
+    notes: "U1 is TMC2240ATJ+; the IREF pin goes to GND through R1 = 12K (RREF). There are no sense resistors."
+  - type: datasheet
+    title: TMC2240 Analog Devices data sheet (Rev 0, 02/22 copy via JLCPCB part page)
+    url: https://jlcpcb.com/partdetail/8428031-TMC2240ATJT/C7429724
+    accessed: "2026-11-26"
+    notes: "IC-level features carried over from the chip on the module: integrated MOSFETs, StealthChop2, SpreadCycle, StallGuard2 and StallGuard4."
+notes: "Stepstick-format TMC2240 module, SPI by default (UART needs a solder change). The TMC2240 uses integrated lossless current sensing, so there is no sense resistor and sense_resistor_ohm is left empty; full-scale current is set by RREF = 12 kOhm on IREF (schematic R1 12K). peak_current_a is the stated full-scale current IFS = 3 A. BigTreeTech states only the combined on-resistance, Rdson (H+L) = 230 mOhm, so the per-FET fields are left empty here (see the IC record). No mass is published."
+updated: "2026-11-26"

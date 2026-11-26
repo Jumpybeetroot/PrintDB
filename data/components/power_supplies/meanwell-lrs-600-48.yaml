@@ -1,0 +1,52 @@
+id: components/power_supplies/meanwell-lrs-600-48
+schema_version: 1
+record_type: component
+category: power_supplies
+name: Mean Well LRS-600-48 (48 V 12.5 A enclosed PSU)
+manufacturer: Mean Well
+model: LRS-600-48
+aliases:
+  - LRS-600-48
+  - MW LRS-600-48
+tags:
+  - psu
+  - 48v
+  - enclosed
+  - fan-cooled
+  - meanwell
+  - lrs
+verification: datasheet
+specs:
+  output_voltage_v: 48.0
+  rated_current_a: 12.5
+  rated_power_w: 600.0
+  efficiency_pct: 92.0
+  input_voltage_min_v: 90.0
+  input_voltage_max_v: 264.0
+  output_adjust_min_v: 45.6
+  output_adjust_max_v: 52.8
+  fanless: false
+  full_load_max_ambient_c: 45.0
+  dimensions_mm: [225.0, 124.0, 41.0]
+  mass_g: 950.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/heater-power-electronics
+    notes: DC bus supply for heater, bed and driver loads; rated current and derating bound the heater power budget
+sources:
+  - type: datasheet
+    title: MEAN WELL LRS-600 series specification (LRS-600-SPEC, 2025-09-12)
+    url: https://www.meanwell.com/Upload/PDF/LRS-600/LRS-600-SPEC.PDF
+    accessed: "2026-11-26"
+    notes: >-
+      All spec values. LRS-600-48 column: 48 V, 12.5 A, 600 W, output adj. 45.6-52.8 V, efficiency 92 % typ.
+      (230 VAC, rated load, 25 C). Voltage range 90-132 VAC / 180-264 VAC by switch. Dimension 225*124*41 mm (L*W*H).
+      Packing 0.95 Kg. Built-in fan with on/off control. Derating curve (trace 'Others', i.e. all but the 5 V model):
+      100 % load up to 45 C ambient, falling to 60 % at 65 C.
+notes: >-
+  Raw datasheet weight 0.95 kg (packing line, per unit) converted to 950 g.
+  AC input is switch-selected, not universal: 90-132 VAC or 180-264 VAC (115/230 V slide switch); input_voltage_min_v / input_voltage_max_v are the extremes of the two ranges and the band between 132 and 180 VAC is not covered.
+  Built-in thermostatic fan, so fanless is false. full_load_max_ambient_c read from the derating-curve graph
+  ('Others' trace); working range is -20 to +65 C. The static-characteristics graph also derates output to 80 % at
+  90 VAC input (full load from 100 VAC).
+updated: "2026-11-26"

@@ -29,6 +29,9 @@ specs:
   melt_temp_c: 284.0
   print_temp_c: 325.0
   bed_temp_c: 110.0
+  tensile_strength_mpa: 87.0
+  z_tensile_strength_mpa: 24.0
+  water_absorption_pct: 0.05
 field_provenance:
   creep_limit_n: community_reported
 sources:
@@ -37,5 +40,10 @@ sources:
     url: https://bambulab.com/
     accessed: "2026-11-26"
     notes: ISO 1183 density 1.26 g/cm^3, ISO 527 X-Y tensile modulus 8230 +/- 270 MPa (Z 2850 MPa), tensile strength 87 +/- 5 MPa, ISO 178 flexural modulus 7160 +/- 280 MPa (flexural strength 142 MPa), HDT 235 C @ 1.8 MPa (264 C @ 0.45 MPa), Tg 100 C, Tm 284 C. Print 310-340 C.
-notes: Ultra-high-HDT semi-crystalline PPS-CF with exceptional creep resistance in 70-100 C heated chambers and minimal moisture absorption.
+  - type: datasheet
+    title: Bambu Filament Technical Data Sheet V1.0 - PPS-CF
+    url: https://store.bblcdn.com/26f4f40359484040a8660c9150a90fc0.pdf
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. ISO 527 / GB/T 1040 tensile strength X-Y 87 +/- 5 MPa, Z 24 +/- 3 MPa; saturated water absorption rate 0.05 % at 25 C, 55 % RH. Printed specimens (X1E, chamber 60 C, nozzle 320 C, 60 mm/s, bed 110 C, 100 % infill), not annealed. Also confirms density 1.26, E 8230, HDT 235 C @ 1.8 MPa, Tg 100 C, Tm 284 C. No CTE, thermal conductivity or specific heat listed. Official PDF linked as 'Filament TDS' on the us.store.bambulab.com product page."
+notes: Ultra-high-HDT semi-crystalline PPS-CF with exceptional creep resistance in 70-100 C heated chambers and minimal moisture absorption. Added 2026-11-26 from the Bambu TDS V1.0 (printed, unannealed specimens, ISO 527) - XY tensile strength 87 MPa, Z (interlayer) tensile strength 24 MPa, saturated water absorption 0.05 % at 25 C / 55 % RH.
 updated: "2026-11-26"

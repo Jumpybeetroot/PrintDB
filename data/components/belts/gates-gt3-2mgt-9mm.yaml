@@ -23,6 +23,7 @@ field_provenance:
   width_mm: datasheet
   core_material: datasheet
   mass_g_per_m: calculated
+  tensile_stiffness_n_per_strain: calculated
   max_working_tension_n: datasheet
   breaking_strength_n: datasheet
 specs:
@@ -34,6 +35,7 @@ specs:
   core_material: fiberglass
   body_material: neoprene_nylon_facing
   mass_g_per_m: 12.6
+  tensile_stiffness_n_per_strain: 25350.0
   min_pulley_diameter_mm: 12.0
   max_working_tension_n: 275.8
   breaking_strength_n: 845.2
@@ -56,5 +58,5 @@ sources:
     sha256: ef9f602173dbaec8483c81e17f4a9c90046ccd5f737c5cb10f1bf41c40912cdc
     accessed: "2026-11-26"
     notes: "Printed p. 59 (PDF p. 61), Table 6 'PowerGrip Long-Length Belting Specifications', row 2MGT GT3 9 mm, code LL2MGT09, fiberglass cord: rated working tension Ta 62 / 63 / 64 / 64 / 65 / 65 / 63 lb at 12 / 14 / 16 / 18 / 20 / 30 / 45 pulley grooves (275.8-289.1 N); minimum breaking strength 190 lb (845.2 N); tension for 0.1 % elongation 5.7 lb (25.4 N, i.e. EA = 25350 N). Printed p. 65 (PDF p. 67): Table 7 minimum static tension 3.2 lb (14.2 N) per span and Table 8 general static tension 14 lb (62.3 N) per span for 9 mm 2MGT. Distributor-hosted copy of the Gates manual; lb converted at 4.44822 N/lb."
-notes: "9 mm Gates PowerGrip GT3 2MGT timing belt offering improved tooth shear resistance on high-acceleration CoreXY drives. max_working_tension_n is Gates' rated working tension Ta for LL2MGT09 long-length belting at the smallest tabulated pulley (62 lb = 275.8 N at 12 grooves; 65 lb = 289.1 N at 20-30 grooves); it replaced 41.2 N, which was 1.5 x an unsourced 27.5 N figure and lay below Gates' general installation tension for 9 mm (14 lb = 62.3 N). breaking_strength_n is Gates' minimum breaking strength (190 lb = 845.2 N, previously 765 N). Table 6 is for long-length (open-ended) belting; the manual states its modulus and strength are equivalent to endless belting."
+notes: "9 mm Gates PowerGrip GT3 2MGT timing belt offering improved tooth shear resistance on high-acceleration CoreXY drives. max_working_tension_n is Gates' rated working tension Ta for LL2MGT09 long-length belting at the smallest tabulated pulley (62 lb = 275.8 N at 12 grooves; 65 lb = 289.1 N at 20-30 grooves); it replaced 41.2 N, which was 1.5 x an unsourced 27.5 N figure and lay below Gates' general installation tension for 9 mm (14 lb = 62.3 N). breaking_strength_n is Gates' minimum breaking strength (190 lb = 845.2 N, previously 765 N). Table 6 is for long-length (open-ended) belting; the manual states its modulus and strength are equivalent to endless belting. tensile_stiffness_n_per_strain is the Table 6 tension for 0.1 % elongation divided by the strain: 5.7 lb = 25.35 N / 0.001 = 25350 N (static secant value at 0.1 % strain)."
 updated: "2026-11-26"

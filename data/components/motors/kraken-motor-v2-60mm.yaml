@@ -29,6 +29,13 @@ specs:
   max_temp_c: 180.0
   shaft_diameter_mm: 5.0
   mass_g: 500.0
+curves:
+  torque_speed:
+    path: data/curves/motors/kraken-motor-v2-60mm__torque_speed.csv
+    description: "Running (pull-out) torque vs speed from the LDO Motors / D3vil Design 'LDO-42STH60-3004AH Torque Curve' sheet for the Kraken V2 (dated 10/24/2024): three row groups at 24 V, 48 V and 60 V driver voltage (voltage_v column), 3.0 A drive current, full step, 200-4000 PPS = 60-1200 RPM (20 points each). Values are the sheet's printed table (mN.m x 0.001) and were cross-checked against a pixel trace of the plotted curves on the same sheet (max deviation 1.8 mN.m). Torque rises with speed up to 420 RPM (24 V) / 780-900 RPM (48/60 V) as published."
+    conditions:
+      current_a: 3.0
+      step_mode: full_step
 relations:
 - rel: governed_by
   target_id: references/electromechanical/stepper-torque-bemf
@@ -40,8 +47,14 @@ relations:
 sources:
 - type: datasheet
   title: Kraken Motor V2 60mm High-Speed NEMA 17 Datasheet
-  url: https://docs.ldomotors.com/
+  url: https://github.com/D3vil-Design/Kraken-Stepper
   accessed: '2026-11-26'
   notes: Class H insulation (180 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+- type: datasheet
+  title: "LDO Motors / D3vil Design Kraken V2 (LDO-42STH60-3004AH) Torque Curve sheet"
+  url: https://raw.githubusercontent.com/D3vil-Design/Kraken-Stepper/main/Data%20Sheet/Kraken%20v2%20curve.pdf
+  sha256: a510a015b6073fcb25f41e1c9e35ac72cc2f7a0bdaf293b5ef0e4bb38692e5e5
+  accessed: '2026-11-26'
+  notes: "Official Kraken repository (github.com/D3vil-Design/Kraken-Stepper, Data Sheet/Kraken v2 curve.pdf). Running torque table + plot at 24/48/60 V, 3.0 A, full step, 200-4000 PPS (RPM = PPS x 0.3). 24 V: 539 mN.m at 60 RPM, peak 648 at 420 RPM, 286 at 1200 RPM; 48 V peak 732 at 780 RPM; 60 V peak 752 at 900 RPM. The companion drawing (Kraken V2 Datasheet.pdf, LDO-42STH60-3004AH(S37)) lists 800 mN.m min holding torque, 1.0 ohm, 1.6 mH, 3.0 A."
 notes: 60 mm long high-torque 3.0 A Class H NEMA 17 with 1.6 mH inductance tailored for 48 V AWD 9-12 mm belt gantries.
 updated: '2026-11-26'

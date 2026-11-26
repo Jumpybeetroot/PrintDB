@@ -22,6 +22,8 @@ ReferenceDomain = Literal[
     "thermal",
     "fluid_cooling",
     "materials_mechanics",
+    "numerical_methods",
+    "metrology",
 ]
 
 

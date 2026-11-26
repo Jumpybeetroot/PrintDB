@@ -1,0 +1,40 @@
+id: components/fasteners/spirol-ins19-m5-short-brass
+schema_version: 1
+record_type: component
+category: fasteners
+name: SPIROL Series 19 Short Heat/Ultrasonic Insert M5 x 6.35 mm (Brass)
+manufacturer: SPIROL
+model: INS 19/M5 / .250S EK
+aliases:
+- SPIROL item 150834
+- M5 heat-set insert 6.35mm
+- M5 heatset
+tags:
+- fastener
+- heat-set-insert
+- threaded-insert
+- m5
+- brass
+- spirol
+verification: datasheet
+specs:
+  standard: heatset-m5x7.04x6.35
+  thread: M5
+  length_mm: 6.35
+  material: brass
+  mass_g: 0.8584
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heat-set-inserts-printed-plastic
+  notes: Insert length and knurl diameter set pull-out and torque-out capacity in printed plastic
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-joint-preload-stiffness
+  notes: Thread size and grip length set bolt stiffness and achievable preload in the joint model
+sources:
+- type: datasheet
+  title: 'SPIROL online catalogue - Item # 150834, INS 19/M5 / .250S EK'
+  url: https://shop.spirol.com/en-gb/item/series-19-20-short-heat-ultrasonic-insert-metric/series-19-short-heat-ultrasonic-insert-metric/150834?pcat=uk
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: thread M5, overknurl dia (A ref.) 7.04 mm, length (L) 6.35 mm, pilot dia 6.32 mm, recommended hole dia 6.40 mm (+0.08/-0.00), material brass ASTM B16 UNS C36000 (CW603N), weight per piece 0.0008584 kg.'
+notes: Headless straight-hole heat/ultrasonic insert, plain-finish brass (ASTM B16 / UNS C36000). Raw catalogue weight 0.0008584 kg per piece = 0.8584 g. standard encodes thread x overknurl diameter x length.
+updated: '2026-11-26'

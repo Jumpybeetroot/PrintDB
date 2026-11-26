@@ -25,7 +25,21 @@ specs:
   thermal_conductivity_w_per_mk: 0.17
   specific_heat_j_per_kgk: 1400.0
   cte_um_per_mk: 90.0
+  tait_pvt:
+    b5_k: 376.75
+    b6_k_per_pa: 2.377e-7
+    b1m_m3_per_kg: 9.829e-4
+    b2m_m3_per_kgk: 6.504e-7
+    b3m_pa: 3.036e+8
+    b4m_per_k: 2.490e-3
+    b1s_m3_per_kg: 9.829e-4
+    b2s_m3_per_kgk: 3.061e-7
+    b3s_pa: 2.41941e+8
+    b4s_per_k: 4.001e-3
 relations:
+  - rel: governed_by
+    target_id: references/thermal/thermal-properties-vs-temperature-pvt
+    notes: Two-domain Tait pvT equation that the tait_pvt coefficients plug into (specific volume, melt density, compressibility)
   - rel: governed_by
     target_id: references/thermal/hotend-lumped-thermal-model
     notes: Specific heat (1400 J/(kg*K)) and density (1.04 g/cm^3) set filament melt power demand during extrusion
@@ -35,5 +49,15 @@ sources:
     url: https://www.matweb.com/
     accessed: "2026-11-26"
     notes: Representative bulk ABS properties. Printed part effective modulus depends on raster orientation, infill percentage, and layer bonding.
-notes: Standard structural filament recommended for enclosed 3D printer parts such as Voron printed toolheads and gantry mounts.
+  - type: paper
+    title: Kazmer & Peterson, Compressibility in Fused Deposition Modeling (NSF public-access copy)
+    url: https://par.nsf.gov/servlets/purl/10341316
+    accessed: "2026-11-26"
+    notes: "Table 2 'PVT coefficients for extruded ABS' (solid and melt columns, b5 = 376.75 K, b6 = 2.377e-7 K/Pa), which the paper attributes to its reference [5] (Kazmer et al. 2021, below); source of tait_pvt. Amorphous, so the b7-b9 crystallisation terms are zero."
+  - type: paper
+    title: "Kazmer, Colon, Peterson & Kim (2021), Concurrent characterization of compressibility and viscosity in extrusion-based additive manufacturing of ABS with fault diagnoses, Additive Manufacturing 46, 102106 (NSF public-access copy)"
+    url: https://par.nsf.gov/servlets/purl/10274466
+    accessed: "2026-11-26"
+    notes: "Origin of the Tait set: Section 2 states the double-domain Tait coefficients of Table 1 are for a generic ABS from the Autodesk/Moldflow materials database (its ref. [1]), 'intended for use when the specific grade of ABS is unknown'; the paper's joint fit on extruded Hatchbox ABS filament re-estimates only the melt-domain b3,m and b4,m alongside the viscosity coefficients."
+notes: Standard structural filament recommended for enclosed 3D printer parts such as Voron printed toolheads and gantry mounts. The tait_pvt block is the Autodesk/Moldflow generic-ABS two-domain Tait set as tabulated by Kazmer et al., with only the melt-domain b3m and b4m re-fitted by them on one extruded Hatchbox ABS filament; it gives 1043 kg/m^3 at 25 C and 0 Pa against this record's 1.04 g/cm^3, and pigment or rubber content shifts b5 and the melt expansivity.
 updated: "2026-11-26"

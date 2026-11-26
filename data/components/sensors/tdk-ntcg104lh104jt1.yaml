@@ -1,0 +1,44 @@
+id: components/sensors/tdk-ntcg104lh104jt1
+schema_version: 1
+record_type: component
+category: sensors
+name: TDK NTCG104LH104JT1 100K Chip NTC Thermistor
+manufacturer: TDK
+model: NTCG104LH104JT1
+aliases:
+- TDK NTCG104LH104JT1
+- NTCG104LH104
+- NTCG104LH104J
+tags:
+- thermistor
+- ntc
+- 100k
+- smd
+- chip
+- tdk
+- klipper
+- kalico
+verification: community_reported
+specs:
+  sensor_type: thermistor
+  interface: analog
+  kalico_sensor_type: TDK NTCG104LH104JT1
+  nominal_resistance_ohm: 100000.0
+curves:
+  rt:
+    path: data/curves/sensors/tdk-ntcg104lh104jt1__rt.csv
+    description: 3-point Steinhart-Hart calibration table from the Klipper/Kalico built-in definition (derived upstream from the TDK R-T sheet)
+    conditions:
+      nominal_r25_ohm: 100000.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/temperature-sensor-signal-chain
+  notes: NTC pull-up divider transfer function, ADC quantisation and Steinhart-Hart conversion as implemented by Klipper/Kalico
+sources:
+- type: github
+  title: Kalico / Klipper built-in thermistor definitions (klippy/extras/temperature_sensors.cfg), [thermistor TDK NTCG104LH104JT1]
+  url: https://github.com/KalicoCrew/kalico/blob/main/klippy/extras/temperature_sensors.cfg
+  accessed: '2026-11-26'
+  notes: sensor_type string 'TDK NTCG104LH104JT1'; 3-point calibration 25 C = 100000 ohm, 50 C = 31230 ohm, 125 C = 2066 ohm. The definition's source comment cites TDK's R-T sheet https://product.tdk.com/system/files/dam/doc/product/sensor/ntc/chip-ntc-thermistor/rt_sheets/ntcg104lh104jt1.csv, which returned HTTP 403 when checked, so the manufacturer table itself was not read.
+notes: Surface-mount chip NTC thermistor with a built-in Klipper/Kalico definition. Only the Klipper/Kalico built-in definition was readable (TDK's product page, catalog and R-T CSV all returned HTTP 403), so beta, tolerance, package size and operating range are intentionally omitted and the curve holds just the three firmware calibration points.
+updated: '2026-11-26'

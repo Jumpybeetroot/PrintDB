@@ -1,0 +1,48 @@
+id: components/pulleys/gates-3mr-20s-15
+schema_version: 1
+record_type: component
+category: pulleys
+name: Gates 3MR-20S-15 PowerGrip GT2 Sprocket (20T 3GT, 15 mm Belt, Aluminium)
+manufacturer: Gates
+model: 3MR-20S-15
+aliases:
+- 3GT 20T 15mm pulley
+- GT3 20T 15mm
+- 3MGT 20 groove sprocket
+tags:
+- pulley
+- 3gt
+- 20t
+- 15mm
+- aluminum
+- gates
+- powergrip
+- flanged
+verification: datasheet
+field_provenance:
+  mass_g: datasheet
+  bore_mm: datasheet
+  pitch_diameter_mm: calculated
+specs:
+  pulley_type: toothed_pulley
+  profile: 3GT
+  teeth: 20
+  belt_width_mm: 15.0
+  bore_mm: 6.35
+  pitch_diameter_mm: 19.099
+  mass_g: 13.6
+relations:
+- rel: compatible_with
+  target_id: components/belts/gates-3gt-15mm
+  notes: 3 mm pitch PowerGrip 3GT (3MGT) 15 mm belt; 20T x 3 mm = 60 mm of belt per revolution
+- rel: governed_by
+  target_id: references/materials_mechanics/timing-belt-drive-statics
+  notes: Pitch radius maps shaft torque to belt tension difference; tooth count sets teeth in mesh
+sources:
+- type: datasheet
+  title: Gates Light Power & Precision Drive Design Manual (No. 17183, 1/2015) - Sprocket Specification Tables, 3 mm Pitch PowerGrip GT2 Sprockets, 15 mm wide belts, p. 33
+  url: https://www.maxiparts.com.au/Documents/Supplier/Gates/light-power-and-precision-manual.pdf
+  accessed: '2026-11-26'
+  notes: 'Distributor-hosted copy of the Gates manual. Table row 3MR-20S-15: 20 grooves, pitch dia 0.752 in, OD 0.722 in, flange ref 0.895 in, design type 6F, W 0.636 in, L 1.057 in, plain bore min 0.250 in, Wt 0.03 lb, material AL (clear anodize). mass_g, bore_mm, teeth and belt_width_mm come from this row.'
+notes: Stock Gates aluminium sprocket for 3MGT PowerGrip GT belts, design type 6F (flanged), stocked with a plain 0.250 in (6.35 mm) minimum bore and set screws; the stock bore is inch-sized, so it is not a drop-in fit for metric motor shafts, and the catalogue weight applies to the stock-bore part. Raw catalogue weight 0.03 lb = 13.6 g; the table resolves weight only to 0.01 lb (about 4.5 g), so the true mass lies within roughly +/-2.3 g of this figure. pitch_diameter_mm is the exact value 20 x 3 / pi; the catalogue lists 0.752 in.
+updated: '2026-11-26'

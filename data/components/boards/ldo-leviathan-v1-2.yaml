@@ -1,0 +1,46 @@
+id: components/boards/ldo-leviathan-v1-2
+schema_version: 1
+record_type: component
+category: boards
+name: LDO Voron Leviathan V1.2
+manufacturer: LDO Motors
+model: Leviathan V1.2
+aliases:
+  - Voron Leviathan
+  - LDO Leviathan
+  - Leviathan V1.2
+tags:
+  - mcu
+  - mainboard
+  - ldo
+  - voron
+  - stm32f446
+  - tmc2209
+  - tmc5160
+  - high-voltage
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32F446
+  bus: usb_can
+  onboard_driver: 5x TMC2209 + 2x TMC5160
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Five integrated TMC2209 drivers; LDO's guide gives sense_resistor 0.11 ohm
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc5160
+    notes: Two integrated 48 V-rated TMC5160 HV drivers; LDO's guide gives sense_resistor 0.075 ohm
+sources:
+  - type: datasheet
+    title: LDO Motors setup guide - VORON Leviathan V1.2
+    url: https://ldomotion.com/p/guide/VORON-Leviathan-V12
+    accessed: "2026-11-26"
+    notes: "mcu (firmware build settings: processor model STM32F446, 12 MHz crystal, 32KiB bootloader); bus (USB on PA11/PA12, or USB to CAN bus bridge with CAN bus on PB5/PB6); sense resistors (TMC5160 0.075 ohm, TMC2209 0.11 ohm); HV drivers powered separately by 24 V or 48 V."
+  - type: github
+    title: MotorDynamicsLab/Leviathan repository README
+    url: https://github.com/MotorDynamicsLab/Leviathan
+    accessed: "2026-11-26"
+    notes: "onboard_driver (5x integrated TMC2209 stepper drivers and 2x integrated 48V-rated TMC5160 stepper drivers); main supply 18-28 V (24 V typical), HV stepper supply 24-55 V (48 V typical); 2 A per TMC2209 channel, 3 A per TMC5160 driver. The README's MCU line was not used - see record notes."
+notes: "Voron-specific mainboard designed by JNP and LDO with all seven drivers soldered on. The MCU is recorded as worded in LDO's V1.2 guide (STM32F446, no package suffix). Discrepancy: when read on 2026-11-26 the repository README listed 'STM32H743 Microcontroller at 480Mhz clock speed' without naming a board version; the V1.2-specific guide was preferred for this record. Driver counts come from the README, which also does not name a board version. Board dimensions, mounting pattern and mass are not published in the sources read."
+updated: "2026-11-26"

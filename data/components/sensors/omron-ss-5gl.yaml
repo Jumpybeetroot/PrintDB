@@ -1,0 +1,33 @@
+id: components/sensors/omron-ss-5gl
+schema_version: 1
+record_type: component
+category: sensors
+name: Omron SS-5GL Subminiature Basic Switch (Hinge Lever, 5 A)
+manufacturer: Omron
+model: SS-5GL
+aliases:
+- SS-5GL
+- Omron SS-5GL endstop
+tags:
+- endstop
+- microswitch
+- hinge-lever
+- omron
+verification: datasheet
+specs:
+  sensor_type: endstop
+  interface: gpio
+  min_temp_c: -25.0
+  max_temp_c: 85.0
+relations:
+- rel: variant_of
+  target_id: components/sensors/omron-ss-5
+  notes: SS-5 switch body with a stainless-steel hinge lever actuator
+sources:
+- type: datasheet
+  title: Omron SS Subminiature Basic Switch data sheet, Cat. No. B032-E1-14
+  url: https://omronfs.omron.com/en_US/ecb/products/pdf/en-ss.pdf
+  accessed: '2026-11-26'
+  notes: 'Hinge lever SS-5GL / SS-01GL: operating force OF max 0.49 N {50 gf}, releasing force RF min 0.06 N {6 gf}, overtravel OT min 1.2 mm, movement differential MD max 0.8 mm, free position FP max 13.6 mm, operating position OP 8.8 +/-0.8 mm; stainless-steel lever t = 0.3 mm. Series characteristics: ambient operating temperature -25 C to +85 C (at ambient humidity 60% max., no icing or condensation); weight approx. 1.6 g (pin plunger models); SS-5 models rated 125 VAC 5 A / 250 VAC 3 A resistive, silver rivet contact, gap 0.5 mm, minimum applicable load 5 VDC 160 mA (reference value); mechanical durability 30,000,000 operations min., electrical 200,000 operations min.; IP40; SPDT, solder terminals; 2.4 dia. mounting holes on 9.5 +/-0.1 mm pitch. The 1.6 g weight is stated for pin plunger models only, so no mass is recorded for this lever model.'
+notes: 'Common hinge-lever mechanical endstop switch. Operating force 0.49 N max (50 gf) at the lever, movement differential 0.8 mm max, operating position 8.8 +/-0.8 mm. Wired straight to an MCU endstop_pin. Mass omitted: the datasheet only gives a weight for pin plunger models.'
+updated: '2026-11-26'

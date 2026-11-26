@@ -33,6 +33,12 @@ specs:
   tach_output: true
   noise_dba: 54.0
   mass_g: 53.0
+curves:
+  pq:
+    path: data/curves/fans/sanyo-denki-9ga0424p3j001__pq.csv
+    description: "Airflow - static pressure characteristic taken from the vector plot for 9GA0424P3J001 ('PWM duty cycle' chart, 24 VDC, 100 % duty curve) in the SANYO DENKI San Ace General Catalog (CATALOG No. C1152B001 '25.10), San Ace 40 9GA type 40x40x28 mm section, catalogue page 48. Points lie on the published Bezier curve (sampled path points); axes calibrated on the printed gridlines (Pa and m^3/min scales). Two row groups distinguished by pwm_pct: 100 % duty (24 points) and 50 % duty (16 points), both at 24 VDC; filter on pwm_pct before interpolating."
+    conditions:
+      voltage_v: 24.0
 relations:
   - rel: governed_by
     target_id: references/fluid_cooling/fan-pq-operating-point
@@ -43,5 +49,11 @@ sources:
     url: https://www.sanyodenki.com/
     accessed: "2026-11-26"
     notes: 40x40x28 mm, 24 V, 0.27 A, 6.48 W, 18000 RPM, 23.7 CFM, 535.0 Pa, dual ball, 4-wire PWM + tach, 54.0 dBA, 53.0 g.
+  - type: datasheet
+    title: "SANYO DENKI San Ace General Catalog, page 48: San Ace 40 9GA type 40x40x28 mm characteristics (publish.sanyodenki.com)"
+    url: https://publish.sanyodenki.com/library/books/San_Ace_E/book/pdf/0048.pdf
+    sha256: 3505480e690a9a3f6c81392f17b10b633bdeb04b1c5b0ccf3d57f51d7287b310
+    accessed: "2026-11-26"
+    notes: "Source of the pq curve: 9GA0424P3J001 airflow - static pressure chart (24 VDC, PWM duty cycle 100 %) on catalogue page 48, read as vector geometry; pressure read on the Pa scale (no conversion) and airflow converted m^3/min x 35.3147 -> CFM. The 50 % duty curve on the same chart was added 2026-11-26 from the same vector geometry (intercepts 187.5 Pa and 14.0 CFM, overlay-checked). 100 % curve intercepts 535.0 Pa and 0.670 m^3/min (23.66 CFM) match the catalogue table on page 47 (535 Pa, 0.67 m^3/min, 23.7 CFM). Axis intercepts within 0.05 CFM / 0.3 Pa of zero are set to 0. The URL is the single-page PDF served by the catalogue viewer (https://publish.sanyodenki.com/library/books/San_Ace_E/book/#target/page=40GA28); sha256 is of the copy staged in local/inbox/sanyo-denki-9ga0424p3j001/."
 notes: Industrial 24V PWM 4028 server fan favored on high-flow toolheads (e.g. Mantis, Monolith, Rapid Burner) as an onboard high-pressure alternative to remote CPAP.
 updated: "2026-11-26"

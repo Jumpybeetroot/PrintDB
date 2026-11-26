@@ -1,0 +1,57 @@
+id: components/drivers/btt-tmc5160t-pro-v1-0
+schema_version: 1
+record_type: component
+category: drivers
+name: BigTreeTech TMC5160T Pro V1.0 Driver Module
+manufacturer: BigTreeTech
+model: TMC5160T Pro V1.0
+aliases:
+  - BTT TMC5160T Pro
+  - BIGTREETECH TMC5160T Pro V1.0
+tags:
+  - stepper-driver
+  - module
+  - stepstick
+  - tmc5160
+  - spi
+  - high-voltage
+  - btt
+verification: datasheet
+specs:
+  driver_ic: TMC5160
+  package_type: module
+  control_interface: spi
+  integrated_mosfets: false
+  supply_voltage_min_v: 8.0
+  supply_voltage_max_v: 56.0
+  max_rms_current_a: 3.1
+  peak_current_a: 4.4
+  sense_resistor_ohm: 0.075
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard2
+  kalico_config_section: tmc5160
+relations:
+  - rel: variant_of
+    target_id: components/drivers/trinamic-tmc5160
+    notes: Plug-in stepstick module carrying the TMC5160-TA IC with external power MOSFETs on the module
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction and sense-resistor loss model
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: Sense-resistor (or RREF) full-scale current and chopper regulation
+sources:
+  - type: datasheet
+    title: BIGTREETECH TMC5160T Pro V1.0 User Manual v1.00 (2024-10-18)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/TMC5160T%20Pro%20V1.0%20User%20Manual.pdf
+    accessed: "2026-11-26"
+    notes: "All module values: driver chip TMC5160-TA; input voltage (VM) 8V-56V for the TMC5160T Pro (8V-24V for the plain TMC5160T); maximum current RMS 3.1A, peak 4.4A (base capacity of 3A maximum); maximum microstepping 256; operating mode SPI; 'uses a 0.075R current sensing resistor, which sets the maximum effective RMS current to 3.1A' (RSENSE 0.075); dimensions 20.4 x 15.3 x 23.2 mm."
+  - type: datasheet
+    title: TMC5160 / TMC5160A Datasheet Rev. 1.14 (2020-MAY-19), TRINAMIC Motion Control (via JLCPCB part page)
+    url: https://jlcpcb.com/partdetail/1252113-TMC5160ATA/C1161713
+    accessed: "2026-11-26"
+    notes: "IC-level features carried over from the chip on the module: external-MOSFET gate driver, StealthChop2, spreadCycle, StallGuard2."
+notes: "High-voltage SPI stepstick with external power MOSFETs (integrated_mosfets is false because the bridge is not inside the driver IC). The manual does not name the MOSFET part or its RDS(on), so the rds_on fields are left empty. The manual notes the sense resistor can be replaced for higher current but must be no less than 0.066R. The 8-56 V module rating is BigTreeTech's figure; the IC datasheet operational range for VS is 10-55 V (8 V reduced spec). No mass is published."
+updated: "2026-11-26"

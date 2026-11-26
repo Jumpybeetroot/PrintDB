@@ -1,0 +1,47 @@
+id: components/bearings/ast-ge5c
+schema_version: 1
+record_type: component
+category: bearings
+name: AST GE5C Steel-on-PTFE Composite Spherical Plain Bearing (5x14x6 mm)
+manufacturer: AST Bearings
+model: GE5C
+aliases:
+- GE5C
+- GE 5 C
+- GE5-C spherical bearing
+tags:
+- bearing
+- spherical-plain
+- ge5c
+- maintenance-free
+- ptfe
+- bed-mount
+- bore-5mm
+verification: datasheet
+specs:
+  bearing_type: spherical_plain
+  designation: GE5C
+  bore_mm: 5.0
+  outer_diameter_mm: 14.0
+  width_mm: 6.0
+  dynamic_load_n: 3600.0
+  static_load_n: 9100.0
+  mass_g: 5.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Catalogue dynamic/static load ratings bound the allowable joint load; plain-bearing wear life is not an L10 rolling-fatigue calculation
+- rel: compatible_with
+  target_id: components/bed_mounts/monolith-craz-kinematic-ge5c
+  notes: This bed suspension record specifies GE5C spherical plain bearings in its double-wishbone linkages
+- rel: compatible_with
+  target_id: components/bed_mounts/voron-trident-3pt-bakelite-ge5c
+  notes: This 3-point bed mount record specifies GE5C spherical joints
+sources:
+- type: datasheet
+  title: AST Bearings online catalogue - GE5C steel-on-PTFE composite spherical plain bearing
+  url: https://www.astbearings.com/catalog/ptfe_fmd_outer_spherical_plain_radial/GE5C
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: bore d 5.000 mm, outer dia D 14.000 mm, inner width Bi 6.000 mm, outer width Bo 4.000 mm, spherical diameter 10.00 mm, misalignment angle 13 deg, dynamic load rating Cr 3,600 N, static load rating Cor 9,100 N, weight 5.00 g.'
+notes: 'Maintenance-free radial spherical plain bearing: PTFE composite liner, hard chrome plated ball, one-piece (not fractured) carbon steel outer ring, 52100 chrome steel inner ring. width_mm is the inner ring width (6 mm); the outer ring width is 4 mm, spherical diameter 10 mm, misalignment angle 13 deg. AST advises that lubrication is not recommended and that the bearing must be protected from contamination.'
+updated: '2026-11-26'

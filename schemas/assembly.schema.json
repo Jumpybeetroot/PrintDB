@@ -3,6 +3,24 @@
     "AssemblySpecs": {
       "additionalProperties": false,
       "properties": {
+        "build_volume_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Printable X, Y, Z travel, for printers",
+          "title": "Build Volume Mm"
+        },
         "cg_datum": {
           "anyOf": [
             {
@@ -50,6 +68,34 @@
           "default": null,
           "title": "Hardware Mass G"
         },
+        "heater_power_w": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bed heater rated power, for beds",
+          "title": "Heater Power W"
+        },
+        "heater_voltage_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bed heater rated voltage, for beds",
+          "title": "Heater Voltage V"
+        },
         "inertia_g_cm2": {
           "anyOf": [
             {
@@ -66,6 +112,28 @@
           ],
           "default": null,
           "title": "Inertia G Cm2"
+        },
+        "kinematics": {
+          "anyOf": [
+            {
+              "enum": [
+                "corexy",
+                "corexz",
+                "cartesian",
+                "bedslinger",
+                "delta",
+                "hybrid_corexy",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Motion system, for printers",
+          "title": "Kinematics"
         },
         "misc_mass_g": {
           "default": 0.0,
@@ -84,6 +152,24 @@
           ],
           "default": null,
           "title": "Mount Interface"
+        },
+        "plate_dimensions_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bed plate X, Y, thickness, for beds",
+          "title": "Plate Dimensions Mm"
         },
         "printed_mass_g": {
           "anyOf": [
@@ -428,7 +514,8 @@
       "enum": [
         "toolheads",
         "gantries",
-        "printers"
+        "printers",
+        "beds"
       ],
       "title": "Category",
       "type": "string"

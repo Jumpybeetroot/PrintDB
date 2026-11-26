@@ -1,0 +1,56 @@
+id: assemblies/beds/ratrig-v-core-4-bed-plate-300
+schema_version: 1
+record_type: assembly
+category: beds
+name: "Rat Rig V-Core 4 300 Bed Plate (329 x 329 x 6 mm cast AL5083, bare plate)"
+manufacturer: "RatRig"
+model: "V-Core 4 Bed Plate 329*329*6mm"
+aliases:
+  - "RatRig V-Core 4 300 bed"
+  - "Rat Rig 329x329x6 cast tooling plate"
+tags:
+  - "bed"
+  - "bed-plate"
+  - "bare-plate"
+  - "cast-aluminium"
+  - "al5083"
+  - "ratrig"
+  - "v-core-4"
+verification: calculated
+field_provenance:
+  dressed_mass_g: calculated
+  plate_dimensions_mm: datasheet
+  heater_power_w: community_reported
+  heater_voltage_v: community_reported
+specs:
+  mount_interface: "M5 countersunk (DIN 7991) mounting holes"
+  dressed_mass_g: 1727.5
+  plate_dimensions_mm: [329.0, 329.0, 6.0]
+  heater_power_w: 600.0
+  heater_voltage_v: 120.0
+relations:
+  - rel: made_of
+    target_id: materials/vista-atp5-cast-aluminum
+    notes: "Rat Rig states cast aluminium AL5083; density taken from this 5083 cast tooling plate record."
+  - rel: governed_by
+    target_id: references/thermal/heated-bed-thermal-model
+    notes: "Plate dimensions and alloy set the lumped thermal mass of the bed heat-up model."
+  - rel: governed_by
+    target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+    notes: "Cast 5083 tooling plate thickness and span govern thermal bow of the bed plate."
+  - rel: mounts_to
+    target_id: components/bed_mounts/ratrig-spherical-3pt-kinematic
+    notes: "Plate is custom made for the Rat Rig V-Core 4 bed."
+sources:
+  - type: product_page
+    title: "Rat Rig - V-Core 4 Bed Plate - Milled Cast tooling plate - Pre-Machined (Multiple Sizes)"
+    url: https://ratrig.com/products/v-core-4-bed-plate-milled-cast-tooling-plate-pre-machined-multiple-sizes
+    accessed: "2026-11-26"
+    notes: "Plate dimensions 329mm*329mm*6mm and material 'Cast Aluminium AL5083', milled surface, countersinks for M5 countersink screws (DIN7991), 7x threaded mounting points for accessories; 'custom made for the V-Core 4'. Available sizes listed: 329*329*6, 429*429*8, 529*529*8 mm. No plate mass is stated."
+  - type: product_page
+    title: "Rat Rig - Keenovo Heater Pad (Multiple Sizes & Configurations) - US"
+    url: https://ratrig.com/products/keenovo-heater-pad-and-ssr-relays-multiple-sizes-configurations-us
+    accessed: "2026-11-26"
+    notes: "Matching heater: 'Keenovo 280x280mm 120V 600W Silicone Heater Bed Pad'; Rat Rig states that for V-Core 4 / 4.1 the heater is 20 mm smaller than the print area (280 mm heater for a V-Core 300) and that 280/380/480 mm sizes are offered. No heater mass is stated."
+notes: "BARE PLATE ONLY. dressed_mass_g is a calculated gross-slab mass: 329 x 329 x 6 mm = 649.446 cm^3 x 2.66 g/cm^3 (density_g_per_cm3 of materials/vista-atp5-cast-aluminum, PrintDB's 5083 cast tooling plate record) = 1727.5 g. Rat Rig states the alloy as cast AL5083 but not the plate brand or mass. The calculation ignores the countersunk mounting holes, accessory holes and edge chamfers, so the real plate is slightly lighter. The silicone heater pad, magnetic sheet, spring-steel build surface, wiring and fasteners are NOT included because no manufacturer mass was found for them; the complete moving bed is therefore heavier than this value. No BOM is itemised, so mass reconciliation is skipped. heater_power_w / heater_voltage_v describe the matching Keenovo 280 x 280 mm silicone pad sold by Rat Rig on its US listing (120 V mains variant; other regional voltage variants were not checked) and are tagged community_reported because Rat Rig resells the Keenovo part; the heater is a separate purchase and its mass is not in dressed_mass_g. Rat Rig's V-Core 3 plate listing offers a plate with the same 329 x 329 x 6 mm gross dimensions (different hole pattern), which has the same calculated gross-slab mass."
+updated: "2026-11-26"

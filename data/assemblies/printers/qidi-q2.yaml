@@ -1,0 +1,32 @@
+id: assemblies/printers/qidi-q2
+schema_version: 1
+record_type: assembly
+category: printers
+name: "QIDI Q2"
+manufacturer: "QIDI Tech"
+model: "Q2"
+aliases:
+  - "QIDI Tech Q2"
+  - "Qidi Q2"
+tags:
+  - "printer"
+  - "corexy"
+  - "qidi"
+  - "heated-chamber"
+verification: datasheet
+specs:
+  dressed_mass_g: 18100.0
+  kinematics: corexy
+  build_volume_mm: [270.0, 270.0, 256.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "QIDI lists the Q2 XY structure as CoreXY with 1.5GT belt."
+sources:
+  - type: datasheet
+    title: "QIDI Q2 Technical Specifications page"
+    url: https://qidi3d.com/pages/qidi-q2-techspecs
+    accessed: "2026-11-26"
+    notes: "Net Weight 18.1kg; Gross Weight 23.5kg; Print Size (W*D*H) 270*270*256 mm; Printer Dimensions 402*438*494 mm; XY Structure 'CoreXY, 1.5GT Belt'; Printing Platform 'Aluminum Substrate Heating Bed'; rated power '350W+280W(Chamber Heating)'."
+notes: "Manufacturer net machine mass 18.1 kg (stored as 18100 g). Published outer dimensions 402 x 438 x 494 mm. No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

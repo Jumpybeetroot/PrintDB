@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from printdb.models.common import RECORD_ID_RE, BaseRecord, VerificationTier
 
-AssemblyCategory = Literal["toolheads", "gantries", "printers"]
+AssemblyCategory = Literal["toolheads", "gantries", "printers", "beds"]
 
 
 class PrintedPart(BaseModel):
@@ -58,6 +58,17 @@ class AssemblySpecs(BaseModel):
     cg_datum: str | None = None
     cg_offset_mm: list[float] | None = Field(default=None, min_length=3, max_length=3)
     inertia_g_cm2: list[float] | None = Field(default=None, min_length=3, max_length=3)
+    kinematics: Literal["corexy", "corexz", "cartesian", "bedslinger", "delta", "hybrid_corexy", "other"] | None = (
+        Field(default=None, description="Motion system, for printers")
+    )
+    build_volume_mm: list[float] | None = Field(
+        default=None, min_length=3, max_length=3, description="Printable X, Y, Z travel, for printers"
+    )
+    plate_dimensions_mm: list[float] | None = Field(
+        default=None, min_length=3, max_length=3, description="Bed plate X, Y, thickness, for beds"
+    )
+    heater_power_w: float | None = Field(default=None, gt=0, description="Bed heater rated power, for beds")
+    heater_voltage_v: float | None = Field(default=None, gt=0, description="Bed heater rated voltage, for beds")
 
 
 class AssemblyRecord(BaseRecord):

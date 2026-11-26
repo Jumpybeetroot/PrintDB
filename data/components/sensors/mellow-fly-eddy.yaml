@@ -1,0 +1,44 @@
+id: components/sensors/mellow-fly-eddy
+schema_version: 1
+record_type: component
+category: sensors
+name: Mellow FLY-EDDY Eddy-Current Probe (EDDY-M / EDDY-F)
+manufacturer: Mellow
+model: FLY-EDDY
+aliases:
+- Fly Eddy
+- Mellow Eddy
+- FLY-EDDY-M
+- FLY-EDDY-F
+- EDDY-M
+- EDDY-F
+tags:
+- probe
+- eddy-current
+- ldc1612
+- i2c
+- mellow
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: i2c
+  kalico_sensor_type: ldc1612
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/bed-probe-sensor-physics
+  notes: LC-resonator frequency-to-distance principle, LDC1612 conversion and thermal drift compensation
+sources:
+- type: product_page
+  title: Mellow FLY documentation - FLY-EDDY
+  url: https://mellow.klipper.cn/en/docs/ProductDoc/ExtensionBoard/fly-eddy/
+  accessed: '2026-11-26'
+  notes: 'Manufacturer documentation. EDDY bed-mapping (probe) sensor based on the Klipper probe_eddy_current module; TI LDC1612 chip connected to the toolboard or mainboard via I2C; onboard 40 MHz crystal oscillator; fixed I2C address 42 (0x42 per the wiring section); 5-pin cable VCC (5 V) / GND / SDA / SCL / TEMP, TEMP being the onboard thermistor output for [temperature_probe] drift compensation; two models with identical electrical interface: EDDY-M (MX1.25 5-pin cable, 30 cm) and EDDY-F (0.5 mm pitch FPC, 150 or 200 mm, for the EDDY port of SHT36 V3 / SB2040 V3 / SB2040 PRO V3 toolboards); coil to sit 2-3 mm above the nozzle tip. Documented config: [probe_eddy_current fly_eddy_probe] sensor_type: ldc1612, i2c_address: 42, frequency: 40000000, with [temperature_probe] sensor_type: Generic 3950. Mass, dimensions and temperature limits are not stated.'
+- type: github
+  title: Kalico Config Reference - [probe_eddy_current]
+  url: https://github.com/KalicoCrew/kalico/blob/main/docs/Config_Reference.md
+  accessed: '2026-11-26'
+  notes: sensor_type for [probe_eddy_current] 'must be provided and must be set to ldc1612'.
+notes: MCU-less LDC1612 eddy-current coil board that hangs off a toolhead board's I2C port. Note the 40 MHz reference clock and the non-default I2C address 42, which must both be set in [probe_eddy_current]. The manufacturer publishes no mass, dimensions or temperature limit, so none are recorded; it only warns that readings drift with temperature and should be calibrated at a stabilised temperature.
+updated: '2026-11-26'

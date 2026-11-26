@@ -1,0 +1,50 @@
+id: components/drivers/btt-tmc5160-pro-v1-1
+schema_version: 1
+record_type: component
+category: drivers
+name: BigTreeTech TMC5160 Pro V1.1 Driver Module
+manufacturer: BigTreeTech
+model: TMC5160 Pro V1.1
+aliases:
+  - BTT TMC5160 Pro
+  - BIGTREETECH TMC5160 PRO-V1.1
+tags:
+  - stepper-driver
+  - module
+  - stepstick
+  - tmc5160
+  - spi
+  - high-voltage
+  - btt
+verification: datasheet
+specs:
+  driver_ic: TMC5160
+  package_type: module
+  control_interface: spi
+  integrated_mosfets: false
+  supply_voltage_min_v: 8.0
+  supply_voltage_max_v: 56.0
+  sense_resistor_ohm: 0.075
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard2
+  kalico_config_section: tmc5160
+relations:
+  - rel: variant_of
+    target_id: components/drivers/trinamic-tmc5160
+    notes: Plug-in stepstick module carrying the TMC5160-WA IC with external power MOSFETs on the module
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction and sense-resistor loss model
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: Sense-resistor (or RREF) full-scale current and chopper regulation
+sources:
+  - type: datasheet
+    title: BIGTREETECH TMC5160 PRO-V1.1 User Manual
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/BIGTREETECH%20TMC5160%20PRO-V1.1%20user%20manual.pdf
+    accessed: "2026-11-26"
+    notes: "All module values: driver chip TMC5160-WA; product size 15.3 x 20.4 mm; supply voltage 8V-56V; maximum current 3A (maximum current of the 2.54 mm single-row pins); maximum segmentation 256; working modes SPI and SD (step/dir); 'the sampling resistance value of the driver is 0.075'; StealthChop2, StallGuard2 and SpreadCycle described; active cooling recommended above 1 A."
+notes: "High-voltage SPI stepstick with external power MOSFETs (integrated_mosfets is false because the bridge is not inside the driver IC). The manual gives one unqualified current figure, 'Maximum Current: 3A', tied to the pin-header rating without saying RMS or peak, so max_rms_current_a and peak_current_a are left empty. The manual does not name the MOSFET part or its RDS(on). The 8-56 V module rating is BigTreeTech's figure; the IC datasheet operational range for VS is 10-55 V (8 V reduced spec). No mass is published."
+updated: "2026-11-26"

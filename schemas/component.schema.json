@@ -1,5 +1,144 @@
 {
   "$defs": {
+    "BearingSpecs": {
+      "additionalProperties": false,
+      "description": "Rotary rolling-element bearing (idlers, pulley shafts, extruder gears).",
+      "properties": {
+        "bearing_type": {
+          "enum": [
+            "deep_groove",
+            "flanged_deep_groove",
+            "angular_contact",
+            "thrust",
+            "needle",
+            "spherical_plain",
+            "other"
+          ],
+          "title": "Bearing Type",
+          "type": "string"
+        },
+        "bore_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Bore Mm",
+          "type": "number"
+        },
+        "designation": {
+          "description": "Basic designation, e.g. 625-2Z, F695ZZ, MR85ZZ",
+          "minLength": 1,
+          "title": "Designation",
+          "type": "string"
+        },
+        "dynamic_load_n": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dynamic Load N"
+        },
+        "flange_diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flange Diameter Mm"
+        },
+        "limiting_speed_rpm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limiting Speed Rpm"
+        },
+        "mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
+        },
+        "outer_diameter_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Outer Diameter Mm",
+          "type": "number"
+        },
+        "radial_stiffness_n_per_um": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radial Stiffness N Per Um"
+        },
+        "seal_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seal Type"
+        },
+        "static_load_n": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Static Load N"
+        },
+        "width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Width Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "bearing_type",
+        "designation",
+        "bore_mm",
+        "outer_diameter_mm",
+        "width_mm"
+      ],
+      "title": "BearingSpecs",
+      "type": "object"
+    },
     "BedMountSpecs": {
       "additionalProperties": false,
       "properties": {
@@ -266,9 +405,17 @@
           "title": "Bus"
         },
         "mass_g": {
-          "exclusiveMinimum": 0,
-          "title": "Mass G",
-          "type": "number"
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
         },
         "mcu": {
           "anyOf": [
@@ -320,8 +467,7 @@
         }
       },
       "required": [
-        "board_type",
-        "mass_g"
+        "board_type"
       ],
       "title": "BoardSpecs",
       "type": "object"
@@ -352,6 +498,226 @@
         "description"
       ],
       "title": "CurveRef",
+      "type": "object"
+    },
+    "DriverSpecs": {
+      "additionalProperties": false,
+      "description": "Stepper driver IC or plug-in driver module (electrical limits for loss and current models).",
+      "properties": {
+        "control_interface": {
+          "enum": [
+            "uart",
+            "spi",
+            "step_dir",
+            "standalone",
+            "other"
+          ],
+          "title": "Control Interface",
+          "type": "string"
+        },
+        "driver_ic": {
+          "description": "Driver chip, e.g. TMC2209, TMC5160",
+          "minLength": 1,
+          "title": "Driver Ic",
+          "type": "string"
+        },
+        "integrated_mosfets": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Integrated Mosfets"
+        },
+        "kalico_config_section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Klipper/Kalico config section, e.g. tmc2209",
+          "title": "Kalico Config Section"
+        },
+        "mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
+        },
+        "max_microsteps_count": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Microsteps Count"
+        },
+        "max_rms_current_a": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Rms Current A"
+        },
+        "package_type": {
+          "enum": [
+            "ic",
+            "module",
+            "external"
+          ],
+          "title": "Package Type",
+          "type": "string"
+        },
+        "peak_current_a": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak Current A"
+        },
+        "rds_on_hs_ohm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "High-side FET on-resistance at 25 C",
+          "title": "Rds On Hs Ohm"
+        },
+        "rds_on_ls_ohm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Low-side FET on-resistance at 25 C",
+          "title": "Rds On Ls Ohm"
+        },
+        "sense_resistor_ohm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sense Resistor Ohm"
+        },
+        "spreadcycle": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spreadcycle"
+        },
+        "stall_detection": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. StallGuard2, StallGuard4",
+          "title": "Stall Detection"
+        },
+        "stealthchop": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stealthchop"
+        },
+        "supply_voltage_max_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supply Voltage Max V"
+        },
+        "supply_voltage_min_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supply Voltage Min V"
+        }
+      },
+      "required": [
+        "driver_ic",
+        "package_type",
+        "control_interface"
+      ],
+      "title": "DriverSpecs",
       "type": "object"
     },
     "ExtruderSpecs": {
@@ -690,6 +1056,135 @@
         "target_id"
       ],
       "title": "GraphRelation",
+      "type": "object"
+    },
+    "HeaterSpecs": {
+      "additionalProperties": false,
+      "description": "Resistive heating element: hotend cartridge, bed mat, or chamber heater.",
+      "properties": {
+        "ac_powered": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ac Powered"
+        },
+        "diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diameter Mm"
+        },
+        "dimensions_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dimensions Mm"
+        },
+        "heater_type": {
+          "enum": [
+            "cartridge",
+            "ptc_ceramic",
+            "silicone_mat",
+            "polyimide_film",
+            "ptc_fan_heater",
+            "other"
+          ],
+          "title": "Heater Type",
+          "type": "string"
+        },
+        "length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Length Mm"
+        },
+        "mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
+        },
+        "max_temp_c": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Temp C"
+        },
+        "power_w": {
+          "exclusiveMinimum": 0,
+          "title": "Power W",
+          "type": "number"
+        },
+        "resistance_ohm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resistance Ohm"
+        },
+        "voltage_v": {
+          "exclusiveMinimum": 0,
+          "title": "Voltage V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "heater_type",
+        "voltage_v",
+        "power_w"
+      ],
+      "title": "HeaterSpecs",
       "type": "object"
     },
     "HotendSpecs": {
@@ -1225,6 +1720,291 @@
       "title": "MotorSpecs",
       "type": "object"
     },
+    "NozzleSpecs": {
+      "additionalProperties": false,
+      "description": "Hotend nozzle geometry and material (feeds nozzle pressure-drop and wear models).",
+      "properties": {
+        "cone_angle_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 180,
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Included angle of the inlet cone",
+          "title": "Cone Angle Deg"
+        },
+        "inlet_diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inlet Diameter Mm"
+        },
+        "land_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Length of the straight orifice bore",
+          "title": "Land Length Mm"
+        },
+        "mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
+        },
+        "material": {
+          "description": "e.g. brass, hardened_steel, tungsten_carbide_tip",
+          "minLength": 1,
+          "title": "Material",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional materials/<slug> for a made_of edge",
+          "title": "Material Id"
+        },
+        "max_temp_c": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Temp C"
+        },
+        "nozzle_standard": {
+          "description": "e.g. V6, Volcano, Revo, MK8, Bambu",
+          "minLength": 1,
+          "title": "Nozzle Standard",
+          "type": "string"
+        },
+        "orifice_diameter_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Orifice Diameter Mm",
+          "type": "number"
+        },
+        "overall_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overall Length Mm"
+        },
+        "thread": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thread"
+        }
+      },
+      "required": [
+        "nozzle_standard",
+        "orifice_diameter_mm",
+        "material"
+      ],
+      "title": "NozzleSpecs",
+      "type": "object"
+    },
+    "PowerSupplySpecs": {
+      "additionalProperties": false,
+      "description": "AC-DC power supply unit for the printer DC bus.",
+      "properties": {
+        "dimensions_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dimensions Mm"
+        },
+        "efficiency_pct": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Efficiency Pct"
+        },
+        "fanless": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fanless"
+        },
+        "full_load_max_ambient_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ambient above which output derates",
+          "title": "Full Load Max Ambient C"
+        },
+        "input_voltage_max_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Voltage Max V"
+        },
+        "input_voltage_min_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Voltage Min V"
+        },
+        "mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
+        },
+        "output_adjust_max_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Adjust Max V"
+        },
+        "output_adjust_min_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Adjust Min V"
+        },
+        "output_voltage_v": {
+          "exclusiveMinimum": 0,
+          "title": "Output Voltage V",
+          "type": "number"
+        },
+        "rated_current_a": {
+          "exclusiveMinimum": 0,
+          "title": "Rated Current A",
+          "type": "number"
+        },
+        "rated_power_w": {
+          "exclusiveMinimum": 0,
+          "title": "Rated Power W",
+          "type": "number"
+        }
+      },
+      "required": [
+        "output_voltage_v",
+        "rated_current_a",
+        "rated_power_w"
+      ],
+      "title": "PowerSupplySpecs",
+      "type": "object"
+    },
     "ProfileSpecs": {
       "additionalProperties": false,
       "properties": {
@@ -1369,10 +2149,13 @@
         "profile": {
           "enum": [
             "2GT",
+            "2MGT",
             "3GT",
             "5GT",
             "MXL",
             "HTD3M",
+            "AT3",
+            "AT5",
             "other"
           ],
           "title": "Profile",
@@ -1507,9 +2290,11 @@
             "probe",
             "thermistor",
             "rtd",
+            "thermocouple",
             "accelerometer",
             "loadcell",
             "endstop",
+            "filament_sensor",
             "other"
           ],
           "title": "Sensor Type",
@@ -1765,7 +2550,12 @@
         "fasteners",
         "profiles",
         "z_drives",
-        "bed_mounts"
+        "bed_mounts",
+        "drivers",
+        "bearings",
+        "nozzles",
+        "heaters",
+        "power_supplies"
       ],
       "title": "Category",
       "type": "string"
@@ -1904,6 +2694,21 @@
         },
         {
           "$ref": "#/$defs/BedMountSpecs"
+        },
+        {
+          "$ref": "#/$defs/DriverSpecs"
+        },
+        {
+          "$ref": "#/$defs/BearingSpecs"
+        },
+        {
+          "$ref": "#/$defs/NozzleSpecs"
+        },
+        {
+          "$ref": "#/$defs/HeaterSpecs"
+        },
+        {
+          "$ref": "#/$defs/PowerSupplySpecs"
         }
       ],
       "title": "Specs"

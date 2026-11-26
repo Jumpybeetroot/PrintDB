@@ -31,5 +31,5 @@ sources:
     url: https://www.3dxtech.com/pages/tech-data-sheets-safety-data-sheets
     accessed: "2026-11-26"
     notes: ISO 1183 density 1.11 g/cm^3, ISO 527 XY tensile modulus 5210 MPa / tensile break strength 46 MPa (2% elongation), ISO 178 flexural modulus 5260 MPa / flex strength 76 MPa, DSC Tg 105 C, ISO 75 HDT 76 C @ 0.45 MPa.
-notes: High-modulus (>2x unfilled ABS) carbon-fiber ABS recommended in VORONDesign #voron_tap pins for stiffer low-warp toolhead and Tap mounts.
+notes: "High-modulus (>2x unfilled ABS) carbon-fiber ABS recommended in VORONDesign #voron_tap pins for stiffer low-warp toolhead and Tap mounts."
 updated: "2026-11-26"

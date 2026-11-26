@@ -1,0 +1,43 @@
+id: components/boards/btt-octopus-v1-1
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech Octopus V1.1 (STM32F446)
+manufacturer: BigTreeTech
+model: Octopus V1.1
+aliases:
+  - BTT Octopus V1.1
+  - BTT Octopus
+  - Octopus V1.0
+  - Octopus F446
+tags:
+  - mcu
+  - mainboard
+  - btt
+  - octopus
+  - stm32f446
+  - can
+  - voron
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32F446ZET6
+  bus: usb_can
+  mount_pattern: 150x90mm
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Eight plug-in driver sockets; the manual describes DIAG jumpers for StallGuard drivers such as TMC2209/TMC2226
+sources:
+  - type: datasheet
+    title: BIGTREETECH Octopus - official BTT wiki specification page
+    url: https://global.bttwiki.com/Octopus.html
+    accessed: "2026-11-26"
+    notes: "mcu (ARM 32-bit Cortex-M4 CPU STM32F446ZET6, 180 MHz); bus (USB Type-C, CAN BUS on a 6P6C RJ11 interface); up to 8 stepper drivers with 9 driver outputs; edge-to-edge size 160 x 100 mm; mount_pattern (mounting hole to hole size 150 x 90 mm)."
+  - type: github
+    title: BIGTREETECH Octopus user manual (BIGTREETECH_Octopus_EN_updated_0719.pdf)
+    url: https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-V1.0/blob/master/BIGTREETECH_Octopus_EN_updated_0719.pdf
+    accessed: "2026-11-26"
+    notes: "Confirms mcu STM32F446ZET6, edge-to-edge size 160 x 100 mm, mounting hole to hole size 150 x 90 mm, CAN BUS via 6P6C RJ11, StallGuard DIAG support for TMC2209/TMC2226."
+notes: "Non-Pro Octopus, eight plug-in driver sockets (9 motor outputs), so onboard_driver is empty. BigTreeTech's documentation does not separate V1.0 from V1.1: the wiki page text and the manual describe the 'Octopus' / 'Octopus V1.0' while the wiki's purchase link points to the V1.1 product, so these values are the shared Octopus V1.x specification. BigTreeTech also sold other MCU variants of the Octopus; only the STM32F446ZET6 is stated in the sources read. No mass is published."
+updated: "2026-11-26"

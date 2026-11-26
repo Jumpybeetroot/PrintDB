@@ -1,0 +1,35 @@
+id: components/fasteners/generic-din934-m5-steel
+schema_version: 1
+record_type: component
+category: fasteners
+name: DIN 934 Hexagon Nut M5 (Steel)
+manufacturer: Generic
+model: DIN934-M5
+aliases:
+- M5 hex nut
+tags:
+- fastener
+- nut
+- hex-nut
+- m5
+- din934
+- steel
+verification: datasheet
+specs:
+  standard: DIN934
+  thread: M5
+  length_mm: 4.0
+  material: steel
+  mass_g: 1.23
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-joint-preload-stiffness
+  notes: Thread size and grip length set bolt stiffness and achievable preload in the joint model
+sources:
+- type: datasheet
+  title: Fasten.it fastener standards directory - DIN 934 dimension and weight table (kg x1000 pcs)
+  url: https://www.fasten.it/en/norms/norm/din_934
+  accessed: '2026-11-26'
+  notes: 'mass_g from the mass table on this page: 1.23 kg per 1000 pcs for DIN934-M5 (steel, density 7.85 kg/dm3).'
+notes: 'Raw table figure: 1.23 kg per 1000 pcs = 1.23 g each, an approximate mass tabulated for steel at 7.85 kg/dm3. length_mm is the nut height m max (4.0 mm), width across flats 8 mm. Not interchangeable by mass with ISO 4032 M5, which the same site lists as taller (m max 4.7 mm) and without a mass column.'
+updated: '2026-11-26'

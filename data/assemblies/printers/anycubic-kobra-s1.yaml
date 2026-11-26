@@ -1,0 +1,33 @@
+id: assemblies/printers/anycubic-kobra-s1
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Anycubic Kobra S1"
+manufacturer: "Anycubic"
+model: "Kobra S1"
+aliases:
+  - "Kobra S1"
+  - "Anycubic Kobra S1 3D Printer"
+tags:
+  - "printer"
+  - "corexy"
+  - "enclosed"
+  - "anycubic"
+  - "kobra"
+verification: datasheet
+specs:
+  dressed_mass_g: 18000.0
+  kinematics: corexy
+  build_volume_mm: [250.0, 250.0, 250.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Anycubic lists the Kobra S1 construction as CoreXY."
+sources:
+  - type: product_page
+    title: "Anycubic UK - Kobra S1 product page, Specifications"
+    url: https://uk.anycubic3d.com/products/kobra-s1
+    accessed: "2026-11-26"
+    notes: "Machine Weight 18 kg; Package Weight 20.2 kg; Printing Volume 250 x 250 x 250 mm3; Machine Dimensions 400 x 410 x 490 mm3; Construction 'CoreXY'; 'Fully Enclosed CoreXY Construction'."
+notes: "Manufacturer machine mass 18 kg (stored as 18000 g; published to the nearest kilogram), printer only - the specification table lists multicolour printing hardware as sold separately. Published outer dimensions 400 x 410 x 490 mm. No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

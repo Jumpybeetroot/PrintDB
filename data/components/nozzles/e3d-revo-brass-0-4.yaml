@@ -1,0 +1,59 @@
+id: components/nozzles/e3d-revo-brass-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: E3D Revo Brass Nozzle 0.40 mm
+manufacturer: E3D
+model: Revo Brass 0.40
+aliases:
+- Revo brass 0.4
+- RapidChange Revo brass nozzle
+tags:
+- nozzle
+- revo
+- brass
+- rapidchange
+- e3d
+verification: datasheet
+specs:
+  nozzle_standard: Revo
+  orifice_diameter_mm: 0.4
+  material: brass
+  inlet_diameter_mm: 2.0
+  overall_length_mm: 41.1
+  max_temp_c: 300.0
+  mass_g: 8.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/e3d-revo-voron
+  notes: RapidChange Revo nozzle; Revo Voron listed as compatible
+- rel: compatible_with
+  target_id: components/hotends/e3d-revo-six
+  notes: RapidChange Revo nozzle; Revo Six listed as compatible
+- rel: compatible_with
+  target_id: components/hotends/e3d-revo-micro
+  notes: RapidChange Revo nozzle; Revo Micro listed as compatible
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: datasheet
+  title: 'E3D Revo Support: Brass Nozzle (datasheet page with dimension drawing)'
+  url: https://e3d-online.com/pages/revo-support-brass-nozzle
+  accessed: '2026-11-26'
+  notes: 'mass_g (8 g), max_temp_c (300 C for all diameters), 0.40 mm = red sock, compatibility list. ''Volumes
+    & Dimensions'' drawing on the page: overall length (41.1) mm, internal bore dia 2 mm, 22.8 +/-0.2 mm from locating
+    flange to tip, dia 13 mm heater section. Page also gives max flow 13 mm3/s PLA 220 C for 0.40 mm.'
+- type: product_page
+  title: E3D Revo Brass Nozzles
+  url: https://e3d-online.com/products/revo-nozzles
+  accessed: '2026-11-26'
+  notes: Material brass, 0.40 mm variant, input diameter 1.75 mm, maximum temperature 300 C.
+notes: Preassembled nozzle + heat break unit for the RapidChange Revo system (hand-tightened, no M6 thread to a
+  heater block). overall_length_mm is the full nozzle + heat-break unit (reference dimension 41.1 mm on the E3D
+  drawing); mass_g likewise covers the whole unit. Land length and cone angle are not stated. No material_id link is set; the manufacturer states 'brass' without an alloy
+  grade.
+updated: '2026-11-26'

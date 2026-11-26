@@ -34,9 +34,17 @@
           "title": "Bus"
         },
         "mass_g": {
-          "exclusiveMinimum": 0,
-          "title": "Mass G",
-          "type": "number"
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
         },
         "mcu": {
           "anyOf": [
@@ -88,8 +96,7 @@
         }
       },
       "required": [
-        "board_type",
-        "mass_g"
+        "board_type"
       ],
       "title": "BoardSpecs",
       "type": "object"

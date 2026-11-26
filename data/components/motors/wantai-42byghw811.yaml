@@ -37,5 +37,5 @@ sources:
     url: https://www.wantmotor.com/
     accessed: "2026-11-26"
     notes: 48 mm body, 1.8 deg, 4800 g*cm (0.471 N*m, rounded 0.48 N*m), 2.5 A, 1.25 ohm, 1.8 mH, 68 g*cm^2, Class B 130 C, 5x22 mm shaft, 340 g (range 332-380 g).
-notes: Budget low-inductance 2.5 A NEMA17 stepper historically pinned in VzBoT #stepper-motors for high-speed CoreXY motion.
+notes: "Budget low-inductance 2.5 A NEMA17 stepper historically pinned in VzBoT #stepper-motors for high-speed CoreXY motion."
 updated: "2026-11-26"

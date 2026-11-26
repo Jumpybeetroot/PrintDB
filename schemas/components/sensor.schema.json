@@ -168,9 +168,11 @@
             "probe",
             "thermistor",
             "rtd",
+            "thermocouple",
             "accelerometer",
             "loadcell",
             "endstop",
+            "filament_sensor",
             "other"
           ],
           "title": "Sensor Type",

@@ -32,6 +32,12 @@ specs:
   tach_output: false
   noise_dba: 34.5
   mass_g: 12.0
+curves:
+  pq:
+    path: data/curves/fans/delta-bfb0405hha-a__pq.csv
+    description: "P-Q curve taken from the vector plot in Delta specification BFB0405HHA-A, section 'P & Q CURVE' (PDF page 6), at 5.0 VDC operation voltage, room temperature, 65 %RH. Points are vertices of the published curve; axes calibrated on the printed gridlines."
+    conditions:
+      voltage_v: 5.0
 relations:
   - rel: variant_of
     target_id: components/fans/delta-bfb0412hha
@@ -45,5 +51,11 @@ sources:
     url: https://www.delta-fan.com/
     accessed: "2026-11-26"
     notes: 40x40x10 mm, 5 V (4.0-5.5 V), 0.16 A, 0.80 W, 8500 RPM, 3.00 CFM, 14.33 mmH2O (140.5 Pa), ball bearing, 2-wire (-AF00 adds tach), 34.5 dBA, 12.0 g.
+  - type: datasheet
+    title: "Delta Electronics BFB0405HHA-A specification for approval (delta-fan.com)"
+    url: https://www.delta-fan.com/Download/Spec/BFB0405HHA-A.pdf
+    sha256: 05386516915d0aba1d4fe65ec11091197fa61f0234d164b38b9fb1034dbc320d
+    accessed: "2026-11-26"
+    notes: "Source of the pq curve: P & Q CURVE plot on PDF page 6, read as vector geometry and converted mmH2O x 9.80665 -> Pa and m^3/min x 35.3147 -> CFM. Axis intercepts within 0.05 CFM / 0.3 Pa of zero (line-width residue) are set to 0. sha256 is of the copy staged in local/inbox/delta-bfb0405hha-a/."
 notes: 5V high-static-pressure Delta 4010 centrifugal blower specified for Armchair Heavy Industries Archetype Blackbird.
 updated: "2026-11-26"

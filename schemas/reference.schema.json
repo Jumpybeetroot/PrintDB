@@ -186,7 +186,9 @@
         "electromechanical",
         "thermal",
         "fluid_cooling",
-        "materials_mechanics"
+        "materials_mechanics",
+        "numerical_methods",
+        "metrology"
       ],
       "title": "Domain",
       "type": "string"

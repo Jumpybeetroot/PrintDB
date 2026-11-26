@@ -1,0 +1,36 @@
+id: components/sensors/omron-d2f-5
+schema_version: 1
+record_type: component
+category: sensors
+name: Omron D2F-5 Ultra Subminiature Basic Switch (Pin Plunger, 5 A)
+manufacturer: Omron
+model: D2F-5
+aliases:
+- D2F-5
+- Omron D2F
+- D2F microswitch
+tags:
+- endstop
+- microswitch
+- pin-plunger
+- omron
+- klicky
+verification: datasheet
+specs:
+  sensor_type: endstop
+  interface: gpio
+  min_temp_c: -40.0
+  max_temp_c: 85.0
+  mass_g: 0.5
+relations:
+- rel: compatible_with
+  target_id: components/sensors/voron-klicky-probe
+  notes: Klicky dockable probe is built around an Omron D2F-series microswitch
+sources:
+- type: datasheet
+  title: Omron D2F Ultra Subminiature Basic Switch data sheet, Cat. No. B036-E1-12
+  url: https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf
+  accessed: '2026-11-26'
+  notes: 'Pin plunger models D2F / D2F-01 / D2F-5: operating force OF max 1.47 N {150 gf}, releasing force RF min 0.20 N {20 gf}, pretravel PT max 0.5 mm, overtravel OT min 0.25 mm, movement differential MD max 0.12 mm, operating position OP 5.5 +/-0.3 mm. D2F-5 rating 250 VAC 5 A resistive, silver-alloy crossbar contact, minimum applicable load 100 mA at 5 VDC, contact resistance 30 mOhm max., electrical durability 10,000 operations min. Series characteristics: ambient operating temperature -40 C to +85 C (at ambient humidity 60% max., no icing or condensation); weight approx. 0.5 g (pin plunger models); mechanical durability 1,000,000 operations min.; IP40; SPDT; contact gap 0.25 mm; body 12.8 x 5.8 x 6.5 mm with 2 dia. mounting holes on 6.5 mm pitch (M2 screws, 0.08-0.1 N.m).'
+notes: Bare pin-plunger microswitch usable as a mechanical endstop or as the switch in dockable probes. Operating force 1.47 N max (150 gf), movement differential 0.12 mm max. Wired straight to an MCU endstop_pin, so there is no kalico sensor_type string. Note the datasheet's 100 mA at 5 VDC minimum applicable load for the silver-contact D2F-5; the gold-contact D2F-01 is the micro-load model. mass_g is the datasheet's 'approx. 0.5 g (pin plunger models)'.
+updated: '2026-11-26'

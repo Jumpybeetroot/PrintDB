@@ -26,6 +26,7 @@ specs:
   tip_stiffness_n_per_mm: 320.0
   block_mass_g: 17.0
   mass_g: 62.0
+  thermistor_type: 104NT
 relations:
 - rel: governed_by
   target_id: references/thermal/hotend-lumped-thermal-model
@@ -39,5 +40,14 @@ sources:
   url: https://www.phaetus.com/products/rapido-hotend-2
   accessed: '2026-11-26'
   notes: UHF extended-meltzone ceramic hotend (79.2 mm OAL, 34 mm melt zone, 62 g dressed, ~320 N/mm tip stiffness).
+- type: product_page
+  title: Phaetus store - Rapido Hotend 2 High-Flow High-Wear-Resistant DIY Hotend
+  url: https://www.phaetus.com/products/rapido2
+  accessed: '2026-11-26'
+  notes: Source of thermistor_type. Product description states 'Phaetus Rapido 2 HF/UHF, temperature sensor 104NT'
+    and 'Replaceable 104NT sensor' (the Rapido 2 Plus listing instead states PT1000_B). The description text gives
+    no max flow figure, heater wattage, melt-zone length or masses; the older rapido-hotend-2 URL in the first
+    source now redirects to the store home page.
 notes: UHF extended-meltzone ceramic hotend (79.2 mm OAL, 34 mm melt zone, 62 g dressed, ~320 N/mm tip stiffness).
+  Added 2026-11-26 - thermistor_type 104NT as stated on the Phaetus Rapido 2 product page.
 updated: '2026-11-26'

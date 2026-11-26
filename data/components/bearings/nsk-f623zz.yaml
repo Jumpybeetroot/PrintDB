@@ -1,0 +1,46 @@
+id: components/bearings/nsk-f623zz
+schema_version: 1
+record_type: component
+category: bearings
+name: NSK F623ZZ Flanged Miniature Ball Bearing (3x10x4 mm, Shielded)
+manufacturer: NSK
+model: F623ZZ
+aliases:
+- F623-2Z
+- F623-ZZ
+- F623ZZMC3
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- miniature
+- shielded
+- zz
+- bore-3mm
+- nsk
+- flanged
+verification: datasheet
+specs:
+  bearing_type: flanged_deep_groove
+  designation: F623ZZ
+  bore_mm: 3.0
+  outer_diameter_mm: 10.0
+  width_mm: 4.0
+  flange_diameter_mm: 11.5
+  dynamic_load_n: 695.0
+  static_load_n: 218.0
+  limiting_speed_rpm: 50000.0
+  seal_type: ZZ (shield on both sides)
+  mass_g: 1.86
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: NSK online catalogue - F623ZZMC3 extra small / miniature ball bearing
+  url: https://www.nsk.com/engineering/f623zzmc3-apn.html
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 3 mm, D 10 mm, B 4 mm, flange diameter 11.5 mm, flange width 1 mm, Cr 695 N, C0r 218 N, limiting speed (grease) 50000 min-1, mass (approx.) 0.00186 kg, ZZ shield on both sides.'
+notes: NSK metric miniature ball bearing with pressed steel cage and shields on both sides; ratings and mass are listed against basic designation F623ZZ (page fetched for clearance variant F623ZZMC3). Raw catalogue mass 0.00186 kg (approx.). limiting_speed_rpm is the grease-lubrication limiting speed. Flange width 1 mm.
+updated: '2026-11-26'

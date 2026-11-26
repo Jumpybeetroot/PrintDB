@@ -1,0 +1,36 @@
+id: components/boards/btt-skr-mini-e3-v3-0
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech SKR Mini E3 V3.0
+manufacturer: BigTreeTech
+model: SKR Mini E3 V3.0
+aliases:
+  - BTT SKR Mini E3 V3
+  - SKR Mini E3 V3.0
+tags:
+  - mcu
+  - mainboard
+  - btt
+  - skr
+  - stm32g0b1
+  - tmc2209
+  - ender3
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32G0B1RET6
+  bus: usb
+  onboard_driver: TMC2209
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard (soldered) TMC2209 drivers run in UART mode
+sources:
+  - type: datasheet
+    title: BIGTREETECH SKR MINI E3 V3.0 - official BTT wiki specification page
+    url: https://global.bttwiki.com/SKR%20MINI%20E3.html
+    accessed: "2026-11-26"
+    notes: "mcu (ARM Cortex-M0+ STM32G0B1RET6); onboard_driver (UART mode of on-board TMC2209); motor interfaces XM, YM, ZAM, ZBM, EM; bus (USB Micro B, 115200 baud); input DC 12/24V; board size 103.75 x 70.25 mm."
+notes: "Ender-3 form-factor mainboard with soldered TMC2209 drivers in UART mode. Board outline is 103.75 x 70.25 mm; the mounting-hole pattern is only given in the separate SIZE drawing that was not read, so mount_pattern is omitted. The spec page does not state the number of driver ICs (five motor connectors are listed, two of them for Z). No mass is published."
+updated: "2026-11-26"

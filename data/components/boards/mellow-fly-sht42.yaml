@@ -1,0 +1,38 @@
+id: components/boards/mellow-fly-sht42
+schema_version: 1
+record_type: component
+category: boards
+name: Mellow Fly SHT42
+manufacturer: Mellow
+model: FLY-SHT42
+aliases:
+  - Fly SHT42
+  - Mellow SHT42
+  - FLY-SHT42
+tags:
+  - toolhead-board
+  - canbus
+  - mellow
+  - fly
+  - stm32f072
+  - tmc2209
+  - adxl345
+verification: datasheet
+specs:
+  board_type: toolhead_board
+  mcu: STM32F072C8T6
+  bus: usb_can
+  onboard_driver: TMC2209
+  onboard_accel: ADXL345
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard TMC2209 extruder driver in UART mode
+sources:
+  - type: datasheet
+    title: Mellow FLY docs - FLY-SHT36/42 product page
+    url: https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36/
+    accessed: "2026-11-26"
+    notes: "mcu (Processor STM32F072C8T6); onboard_driver (onboard TMC2209 driver, UART mode, for the extruder); onboard_accel (onboard ADXL345 accelerometer); bus (communication CANBUS, USB); input DC12-24V 5A; dimensions 42 x 42 mm (SHT42) and 51.27 x 36.26 mm (SHT36)."
+notes: "CAN/USB toolhead board sized for NEMA17 (42 mm) extruder motors; Mellow's page covers the SHT36 and SHT42 together and does not label a hardware version. Outline is 42 x 42 mm; the mounting-hole pattern and mass are not stated, so mount_pattern and mass_g are omitted."
+updated: "2026-11-26"

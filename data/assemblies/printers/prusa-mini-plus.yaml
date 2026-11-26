@@ -1,0 +1,27 @@
+id: assemblies/printers/prusa-mini-plus
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Original Prusa MINI+"
+manufacturer: "Prusa Research"
+model: "MINI+"
+aliases:
+  - "Prusa MINI+"
+  - "Prusa Mini Plus"
+  - "Original Prusa MINI+ Semi-assembled"
+tags:
+  - "printer"
+  - "prusa"
+  - "prusa-mini"
+verification: datasheet
+specs:
+  dressed_mass_g: 4500.0
+  build_volume_mm: [180.0, 180.0, 180.0]
+sources:
+  - type: product_page
+    title: "Prusa Research - Original Prusa MINI+ Semi-assembled 3D Printer (Enclosure Bundle) product page, Technical Parameters"
+    url: https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-enclosure-bundle-5/
+    accessed: "2026-11-26"
+    notes: "'Printer dimensions (without spool holder & external PSU)': 4.5 kg, 380x330x380 mm (XxYxZ); Build Volume 180 x 180 x 180 mm."
+notes: "Manufacturer machine mass 4.5 kg (stored as 4500 g) is published for the printer WITHOUT the spool holder and WITHOUT the external power supply, so the complete installation is heavier by those unlisted items. The only MINI+ listing in Prusa's MINI+ category on the access date is the 'Enclosure Bundle' page; its Technical Parameters table is the MINI+ printer table and the 4.5 kg row refers to the printer, not the enclosure. Kinematics is left unset because the page does not name the motion system. Published outer dimensions 380 x 330 x 380 mm. No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

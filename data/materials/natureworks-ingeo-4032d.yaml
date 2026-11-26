@@ -1,0 +1,67 @@
+id: materials/natureworks-ingeo-4032d
+schema_version: 1
+record_type: material
+category: materials
+name: NatureWorks Ingeo 4032D PLA (Extrusion Resin)
+manufacturer: NatureWorks
+model: Ingeo 4032D
+aliases:
+  - Ingeo 4032D
+  - PLA 4032D
+  - PLLA 4032D
+tags:
+  - polymer
+  - pla
+  - plla
+  - resin
+  - cross-wlf
+  - rheology
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: PLA
+  density_g_per_cm3: 1.24
+  tensile_modulus_mpa: 3500.0
+  yield_strength_mpa: 60.0
+  tensile_strength_mpa: 53.0
+  cross_wlf:
+    n_ratio: 0.17
+    tau_star_pa: 410000.0
+    d1_pa_s: 3505.0
+    d2_k: 433.0
+    d3_k_per_pa: 0.0
+    a1_ratio: 12.3
+    a3_k: 175.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+    notes: Cross-WLF equation that the cross_wlf coefficients plug into (the source uses the same exponential WLF form, with the reference temperature at 433 K instead of Tg)
+  - rel: governed_by
+    target_id: references/thermal/polymer-extrusion-rheology-graetz
+    notes: Shear-thinning melt flow and heating in the hotend melt zone
+sources:
+  - type: datasheet
+    title: NatureWorks Ingeo Biopolymer 4032D Technical Data Sheet, Extrusion Grade for Higher Heat Products (NW4032DGEN_051815V1)
+    url: https://natureworksllc.com/getContentAsset/6797e56e-fae7-4f21-8bee-79692a1aba2c/53ffd608-340f-457b-b656-6b8cc0000bd4/TechnicalDataSheet_4032D_general.pdf?language=en
+    accessed: "2026-11-26"
+    notes: Typical Material & Application Properties table. Specific gravity 1.24 (ASTM D792); tensile modulus 500 kpsi (3.5 GPa), tensile yield strength 8,700 psi (60 MPa), tensile strength at break 7,700 psi (53 MPa), all ASTM D882; melting point 155-170 C; MFR 7 g/10 min (210 C, 2.16 kg); melt density 1.08 g/cc at 230 C. Typical properties, not specifications.
+  - type: paper
+    title: Di Lorenzo, Liparoti, Cavallo, Hashemi & Pantani (2025), Fused Filament Fabrication of Poly(L-Lactic Acid) - A Thermal Analysis Approach to Optimize Processing Conditions, International Journal of Polymer Science, article 9525001
+    url: https://onlinelibrary.wiley.com/doi/full/10.1155/ijps/9525001
+    accessed: "2026-11-26"
+    notes: Open access (CC BY). Section 3.3, Eqs. 5-6 and the two sentences after them (the set is printed in the running text, not in a table) - eta_r = 3505 Pa*s at T0 = 433 K, A1 = 12.3, A2 = 175 K, n = 0.17, tau = 410000 Pa; source of cross_wlf. Section 2.1 names the grade (NatureWorks 4032D, about 2 % D-isomer, Mw 164 kDa as pellets, 139 kDa after filament extrusion); Section 2.4 gives the rheometry.
+notes: >-
+  General-purpose, higher-melting PLLA extrusion grade (about 2 % D-isomer) that is also extruded into FFF filament.
+  Mechanical values are NatureWorks typical film/sheet properties (ASTM D882), not printed-part values. The TDS gives
+  the melting point only as a range, 155-170 C, so melt_temp_c is left empty; MFR is 7 g/10 min (210 C, 2.16 kg) and
+  melt density 1.08 g/cc at 230 C. The cross_wlf block is the published fit for one 1.75 mm filament extruded from
+  4032D pellets on a 3Devo line (180 C barrels, 170 C nozzle), not for virgin pellets, which the paper shows to be more
+  viscous. Test method - stress-controlled rotational rheometer (Haake Mars 60), 20 mm plate-plate, 1 mm gap,
+  oscillatory mode at 160, 180 and 200 C, so the fit is to complex viscosity against angular frequency and rests on the
+  Cox-Merz rule; it is supported by data from 160 to 200 C and is an extrapolation above that. Raw figures as printed -
+  eta_r 3505 Pa*s, T0 433 K, A1 12.3, A2 175 K, n 0.17, tau 410000 Pa; d1_pa_s = eta_r and d2_k = T0 (the reference is
+  the 160 C test temperature, not Tg, which is why D1 is small and A3 is not 51.6 K). The paper has no pressure term,
+  so d3_k_per_pa is 0. Plausibility check of the block - zero-shear viscosity 3468 Pa*s at 160 C, 984 at 180 C, 353 at
+  200 C and 226 at 210 C; at 210 C it gives 208 Pa*s at 100 1/s and 141 Pa*s at 1000 1/s, and at 200 C 312 and
+  188 Pa*s.
+updated: "2026-11-26"

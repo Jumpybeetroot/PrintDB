@@ -1,0 +1,43 @@
+id: components/sensors/avia-hx711
+schema_version: 1
+record_type: component
+category: sensors
+name: Avia Semiconductor HX711 24-Bit Load-Cell ADC
+manufacturer: Avia Semiconductor
+model: HX711
+aliases:
+- HX711
+- HX711 Load Cell Amplifier
+tags:
+- loadcell
+- adc
+- 24-bit
+- strain-gauge
+- filament-scale
+- avia
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: loadcell
+  interface: gpio
+  kalico_sensor_type: hx711
+  min_temp_c: -40.0
+  max_temp_c: 85.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/bed-probe-sensor-physics
+  notes: Wheatstone-bridge load-cell counts-to-force scaling with HX711-class ADCs and tap detection limits
+sources:
+- type: datasheet
+  title: Avia Semiconductor HX711 24-Bit Analog-to-Digital Converter (ADC) for Weigh Scales data sheet
+  url: https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf
+  accessed: '2026-11-26'
+  notes: Distributor-hosted copy of the Avia PDF. Operating temperature range -40 ~ +85 C; selectable 10 SPS or 80 SPS output data rate (RATE pin); gains 32, 64 and 128 (channel A 128 or 64, channel B fixed 32); two-pin serial interface (PD_SCK clock in, DOUT data out, 24-bit two's complement, 25-27 clock pulses per conversion selecting next channel/gain); supply 2.6 ~ 5.5 V; input noise 50 nV rms at gain 128 / 10 SPS, 90 nV rms at 80 SPS; settling time 400 ms / 50 ms; SOP-16 package. No document number or mass stated.
+- type: github
+  title: Kalico Config Reference - [load_cell] HX711 section and klippy/extras/load_cell/hx71x.py
+  url: https://github.com/KalicoCrew/kalico/blob/main/docs/Config_Reference.md
+  accessed: '2026-11-26'
+  notes: sensor_type string 'hx711'; bit-banged sclk_pin / dout_pin on one MCU; gain options A-128, A-64, B-32; sample_rate 80 or 10; described as a low-sample-rate chip suitable for filament scales.
+notes: Load-cell bridge ADC. interface is recorded as gpio because the two-wire clock/data link is bit-banged on two MCU pins and is not SPI. min/max_temp_c are the IC operating temperature range. Kalico's docs describe it as a low-sample-rate chip suitable for filament scales (the HX717 is the variant they describe as suitable for probing).
+updated: '2026-11-26'

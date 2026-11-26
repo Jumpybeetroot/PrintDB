@@ -26,6 +26,12 @@ specs:
   max_temp_c: 130.0
   shaft_diameter_mm: 5.0
   mass_g: 350.0
+curves:
+  torque_speed:
+    path: data/curves/motors/leadshine-42cm06__torque_speed.csv
+    description: "Speed-torque curves from the chart on Leadshine's 42CM06 product page (631x443 px image, curves '24VDC/42CM06' and '36VDC/42CM06', RMS 2.5 A; driver and step mode not stated): two row groups distinguished by voltage_v - 24 V sampled at 50 RPM and every 100 RPM from 100 to 2400 RPM (25 points), 36 V every 100 RPM from 500 to 2400 RPM (20 points; below 500 RPM the 36 V trace is hidden under the 24 V trace and was not sampled). Points are sub-pixel centres of the coloured traces, calibrated on the labelled gridlines (about 0.002 N.m and 5 RPM per pixel). The 42CM06-1A (1.5 A) curves on the same chart are not included."
+    conditions:
+      current_a: 2.5
 relations:
 - rel: governed_by
   target_id: references/electromechanical/stepper-torque-bemf
@@ -40,5 +46,11 @@ sources:
   url: https://www.leadshine.com/product-detail/42CM06.html
   accessed: '2026-11-26'
   notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+- type: datasheet
+  title: "Leadshine 42CM06 Speed-Torque Curve image (product page)"
+  url: https://www.leadshine.com/downUeditor/image/20220615/4973c61dc0c21bef31aaf9b974ee62ea.png
+  sha256: 001885ff4a26a3b6581241f0e3bef80ef3e87f563ce03e35f56b93e3f55cb6fb
+  accessed: '2026-11-26'
+  notes: "Curve image embedded under 'Speed-Torque Curve' on https://www.leadshine.com/product-detail/42CM06.html. Low-speed torque reads 0.62-0.63 N.m at 24 V / 2.5 A RMS, slightly above the 0.6 N.m catalogue holding torque; 0.199 N.m (24 V) and 0.239 N.m (36 V) at 2400 RPM."
 notes: 47 mm 1.8 deg low-resistance (0.9 ohm), 1.6 mH NEMA 17 rated at 0.60 N*m holding torque.
 updated: '2026-11-26'

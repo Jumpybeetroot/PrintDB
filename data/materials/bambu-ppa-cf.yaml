@@ -29,6 +29,9 @@ specs:
   melt_temp_c: 258.0
   print_temp_c: 295.0
   bed_temp_c: 110.0
+  tensile_strength_mpa: 168.0
+  z_tensile_strength_mpa: 57.0
+  water_absorption_pct: 1.3
 field_provenance:
   creep_limit_n: community_reported
 relations:
@@ -41,5 +44,10 @@ sources:
     url: https://bambulab.com/
     accessed: "2026-11-26"
     notes: ISO 1183 density 1.25 g/cm^3, ISO 527 X-Y tensile modulus 11800 +/- 670 MPa, tensile strength 168 +/- 4 MPa (Z 57 MPa), ISO 178 flexural modulus 9860 +/- 480 MPa, ISO 75 HDT 196 C @ 1.8 MPa (227 C @ 0.45 MPa), Tg 85 C, Tm 258 C.
-notes: High-stiffness structural carbon-fiber polyphthalamide widely used for AWD motor mounts, XY-joints, and high-chamber-temp gantry parts.
+  - type: datasheet
+    title: Bambu Filament Technical Data Sheet V1.0 - PPA-CF
+    url: https://store.bblcdn.com/05b0e4ca5ee14a4cb378cfa48df24f91.pdf
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. ISO 527 / GB/T 1040 tensile strength X-Y 168 +/- 4 MPa, Z 57 +/- 5 MPa; saturated water absorption rate 1.30 % at 25 C, 55 % RH. Printed specimens (X1C, chamber 52 C, nozzle 290 C, 80 mm/s, bed 110 C, 100 % infill), not annealed. Also confirms density 1.25, E 11800, flex E 9860, HDT 196 C @ 1.8 MPa, Tg 85 C, Tm 258 C. No CTE, thermal conductivity or specific heat listed. Official PDF linked as 'Filament TDS' on the us.store.bambulab.com product page."
+notes: High-stiffness structural carbon-fiber polyphthalamide widely used for AWD motor mounts, XY-joints, and high-chamber-temp gantry parts. Added 2026-11-26 from the Bambu TDS V1.0 (printed, unannealed specimens, ISO 527) - XY tensile strength 168 MPa, Z (interlayer) tensile strength 57 MPa, saturated water absorption 1.30 % at 25 C / 55 % RH.
 updated: "2026-11-26"

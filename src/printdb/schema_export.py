@@ -33,6 +33,11 @@ CATEGORY_SINGULAR_NAMES: dict[str, str] = {
     "profiles": "profile",
     "z_drives": "z_drive",
     "bed_mounts": "bed_mount",
+    "drivers": "driver",
+    "bearings": "bearing",
+    "nozzles": "nozzle",
+    "heaters": "heater",
+    "power_supplies": "power_supply",
 }
 
 

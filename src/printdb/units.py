@@ -55,6 +55,14 @@ UNIT_SPECS: tuple[UnitSpec, ...] = (
     UnitSpec("_hz", "_hz", 1.0, 0.0, "Hz"),
     UnitSpec("_deg", "_rad", math.pi / 180.0, 0.0, "deg"),
     UnitSpec("_dba", "_dba", 1.0, 0.0, "dBA"),
+    UnitSpec("_j_per_kg", "_j_per_kg", 1.0, 0.0, "J/kg"),
+    UnitSpec("_pa_s", "_pa_s", 1.0, 0.0, "Pa*s"),
+    UnitSpec("_ohm_m", "_ohm_m", 1.0, 0.0, "ohm*m"),
+    UnitSpec("_k_per_pa", "_k_per_pa", 1.0, 0.0, "K/Pa"),
+    UnitSpec("_m3_per_kgk", "_m3_per_kgk", 1.0, 0.0, "m^3/(kg*K)"),
+    UnitSpec("_m3_per_kg", "_m3_per_kg", 1.0, 0.0, "m^3/kg"),
+    UnitSpec("_per_pa", "_per_pa", 1.0, 0.0, "1/Pa"),
+    UnitSpec("_per_k", "_per_k", 1.0, 0.0, "1/K"),
 )
 
 # Longest suffix first so e.g. _g_per_cm3 matches before _g, _mm_per_s2 before _mm

@@ -119,10 +119,13 @@
         "profile": {
           "enum": [
             "2GT",
+            "2MGT",
             "3GT",
             "5GT",
             "MXL",
             "HTD3M",
+            "AT3",
+            "AT5",
             "other"
           ],
           "title": "Profile",

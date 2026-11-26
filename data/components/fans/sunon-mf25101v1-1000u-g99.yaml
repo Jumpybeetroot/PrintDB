@@ -33,6 +33,12 @@ specs:
   tach_output: true
   noise_dba: 26.0
   mass_g: 6.8
+curves:
+  pq:
+    path: data/curves/fans/sunon-mf25101v1-1000u-g99__pq.csv
+    description: "P-Q curve taken from the vector plot in Sunon specification MF25101V1-1000U-G99 (SPEC. NO. D02034160G-01, issued 05.08.2023), 'PERFORMANCE CURVES' (PDF page 5), at rated voltage 12 VDC. Points lie on the published curve (path vertices); axes calibrated on the printed plot frame (0-4 CFM, 0-0.3 inch-H2O)."
+    conditions:
+      voltage_v: 12.0
 relations:
   - rel: governed_by
     target_id: references/fluid_cooling/fan-pq-operating-point
@@ -43,5 +49,11 @@ sources:
     url: https://www.sunon.com/
     accessed: "2026-11-26"
     notes: 25x25x10 mm, 12 V, 0.050 A (0.058 A max), 0.60 W, 14000 RPM +/-15%, 3.8 CFM, 0.27 inH2O (67.3 Pa), Vapo MagLev, 3-wire tach, 26.0 dBA, 6.8 g.
+  - type: datasheet
+    title: "Sunon MF25101V1-1000U-G99 specification D02034160G-01 (sunonusa.com)"
+    url: https://www.sunonusa.com/wp-content/uploads/2026/01/MF25101V1-1000U-G99-D02034160G-01-0_Ref.pdf
+    sha256: 07304c6cf895a9ee7bc379649cfc7359ebc2edd9c735bfdb5e5099339a7adbe7
+    accessed: "2026-11-26"
+    notes: "Source of the pq curve: PERFORMANCE CURVES plot on PDF page 5, read as vector geometry; airflow read on the CFM axis (no conversion) and pressure converted inch-H2O x 249.089 -> Pa. Curve intercepts 0.270 inch-H2O (67.27 Pa) and 3.80 CFM match the nominal ratings on page 4. Axis intercepts within 0.05 CFM / 0.3 Pa of zero are set to 0. sha256 is of the copy staged in local/inbox/sunon-mf25101v1-1000u-g99/."
 notes: Quiet 12V Vapo MagLev 2510 axial hotend fan with tach output listed in the Xol toolhead recommended fan BOM.
 updated: "2026-11-26"

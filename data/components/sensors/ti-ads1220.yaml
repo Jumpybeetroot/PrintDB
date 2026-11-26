@@ -1,0 +1,45 @@
+id: components/sensors/ti-ads1220
+schema_version: 1
+record_type: component
+category: sensors
+name: Texas Instruments ADS1220 24-Bit Load-Cell ADC
+manufacturer: Texas Instruments
+model: ADS1220
+aliases:
+- ADS1220
+- ADS1220IPW
+- ADS1220IRVA
+tags:
+- loadcell
+- adc
+- 24-bit
+- spi
+- strain-gauge
+- nozzle-probe
+- texas-instruments
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: loadcell
+  interface: spi
+  kalico_sensor_type: ads1220
+  min_temp_c: -40.0
+  max_temp_c: 125.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/bed-probe-sensor-physics
+  notes: Wheatstone-bridge load-cell counts-to-force scaling and tap detection limits
+sources:
+- type: datasheet
+  title: Texas Instruments ADS1220 4-Channel, 2-kSPS, 24-Bit ADC data sheet, SBAS501D (May 2013, revised May 2026)
+  url: https://www.ti.com/lit/ds/symlink/ads1220.pdf
+  accessed: '2026-11-26'
+  notes: Operating ambient temperature -40 C to +125 C; 'SPI-compatible interface (mode 1)' (only CPOL = 0, CPHA = 1 supported); programmable data rates up to 2 kSPS (normal mode 20-1000 SPS, turbo mode 40-2000 SPS, duty-cycle mode 5-250 SPS); 24 bits, no missing codes; PGA gain 1 to 128; supply 2.3 V to 5.5 V; packages VQFN-16 3.5 x 3.5 mm and TSSOP-16 5.0 x 6.4 mm.
+- type: github
+  title: Kalico Config Reference - [load_cell] ADS1220 section and klippy/extras/load_cell/ads1220.py
+  url: https://github.com/KalicoCrew/kalico/blob/main/docs/Config_Reference.md
+  accessed: '2026-11-26'
+  notes: sensor_type string 'ads1220'; cs_pin + data_ready_pin; 'a 24 bit ADC supporting up to a 2Khz sample rate configurable in software'.
+notes: SPI bridge ADC supported by Kalico's [load_cell] / [load_cell_probe] for nozzle load-cell probing. min/max_temp_c are the IC operating ambient range.
+updated: '2026-11-26'

@@ -1,0 +1,39 @@
+id: components/boards/btt-skr-3
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech SKR 3 (STM32H743)
+manufacturer: BigTreeTech
+model: SKR 3
+aliases:
+  - BTT SKR 3
+  - SKR3
+  - SKR 3 H743
+tags:
+  - mcu
+  - mainboard
+  - btt
+  - skr
+  - stm32h743
+  - can
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32H743VI
+  bus: usb_can
+  mount_pattern: 102x76mm
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/btt-tmc2209-v1-3
+    notes: BigTreeTech's TMC2209 V1.3 manual shows the module installed on the SKR 3
+  - rel: compatible_with
+    target_id: components/drivers/btt-tmc2240-v1-0
+    notes: BigTreeTech's TMC2240 V1.0 manual shows the module installed on the SKR 3
+sources:
+  - type: datasheet
+    title: BIGTREETECH SKR 3 - official BTT wiki specification page
+    url: https://global.bttwiki.com/SKR%203.html
+    accessed: "2026-11-26"
+    notes: "mcu (ARM Cortex-M7 STM32H743VI); bus (USB A PC connection, CAN FD expansion port, CAN via USB or XH2.54 6-pin); five stepper sockets X, Y, Z (parallel double Z), E0, E1; input DC12V-DC24V; board size 110 x 85 mm; mount_pattern (mounting size 102 x 76 mm)."
+notes: "Five-socket mainboard with CAN FD; drivers are plug-in modules, so onboard_driver is empty. The MCU is recorded exactly as BigTreeTech's spec table words it (STM32H743VI, no package suffix). No mass is published."
+updated: "2026-11-26"

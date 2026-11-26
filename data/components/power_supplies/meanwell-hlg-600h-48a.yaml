@@ -1,0 +1,56 @@
+id: components/power_supplies/meanwell-hlg-600h-48a
+schema_version: 1
+record_type: component
+category: power_supplies
+name: Mean Well HLG-600H-48A (48 V 12.5 A fanless IP65 CV+CC supply)
+manufacturer: Mean Well
+model: HLG-600H-48A
+aliases:
+  - HLG-600H-48A
+  - HLG-600H-48
+  - MW HLG-600H-48A
+tags:
+  - psu
+  - 48v
+  - fanless
+  - pfc
+  - led-driver
+  - ip65
+  - meanwell
+  - hlg
+verification: datasheet
+specs:
+  output_voltage_v: 48.0
+  rated_current_a: 12.5
+  rated_power_w: 600.0
+  efficiency_pct: 96.0
+  input_voltage_min_v: 90.0
+  input_voltage_max_v: 305.0
+  output_adjust_min_v: 40.8
+  output_adjust_max_v: 50.4
+  fanless: true
+  full_load_max_ambient_c: 55.0
+  dimensions_mm: [280.0, 144.0, 48.5]
+  mass_g: 3900.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/heater-power-electronics
+    notes: DC bus supply for heater, bed and driver loads; rated current and derating bound the heater power budget
+sources:
+  - type: datasheet
+    title: MEAN WELL HLG-600H series specification (HLG-600H-SPEC)
+    url: https://www.meanwell.com/Upload/PDF/HLG-600H/HLG-600H-SPEC.PDF
+    accessed: "2026-11-26"
+    notes: >-
+      All spec values. HLG-600H-48 column: 48 V, 12.5 A, 600 W, constant-current region 24-48 V, voltage adj. 40.8-50.4 V
+      and current adj. 6.2-12.5 A (A/AB type only, via built-in potentiometers), efficiency 96 % typ. at 230 VAC (also
+      96 % at 277 VAC). Voltage range 90-305 VAC (127-431 VDC). Dimension 280*144*48.5 mm (L*W*H). Packing 3.9 Kg.
+      Description: fanless design, free air convection. Output-load-vs-temperature curve: 100 % load up to 55 C ambient,
+      falling to 60 % at 70 C; max case temperature 90 C.
+notes: >-
+  Raw datasheet weight 3.9 kg (packing line, per unit) converted to 3900 g.
+  Constant-voltage + constant-current LED driver often used as a sealed fanless 48 V bus supply. The A suffix is the
+  IP65 version with built-in Vo/Io trim potentiometers; output_adjust_* applies to A/AB types only.
+  full_load_max_ambient_c read from the output-load-vs-temperature graph. The static-characteristics graph derates
+  output at low line (about 80 % at 90 VAC, full load from roughly 115 VAC).
+updated: "2026-11-26"

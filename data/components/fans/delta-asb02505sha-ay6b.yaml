@@ -35,6 +35,12 @@ specs:
   tach_output: true
   noise_dba: 31.0
   mass_g: 6.35
+curves:
+  pq:
+    path: data/curves/fans/delta-asb02505sha-ay6b__pq.csv
+    description: "P-Q curve taken from the vector plot in Delta specification ASB02505SHA-AY6B, section 'P & Q CURVE' (PDF page 6), at 5.0 VDC operation voltage, room temperature, 65 %RH. Points are vertices of the published curve; axes calibrated on the printed gridlines."
+    conditions:
+      voltage_v: 5.0
 relations:
   - rel: governed_by
     target_id: references/fluid_cooling/fan-pq-operating-point
@@ -45,5 +51,11 @@ sources:
     url: https://www.delta-fan.com/
     accessed: "2026-11-26"
     notes: 25x25x10 mm, 5 V (4.0-5.5 V), 0.12 A, 0.60 W, 15000 RPM +/-15%, 4.31 CFM, 8.13 mmH2O (79.7 Pa), 3-wire tach, 31.0 dBA. DigiKey bare fan mass 6.35 g (Delta web table lists 14 g w/ packaging/leads).
+  - type: datasheet
+    title: "Delta Electronics ASB02505SHA-AY6B specification for approval (delta-fan.com)"
+    url: https://www.delta-fan.com/Download/Spec/ASB02505SHA-AY6B.pdf
+    sha256: 2cc77263ef3e8cb87d32924acb1f2633169d7b548f23f8d7c2230e8164b941d7
+    accessed: "2026-11-26"
+    notes: "Source of the pq curve: P & Q CURVE plot on PDF page 6, read as vector geometry and converted mmH2O x 9.80665 -> Pa and m^3/min x 35.3147 -> CFM. Axis intercepts within 0.05 CFM / 0.3 Pa of zero (line-width residue) are set to 0. sha256 is of the copy staged in local/inbox/delta-asb02505sha-ay6b/."
 notes: Benchmark 5V 2510 hotend cooling fan recommended in Armchair Heavy Industries Xol and Archetype BOMs (requires 5V rail or step-down).
 updated: "2026-11-26"

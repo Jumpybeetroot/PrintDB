@@ -1,0 +1,44 @@
+id: components/bearings/nsk-mr105zz
+schema_version: 1
+record_type: component
+category: bearings
+name: NSK MR105ZZ Miniature Ball Bearing (5x10x4 mm, Shielded)
+manufacturer: NSK
+model: MR105ZZ
+aliases:
+- MR105-2Z
+- MR105-ZZ
+- MR105ZZMC3
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- miniature
+- shielded
+- zz
+- bore-5mm
+- nsk
+verification: datasheet
+specs:
+  bearing_type: deep_groove
+  designation: MR105ZZ
+  bore_mm: 5.0
+  outer_diameter_mm: 10.0
+  width_mm: 4.0
+  dynamic_load_n: 475.0
+  static_load_n: 168.0
+  limiting_speed_rpm: 50000.0
+  seal_type: ZZ (shield on both sides)
+  mass_g: 1.29
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: NSK online catalogue - MR105ZZMC3 extra small / miniature ball bearing
+  url: https://www.nsk.com/engineering/mr105zzmc3-apn.html
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 5 mm, D 10 mm, B 4 mm, Cr 475 N, C0r 168 N, limiting speed (grease) 50000 min-1, mass (approx.) 0.00129 kg, ZZ shield on both sides.'
+notes: NSK metric miniature ball bearing with pressed steel cage and shields on both sides; ratings and mass are listed against basic designation MR105ZZ (page fetched for clearance variant MR105ZZMC3). Raw catalogue mass 0.00129 kg (approx.). limiting_speed_rpm is the grease-lubrication limiting speed.
+updated: '2026-11-26'

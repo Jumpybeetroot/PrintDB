@@ -1,0 +1,43 @@
+id: components/sensors/mellow-fly-usb-adxl345
+schema_version: 1
+record_type: component
+category: sensors
+name: Mellow FLY USB Accelerometer (ADXL345)
+manufacturer: Mellow
+model: FLY-USB-ADXL
+aliases:
+- Fly-ADXL345 USB
+- Mellow Fly USB ADXL345
+- FLY-USB-ADXL
+- Mellow USB Accelerometer
+tags:
+- accelerometer
+- adxl345
+- usb
+- rp2040
+- input-shaping
+- mellow
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: accelerometer
+  interface: usb
+  kalico_sensor_type: adxl345
+relations:
+- rel: governed_by
+  target_id: references/dynamics/frf-estimation-accelerometer-signal-processing
+  notes: Accelerometer-based FRF estimation used for input-shaper calibration
+sources:
+- type: product_page
+  title: Mellow FLY documentation - FLY-USB Accelerometer > USB Accelerometer (ADXL345)
+  url: https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-usb-adxl/fly-usb-adxl/
+  accessed: '2026-11-26'
+  notes: 'Manufacturer documentation. MCU: Raspberry Pi rp2040, dual core ARM Cortex-M0+ @ 133 MHz; accelerometer: ADXL345; firmware: Klipper (USB serial, /dev/serial/by-id/usb-Klipper_rp2040_...); accelerometer on software SPI with CS gpio9, SCLK gpio10, MOSI gpio11, MISO gpio12; documented config uses [mcu adxl], [adxl345] and [resonance_tester] accel_chip: adxl345. A LIS2DW version of the same board is documented separately ([lis2dw]). Mass, dimensions, supply and temperature limits are not stated.'
+- type: github
+  title: Mellow-3D/USB-Accelerometer hardware schematic (REV 1.0, 2023-07-22)
+  url: https://github.com/Mellow-3D/USB-Accelerometer
+  accessed: '2026-11-26'
+  notes: Schematic lists ADXL345BCCZ, RP2040, W25Q16 flash, USB Type-C connector and a 5 V to 3.3 V regulator; ADXL345 chip-select on GPIO9 (matches the docs). Repository is community-maintained within the Mellow-3D organisation.
+notes: RP2040-based USB accelerometer stick for Klipper/Kalico resonance measurement. Only identity, chip, interface and pin mapping are published by the manufacturer; no mass or temperature limits are stated, so none are recorded. Do not confuse with Mellow's separate non-USB 'FLY-ADXL345 board' (described by Mellow as fitting behind a 36 stepper motor).
+updated: '2026-11-26'

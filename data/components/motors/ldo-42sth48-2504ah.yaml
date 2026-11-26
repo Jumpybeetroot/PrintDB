@@ -23,12 +23,15 @@ specs:
   step_angle_deg: 1.8
   holding_torque_nm: 0.55
   rated_current_a: 2.5
+  rated_voltage_v: 3.0
   phase_resistance_ohm: 1.2
   phase_inductance_mh: 1.5
   rotor_inertia_g_cm2: 84.5
+  detent_torque_nm: 0.02
   max_temp_c: 180.0
   shaft_diameter_mm: 5.0
-  mass_g: 360.0
+  shaft_length_mm: 24.0
+  mass_g: 350.0
 relations:
 - rel: governed_by
   target_id: references/electromechanical/stepper-torque-bemf
@@ -43,6 +46,16 @@ sources:
   url: https://ldomotion.com/p/42sth48-2504ah
   accessed: '2026-11-26'
   notes: Class H insulation (180 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+- type: datasheet
+  title: LDO-42STH48-2504AH Rev A engineering drawing (LDO Motors, 7/23/21)
+  url: https://ldomotion.com/p/42sth48-2504ah
+  sha256: ebd405c54c358730f006bac627169fc0159d19c539fd3005cd354a4bf9d14bd0
+  accessed: '2026-11-26'
+  notes: 'Spec table: rated voltage DC 3.0 V/phase, rated current 2.5 A/phase, phase resistance 1.2 ohm, inductance 1.5 mH,
+    holding torque 5.5 kgf-cm (55 N-cm), detent torque 20 mN-m REF, rotor inertia 84.5 g-cm^2 REF, weight 0.35 kg REF, insulation
+    Class H 180 C; drawing: shaft 24 +/- 0.5 mm long, 5 mm diameter, body 48 mm MAX. Source of rated_voltage_v, detent_torque_nm
+    and shaft_length_mm. sha256 is of the copy staged in local/inbox.'
 notes: High-temperature Class H (180 C) variant of the 2504AC; widely paired with 48 V TMC5160 AWD Monolith gantries
-  (S45R 45 mm shaft variant available).
+  (S45R 45 mm shaft variant available). mass_g corrected 2026-11-26 from 360 g to 350 g, the 0.35 kg REF weight on the Rev A drawing; the
+  product page the 360 g figure was attributed to now returns 404.
 updated: '2026-11-26'

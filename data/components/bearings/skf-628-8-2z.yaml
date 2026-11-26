@@ -1,0 +1,44 @@
+id: components/bearings/skf-628-8-2z
+schema_version: 1
+record_type: component
+category: bearings
+name: SKF 628/8-2Z Deep Groove Ball Bearing (8x16x5 mm, Shielded)
+manufacturer: SKF
+model: 628/8-2Z
+aliases:
+- 688-2Z
+- 688ZZ
+- 688-ZZ
+- 628/8 2Z
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- shielded
+- 2z
+- bore-8mm
+- skf
+verification: datasheet
+specs:
+  bearing_type: deep_groove
+  designation: 628/8-2Z
+  bore_mm: 8.0
+  outer_diameter_mm: 16.0
+  width_mm: 5.0
+  dynamic_load_n: 1330.0
+  static_load_n: 570.0
+  limiting_speed_rpm: 45000.0
+  seal_type: 2Z (non-contact shield on both sides)
+  mass_g: 3.8
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: SKF product page - 628/8-2Z deep groove ball bearing
+  url: https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-628%2F8-2Z
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 8 mm, D 16 mm, B 5 mm, basic dynamic load rating C 1.33 kN, basic static load rating C0 0.57 kN, limiting speed 45,000 r/min (reference speed 90,000 r/min), product net weight 0.0038 kg, sealing: shield on both sides, non-contact.'
+notes: 'Single-row deep groove ball bearing with non-contact shields on both sides, bearing steel, grease lubricated, CN radial clearance. SKF designates the shielded 8x16x5 mm size (commonly sold as 688ZZ / 688-2Z) as 628/8-2Z. Raw catalogue figures: C 1.33 kN, C0 0.57 kN, net weight 0.0038 kg. limiting_speed_rpm is SKF''s mechanical limiting speed; the thermal reference speed is 90,000 r/min.'
+updated: '2026-11-26'

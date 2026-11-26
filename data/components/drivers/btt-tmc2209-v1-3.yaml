@@ -1,0 +1,60 @@
+id: components/drivers/btt-tmc2209-v1-3
+schema_version: 1
+record_type: component
+category: drivers
+name: BigTreeTech TMC2209 V1.3 Driver Module
+manufacturer: BigTreeTech
+model: TMC2209 V1.3
+aliases:
+  - BTT TMC2209 V1.3
+  - BIGTREETECH TMC2209 V1.3
+tags:
+  - stepper-driver
+  - module
+  - stepstick
+  - tmc2209
+  - uart
+  - btt
+verification: datasheet
+specs:
+  driver_ic: TMC2209
+  package_type: module
+  control_interface: uart
+  integrated_mosfets: true
+  supply_voltage_min_v: 12.0
+  supply_voltage_max_v: 28.0
+  peak_current_a: 2.0
+  sense_resistor_ohm: 0.11
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard4
+  kalico_config_section: tmc2209
+relations:
+  - rel: variant_of
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Plug-in stepstick module carrying the TMC2209 IC; RDS(on) and chopper features are those of the IC
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction and sense-resistor loss model
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: Sense-resistor (or RREF) full-scale current and chopper regulation
+sources:
+  - type: datasheet
+    title: BIGTREETECH TMC2209 V1.3 User Manual v1.00 (2024-01-26)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2209/V1.3/manual/BIGTREETECH%20TMC2209%20V1.3%20User%20Manual.pdf
+    accessed: "2026-11-26"
+    notes: "Module specifications: 256 microsteps, voltage range DC 12V - DC 28V, peak current support 2A, sensorless homing supported, Rdson(H+L) = 340 mOhm, UART (default) communication, active cooling advised above 1.2 A; outline 15.24 x 20.32 mm."
+  - type: datasheet
+    title: BIGTREETECH TMC2209 V1.3 schematic (TMC2209 V1.3-SCH.pdf)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2209/V1.3/Schematic/TMC2209%20V1.3-SCH.pdf
+    accessed: "2026-11-26"
+    notes: "sense_resistor_ohm: BRA and BRB sense resistors R3 and R5 are both marked 0R11 (0.11 ohm)."
+  - type: datasheet
+    title: TMC2209 Datasheet Rev. 1.08 (2022-MAY-25), TRINAMIC Motion Control
+    url: https://media.digikey.com/pdf/Data%20Sheets/Trinamic%20Motion%20Control%20PDFs/TMC2209_Rev.1.08.pdf
+    accessed: "2026-11-26"
+    notes: "IC-level features carried over from the chip on the module: integrated MOSFETs, StealthChop2, SpreadCycle, StallGuard4."
+notes: "Stepstick-format TMC2209 module. BigTreeTech states only the combined on-resistance, Rdson(H+L) = 340 mOhm, so rds_on_hs_ohm / rds_on_ls_ohm are left empty here (see the IC record: 170 mOhm each). The manual gives a single current figure, 'Peak Current Support: 2A', and no RMS rating, so max_rms_current_a is left empty; note the IC datasheet words the limit as 2 A RMS / 2.8 A peak. No mass is published."
+updated: "2026-11-26"

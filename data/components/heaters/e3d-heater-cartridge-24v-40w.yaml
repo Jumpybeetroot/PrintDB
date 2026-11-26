@@ -1,0 +1,55 @@
+id: components/heaters/e3d-heater-cartridge-24v-40w
+schema_version: 1
+record_type: component
+category: heaters
+name: E3D Standard Heater Cartridge 24 V 40 W
+manufacturer: E3D
+model: Standard Heater Cartridge 40W (24V)
+aliases:
+- E3D 40W heater cartridge
+- E3D 24V 40W cartridge
+tags:
+- heater
+- cartridge
+- 24v
+- 40w
+- hotend
+- e3d
+verification: datasheet
+field_provenance:
+  resistance_ohm: calculated
+specs:
+  heater_type: cartridge
+  voltage_v: 24.0
+  power_w: 40.0
+  ac_powered: false
+  resistance_ohm: 14.4
+  max_temp_c: 400.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: E3D V6 heater block cartridge; hotend record lists a 40 W heater
+- rel: governed_by
+  target_id: references/electromechanical/heater-power-electronics
+  notes: 'Resistive load: PWM/SSR switching, I = V/R current draw and wiring/MOSFET sizing'
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: Heater power input term of the hotend lumped thermal model
+sources:
+- type: product_page
+  title: E3D Standard Heater Cartridge 40W
+  url: https://e3d-online.com/products/standard-heater-cartridge-40w
+  accessed: '2026-11-26'
+  notes: voltage_v (24 V variant; 12 V also sold), power_w (40 W), max_temp_c ('maximum temperature rating of 400
+    C').
+- type: datasheet
+  title: 'E3D Classics Support: V6 HotEnd (datasheet page)'
+  url: https://e3d-online.com/pages/e3d-classics-support-v6-hotend
+  accessed: '2026-11-26'
+  notes: 'Multimeter resistance window for a 24 V 40 W cartridge: 12.3-15.1 ohm (brackets the calculated 14.4 ohm).
+    The same page states a 500 C maximum rated operating temperature for the heater, higher than the product page.'
+notes: resistance_ohm is calculated as V^2/P = 24^2/40 = 14.4 ohm; E3D's datasheet gives an acceptance range of
+  12.3-15.1 ohm. max_temp_c uses the 400 C figure from the cartridge's own product page; E3D's V6 hotend datasheet
+  quotes 500 C for the heater. E3D does not state cartridge diameter, length or mass on the pages opened, so those
+  fields are omitted.
+updated: '2026-11-26'

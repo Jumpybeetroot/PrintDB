@@ -1,0 +1,47 @@
+id: assemblies/beds/ratrig-v-core-3-bed-plate-400
+schema_version: 1
+record_type: assembly
+category: beds
+name: "Rat Rig V-Core 3 400 Bed Plate (429 x 429 x 6 mm cast AL5083, bare plate)"
+manufacturer: "RatRig"
+model: "V-Core 3 Bed Plate 429*429*6mm"
+aliases:
+  - "RatRig V-Core 3 400 bed"
+  - "Rat Rig 429x429x6 cast tooling plate"
+tags:
+  - "bed"
+  - "bed-plate"
+  - "bare-plate"
+  - "cast-aluminium"
+  - "al5083"
+  - "ratrig"
+  - "v-core-3"
+verification: calculated
+field_provenance:
+  dressed_mass_g: calculated
+  plate_dimensions_mm: datasheet
+specs:
+  mount_interface: "6x M5 countersunk (DIN 7991) mount holes: 4-screw or 3-screw kinematic mount"
+  dressed_mass_g: 2937.3
+  plate_dimensions_mm: [429.0, 429.0, 6.0]
+relations:
+  - rel: made_of
+    target_id: materials/vista-atp5-cast-aluminum
+    notes: "Rat Rig states cast aluminium AL5083; density taken from this 5083 cast tooling plate record."
+  - rel: governed_by
+    target_id: references/thermal/heated-bed-thermal-model
+    notes: "Plate dimensions and alloy set the lumped thermal mass of the bed heat-up model."
+  - rel: governed_by
+    target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+    notes: "Cast 5083 tooling plate thickness and span govern thermal bow of the bed plate."
+  - rel: mounts_to
+    target_id: components/bed_mounts/ratrig-spherical-3pt-kinematic
+    notes: "Rat Rig lists 3-screw mount holes for the V-Core 3 kinematic mount."
+sources:
+  - type: product_page
+    title: "Rat Rig - Bed Plate - Cast tooling plate - Pre-Machined (Multiple Sizes)"
+    url: https://ratrig.com/products/bed-plate-cast-tooling-plate-pre-machined-multiple-sizes
+    accessed: "2026-11-26"
+    notes: "Plate dimensions 429mm*429mm*6mm and material 'Cast Aluminium AL5083', milled surface, countersinks for M5 countersink screws (DIN7991), 6x mount holes for 4-screw (V-Cast) and 3-screw (V-Core 3 kinematic mount) printers; 'custom made for the V-Core 3'. Available sizes listed: 329*329*6, 429*429*6, 529*529*6 mm. No plate mass is stated."
+notes: "BARE PLATE ONLY. dressed_mass_g is a calculated gross-slab mass: 429 x 429 x 6 mm = 1104.246 cm^3 x 2.66 g/cm^3 (density_g_per_cm3 of materials/vista-atp5-cast-aluminum, PrintDB's 5083 cast tooling plate record) = 2937.3 g. Rat Rig states the alloy as cast AL5083 but not the plate brand or mass. The calculation ignores the countersunk mounting holes, accessory holes and edge chamfers, so the real plate is slightly lighter. The silicone heater pad, magnetic sheet, spring-steel build surface, wiring and fasteners are NOT included because no manufacturer mass was found for them; the complete moving bed is therefore heavier than this value. No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

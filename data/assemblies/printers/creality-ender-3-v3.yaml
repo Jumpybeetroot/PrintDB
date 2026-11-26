@@ -1,0 +1,39 @@
+id: assemblies/printers/creality-ender-3-v3
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Creality Ender-3 V3"
+manufacturer: "Creality"
+model: "Ender-3 V3"
+aliases:
+  - "Ender-3 V3 CoreXZ"
+  - "Ender 3 V3"
+  - "Creality Ender-3 V3 CoreXZ 3D Printer"
+tags:
+  - "printer"
+  - "corexz"
+  - "open-frame"
+  - "creality"
+  - "ender-3"
+verification: datasheet
+specs:
+  dressed_mass_g: 7830.0
+  kinematics: corexz
+  build_volume_mm: [220.0, 220.0, 250.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexz-hybrid-corexy-awd-transforms
+    notes: "Creality markets the Ender-3 V3 with a 'New CoreXZ Motion System'."
+sources:
+  - type: product_page
+    title: "Creality Ender-3 V3 Streamlined CoreXZ 3D Printer product page - Specifications"
+    url: https://www.creality.com/products/creality-ender-3-v3
+    accessed: "2026-11-26"
+    notes: "Net Weight 7.83kg; Build Volume 220*220*250mm; Product Dimensions 358*374*498mm; 'New CoreXZ Motion System'; page also calls it a bed slinger ('Redefine Bedslinger')."
+  - type: datasheet
+    title: "Creality Ender-3 V3 Support Center - Parameters (Design & Build)"
+    url: https://www.creality.com/support/creality-ender-3-v3
+    accessed: "2026-11-26"
+    notes: "Cross-check: Net Weight 7.8 KG (rounded); Build Volume 220*220*250 mm; Printer Dimension 358*374*498 mm; Frame 'Open Frame'."
+notes: "Manufacturer net machine mass 7.83 kg (stored as 7830 g) from the product-page specification table; Creality's support-centre parameter table rounds the same figure to 7.8 kg. This is the Ender-3 V3 (CoreXZ), not the V3 SE / V3 KE / V3 Plus variants. CoreXZ gantry with a Y-moving bed (Creality also describes it as a bed slinger); recorded with the manufacturer's headline kinematics, corexz. Published outer dimensions 358 x 374 x 498 mm. No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

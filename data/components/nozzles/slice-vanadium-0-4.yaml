@@ -1,0 +1,59 @@
+id: components/nozzles/slice-vanadium-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: Slice Engineering Vanadium Nozzle 0.4 mm (RepRap M6)
+manufacturer: Slice Engineering
+model: Vanadium 0.4
+aliases:
+- Vanadium nozzle
+- Slice Vanadium 0.4
+tags:
+- nozzle
+- v6
+- high-speed-steel
+- abrasive
+- high-temp
+- m6
+- slice-engineering
+verification: datasheet
+specs:
+  nozzle_standard: V6
+  orifice_diameter_mm: 0.4
+  material: vanadium_high_speed_steel
+  overall_length_mm: 12.5
+  thread: M6x1
+  max_temp_c: 500.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/slice-mosquito
+  notes: RepRap (V6) M6x1 nozzle geometry; Mosquito listed in Slice's configuration assistant
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: RepRap-style M6x1, 12.5 mm overall length
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: product_page
+  title: Slice Engineering Vanadium Nozzle
+  url: https://www.sliceengineering.com/products/vanadium-nozzle
+  accessed: '2026-11-26'
+  notes: material (vanadium-alloyed high-speed steel, through-hardened to 65 HRC, wear-resistant plastic-repellent
+    coating), max_temp_c (up to 500 C), thread and overall_length_mm ('RepRap style, M6 x 1.0 threads with a 7 mm
+    thread length and 12.5 mm overall length').
+- type: datasheet
+  title: Vanadium Nozzle Reference Dimensions (Slice Engineering drawing)
+  url: https://cdn.shopify.com/s/files/1/0252/5285/5880/files/vanadium_nozzle_FOR_MARKETING.jpg
+  accessed: '2026-11-26'
+  notes: 'Drawing of the nozzle engraved ''4'' (0.4 mm): overall length 12.5 +/-0.03 mm, M6x1 thread, thread relief
+    at 7 mm, 6.06 mm hex (6 mm / 1/4 in socket), 70 deg external tip cone.'
+notes: Through-hardened (65 HRC) vanadium high-speed-steel nozzle; Slice recommends raising print temperature 5-10
+  C versus brass. The 0.4 mm size is the one shown on Slice's reference drawing, but when accessed the product page
+  only offered 0.3, 1.0, 1.2, 1.4 and 1.8 mm and a store reply indicates the Vanadium line is being superseded by
+  GammaMaster. Slice's drawing dimensions the exterior only; orifice land, inlet bore and internal cone angle are
+  not stated.
+updated: '2026-11-26'

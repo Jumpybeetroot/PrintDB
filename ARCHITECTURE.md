@@ -106,6 +106,15 @@ The `printdb` Python library provides automatic, lossless `.to_si()` conversion 
 | Linear velocity | `_mm_per_s` | mm/s | `_m_per_s` | `× 1e-3` |
 | Linear acceleration | `_mm_per_s2` | mm/s² | `_m_per_s2` | `× 1e-3` |
 | Sound pressure level | `_dba` | dBA | `_dba` | `× 1` |
+| Specific latent heat | `_j_per_kg` | J/kg | `_j_per_kg` | `× 1` |
+| Dynamic viscosity | `_pa_s` | Pa·s | `_pa_s` | `× 1` |
+| Electrical resistivity | `_ohm_m` | Ω·m | `_ohm_m` | `× 1` |
+| Specific volume (Tait pvT) | `_m3_per_kg` | m³/kg | `_m3_per_kg` | `× 1` |
+| Specific volume slope (Tait pvT) | `_m3_per_kgk` | m³/(kg·K) | `_m3_per_kgk` | `× 1` |
+| Pressure shift of a temperature | `_k_per_pa` | K/Pa | `_k_per_pa` | `× 1` |
+| Inverse temperature / inverse pressure | `_per_k`, `_per_pa` | 1/K, 1/Pa | `_per_k`, `_per_pa` | `× 1` |
+
+> Polymer-model coefficient blocks (`cross_wlf`, `tait_pvt`) are transcribed directly in the SI units of the published fits, so these suffixes convert 1:1. Absolute temperatures inside those blocks use `_k`.
 
 > **Rule on legacy datasheet units:** Convert non-canonical datasheet units on ingest and record the raw datasheet value in `notes` (e.g., `mmH2O × 9.80665 → _pa`, `oz·in × 0.00706155 → _nm`, `kg·cm × 0.0980665 → _nm`).
 
@@ -138,30 +147,40 @@ Every YAML record contains a consistent metadata header:
 2. **`fans`** — Size (`4010`, `5015`, `4028`, etc.), type (`axial`, `blower`), voltage, current, power, RPM, max airflow (`_cfm`), max static pressure (`_pa`), bearing type, PWM/tach support, mass, noise (`_dba`), P–Q CSV curve.
 3. **`linear_rails`** — Profile (`MGN7`, `MGN9`, `MGN12`, `MGN15`), carriage type (`C`, `H`), preload (`Z0`, `Z1`, `ZF`), rail mass per meter (`_g_per_m`), carriage mass (`_g`), dynamic/static load ratings (`_n`), stack height (`_mm`).
 4. **`belts`** — Profile (`2GT`, `3GT`, `MXL`), pitch (`_mm`), width (`_mm`), core material (`fiberglass`, `steel`, `aramid`), linear mass (`_g_per_m`), tensile stiffness (`EA`, `_n_per_strain`), min pulley diameter (`_mm`), max working tension (`_n`).
-5. **`pulleys`** — Type (`toothed_pulley`, `toothed_idler`, `smooth_idler`), profile, teeth count, belt width, bore (`_mm`), pitch diameter (`_mm`), mass (`_g`), rotational inertia (`_g_cm2`).
+5. **`pulleys`** — Type (`toothed_pulley`, `toothed_idler`, `smooth_idler`), profile (`2GT`, `2MGT`, `3GT`, `5GT`, `MXL`, `HTD3M`, `AT3`, `AT5`), teeth count, belt width, bore (`_mm`), pitch diameter (`_mm`), mass (`_g`), rotational inertia (`_g_cm2`).
 6. **`hotends`** — Max temp (`_c`), max volumetric flow (`_mm3_per_s`), heater wattage (`_w`), thermistor type, nozzle standard (`V6`, `Volcano`, `Revo`, `Bambu`, etc.), meltzone length (`_mm`), mounting style, mass (`_g`).
 7. **`extruders`** — Gear ratio, drive type (`dual_gear`, `planetary`, `direct`, `bowden`), filament diameter (`_mm`), max push force (`_n`), default motor ID (if bundled), mass without motor (`_g`), mass with motor (`_g`).
-8. **`sensors`** — Type (`probe`, `thermistor`, `rtd`, `accelerometer`, `loadcell`, `endstop`), interface (`usb`, `can`, `spi`, `i2c`, `analog`, `gpio`), Kalico/Klipper sensor type string, operating temp, mass (`_g`), R–T curve CSV (for thermistors).
-9. **`boards`** — Type (`mcu`, `toolhead_board`, `driver`), MCU chip, bus (`usb`, `can`), onboard TMC driver, onboard accelerometer, mounting pattern, mass (`_g`).
+8. **`sensors`** — Type (`probe`, `thermistor`, `rtd`, `thermocouple`, `accelerometer`, `loadcell`, `endstop`, `filament_sensor`), interface (`usb`, `can`, `spi`, `i2c`, `analog`, `gpio`), Kalico/Klipper sensor type string, operating temp, mass (`_g`), R–T curve CSV (for thermistors).
+9. **`boards`** — Type (`mcu`, `toolhead_board`, `driver`), MCU chip, bus (`usb`, `can`), onboard TMC driver, onboard accelerometer, mounting pattern, mass (`_g`, optional — omit when the manufacturer does not publish it). Electrical specs of driver chips and plug-in driver modules live in `drivers`, not here.
 10. **`fasteners`** — Standard (`DIN912`, `ISO7380`, `heatset_m3x5x4`), thread, length (`_mm`), material, mass (`_g`).
 11. **`profiles`** — Structural cross-sections (`extrusion`, `tube`, `cnc_beam`, `rail`, `rod`, `flat_bar`): outer width/height (`_mm`), wall thickness (`_mm`), area (`_mm2`), bending/torsion inertias (`iy_mm4`, `iz_mm4`, `j_mm4`), linear mass (`_g_per_m`), and `default_material_id` (`made_of` edge).
 12. **`z_drives`** — Leadscrews (`TR8x4`, `TR8x8`), ballscrews (`SFU1204`, `SFU1605`), and belted-Z reductions: lead (`_mm`), diameter (`_mm`), root area (`_mm2`), nut/thrust/drive stiffness (`_n_per_um`), backlash (`_um`), linear mass (`_g_per_m`).
 13. **`bed_mounts`** — Kinematic, semi-kinematic, rigid, and compliant bed mounts: mount point count, axial/lateral/thermal restraint stiffness (`_n_per_mm`), standoff height (`_mm`), and damping delta (`_ratio`).
+14. **`drivers`** — Stepper driver ICs and plug-in modules: driver IC, package type (`ic`, `module`, `external`), control interface (`uart`, `spi`, `step_dir`), supply voltage range (`_v`), RMS/peak phase current (`_a`), high-/low-side FET on-resistance (`rds_on_hs_ohm`, `rds_on_ls_ohm`), sense resistor (`_ohm`), max microsteps (`_count`), chopper modes, stall detection, Klipper/Kalico config section.
+15. **`bearings`** — Rotary rolling-element and spherical plain bearings (idlers, shafts, bed mounts): designation, bore/OD/width (`_mm`), flange diameter, dynamic/static load ratings (`_n`), limiting speed (`_rpm`), radial stiffness (`_n_per_um`), seal type, mass (`_g`).
+16. **`nozzles`** — Nozzle standard (`V6`, `Volcano`, `Revo`, `MK8`, `Bambu`), orifice diameter (`_mm`), material (plus optional `material_id` → `made_of` edge), land length, inlet diameter, inlet cone angle (`_deg`), overall length, thread, max temp (`_c`), mass (`_g`).
+17. **`heaters`** — Hotend cartridges, PTC/ceramic cores, silicone bed mats and chamber heaters: heater type, voltage (`_v`), power (`_w`), AC/DC, resistance (`_ohm`), dimensions (`_mm`), max temp (`_c`), mass (`_g`).
+18. **`power_supplies`** — AC-DC PSUs: output voltage (`_v`), rated current (`_a`) and power (`_w`), efficiency (`_pct`), input and output-adjust ranges (`_v`), fanless flag, ambient temperature where derating begins (`_c`), dimensions (`_mm`), mass (`_g`).
 
 ### 5.3 Composable Assemblies (`data/assemblies/`)
-Designed especially for **printed and dressed toolheads** (and full gantries):
+Designed especially for **printed and dressed toolheads** (and full gantries). Assembly categories are `toolheads`, `gantries`, `printers` and `beds`:
 - **Totals**: `printed_mass_g`, `hardware_mass_g`, `dressed_mass_g` (complete ready-to-mount toolhead including wiring pigtail, fasteners, fans, hotend, extruder, board, probe), optional `cg_offset_mm: [x, y, z]` relative to a documented `cg_datum`, and optional `inertia_g_cm2: [ixx, iyy, izz]`.
 - **Printed Parts Breakdown (`printed_parts`)**: List of printed pieces referencing a `material_id` (`materials/polymaker-polylite-abs`), print settings (`walls`, `infill_pct`, `layer_height_mm`), `mass_g`, and whether `mass_g` is `measured` (scale) or `slicer_estimate`.
 - **Hardware BOM (`bom`)**: List of `{ component_id, qty, mass_override_g (optional), notes }` referencing canonical component IDs in `data/components/`.
+- **Printer-level fields (`printers`)**: optional `kinematics` (`corexy`, `corexz`, `cartesian`, `bedslinger`, `delta`, `hybrid_corexy`) and `build_volume_mm: [x, y, z]`; `dressed_mass_g` is the net machine mass.
+- **Bed-level fields (`beds`)**: optional `plate_dimensions_mm: [x, y, thickness]`, `heater_power_w` and `heater_voltage_v`; `dressed_mass_g` is the total moving bed mass (plate + heater + magnet + build surface).
 - **Allowance (`misc_mass_g`)**: Explicit bucket for wire pigtails, zip ties, grease, and small fasteners not individually itemized.
 - **Automated Mass Reconciliation**: `printdb validate` computes `sum(printed_parts) + sum(bom) + misc_mass_g` and checks it against `dressed_mass_g`, warning if the discrepancy exceeds a configurable tolerance (default `±5%` or `±10 g`).
 
 ### 5.4 Materials (`data/materials/`)
 - Filaments (as-printed and raw polymer properties): `density_g_per_cm3`, `tensile_modulus_mpa`, `flexural_modulus_mpa`, `hd_temp_c`, `glass_transition_c`, `print_temp_c`, `thermal_conductivity_w_per_mk`, `specific_heat_j_per_kgk`.
 - Structural materials (aluminum extrusions, carbon fiber, steel): density, Young's modulus, yield strength, coefficient of thermal expansion (`cte_um_per_mk`), thermal conductivity.
+- Strength and surface/physical extras (all optional): `tensile_strength_mpa`, `z_tensile_strength_mpa` (printed interlayer), `emissivity_ratio` (state the surface finish in `notes`), `latent_heat_j_per_kg`, `crystallinity_pct`, `water_absorption_pct` (state method and conditions), `electrical_resistivity_ohm_m`.
+- Polymer-model coefficient blocks (optional nested maps, transcribed in the SI units of the published fit): `cross_wlf` (`n_ratio`, `tau_star_pa`, `d1_pa_s`, `d2_k`, `d3_k_per_pa`, `a1_ratio`, `a3_k`) for melt viscosity and `tait_pvt` (`b5_k`, `b6_k_per_pa`, melt and solid `b1`–`b4`, optional `b7`–`b9`) for specific volume. Attach a fit only to the grade it was measured on, or say in `notes` which grade it came from.
 
 ### 5.5 Physics & Math References (`data/references/`)
 Stored as **Markdown files with strict YAML frontmatter**:
+- Domains: `kinematics`, `dynamics`, `electromechanical`, `thermal`, `fluid_cooling`, `materials_mechanics`, `numerical_methods` (FEM, optimisation and solver mathematics) and `metrology` (machine accuracy, error budgets and measurement uncertainty).
 - Frontmatter fields: `id`, `schema_version`, `record_type: reference`, `domain`, `title`, `summary`, `tags`, `verification`, `used_by` (e.g., `[printsim, kalico]`), `variables` (structured symbol/unit/description list), `constants` (optional exact numerical constants), `related_ids` (links to related components/references), `sources`, `updated`.
 - Markdown body: Structured sections — **Overview**, **Governing Equations** (KaTeX), **Assumptions & Valid Domain**, **Simulation Notes (`printsim` / `kalico`)**, and **Worked Example**.
 - Both frontmatter and body text are indexed into SQLite FTS5 so agents can search by concept, equation name, or variable.
@@ -172,7 +191,7 @@ During `printdb build`, PrintDB automatically extracts typed directed edges into
 | Relation (`rel`) | Source → Target | Extracted From |
 | :--- | :--- | :--- |
 | `uses_component` | `assembly → component` (or `assembly → assembly`) | `bom[].component_id` (with `qty` in `meta_json`) |
-| `made_of` | `assembly → material` | `printed_parts[].material_id` |
+| `made_of` | `assembly → material`, `profile/nozzle → material` | `printed_parts[].material_id`, `specs.default_material_id`, `specs.material_id` |
 | `default_motor` | `extruder → motor` | `specs.default_motor_id` |
 | `mounts_to` | `assembly/component → component/interface` | `relations` |
 | `compatible_with` | `component ↔ component/assembly` | `relations` |
@@ -237,7 +256,7 @@ This enables instant bidirectional and multi-hop queries (e.g., *"which toolhead
 3. **CLI (`printdb ... --json`) & 1-File Map (`build/index.md`):**
    - Fast shell access for agents without MCP configured, plus `build/index.md` for zero-tool quick orientation.
 4. **Health & Drift Linting (`printdb lint`):**
-   - Distinct from strict schema validation (`printdb validate`): checks for BOM mass discrepancies, orphan references/components, missing `governed_by` / backlinks, `unverified` records, missing SHA-256 hashes on datasheet sources, and (optionally with `--check-urls`) dead vendor URLs.
+   - Distinct from strict schema validation (`printdb validate`): checks for BOM mass discrepancies, orphan references/components, missing `governed_by` / backlinks, `unverified` records, missing SHA-256 hashes on datasheet sources, unquoted YAML values containing ` #` (which YAML silently truncates as a comment), and (optionally with `--check-urls`) dead vendor URLs.
 
 ---
 
@@ -271,3 +290,10 @@ This enables instant bidirectional and multi-hop queries (e.g., *"which toolhead
 - [x] Add `printdb export kalico` helpers for stepper/TMC, thermistor, and Kalico MPC filament configs (CLI + MCP tool `printdb_export_kalico`).
 - [x] Add automated GitHub Release bundle workflow (`.github/workflows/release.yml` publishing `printdb.sqlite`, `catalog.json`, and `index.md` on `v*` tags).
 - [x] Integrate `printdb` into `printsim` as editable/pinned dependency + configure local `printdb mcp` + populate full `printsim` hardware, material, structural profile, Z-drive, bed-mount, assembly, and physics/benchmark catalogs (**184 records**).
+
+### Phase 4 — Coverage Expansion *(Complete)*
+- [x] Add component categories `drivers`, `bearings`, `nozzles`, `heaters` and `power_supplies`, the `beds` assembly category, and printer/bed fields on assemblies (`kinematics`, `build_volume_mm`, `plate_dimensions_mm`, bed heater rating); populate the previously empty `fasteners` category.
+- [x] Add reference domains `numerical_methods` and `metrology` and 25 references (closed-loop FOC, PSU sizing, regeneration, CAN timing, thermal runaway, VFA ripple, friction, tuned mass dampers, nonlinear pressure advance, system identification, receptance coupling, ballbar, error budgets, kinematic couplings, measurement uncertainty, topology optimisation, sensitivities, eigensolvers, multi-objective optimisation, radiation view factors, moisture, warping, short-fibre composites, wear, fatigue).
+- [x] Extend materials with strength, emissivity, latent heat, crystallinity, water absorption and resistivity fields plus nested `cross_wlf` and `tait_pvt` coefficient blocks; register the matching unit suffixes.
+- [x] Add curve standards `modulus_temp`, `viscosity_shear`, `flow_temp`, `rpm_pwm` and `resonance_psd`, and allow several condition groups (e.g. 24 V and 48 V) in one curve file.
+- [x] Digitize 12 fan P–Q, 8 motor torque–speed and 4 thermistor R–T curves from manufacturer documents (**570 community records, 33 curves, 22 JSON Schemas, 1614 graph edges**).

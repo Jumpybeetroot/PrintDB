@@ -1,0 +1,38 @@
+id: components/boards/btt-manta-m8p-v2-0
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech Manta M8P V2.0
+manufacturer: BigTreeTech
+model: Manta M8P V2.0
+aliases:
+  - BTT Manta M8P V2
+  - M8P V2.0
+tags:
+  - mcu
+  - mainboard
+  - btt
+  - manta
+  - stm32h723
+  - can
+  - high-voltage
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32H723ZET6
+  bus: usb_can
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: TMC2209 is in BigTreeTech's supported plug-in driver list for the eight driver sockets
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc5160
+    notes: TMC5160 is in BigTreeTech's supported plug-in driver list; driver supply selectable 24 V or HV (24-60 V)
+sources:
+  - type: datasheet
+    title: BIGTREETECH Manta M8P V2.0 - official BTT wiki specification page
+    url: https://global.bttwiki.com/M8P-V2_0.html
+    accessed: "2026-11-26"
+    notes: "mcu (ARM Cortex-M7 STM32H723ZET6 550MHz); bus (Type-C PC communication, USB 2.0 x3, CAN listed under expansion interfaces); eight motor drive interfaces Motor1-Motor8 (Motor3 dual); supported drivers TMC5160, TMC2209, TMC2225, TMC2226, TMC2208, TMC2130, ST820, LV8729, DRV8825, A4988; driver input voltage 24V or HV (24-60V) selectable; overall dimensions 170 x 102.7 mm."
+notes: "Eight-socket mainboard with a CM4/CB1 compute-module slot; drivers are plug-in modules, so onboard_driver is empty. Board outline is 170 x 102.7 mm; the mounting-hole pattern is only given in a separate SIZE drawing that was not read, so mount_pattern is omitted. No mass is published. The earlier M8P V1.0/V1.1 uses a different MCU (STM32G0B1VET6) and is not covered by this record."
+updated: "2026-11-26"

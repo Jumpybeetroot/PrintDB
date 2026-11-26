@@ -1,0 +1,44 @@
+id: components/sensors/creality-cr-touch
+schema_version: 1
+record_type: component
+category: sensors
+name: Creality CR Touch Auto Leveling Sensor
+manufacturer: Creality
+model: CR Touch
+aliases:
+- CR-Touch
+- CRTouch
+- Creality CR Touch
+tags:
+- probe
+- z-probe
+- touch-probe
+- optical
+- creality
+verification: community_reported
+specs:
+  sensor_type: probe
+  interface: gpio
+  mass_g: 11.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/bed-probe-sensor-physics
+  notes: Probe repeatability statistics as reported by Klipper/Kalico for any probe
+sources:
+- type: product_page
+  title: Creality store - CR Touch Auto Leveling Sensor Kit
+  url: https://store.creality.com/products/cr-touch-auto-leveling-sensor-kit
+  accessed: '2026-11-26'
+  notes: '''0.04mm Positioning Accuracy''; metal probe; application Ender 3 V2 / Ender 3 / Ender 3 Pro / Ender 5 / Ender 5 Pro / CR-10 with 32-bit V4.2.2 / V4.2.7 mainboard. No voltage, stroke, temperature or mass given on this page.'
+- type: product_page
+  title: Creality VIP Mall spare-part listing - Auto-leveling probe CR-TOUCH (item 4001010034)
+  url: https://mvip.creality.com/en/goods/goodsDetail/1933
+  accessed: '2026-11-26'
+  notes: N.W. 11 g (source of mass_g), G.W. 52 g, packing size 100 x 60 x 43 mm. The listing does not say whether the 11 g includes the cable or bracket.
+- type: product_page
+  title: Creality blog - BL Touch vs CR Touch
+  url: https://store.creality.com/blogs/all/bl-touch-vs-cr-touch
+  accessed: '2026-11-26'
+  notes: '''Unlike BL Touch, CR Touch uses an optical sensor to detect when the probe touches the build plate''; metal pin instead of a plastic pin.'
+notes: 'Deployable-pin touch probe with an optical trigger sensor and a metal pin. All figures are from Creality''s own store/blog pages (no datasheet with a spec table could be read; the official manual PDF has no text layer): 0.04 mm positioning accuracy and 11 g net weight. interface is recorded as gpio as a classification only (a mainboard-connected touch probe for the listed 32-bit Creality boards; wiring details are not given in the sources read); supply voltage, pin stroke, operating temperature and the Klipper/Kalico config section are not stated in the sources read and are therefore omitted.'
+updated: '2026-11-26'

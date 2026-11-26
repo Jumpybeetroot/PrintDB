@@ -1,0 +1,38 @@
+id: components/fasteners/generic-iso4762-m5x30-steel
+schema_version: 1
+record_type: component
+category: fasteners
+name: ISO 4762 Socket Head Cap Screw M5x30 (Steel)
+manufacturer: Generic
+model: ISO4762-M5x30
+aliases:
+- DIN 912 M5x30
+- SHCS M5x30
+- M5x30 cap screw
+tags:
+- fastener
+- shcs
+- socket-head-cap-screw
+- m5
+- iso4762
+- din912
+- steel
+verification: datasheet
+specs:
+  standard: ISO4762
+  thread: M5
+  length_mm: 30.0
+  material: steel
+  mass_g: 5.55
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-joint-preload-stiffness
+  notes: Thread size and grip length set bolt stiffness and achievable preload in the joint model
+sources:
+- type: datasheet
+  title: Fasten.it fastener standards directory - DIN EN ISO 4762 approximate mass table (kg x1000 pcs)
+  url: https://www.fasten.it/en/norms/norm/din_en_iso_4762
+  accessed: '2026-11-26'
+  notes: 'mass_g from the mass table on this page: 5.55 kg per 1000 pcs for ISO4762-M5x30 (steel, density 7.85 kg/dm3).'
+notes: 'Raw table figure: 5.55 kg per 1000 pcs = 5.55 g each, an approximate mass tabulated for steel at 7.85 kg/dm3.'
+updated: '2026-11-26'

@@ -1,0 +1,38 @@
+id: components/fasteners/generic-din7991-m3x8-steel
+schema_version: 1
+record_type: component
+category: fasteners
+name: DIN 7991 Countersunk Socket Head Screw M3x8 (Steel)
+manufacturer: Generic
+model: DIN7991-M3x8
+aliases:
+- ISO 10642 M3x8
+- FHCS M3x8
+- M3x8 countersunk
+tags:
+- fastener
+- fhcs
+- countersunk
+- m3
+- din7991
+- iso10642
+- steel
+verification: datasheet
+specs:
+  standard: DIN7991
+  thread: M3
+  length_mm: 8.0
+  material: steel
+  mass_g: 0.47
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-joint-preload-stiffness
+  notes: Thread size and grip length set bolt stiffness and achievable preload in the joint model
+sources:
+- type: datasheet
+  title: Fasten.it fastener standards directory - DIN 7991 approximate mass table (kg x1000 pcs)
+  url: https://www.fasten.it/en/norms/norm/din_7991
+  accessed: '2026-11-26'
+  notes: 'mass_g from the mass table on this page: 0.47 kg per 1000 pcs for DIN7991-M3x8 (steel, density 7.85 kg/dm3).'
+notes: 'Raw table figure: 0.47 kg per 1000 pcs = 0.47 g each, an approximate mass tabulated for steel at 7.85 kg/dm3. The mass is tabulated for DIN 7991; the site''s ISO 10642 page carries no mass table, so the ISO 10642 alias is a functional equivalent, not a separately sourced mass.'
+updated: '2026-11-26'

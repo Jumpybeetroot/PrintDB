@@ -77,18 +77,32 @@ When the user drops a downloaded vendor PDF datasheet, bench scale log, or messy
 ### Hotends, Extruders, Sensors, Boards, Profiles, Z-Drives & Bed Mounts
 - **Hotends:** `max_temp_c`, `max_flow_mm3_per_s`, `heater_power_w`, `nozzle_standard`, `meltzone_length_mm`, `overall_length_mm`, `mount_pattern`, `tip_stiffness_n_per_mm`, `block_mass_g`, `mass_g`
 - **Extruders:** `drive_type`, `gear_ratio`, `filament_diameter_mm`, `max_push_force_n`, `mass_without_motor_g`, `mass_with_motor_g`, `default_motor_id`
-- **Sensors:** `sensor_type` (`probe | thermistor | rtd | accelerometer | loadcell | endstop`; use `rtd` for platinum PT100/PT1000 elements), `interface`, `kalico_sensor_type`, `mass_g` (plus `__rt.csv` for thermistors and RTDs)
-- **Boards:** `board_type` (`mcu | toolhead_board | driver`), `mcu`, `bus`, `onboard_driver`, `onboard_accel`, `mass_g`
+- **Sensors:** `sensor_type` (`probe | thermistor | rtd | thermocouple | accelerometer | loadcell | endstop | filament_sensor`; use `rtd` for platinum PT100/PT1000 elements), `interface`, `kalico_sensor_type`, `mass_g` (plus `__rt.csv` for thermistors and RTDs)
+- **Boards:** `board_type` (`mcu | toolhead_board | driver`), `mcu`, `bus`, `onboard_driver`, `onboard_accel`, `mass_g` (optional — omit rather than estimate). Driver chips and plug-in driver modules go in `drivers`.
+- **Drivers:** `driver_ic`, `package_type` (`ic | module | external`), `control_interface` (`uart | spi | step_dir | standalone`), `integrated_mosfets`, `supply_voltage_min_v`, `supply_voltage_max_v`, `max_rms_current_a`, `peak_current_a`, `rds_on_hs_ohm`, `rds_on_ls_ohm` (25 °C; convert mΩ and note the raw value), `sense_resistor_ohm` (board-level; leave empty on bare ICs), `max_microsteps_count`, `stealthchop`, `spreadcycle`, `stall_detection`, `kalico_config_section`
+- **Bearings:** `bearing_type` (`deep_groove | flanged_deep_groove | angular_contact | thrust | needle | spherical_plain`), `designation`, `bore_mm`, `outer_diameter_mm`, `width_mm`, `flange_diameter_mm`, `dynamic_load_n`, `static_load_n`, `limiting_speed_rpm`, `radial_stiffness_n_per_um`, `seal_type`, `mass_g`
+- **Nozzles:** `nozzle_standard`, `orifice_diameter_mm`, `material`, `material_id` (optional, makes a `made_of` edge), `land_length_mm`, `inlet_diameter_mm`, `cone_angle_deg`, `overall_length_mm`, `thread`, `max_temp_c`, `mass_g` — geometry only from a manufacturer drawing
+- **Heaters:** `heater_type` (`cartridge | ptc_ceramic | silicone_mat | polyimide_film | ptc_fan_heater`), `voltage_v`, `power_w`, `ac_powered`, `resistance_ohm`, `diameter_mm`, `length_mm`, `dimensions_mm`, `max_temp_c`, `mass_g`
+- **Power supplies:** `output_voltage_v`, `rated_current_a`, `rated_power_w`, `efficiency_pct`, `input_voltage_min_v`, `input_voltage_max_v`, `output_adjust_min_v`, `output_adjust_max_v`, `fanless`, `full_load_max_ambient_c`, `dimensions_mm`, `mass_g`
+- **Fasteners:** `standard`, `thread`, `length_mm`, `material`, `mass_g` (from a published weight table; note the raw kg-per-1000 figure)
 - **Profiles:** `profile_type`, `outer_width_mm`, `outer_height_mm`, `wall_thickness_mm`, `area_mm2`, `iy_mm4`, `iz_mm4`, `j_mm4`, `mass_g_per_m`, `default_material_id`
 - **Z-Drives:** `drive_kind` (`leadscrew | ballscrew | belted_z`), `lead_mm`, `diameter_mm`, `root_area_mm2`, `nut_stiffness_n_per_um`, `thrust_stiffness_n_per_um`, `drive_stiffness_n_per_um`, `backlash_um`, `mass_g_per_m`
 - **Bed Mounts:** `mount_points_count`, `kinematic_type`, `axial_stiffness_n_per_mm`, `lateral_stiffness_n_per_mm`, `thermal_restraint_n_per_mm`, `standoff_height_mm`, `damping_delta_ratio`
 
 ### Materials (`data/materials/`)
 - **Key specs:** `material_class` (`filament | metal | composite | polymer`), `polymer_or_alloy`, `density_g_per_cm3`, `tensile_modulus_mpa`, `flexural_modulus_mpa`, `hd_temp_c`, `glass_transition_c`, `thermal_conductivity_w_per_mk`, `specific_heat_j_per_kgk`, `cte_um_per_mk`
+- **`hd_temp_c` convention:** use the ISO 75 / ASTM D648 value at 1.8 MPa when the data sheet gives it, and put the 0.45 MPa value in `notes`; if only 0.45 MPa is published, record that and say so in `notes`. Mixing loads makes records incomparable.
+- **Use the single value printed on the current data sheet revision.** Do not average two revisions or two conditioning states into a midpoint; state the condition (dry, annealed, wet) in `notes`.
+- **Optional extras:** `tensile_strength_mpa`, `z_tensile_strength_mpa`, `emissivity_ratio` (name the surface finish in `notes`), `latent_heat_j_per_kg`, `crystallinity_pct`, `water_absorption_pct` (name method and conditions), `electrical_resistivity_ohm_m`
+- **Model coefficient blocks:** `cross_wlf` (melt viscosity) and `tait_pvt` (specific volume) as nested maps in the SI units of the published fit. A fit belongs to the grade it was measured on — attach it to that grade's record, or say in `notes` which grade it came from. Example: `materials/generic-abs` carries a `tait_pvt` block.
 
 ### Dressed Toolheads & Assemblies (`data/assemblies/toolheads/`)
 - **Key specs:** `mount_interface` (e.g., `mgn12h`, `voron-x-carriage`), `printed_mass_g`, `hardware_mass_g`, `misc_mass_g`, `dressed_mass_g`, `cg_offset_mm` (`[x, y, z]`), `cg_datum` (explicit origin description!), `inertia_g_cm2` (`[ixx, iyy, izz]`)
 - **Composable sections:** `printed_parts` (referencing `material_id` + print profile) and `bom` (referencing `component_id` + `qty`).
+
+### Printers & Beds (`data/assemblies/printers/`, `data/assemblies/beds/`)
+- **Printers:** `dressed_mass_g` (net machine mass as published by the manufacturer), `kinematics` (`corexy | corexz | cartesian | bedslinger | delta | hybrid_corexy`), `build_volume_mm` (`[x, y, z]`). If BOM lines are listed, put the unitemised remainder in `misc_mass_g` and say so in `notes`.
+- **Beds:** `dressed_mass_g` (plate + heater + magnet + build surface), `plate_dimensions_mm` (`[x, y, thickness]`), `heater_power_w`, `heater_voltage_v`. A plate mass computed from stated dimensions and a material record's density is `calculated`.
 
 ---
 
@@ -301,4 +315,5 @@ $$
   - Broken or missing `relations` / `related_ids` targets
   - `datasheet` sources missing `sha256` or `archive_url`
   - Lingering `unverified` entries in `data/`
+  - Unquoted values containing ` #` (YAML drops everything after it as a comment, so quote any note or title that mentions a Discord channel or issue number)
   - Dead external vendor URLs (`printdb lint --check-urls`)

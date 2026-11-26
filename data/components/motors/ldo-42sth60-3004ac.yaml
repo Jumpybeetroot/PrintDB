@@ -23,12 +23,22 @@ specs:
   step_angle_deg: 1.8
   holding_torque_nm: 0.9
   rated_current_a: 3.0
+  rated_voltage_v: 3.3
   phase_resistance_ohm: 1.1
   phase_inductance_mh: 2.3
-  rotor_inertia_g_cm2: 120.0
-  max_temp_c: 180.0
+  rotor_inertia_g_cm2: 102.0
+  detent_torque_nm: 0.0275
+  max_temp_c: 130.0
   shaft_diameter_mm: 5.0
   mass_g: 500.0
+curves:
+  torque_speed:
+    path: data/curves/motors/ldo-42sth60-3004ac__torque_speed.csv
+    description: "Running (pull-out) torque vs speed from the LDO Motors 'LDO-42STH60-3004AC (1.8 deg KRAKEN) Torque curve' sheet (dated 3/14/2024): 24 V driver voltage, 3.0 A drive current, full step, 200-3000 PPS = 60-900 RPM, 15 points. Values are the sheet's printed table (mN.m x 0.001), cross-checked against a pixel trace of the plotted curve (max deviation 1.5 mN.m). Measured on the Kraken (S40, 40 mm shaft) build of this winding; the local peak at 360 RPM is as published."
+    conditions:
+      voltage_v: 24.0
+      current_a: 3.0
+      step_mode: full_step
 relations:
 - rel: governed_by
   target_id: references/electromechanical/stepper-torque-bemf
@@ -43,5 +53,11 @@ sources:
   url: https://ldomotion.com/p/42sth60-3004ac
   accessed: '2026-11-26'
   notes: Class H insulation (180 C max winding temp); verified against PrintSim STEPPER_CATALOG.
-notes: 60 mm 0.90 N*m 3.0 A high-torque 1.8 deg NEMA 17 stepper for heavy AWD and large-format CoreXY builds.
+- type: datasheet
+  title: "LDO Motors LDO-42STH60-3004AC (1.8 deg Kraken) Torque Curve sheet"
+  url: https://raw.githubusercontent.com/D3vil-Design/Kraken-Stepper/main/Torque%20curve/Torque%20Curve%20Kraken%201.8.pdf
+  sha256: bddcadc7103c18e2405397e5e5bd419b4fee595a190680169032f16ec622668d
+  accessed: '2026-11-26'
+  notes: "Official Kraken repository (github.com/D3vil-Design/Kraken-Stepper, Torque curve/Torque Curve Kraken 1.8.pdf), LDO-branded sheet titled LDO-42STH60-3004AC. Running torque 689 mN.m at 60 RPM, peak 769 at 360 RPM, 275 at 900 RPM (24 V, 3.0 A, full step; RPM = PPS x 0.3). The matching LDO drawing in the same repository (LDO-42STH60-3004AC(S40) RevA) lists 1.1 ohm, 2.3 mH, >=9.0 kg.cm, 3.0 A, rotor inertia 102 g.cm2 and insulation Class B."
+notes: 60 mm 0.90 N*m 3.0 A high-torque 1.8 deg NEMA 17 stepper for heavy AWD and large-format CoreXY builds. Corrected 2026-11-26 against the LDO-42STH60-3004AC(S40) Rev A drawing in the Kraken repository - rotor inertia 120 to 102 g.cm^2 and max_temp_c 180 to 130 C (the drawing states Insulation Class B, where this record had Class H), and added rated voltage 3.3 VDC and detent torque 0.28 kg-cm REF (0.0275 N.m). The S40 build differs from the base motor in shaft length only. The drawing gives holding torque as at least 9.0 kg-cm (0.883 N.m) against the 0.9 N.m kept here, and weight 0.5 kg REF.
 updated: '2026-11-26'

@@ -233,6 +233,22 @@ def _headline_for_record(rec: AnyRecord) -> str:
             bits.append(f"lead {s['lead_mm']} mm")
         if "backlash_um" in s:
             bits.append(f"backlash {s['backlash_um']} µm")
+        if "rds_on_ls_ohm" in s:
+            bits.append(f"Rds(on) LS {s['rds_on_ls_ohm']} Ω")
+        if "max_rms_current_a" in s:
+            bits.append(f"{s['max_rms_current_a']} A RMS")
+        if "supply_voltage_max_v" in s:
+            bits.append(f"max {s['supply_voltage_max_v']} V")
+        if "outer_diameter_mm" in s and "bore_mm" in s and "width_mm" in s:
+            bits.append(f"{s['bore_mm']}x{s['outer_diameter_mm']}x{s['width_mm']} mm")
+        if "dynamic_load_n" in s and rec.category == "bearings":
+            bits.append(f"C={s['dynamic_load_n']:.0f} N")
+        if "orifice_diameter_mm" in s:
+            bits.append(f"{s['orifice_diameter_mm']} mm orifice")
+        if "power_w" in s and rec.category == "heaters":
+            bits.append(f"{s['power_w']} W @ {s['voltage_v']} V")
+        if "rated_power_w" in s:
+            bits.append(f"{s['rated_power_w']} W, {s['output_voltage_v']} V")
         return ", ".join(bits)
     if isinstance(rec, MaterialRecord):
         s = rec.specs_dict()

@@ -1,5 +1,65 @@
 {
   "$defs": {
+    "CrossWlfParams": {
+      "additionalProperties": false,
+      "description": "Cross-WLF melt viscosity coefficients (see references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda).",
+      "properties": {
+        "a1_ratio": {
+          "description": "WLF constant A1",
+          "exclusiveMinimum": 0,
+          "title": "A1 Ratio",
+          "type": "number"
+        },
+        "a3_k": {
+          "description": "WLF constant A3 (A2 at zero pressure)",
+          "exclusiveMinimum": 0,
+          "title": "A3 K",
+          "type": "number"
+        },
+        "d1_pa_s": {
+          "description": "Zero-shear viscosity at the reference temperature D2",
+          "exclusiveMinimum": 0,
+          "title": "D1 Pa S",
+          "type": "number"
+        },
+        "d2_k": {
+          "description": "Reference temperature D2 (absolute, usually Tg)",
+          "exclusiveMinimum": 0,
+          "title": "D2 K",
+          "type": "number"
+        },
+        "d3_k_per_pa": {
+          "default": 0.0,
+          "description": "Pressure shift of the reference temperature",
+          "minimum": 0,
+          "title": "D3 K Per Pa",
+          "type": "number"
+        },
+        "n_ratio": {
+          "description": "Power-law index n",
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "N Ratio",
+          "type": "number"
+        },
+        "tau_star_pa": {
+          "description": "Critical shear stress at the Newtonian/shear-thinning transition",
+          "exclusiveMinimum": 0,
+          "title": "Tau Star Pa",
+          "type": "number"
+        }
+      },
+      "required": [
+        "n_ratio",
+        "tau_star_pa",
+        "d1_pa_s",
+        "d2_k",
+        "a1_ratio",
+        "a3_k"
+      ],
+      "title": "CrossWlfParams",
+      "type": "object"
+    },
     "CurveRef": {
       "additionalProperties": false,
       "description": "Reference to a tidy CSV sidecar curve table.",
@@ -101,6 +161,31 @@
           "default": null,
           "title": "Creep Limit N"
         },
+        "cross_wlf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CrossWlfParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "crystallinity_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crystallinity Pct"
+        },
         "cte_um_per_mk": {
           "anyOf": [
             {
@@ -131,6 +216,34 @@
           "exclusiveMinimum": 0,
           "title": "Density G Per Cm3",
           "type": "number"
+        },
+        "electrical_resistivity_ohm_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Electrical Resistivity Ohm M"
+        },
+        "emissivity_ratio": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Total hemispherical emissivity; state the surface finish in notes",
+          "title": "Emissivity Ratio"
         },
         "flexural_modulus_mpa": {
           "anyOf": [
@@ -169,6 +282,20 @@
           ],
           "default": null,
           "title": "Hd Temp C"
+        },
+        "latent_heat_j_per_kg": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Heat of fusion of the crystalline fraction as tested",
+          "title": "Latent Heat J Per Kg"
         },
         "material_class": {
           "enum": [
@@ -265,6 +392,17 @@
           "default": null,
           "title": "Specific Heat J Per Kgk"
         },
+        "tait_pvt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaitPvtParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "tensile_modulus_mpa": {
           "anyOf": [
             {
@@ -277,6 +415,20 @@
           ],
           "default": null,
           "title": "Tensile Modulus Mpa"
+        },
+        "tensile_strength_mpa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ultimate tensile strength (XY for filaments)",
+          "title": "Tensile Strength Mpa"
         },
         "thermal_conductivity_w_per_mk": {
           "anyOf": [
@@ -291,6 +443,21 @@
           "default": null,
           "title": "Thermal Conductivity W Per Mk"
         },
+        "water_absorption_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mass gain; state method and conditions in notes",
+          "title": "Water Absorption Pct"
+        },
         "yield_strength_mpa": {
           "anyOf": [
             {
@@ -303,6 +470,20 @@
           ],
           "default": null,
           "title": "Yield Strength Mpa"
+        },
+        "z_tensile_strength_mpa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Printed interlayer (Z) tensile strength",
+          "title": "Z Tensile Strength Mpa"
         }
       },
       "required": [
@@ -402,6 +583,97 @@
         "title"
       ],
       "title": "SourceRef",
+      "type": "object"
+    },
+    "TaitPvtParams": {
+      "additionalProperties": false,
+      "description": "Two-domain Tait pvT coefficients (see references/thermal/thermal-properties-vs-temperature-pvt).",
+      "properties": {
+        "b1m_m3_per_kg": {
+          "exclusiveMinimum": 0,
+          "title": "B1M M3 Per Kg",
+          "type": "number"
+        },
+        "b1s_m3_per_kg": {
+          "exclusiveMinimum": 0,
+          "title": "B1S M3 Per Kg",
+          "type": "number"
+        },
+        "b2m_m3_per_kgk": {
+          "exclusiveMinimum": 0,
+          "title": "B2M M3 Per Kgk",
+          "type": "number"
+        },
+        "b2s_m3_per_kgk": {
+          "exclusiveMinimum": 0,
+          "title": "B2S M3 Per Kgk",
+          "type": "number"
+        },
+        "b3m_pa": {
+          "exclusiveMinimum": 0,
+          "title": "B3M Pa",
+          "type": "number"
+        },
+        "b3s_pa": {
+          "exclusiveMinimum": 0,
+          "title": "B3S Pa",
+          "type": "number"
+        },
+        "b4m_per_k": {
+          "exclusiveMinimum": 0,
+          "title": "B4M Per K",
+          "type": "number"
+        },
+        "b4s_per_k": {
+          "exclusiveMinimum": 0,
+          "title": "B4S Per K",
+          "type": "number"
+        },
+        "b5_k": {
+          "description": "Transition temperature at zero pressure (absolute)",
+          "exclusiveMinimum": 0,
+          "title": "B5 K",
+          "type": "number"
+        },
+        "b6_k_per_pa": {
+          "description": "Pressure shift of the transition temperature",
+          "minimum": 0,
+          "title": "B6 K Per Pa",
+          "type": "number"
+        },
+        "b7_m3_per_kg": {
+          "default": 0.0,
+          "description": "Crystallisation step volume (0 for amorphous)",
+          "minimum": 0,
+          "title": "B7 M3 Per Kg",
+          "type": "number"
+        },
+        "b8_per_k": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "B8 Per K",
+          "type": "number"
+        },
+        "b9_per_pa": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "B9 Per Pa",
+          "type": "number"
+        }
+      },
+      "required": [
+        "b5_k",
+        "b6_k_per_pa",
+        "b1m_m3_per_kg",
+        "b2m_m3_per_kgk",
+        "b3m_pa",
+        "b4m_per_k",
+        "b1s_m3_per_kg",
+        "b2s_m3_per_kgk",
+        "b3s_pa",
+        "b4s_per_k"
+      ],
+      "title": "TaitPvtParams",
       "type": "object"
     }
   },

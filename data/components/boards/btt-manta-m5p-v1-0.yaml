@@ -1,0 +1,30 @@
+id: components/boards/btt-manta-m5p-v1-0
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech Manta M5P V1.0
+manufacturer: BigTreeTech
+model: Manta M5P V1.0
+aliases:
+  - BTT Manta M5P
+  - M5P
+tags:
+  - mcu
+  - mainboard
+  - btt
+  - manta
+  - stm32g0b1
+  - can
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32G0B1RET6
+  bus: usb_can
+sources:
+  - type: datasheet
+    title: BIGTREETECH Manta M5P - official BTT wiki specification page
+    url: https://global.bttwiki.com/M5P.html
+    accessed: "2026-11-26"
+    notes: "mcu (ARM Cortex-M0+ STM32G0B1RET6 64MHz); bus (Type-C PC connection, USB 2.0 x2, CAN listed under expansion ports); five motor channels Motor1-Motor5 (Motor3 dual port) with SPI / UART / STEP-DIR driver modes; driver input VIN (DC12V-24V) or HV (DC24V-56V) selectable; board size 137.5 x 95 mm."
+notes: "Five-socket mainboard with a CM4/CB1 compute-module slot; drivers are plug-in modules, so onboard_driver is empty. Board outline is 137.5 x 95 mm; the mounting-hole pattern is only given in the separate MANTA M5P V1.0-SIZE drawing that was not read, so mount_pattern is omitted. No mass is published."
+updated: "2026-11-26"

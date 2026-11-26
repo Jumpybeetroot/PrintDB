@@ -125,7 +125,7 @@ sources:
     title: Kazmer & Peterson, Compressibility in Fused Deposition Modeling (NSF public-access copy)
     url: https://par.nsf.gov/servlets/purl/10341316
     accessed: "2026-11-26"
-    notes: Table 2 — double-domain Tait coefficients for extruded Hatchbox ABS, solid and melt columns, b5 = 376.75 K, b6 = 2.377e-7 K/Pa.
+    notes: "Table 2 'PVT coefficients for extruded ABS [5]', solid and melt columns, b5 = 376.75 K, b6 = 2.377e-7 K/Pa. Its ref. [5] (Kazmer, Colon, Peterson & Kim 2021, https://par.nsf.gov/servlets/purl/10274466) states the set is the Autodesk/Moldflow generic-ABS set; only the melt-domain b3 and b4 were re-fitted on Hatchbox ABS filament."
   - type: paper
     title: Li, Sun, Bellehumeur & Gu (2002), Investigation of Bond Formation in FDM Process
     url: https://utw10945.utweb.utexas.edu/Manuscripts/2002/2002-45-Li.pdf
@@ -208,7 +208,7 @@ $$
 - Shomate coefficients are for pure elements at standard pressure; phase and range limits are as tabulated (titanium has a second α-range set above 700 K, not needed for hotends).
 - **Not found in any source that could be opened:** conductivity-versus-temperature for 6061, CuCrZr, C360 brass, hardened tool steel and Ti-6Al-4V above room temperature; $c_p(T)$ curves for PLA, PETG, PA and TPU; Tait coefficients for any filament polymer other than ABS. The material records' single-point values remain the only data for these.
 - Anderegg's PEEK fits do not state the unit of $T$. Kelvin is inferred because only then is $k$ continuous at 250 °C (0.1 + 0.00024 × 523 = 0.226 vs 0.219) and the CTE fit positive in the solid range; with kelvin, $c_p(298\ \text{K}) = 1582$ J/(kg·K), noticeably above common room-temperature PEEK datasheet values, so use that fit only above $T_g$ where it reaches ≈ 2200 J/(kg·K) at 400 °C (matching `materials/victrex-peek-450g`).
-- The ABS Tait set is for one extruded filament grade; pigments and rubber content shift $b_5$ ($\approx T_g$) and the melt expansivity.
+- The ABS Tait set is not a measurement of one filament: Kazmer & Peterson take it from Kazmer et al. (2021, Additive Manufacturing 46, 102106), where it is the Autodesk/Moldflow generic-ABS set with only the melt-domain $b_{3m}$ and $b_{4m}$ re-fitted on one extruded Hatchbox ABS filament. Pigments and rubber content shift $b_5$ ($\approx T_g$) and the melt expansivity.
 - pvT data are quasi-equilibrium; at FFF cooling rates the glass forms at a higher $T_t$ and freezes in a slightly larger specific volume.
 
 ## Simulation Notes (`printsim` / `kalico`)

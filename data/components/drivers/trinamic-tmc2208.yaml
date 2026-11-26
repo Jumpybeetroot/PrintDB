@@ -1,0 +1,48 @@
+id: components/drivers/trinamic-tmc2208
+schema_version: 1
+record_type: component
+category: drivers
+name: Trinamic TMC2208 Stepper Driver IC
+manufacturer: Trinamic (Analog Devices)
+model: TMC2208
+aliases:
+  - TMC2208-LA
+  - ADI Trinamic TMC2208
+tags:
+  - stepper-driver
+  - tmc
+  - tmc2208
+  - uart
+  - stealthchop
+  - ic
+verification: datasheet
+specs:
+  driver_ic: TMC2208
+  package_type: ic
+  control_interface: uart
+  integrated_mosfets: true
+  supply_voltage_min_v: 4.75
+  supply_voltage_max_v: 36.0
+  max_rms_current_a: 1.4
+  peak_current_a: 2.0
+  rds_on_hs_ohm: 0.29
+  rds_on_ls_ohm: 0.28
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  kalico_config_section: tmc2208
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction loss model uses the high-/low-side RDS(on) and RMS coil current
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: StealthChop / SpreadCycle chopper current regulation
+sources:
+  - type: datasheet
+    title: TMC2208/2 and TMC2224/0/5 family Datasheet Rev. 1.02 (2017-MAY-16), TRINAMIC Motion Control
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2208/V2.0/TMC2208.pdf
+    accessed: "2026-11-26"
+    notes: "Copy of the Trinamic family datasheet hosted in BigTreeTech's driver repository (analog.com was unreachable). All spec values: cover features (2 A peak, up to 1.4 A RMS, LS 280 mOhm and HS 290 mOhm typ. at 25 C, voltage range 4.75...36 V DC, stealthChop2, spreadCycle, 256 microsteps by microPlyer, single-wire UART), section 18.1 Operational Range and the RDSON rows of the DC characteristics table."
+notes: "UART/STEP-DIR stepper driver with integrated MOSFETs; no StallGuard load detection is listed, so stall_detection is left empty. Raw datasheet figures: RDSON low-side 0.28 ohm typ / 0.38 ohm max and high-side 0.29 ohm typ / 0.39 ohm max, measured at 100 mA, 25 C, static state (280 / 290 mOhm). Operational range: VS 5.5-36 V using the internal 5 V regulator, or 4.7-5.4 V with the regulator bridged (cover states 4.75...36 V). max_rms_current_a is the cover figure (1.4 A RMS); the operational-range table gives 1.2 A RMS as the continuous design guideline and 1.4 A RMS with a duty-cycle limit. Peak 2.0 A is sine-wave peak per coil. Sense resistor is a board-level choice."
+updated: "2026-11-26"

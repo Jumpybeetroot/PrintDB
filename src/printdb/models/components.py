@@ -22,6 +22,11 @@ ComponentCategory = Literal[
     "profiles",
     "z_drives",
     "bed_mounts",
+    "drivers",
+    "bearings",
+    "nozzles",
+    "heaters",
+    "power_supplies",
 ]
 
 
@@ -120,7 +125,7 @@ class PulleySpecs(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     pulley_type: Literal["toothed_pulley", "toothed_idler", "smooth_idler"]
-    profile: Literal["2GT", "3GT", "5GT", "MXL", "HTD3M", "other"]
+    profile: Literal["2GT", "2MGT", "3GT", "5GT", "MXL", "HTD3M", "AT3", "AT5", "other"]
     teeth: int | None = Field(default=None, gt=0)
     belt_width_mm: float = Field(gt=0)
     bore_mm: float = Field(gt=0)
@@ -161,7 +166,17 @@ class ExtruderSpecs(BaseModel):
 class SensorSpecs(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    sensor_type: Literal["probe", "thermistor", "rtd", "accelerometer", "loadcell", "endstop", "other"]
+    sensor_type: Literal[
+        "probe",
+        "thermistor",
+        "rtd",
+        "thermocouple",
+        "accelerometer",
+        "loadcell",
+        "endstop",
+        "filament_sensor",
+        "other",
+    ]
     interface: Literal["usb", "can", "spi", "i2c", "analog", "gpio", "other"]
     kalico_sensor_type: str | None = None
     nominal_resistance_ohm: float | None = Field(default=None, gt=0)
@@ -180,7 +195,7 @@ class BoardSpecs(BaseModel):
     onboard_driver: str | None = None
     onboard_accel: str | None = None
     mount_pattern: str | None = None
-    mass_g: float = Field(gt=0)
+    mass_g: float | None = Field(default=None, gt=0)
 
 
 class FastenerSpecs(BaseModel):
@@ -234,6 +249,107 @@ class BedMountSpecs(BaseModel):
     damping_delta_ratio: float | None = Field(default=None)
 
 
+class DriverSpecs(BaseModel):
+    """Stepper driver IC or plug-in driver module (electrical limits for loss and current models)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    driver_ic: str = Field(min_length=1, description="Driver chip, e.g. TMC2209, TMC5160")
+    package_type: Literal["ic", "module", "external"]
+    control_interface: Literal["uart", "spi", "step_dir", "standalone", "other"]
+    integrated_mosfets: bool | None = None
+    supply_voltage_min_v: float | None = Field(default=None, gt=0)
+    supply_voltage_max_v: float | None = Field(default=None, gt=0)
+    max_rms_current_a: float | None = Field(default=None, gt=0)
+    peak_current_a: float | None = Field(default=None, gt=0)
+    rds_on_hs_ohm: float | None = Field(default=None, gt=0, description="High-side FET on-resistance at 25 C")
+    rds_on_ls_ohm: float | None = Field(default=None, gt=0, description="Low-side FET on-resistance at 25 C")
+    sense_resistor_ohm: float | None = Field(default=None, gt=0)
+    max_microsteps_count: int | None = Field(default=None, gt=0)
+    stealthchop: bool | None = None
+    spreadcycle: bool | None = None
+    stall_detection: str | None = Field(default=None, description="e.g. StallGuard2, StallGuard4")
+    kalico_config_section: str | None = Field(default=None, description="Klipper/Kalico config section, e.g. tmc2209")
+    mass_g: float | None = Field(default=None, gt=0)
+
+
+class BearingSpecs(BaseModel):
+    """Rotary rolling-element bearing (idlers, pulley shafts, extruder gears)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    bearing_type: Literal[
+        "deep_groove", "flanged_deep_groove", "angular_contact", "thrust", "needle", "spherical_plain", "other"
+    ]
+    designation: str = Field(min_length=1, description="Basic designation, e.g. 625-2Z, F695ZZ, MR85ZZ")
+    bore_mm: float = Field(gt=0)
+    outer_diameter_mm: float = Field(gt=0)
+    width_mm: float = Field(gt=0)
+    flange_diameter_mm: float | None = Field(default=None, gt=0)
+    dynamic_load_n: float | None = Field(default=None, gt=0)
+    static_load_n: float | None = Field(default=None, gt=0)
+    limiting_speed_rpm: float | None = Field(default=None, gt=0)
+    radial_stiffness_n_per_um: float | None = Field(default=None, gt=0)
+    seal_type: str | None = None
+    mass_g: float | None = Field(default=None, gt=0)
+
+
+class NozzleSpecs(BaseModel):
+    """Hotend nozzle geometry and material (feeds nozzle pressure-drop and wear models)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    nozzle_standard: str = Field(min_length=1, description="e.g. V6, Volcano, Revo, MK8, Bambu")
+    orifice_diameter_mm: float = Field(gt=0)
+    material: str = Field(min_length=1, description="e.g. brass, hardened_steel, tungsten_carbide_tip")
+    material_id: str | None = Field(default=None, description="Optional materials/<slug> for a made_of edge")
+    land_length_mm: float | None = Field(default=None, gt=0, description="Length of the straight orifice bore")
+    inlet_diameter_mm: float | None = Field(default=None, gt=0)
+    cone_angle_deg: float | None = Field(default=None, gt=0, lt=180, description="Included angle of the inlet cone")
+    overall_length_mm: float | None = Field(default=None, gt=0)
+    thread: str | None = None
+    max_temp_c: float | None = Field(default=None, gt=0)
+    mass_g: float | None = Field(default=None, gt=0)
+
+
+class HeaterSpecs(BaseModel):
+    """Resistive heating element: hotend cartridge, bed mat, or chamber heater."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    heater_type: Literal[
+        "cartridge", "ptc_ceramic", "silicone_mat", "polyimide_film", "ptc_fan_heater", "other"
+    ]
+    voltage_v: float = Field(gt=0)
+    power_w: float = Field(gt=0)
+    ac_powered: bool | None = None
+    resistance_ohm: float | None = Field(default=None, gt=0)
+    diameter_mm: float | None = Field(default=None, gt=0)
+    length_mm: float | None = Field(default=None, gt=0)
+    dimensions_mm: list[float] | None = Field(default=None, min_length=2, max_length=3)
+    max_temp_c: float | None = Field(default=None, gt=0)
+    mass_g: float | None = Field(default=None, gt=0)
+
+
+class PowerSupplySpecs(BaseModel):
+    """AC-DC power supply unit for the printer DC bus."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    output_voltage_v: float = Field(gt=0)
+    rated_current_a: float = Field(gt=0)
+    rated_power_w: float = Field(gt=0)
+    efficiency_pct: float | None = Field(default=None, gt=0, le=100)
+    input_voltage_min_v: float | None = Field(default=None, gt=0)
+    input_voltage_max_v: float | None = Field(default=None, gt=0)
+    output_adjust_min_v: float | None = Field(default=None, gt=0)
+    output_adjust_max_v: float | None = Field(default=None, gt=0)
+    fanless: bool | None = None
+    full_load_max_ambient_c: float | None = Field(default=None, description="Ambient above which output derates")
+    dimensions_mm: list[float] | None = Field(default=None, min_length=3, max_length=3)
+    mass_g: float | None = Field(default=None, gt=0)
+
+
 CATEGORY_SPEC_MODELS: dict[str, type[BaseModel]] = {
     "motors": MotorSpecs,
     "fans": FanSpecs,
@@ -248,6 +364,11 @@ CATEGORY_SPEC_MODELS: dict[str, type[BaseModel]] = {
     "profiles": ProfileSpecs,
     "z_drives": ZDriveSpecs,
     "bed_mounts": BedMountSpecs,
+    "drivers": DriverSpecs,
+    "bearings": BearingSpecs,
+    "nozzles": NozzleSpecs,
+    "heaters": HeaterSpecs,
+    "power_supplies": PowerSupplySpecs,
 }
 
 AnyComponentSpecs = (
@@ -264,6 +385,11 @@ AnyComponentSpecs = (
     | ProfileSpecs
     | ZDriveSpecs
     | BedMountSpecs
+    | DriverSpecs
+    | BearingSpecs
+    | NozzleSpecs
+    | HeaterSpecs
+    | PowerSupplySpecs
 )
 
 
@@ -304,4 +430,6 @@ class ComponentRecord(BaseRecord):
             edges.append((self.id, "default_motor", self.specs.default_motor_id, {}))
         if isinstance(self.specs, ProfileSpecs) and self.specs.default_material_id:
             edges.append((self.id, "made_of", self.specs.default_material_id, {}))
+        if isinstance(self.specs, NozzleSpecs) and self.specs.material_id:
+            edges.append((self.id, "made_of", self.specs.material_id, {}))
         return edges

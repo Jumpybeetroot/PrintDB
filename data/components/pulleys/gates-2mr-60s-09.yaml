@@ -1,0 +1,52 @@
+id: components/pulleys/gates-2mr-60s-09
+schema_version: 1
+record_type: component
+category: pulleys
+name: Gates 2MR-60S-09 PowerGrip GT2 Sprocket (60T 2GT, 9 mm Belt, Aluminium)
+manufacturer: Gates
+model: 2MR-60S-09
+aliases:
+- 2GT 60T 9mm pulley
+- GT2 60T 9mm
+- 2MGT 60 groove sprocket
+tags:
+- pulley
+- 2gt
+- 60t
+- 9mm
+- aluminum
+- gates
+- powergrip
+- flanged
+- z-reduction
+verification: datasheet
+field_provenance:
+  mass_g: datasheet
+  bore_mm: datasheet
+  pitch_diameter_mm: calculated
+specs:
+  pulley_type: toothed_pulley
+  profile: 2GT
+  teeth: 60
+  belt_width_mm: 9.0
+  bore_mm: 6.35
+  pitch_diameter_mm: 38.197
+  mass_g: 54.4
+relations:
+- rel: compatible_with
+  target_id: components/belts/gates-2gt-9mm-ll
+  notes: 2 mm pitch PowerGrip 2GT 9 mm open belt; 60T x 2 mm = 120 mm of belt per revolution
+- rel: compatible_with
+  target_id: components/belts/gates-gt3-2mgt-9mm
+  notes: 2 mm pitch PowerGrip GT3 2MGT 9 mm belt; 60T x 2 mm = 120 mm of belt per revolution
+- rel: governed_by
+  target_id: references/materials_mechanics/timing-belt-drive-statics
+  notes: Pitch radius maps shaft torque to belt tension difference; tooth count sets teeth in mesh
+sources:
+- type: datasheet
+  title: Gates Light Power & Precision Drive Design Manual (No. 17183, 1/2015) - Sprocket Specification Tables, 2 mm Pitch PowerGrip GT2 Sprockets, 9 mm wide belts, p. 30
+  url: https://www.maxiparts.com.au/Documents/Supplier/Gates/light-power-and-precision-manual.pdf
+  accessed: '2026-11-26'
+  notes: 'Distributor-hosted copy of the Gates manual. Table row 2MR-60S-09: 60 grooves, pitch dia 1.504 in, OD 1.484 in, flange ref 1.730 in, design type 6F, W 0.410 in, L 0.843 in, plain bore min 0.250 in, Wt 0.12 lb, material AL (clear anodize). mass_g, bore_mm, teeth and belt_width_mm come from this row.'
+notes: 'Stock Gates aluminium sprocket for 2MGT PowerGrip GT belts, design type 6F (flanged), stocked with a plain 0.250 in (6.35 mm) minimum bore and set screws; the stock bore is inch-sized, so it is not a drop-in fit for metric motor shafts, and the catalogue weight applies to the stock-bore part. Raw catalogue weight 0.12 lb = 54.4 g; the table resolves weight only to 0.01 lb (about 4.5 g), so the true mass lies within roughly +/-2.3 g of this figure. pitch_diameter_mm is the exact value 60 x 2 / pi; the catalogue lists 1.504 in. The table lists this part number twice: flanged type 6F (W 0.410 in, L 0.843 in) and unflanged type 6 (W 0.500 in, L 0.875 in), both at 0.12 lb.'
+updated: '2026-11-26'

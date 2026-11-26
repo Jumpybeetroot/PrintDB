@@ -1,0 +1,38 @@
+id: assemblies/printers/creality-k1-max
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Creality K1 Max"
+manufacturer: "Creality"
+model: "K1 Max"
+aliases:
+  - "Creality K1 Max 3D Printer"
+  - "K1 Max"
+tags:
+  - "printer"
+  - "corexy"
+  - "enclosed"
+  - "creality"
+  - "k1-series"
+verification: datasheet
+specs:
+  dressed_mass_g: 18000.0
+  kinematics: corexy
+  build_volume_mm: [300.0, 300.0, 300.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Creality describes the K1 Max motion system as Core XY."
+sources:
+  - type: datasheet
+    title: "Creality K1 Max Support Center - Parameters (Design & Build)"
+    url: https://www.creality.com/support/creality-k1-max-3d-printer
+    accessed: "2026-11-26"
+    notes: "Net Weight 18.0 KG; Build Volume 300*300*300 mm; Printer Dimension 435*462*526 mm; Frame 'Enclosed'."
+  - type: product_page
+    title: "Creality K1 Max product page"
+    url: https://www.creality.com/products/creality-k1-max-3d-printer
+    accessed: "2026-11-26"
+    notes: "Kinematics: 'K1 Max combines the nimble Core XY with a 190g lightweight printhead'; '300x300x300mm large build volume'."
+notes: "Manufacturer net machine mass 18.0 kg (stored as 18000 g). Published outer dimensions 435 x 462 x 526 mm. Creality also quotes a 190 g printhead on the product page (not stored here; no toolhead record is linked). No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

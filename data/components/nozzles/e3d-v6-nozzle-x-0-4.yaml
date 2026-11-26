@@ -1,0 +1,56 @@
+id: components/nozzles/e3d-v6-nozzle-x-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: E3D V6 Nozzle X 0.40 mm (1.75 mm)
+manufacturer: E3D
+model: Nozzle X V6 0.40
+aliases:
+- Nozzle X
+- E3D Nozzle X 0.4
+- NozzleX
+tags:
+- nozzle
+- v6
+- tool-steel
+- abrasive
+- high-temp
+- m6
+- e3d
+verification: datasheet
+specs:
+  nozzle_standard: V6
+  orifice_diameter_mm: 0.4
+  material: hardened_tool_steel_nickel_plated_ws2
+  inlet_diameter_mm: 2.0
+  overall_length_mm: 12.5
+  thread: M6x1
+  max_temp_c: 500.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: V6 heater block, M6x1 nozzle thread
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: datasheet
+  title: 'E3D Classics Support: V6 Nozzle (datasheet page with 1.75 mm dimension drawing)'
+  url: https://e3d-online.com/pages/e3d-classics-support-v6-nozzle
+  accessed: '2026-11-26'
+  notes: 'max_temp_c (Nozzle X: 500 C, abrasion resistant), 0.40 mm = 3 dots. Dimension drawing ''V6 Nozzle 1.75mm''
+    on the same page: overall length 12.50 mm, thread M6x1, inlet bore dia 2.00 mm, 7.00 mm hex.'
+- type: product_page
+  title: E3D V6 Nozzle X Nozzles 1.75mm
+  url: https://e3d-online.com/products/e3d-v6-1-5mm-nozzle-x-nozzles-copy
+  accessed: '2026-11-26'
+  notes: 'Material: ''special alloy of tool steel'' with nickel plating and WS2 nano coating; one-piece machined,
+    same geometry as the rest of the E3D V6 ecosystem; 0.40 mm variant.'
+notes: One-piece hardened tool-steel V6 nozzle with nickel plating and a WS2 non-stick coating; keeps hardness at
+  high temperature. The E3D drawing dimensions only the overall length, thread, inlet bore and hex; land length
+  and cone angle are not stated for the V6 nozzle and are left out. E3D's ~2.1 g mass figure is not material-specific,
+  so mass_g is omitted here. No material_id link is set; the manufacturer does not state the alloy grade.
+updated: '2026-11-26'

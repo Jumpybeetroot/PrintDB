@@ -1,0 +1,61 @@
+id: components/nozzles/bondtech-cht-coated-brass-v6-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: Bondtech CHT Coated Brass Nozzle 0.40 mm (RepRap M6, 1.75 mm)
+manufacturer: Bondtech
+model: 600-C-CHT-MOS-175 (0.40 mm)
+aliases:
+- Bondtech CHT 0.4
+- 600-C-CHT-MOS-175
+- CHT nozzle
+- CHT M6 0.4
+tags:
+- nozzle
+- v6
+- cht
+- brass
+- nickel-plated
+- high-flow
+- m6
+- bondtech
+verification: datasheet
+specs:
+  nozzle_standard: V6
+  orifice_diameter_mm: 0.4
+  material: nickel_coated_brass
+  overall_length_mm: 12.5
+  thread: M6x1
+  max_temp_c: 300.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: 'TDS compatibility list: E3D V4, V5 and V6 blocks'
+- rel: compatible_with
+  target_id: components/hotends/slice-mosquito
+  notes: 'TDS compatibility list: Mosquito and Mosquito Magnum'
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: datasheet
+  title: Bondtech CHT Coated Nozzle M6x1x6x12.5 1.75 technical data sheet (600-C-CHT-MOS-175, rev. 2024.12.05)
+  url: https://www.bondtech.se/downloads/TDS/Bondtech_600-C-CHT-MOS-175-XX.pdf
+  accessed: '2026-11-26'
+  notes: overall_length_mm (total length 12.5 mm), thread (M6x1, thread length 7.5 mm in the table, 6 mm on the
+    drawing), max_temp_c (working temperature up to 300 C), 0.40 available size, 7 mm hex, tip flat dia 0.90 mm
+    for the 0.40 nozzle, hot tighten at 1.5 Nm, compatibility list.
+- type: product_page
+  title: Bondtech CHT Coated Brass Nozzle for RepRap 1.75/2.85 heat blocks
+  url: https://www.bondtech.se/product/bondtech-cht-coated-brass-nozzle/
+  accessed: '2026-11-26'
+  notes: 'Material: brass nozzle with nickel-coated surface; RepRap standard M6x1x7.5x12.5; freight weight 3 g (shipping
+    weight, not used for mass_g).'
+notes: 'CHT (Core Heating Technology) nozzle: the melt channel is split into three inlet bores to raise melting
+  capacity, so there is no single inlet diameter or cone angle to record. Bondtech''s TDS table gives thread length
+  7.5 mm while its drawing and product name use 6 mm. Model is the TDS SKU family 600-C-CHT-MOS-175, which covers
+  all sizes; this record is the 0.40 mm size. No material_id link is set; the manufacturer states ''brass'' without an alloy grade.'
+updated: '2026-11-26'

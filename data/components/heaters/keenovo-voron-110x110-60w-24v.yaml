@@ -1,0 +1,50 @@
+id: components/heaters/keenovo-voron-110x110-60w-24v
+schema_version: 1
+record_type: component
+category: heaters
+name: Keenovo Voron Silicone Bed Heater 110x110 mm 60 W 24 V
+manufacturer: Keenovo
+model: Voron 110x110 60W 24V w/150C T-stat
+aliases:
+- Keenovo 110x110 60W 24V
+- Keenovo Voron V0 120 bed heater
+tags:
+- heater
+- silicone
+- bed-heater
+- 24v
+- 60w
+- voron
+- keenovo
+verification: datasheet
+field_provenance:
+  resistance_ohm: calculated
+specs:
+  heater_type: silicone_mat
+  voltage_v: 24.0
+  power_w: 60.0
+  ac_powered: false
+  resistance_ohm: 9.6
+  dimensions_mm:
+  - 110.0
+  - 110.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/heater-power-electronics
+  notes: 'Resistive load: PWM/SSR switching, I = V/R current draw and wiring/MOSFET sizing'
+- rel: governed_by
+  target_id: references/thermal/heated-bed-thermal-model
+  notes: Heater power input term and watt density of the heated-bed thermal model
+sources:
+- type: product_page
+  title: Keenovo Silicone Heater for VORON 3D Printer with Fermio Style Build Plate
+  url: https://keenovo.store/products/keenovo-silicone-heater-for-voron-3d-printer-with-fermio-style-build-plate-heatbed-heating-mat
+  accessed: '2026-11-26'
+  notes: 'Variant ''110mm x 110mm 60W 24V w/150C T-stat for V0 120'': dimensions_mm, power_w, voltage_v. Built-in
+    150 C thermostat, 3M adhesive backing, NTC 100K thermistor (Beta 25/50 3950 K, 1 %) included, cut-outs for the
+    Fermio-style Voron build plate.'
+notes: Keenovo silicone bed heater sized for the Voron V0 120 build plate, with a built-in 150 C thermostat (an
+  over-temperature cut-out, not a rated maximum temperature). resistance_ohm is calculated as V^2/P = 24^2/60 =
+  9.6 ohm. Low-voltage pad run from the 24 V DC supply (ac_powered false). Keenovo publishes no pad thickness, mass
+  or maximum temperature on the product page, so those fields are omitted.
+updated: '2026-11-26'

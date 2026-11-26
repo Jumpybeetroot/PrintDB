@@ -1,0 +1,50 @@
+id: components/nozzles/e3d-volcano-brass-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: E3D Volcano Brass Nozzle 0.40 mm (1.75 mm)
+manufacturer: E3D
+model: VOLCANO-NOZZLE-175-0400
+aliases:
+- E3D Volcano brass 0.4
+- Volcano nozzle 0.4mm
+tags:
+- nozzle
+- volcano
+- brass
+- m6
+- high-flow
+- e3d
+verification: datasheet
+specs:
+  nozzle_standard: Volcano
+  orifice_diameter_mm: 0.4
+  material: brass
+  land_length_mm: 0.6
+  inlet_diameter_mm: 2.0
+  cone_angle_deg: 60.0
+  overall_length_mm: 21.0
+  thread: M6x1
+  max_temp_c: 300.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: datasheet
+  title: 'E3D Classics Support: Volcano Nozzles (datasheet page with nozzle geometry drawing)'
+  url: https://e3d-online.com/pages/e3d-classics-support-volcano-nozzles
+  accessed: '2026-11-26'
+  notes: 'All spec values. Material table: Brass 0.40 mm, 4 dots, max 300 C. Drawing ''NOZZLE GEOMETRIES'' row VOLCANO-NOZZLE-175-0400:
+    A (orifice) 0.40, B (tip flat) 1.00, C (land) 0.6, D (inlet bore) 2.00; view B shows a 60 deg included inlet
+    cone; overall length 21 mm; M6x1 thread; 7 mm hex. Page also gives 20 mm3/s max PLA flow at 220 C for the 0.4
+    brass nozzle.'
+notes: E3D Volcano long-melt-zone brass nozzle for 1.75 mm filament. land_length_mm is dimension C and cone_angle_deg
+  the 60 deg included angle in view B of the E3D drawing; tip flat diameter (B) is 1.00 mm. No Volcano hotend record
+  exists in PrintDB yet, so there is no compatible_with edge. E3D does not state a mass for the Volcano nozzle.
+  No material_id link is set; the manufacturer states 'brass'
+  without an alloy grade.
+updated: '2026-11-26'

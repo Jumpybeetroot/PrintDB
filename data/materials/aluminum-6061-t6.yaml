@@ -23,6 +23,7 @@ specs:
   thermal_conductivity_w_per_mk: 167.0
   specific_heat_j_per_kgk: 896.0
   cte_um_per_mk: 23.6
+  electrical_resistivity_ohm_m: 4.0e-08
 relations:
   - rel: governed_by
     target_id: references/thermal/hotend-lumped-thermal-model
@@ -33,5 +34,10 @@ sources:
     url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma6061t6
     accessed: "2026-11-26"
     notes: Standard handbook values for 6061-T6 temper.
-notes: Common structural alloy for CNC gantry parts, 2020 extrusions (often 6063-T5/6061-T6), hotend heatsinks, and toolplate beds.
+  - type: datasheet
+    title: Aalco Metals datasheet - Aluminium Alloy 6061 - T6 Extrusions
+    url: https://www.aalco.co.uk/datasheets/Aluminium-Alloy-6061-T6-Extrusions_145.ashx
+    accessed: "2026-11-26"
+    notes: "Source of electrical_resistivity_ohm_m. Physical properties table lists electrical resistivity 0.040 x10^-6 Ohm.m (= 4.0e-8 Ohm.m) for 6061-T6 extrusions; measurement temperature not stated. Same table gives density 2.70 g/cm^3, thermal conductivity 166 W/m.K, thermal expansion 23.4 x10^-6 /K, modulus 70 GPa. Aalco is a metals stockholder, not the mill; the ASM/MatWeb page in the first source could not be opened this session (asm.matweb.com refused the connection). No emissivity listed."
+notes: Common structural alloy for CNC gantry parts, 2020 extrusions (often 6063-T5/6061-T6), hotend heatsinks, and toolplate beds. Added 2026-11-26 - electrical resistivity 4.0e-8 Ohm.m (0.040 x10^-6 Ohm.m, T6 extrusions) from the Aalco 6061-T6 datasheet.
 updated: "2026-11-26"

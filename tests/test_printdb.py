@@ -158,13 +158,15 @@ def test_local_overlay_and_auto_rebuild_and_promote(tmp_path: Path, monkeypatch:
 
     # First open auto-builds community index
     with open_db(work) as db:
-        assert len(db.search(category="fasteners")) == 0
+        baseline = len(db.search(category="fasteners", limit=1000))
+        with pytest.raises(KeyError):
+            db.get("components/fasteners/overlay-test-din912-m3x8-steel")
 
     # Drop a personal measured fastener into local/ -> next open auto-rebuilds!
-    local_file = work / "local" / "components" / "fasteners" / "generic-din912-m3x8-steel.yaml"
+    local_file = work / "local" / "components" / "fasteners" / "overlay-test-din912-m3x8-steel.yaml"
     local_file.parent.mkdir(parents=True, exist_ok=True)
     local_file.write_text(
-        """id: components/fasteners/generic-din912-m3x8-steel
+        """id: components/fasteners/overlay-test-din912-m3x8-steel
 schema_version: 1
 record_type: component
 category: fasteners
@@ -190,19 +192,21 @@ updated: "2026-11-26"
     )
 
     with open_db(work) as db:
-        fasteners = db.search(category="fasteners")
-        assert len(fasteners) == 1
-        assert fasteners[0].origin == "local"
-        assert db.search(category="fasteners", community_only=True) == []
+        fasteners = db.search(category="fasteners", limit=1000)
+        assert len(fasteners) == baseline + 1
+        assert db.get("components/fasteners/overlay-test-din912-m3x8-steel").origin == "local"
+        community = db.search(category="fasteners", community_only=True, limit=1000)
+        assert len(community) == baseline
+        assert all(f.origin == "community" for f in community)
 
     # Promote via CLI -> moves to data/ and validates cleanly
-    rc = cli_main(["--root", str(work), "promote", "components/fasteners/generic-din912-m3x8-steel"])
+    rc = cli_main(["--root", str(work), "promote", "components/fasteners/overlay-test-din912-m3x8-steel"])
     assert rc == 0
     assert not local_file.exists()
-    assert (work / "data" / "components" / "fasteners" / "generic-din912-m3x8-steel.yaml").is_file()
+    assert (work / "data" / "components" / "fasteners" / "overlay-test-din912-m3x8-steel.yaml").is_file()
 
     with open_db(work) as db:
-        promoted = db.get("components/fasteners/generic-din912-m3x8-steel")
+        promoted = db.get("components/fasteners/overlay-test-din912-m3x8-steel")
         assert promoted.origin == "community"
 
 
@@ -259,6 +263,22 @@ def test_kalico_exporters(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsy
     assert "sensor_type: ATC Semitec 104NT-4-R025H42G" in sensor_cfg
     assert "temperature1: 25.0" in sensor_cfg
 
+    # Dense R-T curves: calibration points are the rows nearest 25 / 150 / 250 C, not the curve ends
+    rc = cli_main(["--root", str(REPO_ROOT), "export", "kalico", "components/sensors/epcos-b57560g104f"])
+    assert rc == 0
+    dense_cfg = capsys.readouterr().out
+    assert "# temperature1: 25.0" in dense_cfg
+    assert "# temperature2: 150.0" in dense_cfg
+    assert "# temperature3: 250.0" in dense_cfg
+    assert "-55.0" not in dense_cfg
+
+    # Non-thermistor sensors without a mass do not print "Mass: None g"
+    rc = cli_main(["--root", str(REPO_ROOT), "export", "kalico", "components/sensors/maxim-max31855k"])
+    assert rc == 0
+    tc_cfg = capsys.readouterr().out
+    assert "None" not in tc_cfg
+    assert "Type: thermocouple" in tc_cfg
+
     # RTD export (platinum sensors use built-in types; no Steinhart-Hart block)
     rc = cli_main(["--root", str(REPO_ROOT), "export", "kalico", "components/sensors/generic-pt1000-cartridge"])
     assert rc == 0
@@ -278,3 +298,118 @@ def test_kalico_exporters(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsy
     assert "control: mpc" in mat_cfg
     assert "filament_density: 1.24" in mat_cfg
     assert "filament_heat_capacity: 1.800" in mat_cfg
+
+
+def test_new_component_categories_material_blocks_and_units() -> None:
+    from printdb.models import parse_record
+    from printdb.units import is_valid_numeric_key
+    from printdb.validator import CURVE_REQUIRED_COLUMNS
+
+    base = {
+        "schema_version": 1,
+        "record_type": "component",
+        "name": "Test part",
+        "verification": "datasheet",
+        "sources": [{"type": "datasheet", "title": "Test datasheet", "url": "https://example.com/ds"}],
+        "updated": "2026-11-26",
+    }
+    cases = {
+        "drivers": {"driver_ic": "TMC0000", "package_type": "ic", "control_interface": "uart", "rds_on_ls_ohm": 0.2},
+        "bearings": {
+            "bearing_type": "deep_groove",
+            "designation": "625-2Z",
+            "bore_mm": 5.0,
+            "outer_diameter_mm": 16.0,
+            "width_mm": 5.0,
+        },
+        "nozzles": {"nozzle_standard": "V6", "orifice_diameter_mm": 0.4, "material": "brass"},
+        "heaters": {"heater_type": "cartridge", "voltage_v": 24.0, "power_w": 40.0},
+        "power_supplies": {"output_voltage_v": 24.0, "rated_current_a": 14.6, "rated_power_w": 350.4},
+    }
+    for category, specs in cases.items():
+        rec = parse_record({**base, "id": f"components/{category}/test-part", "category": category, "specs": specs})
+        assert rec.category == category
+        for key, val in rec.specs_dict().items():
+            if isinstance(val, (int, float)) and not isinstance(val, bool):
+                assert is_valid_numeric_key(key), key
+        with pytest.raises(ValueError):
+            parse_record(
+                {**base, "id": f"components/{category}/test-part", "category": category, "specs": {**specs, "bogus": 1}}
+            )
+
+    # A nozzle material_id becomes a made_of graph edge
+    nozzle = parse_record(
+        {
+            **base,
+            "id": "components/nozzles/test-part",
+            "category": "nozzles",
+            "specs": {**cases["nozzles"], "material_id": "materials/brass-c360"},
+        }
+    )
+    assert ("components/nozzles/test-part", "made_of", "materials/brass-c360", {}) in nozzle.extract_edges()
+
+    # Milliohm-class on-resistance stays in ohms through SI conversion
+    driver = parse_record({**base, "id": "components/drivers/test-part", "category": "drivers", "specs": cases["drivers"]})
+    assert driver.to_si()["rds_on_ls_ohm"] == 0.2
+
+    # Board mass is optional so it can be omitted instead of estimated
+    board = parse_record(
+        {**base, "id": "components/boards/test-part", "category": "boards", "specs": {"board_type": "mcu"}}
+    )
+    assert "mass_g" not in board.specs_dict()
+
+    # Seeded Tait pvT block converts 1:1 and reproduces room-temperature density
+    paths = resolve_paths(REPO_ROOT)
+    _report, records = validate_repo(paths, include_local=False)
+    tait = records["materials/generic-abs"].record.to_si()["tait_pvt"]
+    v25 = tait["b1s_m3_per_kg"] + tait["b2s_m3_per_kgk"] * (298.15 - tait["b5_k"])
+    assert 1 / v25 == pytest.approx(1043, abs=1)
+
+    # Printer / bed assembly fields and the new curve standards are registered
+    bed = parse_record(
+        {
+            **base,
+            "record_type": "assembly",
+            "id": "assemblies/beds/test-bed",
+            "category": "beds",
+            "specs": {"dressed_mass_g": 2000.0, "plate_dimensions_mm": [300.0, 300.0, 8.0], "heater_power_w": 600.0},
+        }
+    )
+    assert bed.to_si()["plate_dimensions_m"] == pytest.approx([0.3, 0.3, 0.008])
+    for curve in ("modulus_temp", "viscosity_shear", "flow_temp", "rpm_pwm", "resonance_psd"):
+        assert curve in CURVE_REQUIRED_COLUMNS
+    for key in ("d1_pa_s", "latent_heat_j_per_kg", "electrical_resistivity_ohm_m", "b6_k_per_pa", "b4m_per_k"):
+        assert is_valid_numeric_key(key)
+
+
+def test_multi_condition_curve_groups_are_sorted_per_group() -> None:
+    paths = resolve_paths(REPO_ROOT)
+    report, _records = validate_repo(paths, include_local=False)
+    assert not [i for i in report.issues if i.code == "unsorted_curve_csv"]
+
+    with open_db(REPO_ROOT) as db:
+        rows = db.get("components/motors/kraken-motor-v2-60mm").load_curve("torque_speed")
+    by_voltage: dict[float, list[float]] = {}
+    for row in rows:
+        by_voltage.setdefault(row["voltage_v"], []).append(row["rpm"])
+    assert len(by_voltage) == 3
+    for rpms in by_voltage.values():
+        assert rpms == sorted(rpms)
+
+
+def test_lint_flags_unquoted_hash_truncation(tmp_path: Path) -> None:
+    from printdb.validator import _unquoted_hash_lines
+
+    record = tmp_path / "x.yaml"
+    record.write_text(
+        "notes: pinned in VzBoT #stepper-motors for speed.\n"
+        "  - title: \"quoted #fine\"\n"
+        "  url: https://example.com/page#anchor\n"
+        "  mass_g: 12.0  # intentional trailing comment\n",
+        encoding="utf-8",
+    )
+    assert _unquoted_hash_lines(record) == [(1, "notes")]
+
+    paths = resolve_paths(REPO_ROOT)
+    lint = lint_repo(paths, include_local=False)
+    assert not [i for i in lint.issues if i.code == "yaml_comment_truncation"]

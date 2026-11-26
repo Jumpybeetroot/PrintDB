@@ -1,0 +1,53 @@
+id: components/drivers/trinamic-tmc2130
+schema_version: 1
+record_type: component
+category: drivers
+name: Trinamic TMC2130 Stepper Driver IC
+manufacturer: Trinamic (Analog Devices)
+model: TMC2130-LA
+aliases:
+  - TMC2130
+  - ADI Trinamic TMC2130
+tags:
+  - stepper-driver
+  - tmc
+  - tmc2130
+  - spi
+  - stealthchop
+  - stallguard2
+  - ic
+verification: datasheet
+specs:
+  driver_ic: TMC2130
+  package_type: ic
+  control_interface: spi
+  integrated_mosfets: true
+  supply_voltage_min_v: 4.75
+  supply_voltage_max_v: 46.0
+  max_rms_current_a: 1.2
+  peak_current_a: 2.0
+  rds_on_hs_ohm: 0.5
+  rds_on_ls_ohm: 0.4
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard2
+  kalico_config_section: tmc2130
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction loss model uses the high-/low-side RDS(on) and RMS coil current
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: StealthChop / SpreadCycle chopper current regulation
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-stallguard-coolstep
+    notes: StallGuard load measurement and CoolStep current scaling
+sources:
+  - type: datasheet
+    title: TMC2130-LA Datasheet Rev. 1.09 (2017-MAY-15), TRINAMIC Motion Control
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2130/V1.1/TMC2130.pdf
+    accessed: "2026-11-26"
+    notes: "Copy of the Trinamic datasheet hosted in BigTreeTech's driver repository (analog.com was unreachable). All spec values: cover features (SPI plus Step/Dir, voltage range 4.75...46 V DC, 256 microsteps, stealthChop, spreadCycle, stallGuard2, 1.2 A RMS QFN / 1.4 A RMS TQFP), section 28.1 Operational Range and the RDSON rows of the DC characteristics table."
+notes: "SPI/STEP-DIR stepper driver with integrated MOSFETs. Raw datasheet figures: RDSON low-side 0.4 ohm typ / 0.5 ohm max and high-side 0.5 ohm typ / 0.6 ohm max, measured at 100 mA, 25 C, static state. Operational range: VS 5.5-46 V using the internal 5 V regulator, or 4.7-5.4 V with the regulator bridged (cover states 4.75...46 V). max_rms_current_a is the design-guideline value for the QFN36 package (TMC2130-LA); the TQFP-48 package is listed at 1.4 A RMS. peak_current_a is the sine-wave peak per coil output (2.0 A); 2.5 A is allowed only for short-term operation (TJ <= 105 C, e.g. 100 ms acceleration below 50 % duty cycle). Sense resistor is a board-level choice."
+updated: "2026-11-26"

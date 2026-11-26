@@ -1,0 +1,52 @@
+id: components/drivers/trinamic-tmc2160
+schema_version: 1
+record_type: component
+category: drivers
+name: Trinamic TMC2160 Stepper Driver IC
+manufacturer: Trinamic (Analog Devices)
+model: TMC2160
+aliases:
+  - TMC2160A
+  - TMC2160-TA
+  - ADI Trinamic TMC2160
+tags:
+  - stepper-driver
+  - tmc
+  - tmc2160
+  - spi
+  - stealthchop
+  - stallguard2
+  - external-mosfets
+  - high-voltage
+  - ic
+verification: datasheet
+specs:
+  driver_ic: TMC2160
+  package_type: ic
+  control_interface: spi
+  integrated_mosfets: false
+  supply_voltage_min_v: 10.0
+  supply_voltage_max_v: 55.0
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard2
+  kalico_config_section: tmc5160
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction loss model uses the high-/low-side RDS(on) and RMS coil current
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: StealthChop / SpreadCycle chopper current regulation
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-stallguard-coolstep
+    notes: StallGuard load measurement and CoolStep current scaling
+sources:
+  - type: datasheet
+    title: TMC2160 / TMC2160A Datasheet Rev. 1.07 (2021-JUN-01), TRINAMIC Motion Control
+    url: https://storage.googleapis.com/graviton-electric-symbols/document_assets/lcsc/2410121806_TRINAMIC-Motion-Control-GmbH-TMC2160A-TA-T_C465948.pdf
+    accessed: "2026-11-26"
+    notes: "LCSC-distributed copy of the Trinamic datasheet, linked from the flux.ai part page for TMC2160A-TA-T (analog.com was unreachable; Rev. 1.10 exists there and was not checked). All spec values: cover features (external MOSFETs, up to 20 A coil current, voltage range 8...60 V DC, SPI interface, 256 microsteps, StealthChop2, SpreadCycle, StallGuard2) and section 24.1 Operational Range."
+notes: "SPI + STEP/DIR gate driver for external power MOSFETs (TMC5160 without the motion controller), so there is no integrated bridge: rds_on, RMS and peak current depend on the MOSFETs and sense resistor chosen on the board and are left empty (the cover only states 'up to 20A coil current (external MOSFETs)'). Supply fields use the Operational Range table: motor/bridge supply VVS 10-55 V; a reduced-spec lower supply row is also listed. The cover headline reads 'Voltage Range 8 ... 60V DC'. kalico_config_section is tmc5160 because the Kalico config reference documents that section as configuring 'a TMC5160 or TMC2160 stepper motor driver via SPI bus'."
+updated: "2026-11-26"

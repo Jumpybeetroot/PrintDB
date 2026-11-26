@@ -1,0 +1,51 @@
+id: components/sensors/avia-hx717
+schema_version: 1
+record_type: component
+category: sensors
+name: Avia Semiconductor HX717 24-Bit Load-Cell ADC
+manufacturer: Avia Semiconductor
+model: HX717
+aliases:
+- HX717
+- HX717 Load Cell Amplifier
+tags:
+- loadcell
+- adc
+- 24-bit
+- strain-gauge
+- nozzle-probe
+- avia
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: loadcell
+  interface: gpio
+  kalico_sensor_type: hx717
+  min_temp_c: -40.0
+  max_temp_c: 85.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/bed-probe-sensor-physics
+  notes: Wheatstone-bridge load-cell counts-to-force scaling with HX711-class ADCs and tap detection limits
+- rel: variant_of
+  target_id: components/sensors/avia-hx711
+  notes: Same PD_SCK/DOUT protocol; adds 20 and 320 SPS output rates
+sources:
+- type: datasheet
+  title: Avia Semiconductor HX717 24-Bit ADC data sheet, English v1.0 (first page only)
+  url: https://hestore.hu/prod_getfile.php?id=14858
+  accessed: '2026-11-26'
+  notes: Distributor-hosted copy (aviaic.com could not be opened). Operating temperature range -40 ~ +85 C; selectable 10, 20, 80 or 320 SPS output data rate; gains 8, 64 and 128 (channel A 128 or 64, channel B 64 or 8); supply 2.7 ~ 5.5 V; pin-driven controls; SOP-16 package.
+- type: datasheet
+  title: Avia Semiconductor HX717 data sheet, Chinese v1.3 (full 6 pages)
+  url: https://hestore.hu/prod_getfile.php?id=14859
+  accessed: '2026-11-26'
+  notes: 'Distributor-hosted copy. Rate select pins S1S0 = 00: 10 Hz, 01: 20 Hz, 10: 80 Hz, 11: 320 Hz; PD_SCK pulses 25 = A/128, 26 = B/64, 27 = A/64, 28 = B/8; VDD 2.7 / 5.0 / 5.5 V; noise-free bits 18.2 / 17.7 / 16.7 / 15.8 at 10 / 20 / 80 / 320 Hz (VREF 5.0 V, gain 128); supply current 1.5 mA at 5.0 V.'
+- type: github
+  title: Kalico Config Reference - [load_cell] HX717 section and klippy/extras/load_cell/hx71x.py
+  url: https://github.com/KalicoCrew/kalico/blob/main/docs/Config_Reference.md
+  accessed: '2026-11-26'
+  notes: sensor_type string 'hx717'; described as 'the 4x higher sample rate version of the HX711, suitable for probing'; gain options A-128, B-64, A-64, B-8; sample_rate 10, 20, 80 or 320 (default 320).
+notes: Faster sibling of the HX711 used for load-cell nozzle probing ([load_cell_probe]). interface is recorded as gpio because the two-wire PD_SCK/DOUT link is bit-banged and is not SPI. min/max_temp_c are the IC operating temperature range.
+updated: '2026-11-26'

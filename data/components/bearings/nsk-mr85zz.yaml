@@ -1,0 +1,44 @@
+id: components/bearings/nsk-mr85zz
+schema_version: 1
+record_type: component
+category: bearings
+name: NSK MR85ZZ Miniature Ball Bearing (5x8x2.5 mm, Shielded)
+manufacturer: NSK
+model: MR85ZZ
+aliases:
+- MR85-2Z
+- MR85-ZZ
+- MR85ZZMC3
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- miniature
+- shielded
+- zz
+- bore-5mm
+- nsk
+verification: datasheet
+specs:
+  bearing_type: deep_groove
+  designation: MR85ZZ
+  bore_mm: 5.0
+  outer_diameter_mm: 8.0
+  width_mm: 2.5
+  dynamic_load_n: 305.0
+  static_load_n: 131.0
+  limiting_speed_rpm: 53000.0
+  seal_type: ZZ (shield on both sides)
+  mass_g: 0.34
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: NSK online catalogue - MR85ZZMC3 extra small / miniature ball bearing
+  url: https://www.nsk.com/engineering/mr85zzmc3-apn.html
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 5 mm, D 8 mm, B 2.5 mm, Cr 305 N, C0r 131 N, limiting speed (grease) 53000 min-1, mass (approx.) 0.00034 kg, ZZ shield on both sides.'
+notes: NSK metric miniature ball bearing with pressed steel cage and shields on both sides; ratings and mass are listed against basic designation MR85ZZ (page fetched for clearance variant MR85ZZMC3). Raw catalogue mass 0.00034 kg (approx.). limiting_speed_rpm is the grease-lubrication limiting speed.
+updated: '2026-11-26'

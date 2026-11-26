@@ -1,0 +1,44 @@
+id: components/bearings/skf-619-5-2z
+schema_version: 1
+record_type: component
+category: bearings
+name: SKF 619/5-2Z Deep Groove Ball Bearing (5x13x4 mm, Shielded)
+manufacturer: SKF
+model: 619/5-2Z
+aliases:
+- 695-2Z
+- 695ZZ
+- 695-ZZ
+- 619/5 2Z
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- shielded
+- 2z
+- bore-5mm
+- skf
+verification: datasheet
+specs:
+  bearing_type: deep_groove
+  designation: 619/5-2Z
+  bore_mm: 5.0
+  outer_diameter_mm: 13.0
+  width_mm: 4.0
+  dynamic_load_n: 884.0
+  static_load_n: 335.0
+  limiting_speed_rpm: 50000.0
+  seal_type: 2Z (non-contact shield on both sides)
+  mass_g: 3.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: SKF product page - 619/5-2Z deep groove ball bearing
+  url: https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-619%2F5-2Z
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 5 mm, D 13 mm, B 4 mm, basic dynamic load rating C 0.884 kN, basic static load rating C0 0.335 kN, limiting speed 50,000 r/min (reference speed 110,000 r/min), product net weight 0.003 kg, sealing: shield on both sides, non-contact.'
+notes: 'Single-row deep groove ball bearing with non-contact shields on both sides, bearing steel, grease lubricated, CN radial clearance. SKF designates the 5x13x4 mm size (commonly sold as 695ZZ / 695-2Z) as 619/5-2Z. Raw catalogue figures: C 0.884 kN, C0 0.335 kN, net weight 0.003 kg. limiting_speed_rpm is SKF''s mechanical limiting speed; the thermal reference speed is 110,000 r/min.'
+updated: '2026-11-26'

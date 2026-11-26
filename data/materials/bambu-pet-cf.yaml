@@ -28,6 +28,9 @@ specs:
   melt_temp_c: 250.0
   print_temp_c: 275.0
   bed_temp_c: 90.0
+  tensile_strength_mpa: 74.0
+  z_tensile_strength_mpa: 35.0
+  water_absorption_pct: 0.37
 field_provenance:
   creep_limit_n: community_reported
 sources:
@@ -36,5 +39,10 @@ sources:
     url: https://bambulab.com/
     accessed: "2026-11-26"
     notes: ISO 1183 density 1.29 g/cm^3, ISO 527 X-Y tensile modulus 4730 +/- 260 MPa (Z 2160 MPa), tensile strength ~75 MPa, ISO 178 flexural modulus 5320 +/- 270 MPa (Z 2210 MPa), ISO 75 HDT 182 C @ 1.8 MPa (205 C @ 0.45 MPa). Print 260-290 C, bed 80-100 C.
-notes: Low-moisture-uptake carbon-fiber PET popular for Carbonara internal rail inserts and belt tensioned mounts.
+  - type: datasheet
+    title: Bambu Filament Technical Data Sheet V3.0 - PET-CF
+    url: https://store.bblcdn.com/9690d6226f024acab2ba0dd52dabb654.pdf
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. ISO 527 / GB/T 1040 tensile strength X-Y 74 +/- 6 MPa, Z 35 +/- 5 MPa; saturated water absorption rate 0.37 % at 25 C, 55 % RH. Printed specimens (nozzle 270 C, 100 % infill), annealed and dried at 80 C for 12 h before testing. Also confirms density 1.29, E 4730, HDT 182 C @ 1.8 MPa, Tg 75 C, Tm 250 C. No CTE, thermal conductivity or specific heat listed. Official PDF linked as 'Filament TDS' on the us.store.bambulab.com product page."
+notes: Low-moisture-uptake carbon-fiber PET popular for Carbonara internal rail inserts and belt tensioned mounts. Added 2026-11-26 from the Bambu TDS V3.0 (printed specimens annealed/dried 80 C for 12 h, ISO 527) - XY tensile strength 74 MPa, Z (interlayer) tensile strength 35 MPa, saturated water absorption 0.37 % at 25 C / 55 % RH.
 updated: "2026-11-26"

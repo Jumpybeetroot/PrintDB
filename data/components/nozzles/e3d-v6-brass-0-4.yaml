@@ -1,0 +1,54 @@
+id: components/nozzles/e3d-v6-brass-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: E3D V6 Brass Nozzle 0.40 mm (1.75 mm)
+manufacturer: E3D
+model: V6 Brass 0.40 (1.75 mm)
+aliases:
+- E3D V6 brass 0.4
+- V6 brass nozzle 0.4mm
+tags:
+- nozzle
+- v6
+- brass
+- m6
+- e3d
+verification: datasheet
+specs:
+  nozzle_standard: V6
+  orifice_diameter_mm: 0.4
+  material: brass
+  inlet_diameter_mm: 2.0
+  overall_length_mm: 12.5
+  thread: M6x1
+  max_temp_c: 300.0
+  mass_g: 2.1
+relations:
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: V6 heater block, M6x1 nozzle thread
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: datasheet
+  title: 'E3D Classics Support: V6 Nozzle (datasheet page with 1.75 mm dimension drawing)'
+  url: https://e3d-online.com/pages/e3d-classics-support-v6-nozzle
+  accessed: '2026-11-26'
+  notes: 'max_temp_c (Brass: 300 C), mass_g (page summary ''Mass: ~2.1 g'', one figure for V6 nozzles, material
+    not specified), 0.40 mm = 3 dots. Dimension drawing ''V6 Nozzle 1.75mm'' on the same page: overall length 12.50
+    mm, thread M6x1, inlet bore dia 2.00 mm, 7.00 mm hex.'
+- type: product_page
+  title: E3D V6 1.75mm Brass Nozzles
+  url: https://e3d-online.com/products/e3d-v6-brass-nozzles
+  accessed: '2026-11-26'
+  notes: Material brass, 0.40 mm variant, M6 thread, input diameter 1.75 mm, 'rated to a max temperature of 300
+    C'.
+notes: Standard E3D V6 brass nozzle for 1.75 mm filament. The E3D drawing dimensions only the overall length, thread,
+  inlet bore and hex; land length and cone angle are not stated for the V6 nozzle and are left out. mass_g is the
+  approximate '~2.1 g' figure E3D gives for V6 nozzles in general. No material_id link is set; the manufacturer states 'brass' without an alloy grade.
+updated: '2026-11-26'

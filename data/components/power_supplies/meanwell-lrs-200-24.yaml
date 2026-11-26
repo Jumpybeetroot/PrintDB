@@ -1,0 +1,50 @@
+id: components/power_supplies/meanwell-lrs-200-24
+schema_version: 1
+record_type: component
+category: power_supplies
+name: Mean Well LRS-200-24 (24 V 8.8 A enclosed PSU)
+manufacturer: Mean Well
+model: LRS-200-24
+aliases:
+  - LRS-200-24
+  - MW LRS-200-24
+tags:
+  - psu
+  - 24v
+  - enclosed
+  - fanless
+  - meanwell
+  - lrs
+verification: datasheet
+specs:
+  output_voltage_v: 24.0
+  rated_current_a: 8.8
+  rated_power_w: 211.2
+  efficiency_pct: 89.5
+  input_voltage_min_v: 90.0
+  input_voltage_max_v: 264.0
+  output_adjust_min_v: 21.6
+  output_adjust_max_v: 28.8
+  fanless: true
+  full_load_max_ambient_c: 50.0
+  dimensions_mm: [215.0, 115.0, 30.0]
+  mass_g: 660.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/heater-power-electronics
+    notes: DC bus supply for heater, bed and driver loads; rated current and derating bound the heater power budget
+sources:
+  - type: datasheet
+    title: MEAN WELL LRS-200 series specification (LRS-200-SPEC, 2025-09-12)
+    url: https://www.meanwell.com/Upload/PDF/LRS-200/LRS-200-SPEC.PDF
+    accessed: "2026-11-26"
+    notes: >-
+      All spec values. LRS-200-24 column: 24 V, 8.8 A, 211.2 W, output adj. 21.6-28.8 V, efficiency 89.5 % typ.
+      (230 VAC, rated load, 25 C). Voltage range 90-132 VAC / 180-264 VAC by switch. Dimension 215*115*30 mm (L*W*H).
+      Packing 0.66 Kg. Features: cooling by free air convection. Derating curve (12-48 V models): 100 % load up to
+      50 C ambient, falling to 50 % at 70 C.
+notes: >-
+  Raw datasheet weight 0.66 kg (packing line, per unit) converted to 660 g.
+  AC input is switch-selected, not universal: 90-132 VAC or 180-264 VAC (115/230 V slide switch); input_voltage_min_v / input_voltage_max_v are the extremes of the two ranges and the band between 132 and 180 VAC is not covered.
+  full_load_max_ambient_c read from the derating-curve graph (12-48 V trace); working range is -25 to +70 C.
+updated: "2026-11-26"

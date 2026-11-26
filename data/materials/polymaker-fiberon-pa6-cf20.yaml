@@ -20,18 +20,26 @@ specs:
   polymer_or_alloy: PA6-CF20 (Nylon 6 + 20% Carbon Fiber)
   density_g_per_cm3: 1.17
   tensile_modulus_mpa: 8636.0
-  flexural_modulus_mpa: 7688.0
-  yield_strength_mpa: 105.0
+  flexural_modulus_mpa: 7037.6
+  yield_strength_mpa: 109.3
   hd_temp_c: 173.0
   glass_transition_c: 74.2
   melt_temp_c: 218.5
   print_temp_c: 290.0
   bed_temp_c: 45.0
+  tensile_strength_mpa: 109.3
+  z_tensile_strength_mpa: 54.0
+  water_absorption_pct: 3.3
 sources:
   - type: datasheet
     title: Polymaker Fiberon PA6-CF20 Technical Data Sheet
     url: https://polymaker.com/
     accessed: "2026-11-26"
     notes: "Dry/annealed TDS: ISO 1183 density 1.17 g/cm^3, ISO 527 X-Y tensile modulus 8636 MPa (Z 3759 MPa), X-Y tensile strength 105 MPa, ISO 178 flexural modulus 7037-8339 MPa (midpoint 7688 MPa), HDT 173 C @ 1.8 MPa (215 C @ 0.45 MPa), Tg 74.2 C, Tm 218.5 C. Print 280-300 C, bed 25-50 C."
-notes: High-stiffness dry PA6-CF20; modulus drops significantly after ambient moisture conditioning compared to PPA-CF or PPS-CF.
+  - type: datasheet
+    title: Fiberon PA6-CF20 Technical Data Sheet V1.1 (EN)
+    url: https://fiberon.polymaker.com/wp-content/uploads/TDS_FIBERON-PA6-CF20_V1.1_EN.pdf
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. Dry status (annealed 100 C for 16 h), ISO 527 / GB/T 1040: tensile strength X-Y 109.3 +/- 2.4 MPa, Z 54.0 +/- 5.2 MPa; moisture absorption curve gives equilibrium water absorption 3.3 % (humidity/temperature of the curve are not printed on this sheet; sibling Fiberon sheets use 70 % RH, 23 C). V1.1 also lists Young's modulus X-Y 8636.5 MPa, bending modulus X-Y 7037.6 MPa, Tg 74.2 C, Tm 218.5 C, HDT 173 C @ 1.8 MPa / 215 C @ 0.45 MPa. No CTE, thermal conductivity or specific heat listed."
+notes: High-stiffness dry PA6-CF20; modulus drops significantly after ambient moisture conditioning compared to PPA-CF or PPS-CF. Added 2026-11-26 from the Fiberon TDS V1.1 (dry, annealed printed specimens, ISO 527) - XY tensile strength 109.3 MPa, Z (interlayer) tensile strength 54.0 MPa, equilibrium water absorption 3.3 % (ambient-humidity absorption curve, conditions not printed on the sheet). Corrected 2026-11-26 against the dry table of TDS V1.1 (specimens annealed 100 C for 16 h) - X-Y tensile strength 105 to 109.3 MPa and X-Y bending modulus 7688 to 7037.6 MPa (7688 was a midpoint of 7037 and 8339, and 8339 does not appear in V1.1). Water-conditioned values in the same sheet are far lower (modulus 2508 MPa, strength 54.7 MPa, bending modulus 2286 MPa).
 updated: "2026-11-26"

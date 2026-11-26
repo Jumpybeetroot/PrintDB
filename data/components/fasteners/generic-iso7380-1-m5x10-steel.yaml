@@ -1,0 +1,37 @@
+id: components/fasteners/generic-iso7380-1-m5x10-steel
+schema_version: 1
+record_type: component
+category: fasteners
+name: ISO 7380-1 Button Head Socket Screw M5x10 (Steel)
+manufacturer: Generic
+model: ISO7380-1-M5x10
+aliases:
+- ISO 7380 M5x10
+- BHCS M5x10
+- M5x10 button head
+tags:
+- fastener
+- bhcs
+- button-head
+- m5
+- iso7380
+- steel
+verification: datasheet
+specs:
+  standard: ISO7380-1
+  thread: M5
+  length_mm: 10.0
+  material: steel
+  mass_g: 2.03
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-joint-preload-stiffness
+  notes: Thread size and grip length set bolt stiffness and achievable preload in the joint model
+sources:
+- type: datasheet
+  title: Fasten.it fastener standards directory - DIN EN ISO 7380-1 approximate mass table (kg x1000 pcs)
+  url: https://www.fasten.it/en/norms/norm/din_en_iso_7380-1
+  accessed: '2026-11-26'
+  notes: 'mass_g from the mass table on this page: 2.03 kg per 1000 pcs for ISO7380-1-M5x10 (steel, density 7.85 kg/dm3).'
+notes: 'Raw table figure: 2.03 kg per 1000 pcs = 2.03 g each, an approximate mass tabulated for steel at 7.85 kg/dm3.'
+updated: '2026-11-26'

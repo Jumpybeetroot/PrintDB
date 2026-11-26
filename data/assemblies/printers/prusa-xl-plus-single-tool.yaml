@@ -1,0 +1,34 @@
+id: assemblies/printers/prusa-xl-plus-single-tool
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Prusa XL+ Single-Tool"
+manufacturer: "Prusa Research"
+model: "XL+ Single-Tool"
+aliases:
+  - "Prusa XL+"
+  - "Prusa XL Plus Single-Tool"
+  - "XL+ single toolhead"
+tags:
+  - "printer"
+  - "corexy"
+  - "prusa"
+  - "prusa-xl"
+  - "large-format"
+verification: datasheet
+specs:
+  dressed_mass_g: 30000.0
+  kinematics: corexy
+  build_volume_mm: [360.0, 360.0, 360.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Prusa lists the XL+ motion system as CoreXY with 1.5 mm GT belts."
+sources:
+  - type: product_page
+    title: "Prusa Research - Prusa XL+ Single-Tool product page"
+    url: https://www.prusa3d.com/product/original-prusa-xl-assembled-single-toolhead-3d-printer/
+    accessed: "2026-11-26"
+    notes: "'Printer dimensions': ~700 x 900 x 720 mm, ~30 kg; page text '360 x 360 x 360 mm build volume ... weighs just 30 kg'; 'Motion system: CoreXY, 1.5 mm GT belts, Input Shaper, Phase Stepping'."
+notes: "Manufacturer machine mass is published only as an approximate figure ('~30 kg' in the spec row, 'weighs just 30 kg' in the page text); stored as 30000 g and should be treated as rounded to the nearest kilogram at best. Applies to the single-toolhead XL+ as listed; additional toolheads are not included. On the access date Prusa's single-toolhead XL URL describes the 'Prusa XL+'; the earlier Original Prusa XL was not separately verified. Published outer dimensions ~700 x 900 x 720 mm. No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

@@ -1,0 +1,57 @@
+id: components/sensors/slice-engineering-450c-thermistor
+schema_version: 1
+record_type: component
+category: sensors
+name: Slice Engineering 450 C High Temperature Thermistor
+manufacturer: Slice Engineering
+model: High Temperature Thermistor 450C
+aliases:
+- SliceEngineering 450
+- Slice 450C Thermistor
+- Slice Engineering High Temp Thermistor
+tags:
+- thermistor
+- ntc
+- 500k
+- high-temp
+- hotend
+- slice-engineering
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: thermistor
+  interface: analog
+  kalico_sensor_type: SliceEngineering 450
+  nominal_resistance_ohm: 500000.0
+  beta_k: 3800.0
+  max_temp_c: 450.0
+curves:
+  rt:
+    path: data/curves/sensors/slice-engineering-450c-thermistor__rt.csv
+    description: Slice Engineering published resistance-temperature table for the 450 C thermistor, -20 C to 500 C
+    conditions:
+      nominal_r25_ohm: 500000.0
+      beta_25_85_k: 3800.0
+      r25_tolerance_pct: 3.0
+      beta_tolerance_pct: 2.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/temperature-sensor-signal-chain
+  notes: NTC pull-up divider transfer function, ADC quantisation and Steinhart-Hart conversion as implemented by Klipper/Kalico
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: Temperature feedback element of the hotend lumped thermal model / heater control loop
+sources:
+- type: datasheet
+  title: Slice Engineering '450 C Thermistor' Resistance-Temperature Table (manufacturer-published Google Sheet)
+  url: https://docs.google.com/spreadsheets/d/1904x5JK-Sup-cX5DqHiiZWaFVTK6_PQBFxgi_6yXEJw/edit#gid=0
+  accessed: '2026-11-26'
+  notes: 'Header: R25 (kOhm) 500 +/-3%, beta25/85 (K) 3800 +/-2%; product named ''Slice Engineering''s 450 C High Temperature Thermistor'' (source of max_temp_c). Resistance (ohm) vs temperature table from -20 C to 500 C (10 C steps plus 25 C and 85 C) is the source of the rt curve. Sheet warns that firmware must be configured for this thermistor before use. No mass or dimensions stated.'
+- type: github
+  title: Kalico / Klipper built-in thermistor definitions (klippy/extras/temperature_sensors.cfg), [thermistor SliceEngineering 450]
+  url: https://github.com/KalicoCrew/kalico/blob/main/klippy/extras/temperature_sensors.cfg
+  accessed: '2026-11-26'
+  notes: sensor_type string 'SliceEngineering 450'; calibration points 25 C = 500000 ohm, 200 C = 3734 ohm, 400 C = 240 ohm (identical to the Slice table rows); cites the Slice product page and the Google Sheet above.
+notes: 500 k high-temperature NTC thermistor. max_temp_c is the 450 C rating in the product name; the published R-T table itself runs on to 500 C. The Slice product page (sliceengineering.com/products/thermistor-high-temperature) returned HTTP 429 and was not read, so cartridge dimensions, lead length and mass are omitted.
+updated: '2026-11-26'

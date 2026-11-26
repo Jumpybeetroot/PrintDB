@@ -18,19 +18,27 @@ specs:
   material_class: filament
   polymer_or_alloy: PC-PBT (Polycarbonate / Polybutylene Terephthalate Blend)
   density_g_per_cm3: 1.20
-  tensile_modulus_mpa: 1963.0
-  flexural_modulus_mpa: 1942.0
-  yield_strength_mpa: 46.1
+  tensile_modulus_mpa: 1940.2
+  flexural_modulus_mpa: 1950.3
+  yield_strength_mpa: 50.4
   hd_temp_c: 91.0
   glass_transition_c: 140.0
   melt_temp_c: 223.0
   print_temp_c: 270.0
   bed_temp_c: 107.5
+  tensile_strength_mpa: 50.4
+  z_tensile_strength_mpa: 37.9
+  water_absorption_pct: 0.257
 sources:
   - type: datasheet
     title: Polymaker PolyMax PC-PBT Technical Data Sheet
     url: https://polymaker.com/
     accessed: "2026-11-26"
     notes: Density 1.20 g/cm^3, XY tensile E 1940-1986 MPa (Z 1743 MPa), XY flex E 1933-1950 MPa, XY tensile strength 41.8-50.4 MPa, HDT 91 C @ 1.8 MPa (107 C @ 0.45 MPa), Tg 140 C, Tm 223 C. Print 260-280 C, bed 100-115 C.
-notes: Chemical- and impact-resistant unfilled PC-PBT blend offering easier printability than pure PC.
+  - type: datasheet
+    title: Polymaker PC-PBT Technical Data Sheet V5.4 (EN)
+    url: https://cdn.shopify.com/s/files/1/0548/7299/7945/files/Polymaker_PC_PBT_TDS_EN_V5.4.pdf?v=1731958091
+    accessed: "2026-11-26"
+    notes: "Linked from wiki.polymaker.com technical-data-sheets/polycarbonate/polymaker-pc-pbt (current product name of PolyMax PC-PBT). Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. Printed ISO 527 / GB/T 1040 specimens (260 C nozzle, 100 C bed, 90 C environment, 100 % infill): tensile strength X-Y 50.4 +/- 0.6 MPa, Z 37.9 +/- 0.3 MPa; moisture absorption curve gives equilibrium water absorption 0.257 % (curve conditions are printed on the newer V5.5 sheet, 2025-12-10, https://polymaker.com/wp-content/uploads/TDS_Polymaker_PC-PBT_V5.5_2025-12-10_EN.pdf, as 70 % RH, 23 C; V5.5 repeats the same strength and absorption values). V5.4 also lists Young's modulus X-Y 1940.2 MPa, bending modulus X-Y 1950.3 MPa, density 1.2, Tg 140 C, Tm 223 C, HDT 91 C @ 1.8 MPa / 107 C @ 0.45 MPa. No CTE, thermal conductivity or specific heat listed."
+notes: Chemical- and impact-resistant unfilled PC-PBT blend offering easier printability than pure PC. Added 2026-11-26 from the Polymaker PC-PBT TDS V5.4 (printed specimens, ISO 527) - XY tensile strength 50.4 MPa, Z (interlayer) tensile strength 37.9 MPa, equilibrium water absorption 0.257 % at 70 % RH / 23 C (unchanged in TDS V5.5). Corrected 2026-11-26 to the single values printed on TDS V5.5 - X-Y Young modulus 1963 to 1940.2 MPa, X-Y bending modulus 1942 to 1950.3 MPa and X-Y tensile strength 46.1 to 50.4 MPa; the previous figures were midpoints of ranges spanning two TDS revisions.
 updated: "2026-11-26"

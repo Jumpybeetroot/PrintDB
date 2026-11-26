@@ -26,11 +26,19 @@ specs:
   melt_temp_c: 210.0
   print_temp_c: 265.0
   bed_temp_c: 90.0
+  tensile_strength_mpa: 34.0
+  z_tensile_strength_mpa: 30.0
+  water_absorption_pct: 0.33
 sources:
   - type: datasheet
     title: Bambu Lab ASA-CF Technical Data Sheet
     url: https://bambulab.com/
     accessed: "2026-11-26"
     notes: Density 1.02 g/cm^3, XY tensile E 4200 MPa / UTS 34 MPa (Z E 2290 MPa / UTS 30 MPa), XY flex E 3740 MPa / strength 72 MPa, HDT 102 C @ 1.8 MPa (110 C @ 0.45 MPa), Vicat 108 C, Tm 210 C. Print 250-280 C, bed 80-100 C.
-notes: Ultralight (1.02 g/cm^3) stiff carbon-fiber ASA (~2x modulus of unfilled ABS) favored for lightweight toolhead shrouds and fan ducts.
+  - type: datasheet
+    title: Bambu Filament Technical Data Sheet V1.0 - ASA-CF
+    url: https://store.bblcdn.com/s7/default/44b0a48ab1d84e819647c980eb179ae9/Bambus_ASA-CF_Technical_Data_Sheet.pdf
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. ISO 527 / GB/T 1040 tensile strength X-Y 34 +/- 3 MPa, Z 30 +/- 4 MPa; saturated water absorption rate 0.33 % at 25 C, 55 % RH. Printed specimens (nozzle 275 C, 100 % infill), annealed and dried at 80 C for 12 h before testing. Also confirms density 1.02, E 4200 (Z 2290), bending modulus 3740, HDT 102 C @ 1.8 MPa / 110 C @ 0.45 MPa, Tm 210 C. Glass transition row is blank ('/'). No CTE, thermal conductivity or specific heat listed. Official PDF linked as 'Filament TDS' on the us.store.bambulab.com product page."
+notes: Ultralight (1.02 g/cm^3) stiff carbon-fiber ASA (~2x modulus of unfilled ABS) favored for lightweight toolhead shrouds and fan ducts. Added 2026-11-26 from the Bambu TDS V1.0 (printed specimens annealed/dried 80 C for 12 h, ISO 527) - XY tensile strength 34 MPa, Z (interlayer) tensile strength 30 MPa, saturated water absorption 0.33 % at 25 C / 55 % RH.
 updated: "2026-11-26"

@@ -31,6 +31,12 @@ specs:
   tach_output: false
   noise_dba: 36.5
   mass_g: 25.85
+curves:
+  pq:
+    path: data/curves/fans/delta-afb0424vhb__pq.csv
+    description: "P-Q curve taken from the vector plot in Delta specification AFB0424VHB, section 'P & Q CURVE' (PDF page 6), at 24.0 VDC operation voltage, room temperature, 65 %RH. Points are vertices of the published curve; axes calibrated on the printed gridlines."
+    conditions:
+      voltage_v: 24.0
 relations:
   - rel: governed_by
     target_id: references/fluid_cooling/fan-pq-operating-point
@@ -41,5 +47,11 @@ sources:
     url: https://www.digikey.com/en/products/detail/delta-electronics/AFB0424VHB/2560370
     accessed: "2026-11-26"
     notes: 40x40x15 mm, 24 V, 0.10 A, 2.40 W, 9500 RPM, 13.0 CFM, 0.459 inH2O (114.3 Pa), dual ball bearing, 36.5 dBA, 25.85 g.
+  - type: datasheet
+    title: "Delta Electronics AFB0424VHB specification for approval (delta-fan.com)"
+    url: https://www.delta-fan.com/Download/Spec/AFB0424VHB.pdf
+    sha256: b310924adf1d830b21b8b92365a2f164efd183e28fb890755bf46bb66736ced3
+    accessed: "2026-11-26"
+    notes: "Source of the pq curve: P & Q CURVE plot on PDF page 6, read as vector geometry and converted mmH2O x 9.80665 -> Pa and m^3/min x 35.3147 -> CFM. Axis intercepts within 0.05 CFM / 0.3 Pa of zero (line-width residue) are set to 0. sha256 is of the copy staged in local/inbox/delta-afb0424vhb/."
 notes: High-static-pressure 4015 24V axial fan suited for hotend heatsinks in heated chambers.
 updated: "2026-11-26"

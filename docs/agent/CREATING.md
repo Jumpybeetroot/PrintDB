@@ -41,7 +41,7 @@ Follow this checklist whenever introducing a new category so Pydantic models, au
 2. **Choose a plural lowercase snake_case category name.**
    - Component folders: `data/components/<category>/` (e.g., `linear_rails`, `motors`, `fans`).
    - Assembly folders: `data/assemblies/<category>/` (e.g., `toolheads`, `gantries`, `printers`).
-   - Reference domains: `data/references/<domain>/` (e.g., `kinematics`, `dynamics`, `electromechanical`, `thermal`, `fluid_cooling`).
+   - Reference domains: `data/references/<domain>/` (`kinematics`, `dynamics`, `electromechanical`, `thermal`, `fluid_cooling`, `materials_mechanics`, `numerical_methods`, `metrology`). A new domain is one more entry in `ReferenceDomain` in `src/printdb/models/references.py`.
 3. **Define the Pydantic v2 Model (`src/printdb/models/`).**
    - Pydantic v2 models are the **single schema source of truth** (powered by Rust `pydantic-core`).
    - Inherit from the shared base (`BaseRecord` / `ComponentRecord`) and set `model_config = ConfigDict(extra="forbid")` on `specs` so field typos fail immediately.
@@ -109,11 +109,19 @@ When defining a new curve type, standardize CSV column names using canonical uni
 | Fan P–Q curve | `__pq.csv` | `airflow_cfm,static_pressure_pa` | `voltage_v,pwm_pct,rpm` |
 | Thermistor R–T table | `__rt.csv` | `temp_c,resistance_ohm` | — |
 | Belt tension-strain | `__stress_strain.csv` | `strain_pct,tension_n` | `temp_c` |
+| Storage modulus vs. temperature (DMA) | `__modulus_temp.csv` | `temp_c,storage_modulus_mpa` | `freq_hz,loss_modulus_mpa` |
+| Melt viscosity vs. shear rate | `__viscosity_shear.csv` | `shear_rate_per_s,viscosity_pa_s` | `temp_c` |
+| Hotend max flow vs. temperature | `__flow_temp.csv` | `temp_c,max_flow_mm3_per_s` | `nozzle_diameter_mm` |
+| Fan speed vs. PWM duty | `__rpm_pwm.csv` | `pwm_pct,rpm` | `voltage_v` |
+| Accelerometer resonance PSD | `__resonance_psd.csv` | `freq_hz,psd_mm2_per_s3` | `axis` |
+
+The key used in a record's `curves` map (`torque_speed`, `pq`, `rt`, `stress_strain`, `modulus_temp`, `viscosity_shear`, `flow_temp`, `rpm_pwm`, `resonance_psd`) selects the required columns in `CURVE_REQUIRED_COLUMNS` (`src/printdb/validator.py`). Material curves go under `data/curves/materials/`, assembly curves under `data/curves/<assembly-category>/`. Transcribe only points printed in the source; never generate points from a fitted formula.
 
 Rules for all CSV files:
 - UTF-8, LF line endings, comma-separated, header row on line 1, no blank trailing rows.
 - Pure numeric cells (no unit strings inside cells — units live exclusively in column headers).
-- Sorted ascending by the primary independent variable (`rpm`, `airflow_cfm`, `temp_c`, `strain_pct`).
+- Sorted ascending by the primary independent variable (the first required column, e.g. `rpm`, `airflow_cfm`, `temp_c`, `strain_pct`, `shear_rate_per_s`, `pwm_pct`, `freq_hz`).
+- One file may hold several curves of the same type measured under different conditions (for example 24 V and 48 V torque-speed curves). Label each row with the condition columns (`voltage_v`, `current_a`, `pwm_pct`, …), keep each condition's rows together, and sort ascending by the primary variable within each group. Consumers must filter on the condition columns before interpolating; the record's `conditions` map then lists only what is common to all groups.
 
 ---
 

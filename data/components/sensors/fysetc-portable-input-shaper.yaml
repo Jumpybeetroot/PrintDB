@@ -1,0 +1,37 @@
+id: components/sensors/fysetc-portable-input-shaper
+schema_version: 1
+record_type: component
+category: sensors
+name: FYSETC Portable Input Shaper (PIS)
+manufacturer: FYSETC
+model: Portable Input Shaper
+aliases:
+- FYSETC PIS
+- PIS
+- Portable Input Shaper
+tags:
+- accelerometer
+- adxl345
+- usb
+- rp2040
+- input-shaping
+- fysetc
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: accelerometer
+  interface: usb
+  kalico_sensor_type: adxl345
+relations:
+- rel: governed_by
+  target_id: references/dynamics/frf-estimation-accelerometer-signal-processing
+  notes: Accelerometer-based FRF estimation used for input-shaper calibration
+sources:
+- type: github
+  title: FYSETC/FYSETC-PortableInputShaper repository (README, PIS.cfg, PIS.pdf schematic)
+  url: https://github.com/FYSETC/FYSETC-PortableInputShaper
+  accessed: '2026-11-26'
+  notes: 'Manufacturer repository. README: ''Base on popular RP2040 chip'', USB-C port connected to the host with a USB-C cable, mounting holes for AfterBurner / StealthBurner and other print heads. PIS.cfg: [mcu PIS]; [adxl345] cs_pin: PIS:gpio13, spi_software_sclk_pin: PIS:gpio10, spi_software_mosi_pin: PIS:gpio11, spi_software_miso_pin: PIS:gpio12, axes_map: x,-z,y; [resonance_tester] accel_chip: adxl345. Schematic: RP2040 + ADXL345 on SPI1, powered from USB 5 V through an LP2985A-33 3.3 V regulator with a 500 mA fuse. Mass, dimensions and temperature limits are not stated.'
+notes: RP2040 + ADXL345 USB accelerometer board for Klipper/Kalico input-shaper calibration. Only identity, chip, interface and pin mapping are published by the manufacturer; no mass or temperature limits are stated, so none are recorded. The published PIS.cfg contains a stray merge-marker line inside [resonance_tester] that must be removed before use.
+updated: '2026-11-26'

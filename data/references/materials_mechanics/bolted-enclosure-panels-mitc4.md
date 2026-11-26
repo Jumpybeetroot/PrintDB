@@ -44,7 +44,7 @@ sources:
     accessed: "2026-11-26"
     notes: DOI corrected 2026-11-26 from Crossref (ASTM STP 927, pp. 221-250); the DOI previously listed (10.1520/STP29024S) resolves to an unrelated paper.
   - type: measurement
-    title: Monolith Discord #panels-and-frame Before/After Input-Shaper Panel Study (Yak, MegaMooks, Alx)
+    title: "Monolith Discord #panels-and-frame Before/After Input-Shaper Panel Study (Yak, MegaMooks, Alx)"
     accessed: "2026-11-26"
 updated: "2026-11-26"
 ---

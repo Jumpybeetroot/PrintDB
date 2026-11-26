@@ -1,0 +1,34 @@
+id: assemblies/printers/qidi-plus-4
+schema_version: 1
+record_type: assembly
+category: printers
+name: "QIDI Plus 4"
+manufacturer: "QIDI Tech"
+model: "Plus 4"
+aliases:
+  - "QIDI Plus4"
+  - "QIDI Tech Plus 4"
+  - "Qidi Plus 4"
+tags:
+  - "printer"
+  - "corexy"
+  - "enclosed"
+  - "qidi"
+  - "heated-chamber"
+verification: datasheet
+specs:
+  dressed_mass_g: 27000.0
+  kinematics: corexy
+  build_volume_mm: [305.0, 305.0, 280.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "QIDI lists the Plus 4 XY structure as CoreXY with 9 mm 1.5GT belt."
+sources:
+  - type: datasheet
+    title: "QIDI Plus 4 TechSpecs page"
+    url: https://qidi3d.com/pages/qidi-plus-4-techspecs
+    accessed: "2026-11-26"
+    notes: "Net Weight 27kg; Gross Weight 32kg; Print Size (W*D*H) 305*305*280 mm; Printer Dimensions 505*487*550 mm; XY Structure 'CoreXY, 9mm 1.5GT Belt'; Printing Platform '6mm Aluminum Substrate Heating Bed'; rated power '450W+400W(Chamber Heating)'; page title 'Enclosed 3D Printer'."
+notes: "Manufacturer net machine mass 27 kg (stored as 27000 g; published to the nearest kilogram). Published outer dimensions 505 x 487 x 550 mm. QIDI's store page (https://qidi3d.com/products/plus4-3d-printer) states the Plus 4 is no longer in production (successor: Plus5). No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

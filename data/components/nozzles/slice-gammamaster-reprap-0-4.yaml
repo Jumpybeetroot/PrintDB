@@ -1,0 +1,59 @@
+id: components/nozzles/slice-gammamaster-reprap-0-4
+schema_version: 1
+record_type: component
+category: nozzles
+name: Slice Engineering GammaMaster Nozzle 0.4 mm (RepRap geometry)
+manufacturer: Slice Engineering
+model: GammaMaster RepRap 0.4
+aliases:
+- GammaMaster
+- Gamma Master 0.4
+- Slice GammaMaster
+tags:
+- nozzle
+- v6
+- hardened
+- abrasive
+- high-temp
+- m6
+- slice-engineering
+verification: datasheet
+specs:
+  nozzle_standard: V6
+  orifice_diameter_mm: 0.4
+  material: proprietary_hardened_alloy_low_gamma_coated
+  overall_length_mm: 12.5
+  thread: M6x1
+  max_temp_c: 500.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/slice-mosquito
+  notes: RepRap (V6) M6x1 nozzle geometry; Mosquito listed in Slice's configuration assistant
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: RepRap-style M6x1, 12.5 mm overall length
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Orifice diameter, land length and inlet geometry set nozzle pressure drop and melt residence/heating length
+- rel: governed_by
+  target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+  notes: Shear-thinning melt viscosity model evaluated at the wall shear rate of the orifice
+sources:
+- type: product_page
+  title: Slice Engineering GammaMaster Nozzle
+  url: https://www.sliceengineering.com/products/gammamaster-nozzle
+  accessed: '2026-11-26'
+  notes: 'RepRap column of the technical specifications table: substrate temperature rating 500 C (max_temp_c),
+    Low Gamma coating rating 380 C, hex 6 mm (1/4 in), thread M6 x 1.0, thread length 7 mm, overall length 12.5
+    mm; 0.4 mm orifice option; proprietary hardened material at 63 HRC, 2.7x the thermal conductivity of hardened
+    steel.'
+- type: datasheet
+  title: GammaMaster Nozzle (RepRap) Reference Dimensions (Slice Engineering drawing)
+  url: https://cdn.shopify.com/s/files/1/0252/5285/5880/files/GammaMaster_Nozzle_RepRap_Reference_Dimensions.pdf
+  accessed: '2026-11-26'
+  notes: 'Drawing of the nozzle engraved ''4'' (0.4 mm): overall length 12.5 +/-0.03 mm, M6x1 thread, thread relief
+    at 7 mm, 6.06 mm hex (6 mm / 1/4 in socket), 70 deg external tip cone.'
+notes: Abrasion-resistant nozzle in a proprietary hardened alloy (63 HRC) with brass-like thermal performance per
+  Slice. max_temp_c is the 500 C substrate rating; the non-stick Low Gamma coating is only rated to 380 C. Slice's
+  drawing dimensions the exterior only; orifice land, inlet bore and internal cone angle are not stated.
+updated: '2026-11-26'

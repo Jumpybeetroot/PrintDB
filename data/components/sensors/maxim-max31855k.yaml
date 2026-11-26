@@ -1,0 +1,45 @@
+id: components/sensors/maxim-max31855k
+schema_version: 1
+record_type: component
+category: sensors
+name: Maxim MAX31855K Type-K Thermocouple-to-Digital Converter
+manufacturer: Maxim Integrated (Analog Devices)
+model: MAX31855KASA+
+aliases:
+- MAX31855
+- MAX31855K
+- Type K Thermocouple MAX31855
+tags:
+- thermocouple
+- type-k
+- spi
+- amplifier
+- high-temp
+- hotend
+- maxim
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: thermocouple
+  interface: spi
+  kalico_sensor_type: MAX31855
+  min_temp_c: -200.0
+  max_temp_c: 1350.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/temperature-sensor-signal-chain
+  notes: Thermocouple converter scaling and cold-junction compensation in the Klipper/Kalico temperature signal chain
+sources:
+- type: datasheet
+  title: Maxim MAX31855 Cold-Junction Compensated Thermocouple-to-Digital Converter data sheet, 19-5793 Rev 2 (2/12)
+  url: https://cdn-shop.adafruit.com/datasheets/MAX31855.pdf
+  accessed: '2026-11-26'
+  notes: Distributor-hosted copy of the Maxim PDF (analog.com timed out). 'Simple SPI-Compatible Interface (Read-Only)'; 14-bit, 0.25 C resolution; ordering table MAX31855KASA+ measured temp range -200 C to +1350 C (source of min/max_temp_c); Table 1 type-K temp range -270 to +1372 C, sensitivity 41.276 uV/C; MAX31855K gain/offset error +/-2 C (thermocouple -200 to +700 C, TA -20 to +85 C), +/-4 C (+700 to +1350 C), +/-6 C (-270 to +1372 C, TA -40 to +125 C), excluding cold-junction error and thermocouple non-linearity; cold-junction error +/-2 C (TA -20 to +85 C) / +/-3 C (TA -40 to +125 C); IC operating range -40 to +125 C; VCC 3.0 / 3.3 / 3.6 V; conversion time typ 70 / max 100 ms; 8-SO package.
+- type: github
+  title: Kalico Config Reference and klippy/extras/spi_temperature.py (MAX6675 / MAX31855 / MAX31856 / MAX31865 SPI temperature sensors)
+  url: https://github.com/KalicoCrew/kalico/blob/main/docs/Config_Reference.md
+  accessed: '2026-11-26'
+  notes: sensor_type string 'MAX31855' (spi_temperature sensor table), read over SPI mode 0.
+notes: 'Type-K thermocouple front end as Klipper/Kalico sees it: the thermocouple itself is passive and the firmware reads the MAX31855 over SPI. min/max_temp_c are the measurable thermocouple range for the K variant from the ordering table (-200 C to +1350 C), not the IC ambient limit (-40 C to +125 C). Datasheet revision read is Rev 2; a later revision may exist on analog.com.'
+updated: '2026-11-26'

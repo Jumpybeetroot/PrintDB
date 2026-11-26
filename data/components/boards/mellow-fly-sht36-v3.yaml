@@ -1,0 +1,38 @@
+id: components/boards/mellow-fly-sht36-v3
+schema_version: 1
+record_type: component
+category: boards
+name: Mellow Fly SHT36 V3
+manufacturer: Mellow
+model: FLY-SHT36 V3
+aliases:
+  - Fly SHT36 V3
+  - Mellow SHT36 V3
+  - FLY-SHT36-V3
+tags:
+  - toolhead-board
+  - canbus
+  - mellow
+  - fly
+  - rp2040
+  - tmc2209
+  - lis2dw
+verification: datasheet
+specs:
+  board_type: toolhead_board
+  mcu: RP2040
+  bus: can
+  onboard_driver: TMC2209
+  onboard_accel: LIS2DW
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard TMC2209 extruder driver
+sources:
+  - type: datasheet
+    title: Mellow FLY docs - FLY-SHT36 V3 product page
+    url: https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3
+    accessed: "2026-11-26"
+    notes: "mcu (Raspberry Pi rp2040, dual-core ARM Cortex-M0+ @ 133MHz); onboard_driver (Onboard TMC2209); onboard_accel (onboard sensors LIS2DW; the Max V3 additionally has an LDC1612); bus (supports CAN mode and RS232 mode; the Type-C port is used to enter boot mode for firmware updates); input DC12V-24V."
+notes: "CAN toolhead board for 36 mm extruder motors; it can alternatively run over RS232, and the USB Type-C port is documented for firmware flashing. The product-parameter list on Mellow's page is shared across the SHT36 V3 / Plus V3 / Max V3 family. Dimensions, mounting pattern and mass are not stated on the page."
+updated: "2026-11-26"

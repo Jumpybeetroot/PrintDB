@@ -1,0 +1,46 @@
+id: components/sensors/btt-sfs-v2-0
+schema_version: 1
+record_type: component
+category: sensors
+name: BigTreeTech Smart Filament Sensor V2.0 (SFS V2.0)
+manufacturer: BigTreeTech
+model: SFS V2.0
+aliases:
+- BTT SFS V2.0
+- BIGTREETECH SFS V2.0
+- Smart Filament Sensor V2
+- BTT Smart Filament Sensor V2.0
+tags:
+- filament-sensor
+- runout
+- motion-sensor
+- encoder
+- btt
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: filament_sensor
+  interface: gpio
+  kalico_sensor_type: filament_motion_sensor
+  min_temp_c: -10.0
+  max_temp_c: 50.0
+  mass_g: 36.0
+sources:
+- type: datasheet
+  title: BIGTREETECH SFS V2.0 User Manual (v1.10, 2023-11-16)
+  url: https://github.com/bigtreetech/smart-filament-detection-module/blob/master/V2.0/Manual/SFS%20V2.0%20User%20Manual_20231123.pdf
+  accessed: '2026-11-26'
+  notes: 'Manufacturer manual in the official GitHub repo. Weight 36 g; working temperature -10 to 50 C; working humidity 10% to 90%; rated voltage 3.3 V - 5 V; dimensions 53.1 x 30.3 x 27.3 mm; mounting hole spacing 12.4 x 24.7 mm; filament diameter 1.75 mm; detection length 2.88 mm (theoretical, may need adjustment); two signal outputs (switch sensor low when no filament; motion sensor toggles every 2.88 mm of filament movement), both read with pull-up inputs. Klipper config: [filament_switch_sensor switch_sensor] plus [filament_motion_sensor encoder_sensor] with detection_length: 2.88; manual recommends 3 mm as a starting point and +1 mm steps if false triggers occur.'
+- type: github
+  title: bigtreetech/smart-filament-detection-module README
+  url: https://github.com/bigtreetech/smart-filament-detection-module
+  accessed: '2026-11-26'
+  notes: '''The detection accuracy of SFS V2.0 is 2.88mm, We set it to 3mm to leave some error margin''; SFS V1.0 detection accuracy 7 mm; Klipper sections [filament_switch_sensor switch_sensor] and [filament_motion_sensor encoder_sensor] with detection_length: 2.88.'
+- type: product_page
+  title: 'BIGTREETECH blog - New Release: BIGTREETECH SFS V2.0 (2023-08-11)'
+  url: https://bigtree-tech.com/blogs/news/new-release-bigtreetech-sfs-v2-0
+  accessed: '2026-11-26'
+  notes: 'Spec table: weight 36 g; operating principle ''Encoder + Pulley Assembly + Microswitch''; photoelectric sensing, theoretical detection length 2.88 mm.'
+notes: Combined runout switch plus filament motion (clog/tangle) encoder with two plain GPIO signal outputs. kalico_sensor_type holds the motion-sensor config section name ([filament_motion_sensor], used with detection_length 2.88 mm) since filament sensors have no sensor_type string; the runout switch is configured separately as [filament_switch_sensor]. mass_g is the 36 g product weight from the spec list (net vs. packed not specified). Supply must be 3.3 V or 5 V.
+updated: '2026-11-26'

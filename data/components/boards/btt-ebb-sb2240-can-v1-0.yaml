@@ -1,0 +1,39 @@
+id: components/boards/btt-ebb-sb2240-can-v1-0
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech EBB SB2240 CAN V1.0
+manufacturer: BigTreeTech
+model: EBB SB2240 CAN V1.0
+aliases:
+  - BTT SB2240
+  - EBB SB2240 CAN
+  - SB2240
+tags:
+  - toolhead-board
+  - canbus
+  - btt
+  - stm32g0b1
+  - tmc2240
+  - adxl345
+  - stealthburner
+  - voron
+verification: datasheet
+specs:
+  board_type: toolhead_board
+  mcu: STM32G0B1CBT6
+  bus: usb_can
+  onboard_driver: TMC2240
+  onboard_accel: ADXL345
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2240
+    notes: Onboard TMC2240 extruder driver
+sources:
+  - type: datasheet
+    title: BIGTREETECH EBB SB2240/2209 CAN V1.0 - official BTT wiki specification page
+    url: https://global.bttwiki.com/EBB%202240%202209%20CAN.html
+    accessed: "2026-11-26"
+    notes: "mcu (Arm 32-bit Cortex-M0+ CPU STM32G0B1CBT6 64MHz); onboard_driver (Onboard TMC2240/TMC2209 - the SB2240 variant carries the TMC2240); onboard_accel (on-board sensor ADXL345); bus (USB Type-C communication interface, CAN interface, 'Support CAN or USB communication'); input DC12V-DC24V 9A; appearance dimension 68.5 x 42.5 mm."
+notes: "StealthBurner toolhead board; the same page covers the sibling EBB SB2209 CAN V1.0 (STM32G0B1 with TMC2209), which is not this record. Outline is 68.5 x 42.5 mm; mounting is StealthBurner-specific and no hole pattern or mass is published, so mount_pattern and mass_g are omitted."
+updated: "2026-11-26"

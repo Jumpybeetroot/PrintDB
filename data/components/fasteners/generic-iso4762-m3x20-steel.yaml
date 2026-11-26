@@ -1,0 +1,38 @@
+id: components/fasteners/generic-iso4762-m3x20-steel
+schema_version: 1
+record_type: component
+category: fasteners
+name: ISO 4762 Socket Head Cap Screw M3x20 (Steel)
+manufacturer: Generic
+model: ISO4762-M3x20
+aliases:
+- DIN 912 M3x20
+- SHCS M3x20
+- M3x20 cap screw
+tags:
+- fastener
+- shcs
+- socket-head-cap-screw
+- m3
+- iso4762
+- din912
+- steel
+verification: datasheet
+specs:
+  standard: ISO4762
+  thread: M3
+  length_mm: 20.0
+  material: steel
+  mass_g: 1.36
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-joint-preload-stiffness
+  notes: Thread size and grip length set bolt stiffness and achievable preload in the joint model
+sources:
+- type: datasheet
+  title: Fasten.it fastener standards directory - DIN EN ISO 4762 approximate mass table (kg x1000 pcs)
+  url: https://www.fasten.it/en/norms/norm/din_en_iso_4762
+  accessed: '2026-11-26'
+  notes: 'mass_g from the mass table on this page: 1.36 kg per 1000 pcs for ISO4762-M3x20 (steel, density 7.85 kg/dm3).'
+notes: 'Raw table figure: 1.36 kg per 1000 pcs = 1.36 g each, an approximate mass tabulated for steel at 7.85 kg/dm3.'
+updated: '2026-11-26'

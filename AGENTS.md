@@ -44,10 +44,10 @@ Read this file first before modifying or querying PrintDB.
 
 ```text
 data/
-├── components/<category>/<slug>.yaml    # Motors, fans, rails, belts, pulleys, hotends, extruders, sensors, boards, fasteners
+├── components/<category>/<slug>.yaml    # Motors, fans, rails, belts, pulleys, bearings, hotends, nozzles, heaters, extruders, sensors, boards, drivers, power supplies, fasteners
 ├── materials/<slug>.yaml                # Filaments & structural metals/composites
-├── assemblies/<category>/<slug>.yaml    # Dressed toolheads, gantries, printers (composable BOMs)
-├── curves/<category>/<slug>__<type>.csv # Torque-speed, fan P-Q, thermistor R-T tables
+├── assemblies/<category>/<slug>.yaml    # Dressed toolheads, gantries, printers, beds (composable BOMs)
+├── curves/<category>/<slug>__<type>.csv # Torque-speed, fan P-Q, thermistor R-T, modulus-temperature, viscosity tables
 └── references/<domain>/<slug>.md        # Physics & math docs (Markdown + YAML frontmatter)
 
 local/                                   # Gitignored personal/WIP overlay (mirrors data/) + local/inbox/ raw staging

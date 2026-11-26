@@ -1,0 +1,52 @@
+id: components/drivers/trinamic-tmc2226
+schema_version: 1
+record_type: component
+category: drivers
+name: Trinamic TMC2226 Stepper Driver IC
+manufacturer: Trinamic (Analog Devices)
+model: TMC2226
+aliases:
+  - TMC2226-SA
+  - ADI Trinamic TMC2226
+tags:
+  - stepper-driver
+  - tmc
+  - tmc2226
+  - uart
+  - stealthchop
+  - stallguard4
+  - ic
+verification: datasheet
+specs:
+  driver_ic: TMC2226
+  package_type: ic
+  control_interface: uart
+  integrated_mosfets: true
+  supply_voltage_min_v: 4.75
+  supply_voltage_max_v: 29.0
+  max_rms_current_a: 2.0
+  peak_current_a: 2.8
+  rds_on_hs_ohm: 0.17
+  rds_on_ls_ohm: 0.17
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard4
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction loss model uses the high-/low-side RDS(on) and RMS coil current
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: StealthChop / SpreadCycle chopper current regulation
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-stallguard-coolstep
+    notes: StallGuard load measurement and CoolStep current scaling
+sources:
+  - type: datasheet
+    title: TMC2226 Datasheet Rev. 1.06 (2020-MAY-18), TRINAMIC Motion Control
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2226/TMC2226_Datasheet_V106.pdf
+    accessed: "2026-11-26"
+    notes: "Copy of the Trinamic datasheet hosted in BigTreeTech's driver repository (analog.com was unreachable). All spec values: cover features (2.8 A peak / 2 A RMS, LS 170 mOhm and HS 170 mOhm typ. at 25 C, voltage range 4.75...29 V DC, StealthChop2, SpreadCycle, StallGuard4, 256 microsteps by MicroPlyer, single-wire UART, HTSSOP package), section 20.1 Operational Range and the RDSON rows of the DC characteristics table."
+notes: "HTSSOP-packaged sibling of the TMC2209 (order code TMC2226-SA). Raw datasheet figures: RDSON low-side 0.170 ohm typ / 0.21 ohm max and high-side 0.170 ohm typ / 0.21 ohm max, measured at 200 mA, 25 C, static state. Operational range: VS 5.5-29 V using the internal 5 V regulator, or 4.7-5.4 V with the regulator bridged (cover states 4.75...29 V). max_rms_current_a is the cover figure (2 A RMS); the operational-range table gives 1.6 A RMS as the continuous design guideline and 2.0 A RMS with a duty-cycle limit. Peak 2.8 A is sine-wave peak per coil. kalico_config_section is omitted because the Kalico config reference does not name the TMC2226. Sense resistor is a board-level choice."
+updated: "2026-11-26"

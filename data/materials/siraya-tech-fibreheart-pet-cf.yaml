@@ -27,11 +27,18 @@ specs:
   melt_temp_c: 250.0
   print_temp_c: 300.0
   bed_temp_c: 70.0
+  tensile_strength_mpa: 73.0
+  water_absorption_pct: 0.5
 sources:
   - type: datasheet
     title: Siraya Tech Fibreheart PET-CF Technical Data Sheet
     url: https://siraya.tech/
     accessed: "2026-11-26"
     notes: Annealed values (E 6700 MPa, UTS 73 MPa, Flex E 5900 MPa, HDT 118 C @ 1.8 MPa / 176 C @ 0.45 MPa); unannealed E 5950 MPa, UTS 74 MPa, Flex E 5600 MPa, HDT 76.6 C @ 1.8 MPa. Print 280-320 C, bed 60-80 C.
-notes: High-stiffness annealed PET-CF with low moisture absorption and strong creep resistance for gantry brackets and Carbonara rail inserts.
+  - type: datasheet
+    title: Siraya Tech Fibreheart PET-CF TDS (web page)
+    url: https://siraya.tech/pages/siraya-tech-fibreheart-pet-cf-tds
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa and water_absorption_pct. ASTM D638 tensile stress at break X-Y 73 MPa annealed (74 MPa unannealed); water absorption rate 0.5 % per ISO 62 (immersion conditions not given). Z tensile stress at break is listed only for unannealed specimens (35 MPa), so z_tensile_strength_mpa was not added to this annealed-state record. Also confirms annealed E 6700 MPa, bending modulus 5900 MPa, HDT 118 C @ 1.80 MPa, Tg 80 C, Tm 250 C. No CTE, thermal conductivity or specific heat listed."
+notes: High-stiffness annealed PET-CF with low moisture absorption and strong creep resistance for gantry brackets and Carbonara rail inserts. Added 2026-11-26 from the Siraya Tech TDS page - annealed XY tensile stress at break 73 MPa (ASTM D638) and water absorption 0.5 % (ISO 62).
 updated: "2026-11-26"

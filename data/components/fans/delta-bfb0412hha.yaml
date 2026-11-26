@@ -29,6 +29,12 @@ specs:
   tach_output: false
   noise_dba: 34.5
   mass_g: 12.25
+curves:
+  pq:
+    path: data/curves/fans/delta-bfb0412hha__pq.csv
+    description: "P-Q curve taken from the vector plot in Delta specification for approval BFB0412HHA-A (the '-A' catalogue part number of the BFB0412HHA; identical 12 V / 8500 RPM / 3.00 CFM / 14.33 mmH2O ratings), section 9 'P & Q CURVE' (PDF page 6, printed page 5), at 12.0 VDC operation voltage, room temperature, 65 %RH. Points are the 7 vertices of the published polyline; axes calibrated on the printed gridlines."
+    conditions:
+      voltage_v: 12.0
 relations:
   - rel: governed_by
     target_id: references/fluid_cooling/fan-pq-operating-point
@@ -39,5 +45,11 @@ sources:
     url: https://www.digikey.com/
     accessed: "2026-11-26"
     notes: 40x40x10 mm, 12 V, 8500 RPM, 3.0 CFM, 0.564 inH2O (140.5 Pa), dual ball, 34.5 dBA, 12.25 g.
+  - type: datasheet
+    title: "Delta Electronics BFB0412HHA-A specification for approval (delta-fan.com)"
+    url: https://www.delta-fan.com/Download/Spec/BFB0412HHA-A.pdf
+    sha256: b038b6f62f8515a146b287c8885a4ce7d146c60bf9b0c0ce3804ba717a389db1
+    accessed: "2026-11-26"
+    notes: "Source of the pq curve: P & Q CURVE plot on PDF page 6 (printed page 5), read as vector geometry and converted mmH2O x 9.80665 -> Pa and m^3/min x 35.3147 -> CFM. Delta publishes this fan's spec under the full part number BFB0412HHA-A (BFB0412HHA.pdf returns 404); its rating table (12 VDC, 8500 RPM, 0.085 m^3/min = 3.00 CFM, 14.33 mmH2O = 0.564 inH2O, 34.5 dB-A) matches this record. Axis intercepts within 0.05 CFM / 0.3 Pa of zero (line-width residue) are set to 0. sha256 is of the copy staged in local/inbox/delta-bfb0412hha/."
 notes: High-static-pressure 12V Delta 4010 centrifugal blower used on 12V or buck-regulated dual-4010 toolheads.
 updated: "2026-11-26"

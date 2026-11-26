@@ -1,0 +1,51 @@
+id: components/heaters/slice-industrial-heater-24v-50w
+schema_version: 1
+record_type: component
+category: heaters
+name: Slice Engineering Industrial Heater Cartridge 24 V 50 W
+manufacturer: Slice Engineering
+model: P-IH5-0069-24V
+aliases:
+- Slice 50W heater cartridge
+- Slice Industrial Heater 50W 24V
+tags:
+- heater
+- cartridge
+- 24v
+- 50w
+- hotend
+- slice-engineering
+verification: datasheet
+field_provenance:
+  resistance_ohm: calculated
+specs:
+  heater_type: cartridge
+  voltage_v: 24.0
+  power_w: 50.0
+  ac_powered: false
+  resistance_ohm: 11.52
+  diameter_mm: 6.0
+  length_mm: 22.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/slice-mosquito
+  notes: Slice hotend with a dia 6 mm heater socket; hotend record lists a 50 W heater
+- rel: governed_by
+  target_id: references/electromechanical/heater-power-electronics
+  notes: 'Resistive load: PWM/SSR switching, I = V/R current draw and wiring/MOSFET sizing'
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: Heater power input term of the hotend lumped thermal model
+sources:
+- type: product_page
+  title: Slice Engineering Industrial Heater (bare leads)
+  url: https://www.sliceengineering.com/products/50w-heater-cartridge-bare-leads
+  accessed: '2026-11-26'
+  notes: 'Technical specifications column ''Industrial Heater (50W 24V)'': voltage 24 V, wattage 50 W, length 22
+    mm, socket compatibility dia 6 H7 (diameter_mm), cartridge alloy 321SS, 23 AWG bare leads, cable length 2000
+    mm, chamber temperature rating 250 C, SKU P-IH5-0069-24V, MTBF 5000 h.'
+notes: resistance_ohm is calculated as V^2/P = 24^2/50 = 11.52 ohm. diameter_mm is the nominal 6 mm implied by Slice's
+  'socket compatibility dia 6 H7' line rather than a toleranced cartridge OD. Slice states a 250 C chamber temperature
+  rating but no maximum element temperature, so max_temp_c is omitted; no mass given. 30 W 24 V, 50 W 48 V and 100
+  W 24 V variants also exist on the same page.
+updated: '2026-11-26'

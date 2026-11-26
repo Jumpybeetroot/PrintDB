@@ -40,7 +40,7 @@ relations:
     notes: Uses a heatblock alloy claimed stronger and more thermally conductive than Tricorn's Glidcop AL-60.
 sources:
   - type: product_page
-    title: Monolith Discord #user-projects "El Fuego Toolhead" — Forja Fuego Pre-Beta Updates (KhaymKhaym & Ingstronmentalist)
+    title: "Monolith Discord #user-projects \"El Fuego Toolhead\" — Forja Fuego Pre-Beta Updates (KhaymKhaym & Ingstronmentalist)"
     url: https://discord.com/channels/1227971059764953230/1382552084490096670/1530283848599076904
     accessed: "2026-11-26"
     notes: "2026-07-24 & 2026-11-20 creator posts: pre-beta prototype undergoing verification prior to open beta release. Simulated targets vs Chube: +60% thermal conductivity, +60-70% theoretical top-end flow, +25% structural rigidity, material stronger/more conductive than Glidcop AL-60, target price <= $100. Exact production mass_g, meltzone_length_mm, heater_power_w, and CAD STEP are NOT yet published (mass_g=80 g and overall_length_mm=66 mm are placeholder estimates aligned to El Fuego's Chube envelope)."

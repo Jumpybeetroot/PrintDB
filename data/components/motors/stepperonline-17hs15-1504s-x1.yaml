@@ -27,6 +27,14 @@ specs:
   shaft_diameter_mm: 5.0
   shaft_length_mm: 24.0
   mass_g: 280.0
+curves:
+  torque_speed:
+    path: data/curves/motors/stepperonline-17hs15-1504s-x1__torque_speed.csv
+    description: "Pull-out torque vs speed, the 14 plotted data markers of the 'PULL OUT TORQUE CURVE OF 17HS15-1504S' chart (17HS15-1504S_Torque_Curve.pdf, 1 page): 24 V, 1.5 A, 'Microstep: 400' (400 pulses/rev = half step), 0.4-3.0 kPPS = 60-450 RPM (RPM axis as printed). The chart is for the base model 17HS15-1504S; the -X1 is the same motor (identical 2.3 ohm / 4.4 mH / 0.45 N.m / 39 mm datasheet values) with a 1 m instead of 0.3 m lead. Marker centres were located by pixel analysis of the page rendered at 300 dpi, calibrated on the labelled gridlines; torque converted from N.cm (x 0.01); speeds snapped to the 200-PPS spacing of the markers."
+    conditions:
+      voltage_v: 24.0
+      current_a: 1.5
+      step_mode: half_step
 relations:
   - rel: governed_by
     target_id: references/electromechanical/stepper-torque-bemf
@@ -37,5 +45,11 @@ sources:
     url: https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-63-74oz-in-1-5a-42x42x39mm-4-wires-w-1m-pin-connector-17hs15-1504s-x1
     accessed: "2026-11-26"
     notes: 39 mm body, 1.8 deg, 45 N*cm (0.45 N*m), 1.5 A, 2.3 ohm +/-10%, 4.4 mH +/-20%, 54 g*cm^2, Class B 130 C, 5x24 mm D-cut shaft, 280 g.
+  - type: datasheet
+    title: "STEPPERONLINE 17HS15-1504S Pull-Out Torque Curve PDF (OYOSTEPPER-hosted copy, base model of the -X1)"
+    url: https://www.oyostepper.com/images/upload/File/17HS15-1504S_Torque_Curve.pdf
+    sha256: 4033d7e03b10aee91befb7dc451b7600d42600f9c1bca2a57b264a223708c8e6
+    accessed: "2026-11-26"
+    notes: "Chart read as 37 N.cm at 0.4-1.0 kPPS falling to 31 N.cm at 3.0 kPPS. Published for 17HS15-1504S (no separate -X1 curve exists); the 17HS15-1504S.pdf and 17HS15-1504S-X1.pdf drawings on the same site differ only in lead length (300 mm vs 1000 mm)."
 notes: Widely used budget 39 mm 1.5 A NEMA17 stepper for Z-axes and Cartesian printers.
 updated: "2026-11-26"

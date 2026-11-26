@@ -1,0 +1,43 @@
+id: components/bearings/skf-608-2z
+schema_version: 1
+record_type: component
+category: bearings
+name: SKF 608-2Z Deep Groove Ball Bearing (8x22x7 mm, Shielded)
+manufacturer: SKF
+model: 608-2Z
+aliases:
+- 608ZZ
+- 608-ZZ
+- 608 2Z
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- shielded
+- 2z
+- bore-8mm
+- skf
+verification: datasheet
+specs:
+  bearing_type: deep_groove
+  designation: 608-2Z
+  bore_mm: 8.0
+  outer_diameter_mm: 22.0
+  width_mm: 7.0
+  dynamic_load_n: 3450.0
+  static_load_n: 1370.0
+  limiting_speed_rpm: 38000.0
+  seal_type: 2Z (non-contact shield on both sides)
+  mass_g: 12.1
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: SKF product page - 608-2Z deep groove ball bearing
+  url: https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-608-2Z
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 8 mm, D 22 mm, B 7 mm, basic dynamic load rating C 3.45 kN, basic static load rating C0 1.37 kN, limiting speed 38,000 r/min (reference speed 75,000 r/min), product net weight 0.0121 kg, sealing: shield on both sides, non-contact.'
+notes: 'Single-row deep groove ball bearing with non-contact shields on both sides, bearing steel, grease lubricated, CN radial clearance. Raw catalogue figures: C 3.45 kN, C0 1.37 kN, net weight 0.0121 kg. limiting_speed_rpm is SKF''s mechanical limiting speed; the thermal reference speed is 75,000 r/min.'
+updated: '2026-11-26'

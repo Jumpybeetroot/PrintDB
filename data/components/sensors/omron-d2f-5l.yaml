@@ -1,0 +1,33 @@
+id: components/sensors/omron-d2f-5l
+schema_version: 1
+record_type: component
+category: sensors
+name: Omron D2F-5L Ultra Subminiature Basic Switch (Hinge Lever, 5 A)
+manufacturer: Omron
+model: D2F-5L
+aliases:
+- D2F-5L
+- Omron D2F hinge lever
+tags:
+- endstop
+- microswitch
+- hinge-lever
+- omron
+verification: datasheet
+specs:
+  sensor_type: endstop
+  interface: gpio
+  min_temp_c: -40.0
+  max_temp_c: 85.0
+relations:
+- rel: variant_of
+  target_id: components/sensors/omron-d2f-5
+  notes: Same switch body with a stainless-steel hinge lever actuator
+sources:
+- type: datasheet
+  title: Omron D2F Ultra Subminiature Basic Switch data sheet, Cat. No. B036-E1-12
+  url: https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf
+  accessed: '2026-11-26'
+  notes: 'Hinge lever models D2F-L / D2F-01L / D2F-5L: operating force OF max 0.78 N {80 gf}, releasing force RF min 0.05 N {5 gf}, overtravel OT min 0.55 mm, movement differential MD max 0.5 mm, free position FP max 10 mm, operating position OP 6.8 +/-1.5 mm; stainless-steel lever t = 0.3 mm. D2F-5 models: 250 VAC 5 A resistive, silver-alloy contact, minimum applicable load 100 mA at 5 VDC. Series characteristics: ambient operating temperature -40 C to +85 C (at ambient humidity 60% max., no icing or condensation); weight approx. 0.5 g (pin plunger models); mechanical durability 1,000,000 operations min.; IP40; SPDT; contact gap 0.25 mm; body 12.8 x 5.8 x 6.5 mm with 2 dia. mounting holes on 6.5 mm pitch (M2 screws, 0.08-0.1 N.m). The 0.5 g weight is stated for pin plunger models only, so no mass is recorded for this lever model.'
+notes: 'Hinge-lever version of the D2F-5. Operating force 0.78 N max (80 gf) at the lever, movement differential 0.5 mm max (versus 0.12 mm max for the pin-plunger model). Wired straight to an MCU endstop_pin. Mass omitted: the datasheet only gives a weight for pin plunger models.'
+updated: '2026-11-26'

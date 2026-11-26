@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -26,7 +27,18 @@ CURVE_REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
     "pq": ("airflow_cfm", "static_pressure_pa"),
     "rt": ("temp_c", "resistance_ohm"),
     "stress_strain": ("strain_pct", "tension_n"),
+    "modulus_temp": ("temp_c", "storage_modulus_mpa"),
+    "viscosity_shear": ("shear_rate_per_s", "viscosity_pa_s"),
+    "flow_temp": ("temp_c", "max_flow_mm3_per_s"),
+    "rpm_pwm": ("pwm_pct", "rpm"),
+    "resonance_psd": ("freq_hz", "psd_mm2_per_s3"),
 }
+
+# Columns that label a test condition. A CSV may hold several curves (e.g. 24 V and 48 V torque-speed
+# groups); rows are then grouped by these columns and must ascend in the primary column within each group.
+CURVE_CONDITION_COLUMNS: frozenset[str] = frozenset(
+    {"voltage_v", "current_a", "pwm_pct", "temp_c", "freq_hz", "nozzle_diameter_mm", "axis", "driver", "microsteps"}
+)
 
 
 @dataclass(frozen=True)
@@ -173,7 +185,8 @@ def _validate_curve(
 
     if required and required[0] in columns:
         x_col = required[0]
-        x_vals: list[float] = []
+        cond_cols = [c for c in columns if c in CURVE_CONDITION_COLUMNS and c not in required]
+        groups: dict[tuple[Any, ...], list[float]] = {}
         for idx, row in enumerate(rows, start=2):
             val = row.get(x_col)
             if not isinstance(val, (int, float)):
@@ -187,15 +200,18 @@ def _validate_curve(
                     )
                 )
             else:
-                x_vals.append(float(val))
-        if x_vals and x_vals != sorted(x_vals):
+                groups.setdefault(tuple(row.get(c) for c in cond_cols), []).append(float(val))
+        if any(vals != sorted(vals) for vals in groups.values()):
             issues.append(
                 ValidationIssue(
                     severity="warning",
                     code="unsorted_curve_csv",
                     record_id=loaded.record.id,
                     path=curve_rel_path,
-                    message=f"Curve CSV is not sorted ascending by primary column {x_col!r}",
+                    message=(
+                        f"Curve CSV is not sorted ascending by primary column {x_col!r}"
+                        + (f" within each {'/'.join(cond_cols)} group" if cond_cols else "")
+                    ),
                 )
             )
 
@@ -348,6 +364,36 @@ def validate_repo(
     return report, records
 
 
+_PLAIN_SCALAR_RE = re.compile(r"^\s*(?:- )?([A-Za-z_][A-Za-z0-9_]*):[ \t]+([^'\"|>\[{&*!#\s].*)$")
+
+
+def _unquoted_hash_lines(path: Path) -> list[tuple[int, str]]:
+    """Find plain (unquoted) YAML scalars whose text contains ' #', which YAML treats as a comment start.
+
+    Only the first line of a value is checked; for Markdown references only the frontmatter is scanned.
+    """
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    lines = text.split("\n")
+    if path.suffix == ".md":
+        if not lines or lines[0].strip() != "---":
+            return []
+        end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), len(lines))
+        lines = lines[:end]
+    hits: list[tuple[int, str]] = []
+    for idx, line in enumerate(lines, start=1):
+        m = _PLAIN_SCALAR_RE.match(line)
+        if not m or " #" not in m.group(2):
+            continue
+        before = m.group(2).split(" #", 1)[0].strip()
+        if " " not in before:
+            continue  # a single token such as `12.0  # note` is an intentional trailing comment
+        hits.append((idx, m.group(1)))
+    return hits
+
+
 def lint_repo(paths: PrintDBPaths, include_local: bool = True) -> ValidationReport:
     """Run strict validation plus LLM-wiki / engineering health checks."""
     report, records = validate_repo(paths, include_local=include_local)
@@ -385,6 +431,20 @@ def lint_repo(paths: PrintDBPaths, include_local: bool = True) -> ValidationRepo
                         message=f"Datasheet source {src.title!r} is missing a vendor URL",
                     )
                 )
+
+        for line_no, key in _unquoted_hash_lines(loaded.path):
+            report.issues.append(
+                ValidationIssue(
+                    severity="warning",
+                    code="yaml_comment_truncation",
+                    record_id=rec.id,
+                    path=loaded.rel_path,
+                    message=(
+                        f"Line {line_no}: unquoted value of {key!r} contains ' #', which YAML reads as the start of a "
+                        "comment, so the text after it is silently dropped; quote the value"
+                    ),
+                )
+            )
 
         if isinstance(rec, ReferenceRecord) and degree.get(rec.id, 0) == 0:
             report.issues.append(

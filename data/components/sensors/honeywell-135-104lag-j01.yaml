@@ -1,0 +1,59 @@
+id: components/sensors/honeywell-135-104lag-j01
+schema_version: 1
+record_type: component
+category: sensors
+name: Honeywell 135-104LAG-J01 100K Glass-Encapsulated NTC Thermistor
+manufacturer: Honeywell
+model: 135-104LAG-J01
+aliases:
+- Honeywell 100K 135-104LAG-J01
+- Honeywell 135 Series 100K
+- 135-104LAG
+tags:
+- thermistor
+- ntc
+- 100k
+- glass-bead
+- do-35
+- honeywell
+- klipper
+- kalico
+verification: community_reported
+field_provenance:
+  min_temp_c: datasheet
+  max_temp_c: datasheet
+  nominal_resistance_ohm: community_reported
+  beta_k: community_reported
+specs:
+  sensor_type: thermistor
+  interface: analog
+  kalico_sensor_type: Honeywell 100K 135-104LAG-J01
+  nominal_resistance_ohm: 100000.0
+  beta_k: 3974.0
+  min_temp_c: -60.0
+  max_temp_c: 300.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/temperature-sensor-signal-chain
+  notes: NTC pull-up divider transfer function, ADC quantisation and Steinhart-Hart conversion as implemented by Klipper/Kalico
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: Temperature feedback element of the hotend lumped thermal model / heater control loop
+sources:
+- type: github
+  title: Kalico / Klipper built-in thermistor definitions (klippy/extras/temperature_sensors.cfg), [thermistor Honeywell 100K 135-104LAG-J01]
+  url: https://github.com/KalicoCrew/kalico/blob/main/klippy/extras/temperature_sensors.cfg
+  accessed: '2026-11-26'
+  notes: 'sensor_type string ''Honeywell 100K 135-104LAG-J01''; definition is temperature1: 25, resistance1: 100000, beta: 3974 (single-point beta model, no 3-point table). nominal_resistance_ohm and beta_k are taken from here; the definition''s source comment points at the Honeywell part page sensing.honeywell.com/135-104lag-j01-thermistors, which returned HTTP 503 when checked.'
+- type: datasheet
+  title: Honeywell Temperature Sensors Line Guide, 009033-4-EN IL50, March 2016 - Discrete Thermistors table, 135 Series column
+  url: https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/temperature-sensors/common/documents/sps-siot-temperature-sensors-line-guide-009033-4-en-ciid-45085.pdf
+  accessed: '2026-11-26'
+  notes: 'Series-level values (page 6): ''glass encapsulated chip, DO-35 type''; operating temperature range -60 C to 300 C [-76 F to 572 F]; dissipation constant in still air 2.5 mW/C; time constant in air 4.0 s; 100,000 Ohm is one of the listed nominal resistances; maximum diameter 2.0 mm [0.080 in]; tinned copper-clad steel leads, 28.6 mm [1.125 in]. The guide prints no beta, tolerance or mass for the series and no individual part numbers.'
+- type: product_page
+  title: Honeywell 135 Series thermistors product page
+  url: https://automation.honeywell.com/us/en/products/sensing-solutions/sensors/temperature-and-humidity-sensors/thermistors/135-series
+  accessed: '2026-11-26'
+  notes: Confirms the series description (hermetically sealed, glass-encapsulated, axial lead package), dissipation constant 2.5 mW/C and time constant 4.0 s. The visible part list did not include 135-104LAG-J01.
+notes: Axial DO-35 glass thermistor supported natively by Klipper/Kalico. R25 and beta are the firmware definition's values (the Honeywell part-specific page/datasheet could not be opened, so the beta temperature pair and resistance tolerance are not recorded); the -60 C to 300 C operating range is the Honeywell line-guide rating for the whole 135 Series. No R-T table was available, so no curve is attached.
+updated: '2026-11-26'

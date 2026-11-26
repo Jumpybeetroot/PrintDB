@@ -31,6 +31,12 @@ specs:
   tach_output: true
   noise_dba: 37.0
   mass_g: 14.0
+curves:
+  pq:
+    path: data/curves/fans/delta-asb03512hb-f00__pq.csv
+    description: "P-Q curve taken from the vector plot in Delta specification ASB03512HB-F00, section 'P & Q CURVE' (PDF page 6), at 12.0 VDC operation voltage, room temperature, 65 %RH. Points are vertices of the published curve; axes calibrated on the printed gridlines."
+    conditions:
+      voltage_v: 12.0
 relations:
   - rel: governed_by
     target_id: references/fluid_cooling/fan-pq-operating-point
@@ -41,5 +47,11 @@ sources:
     url: https://www.delta-fan.com/
     accessed: "2026-11-26"
     notes: 35x35x15 mm (15 mm thick, not 10 mm), 12 V (5.0-13.8 V), 0.11 A, 1.32 W, 11000 RPM, 9.50 CFM, 8.31 mmH2O (81.4 Pa), 3-wire tach (-F00), 37.0 dBA, 14.0 g.
+  - type: datasheet
+    title: "Delta Electronics ASB03512HB-F00 specification for approval (delta-fan.com)"
+    url: https://www.delta-fan.com/Download/Spec/ASB03512HB-F00.pdf
+    sha256: 64344c0353522c9c0610ed78daaa6a5d4b297064753ce45a2df1ccf32ad43d2f
+    accessed: "2026-11-26"
+    notes: "Source of the pq curve: P & Q CURVE plot on PDF page 6, read as vector geometry and converted mmH2O x 9.80665 -> Pa and m^3/min x 35.3147 -> CFM. Axis intercepts within 0.05 CFM / 0.3 Pa of zero (line-width residue) are set to 0. sha256 is of the copy staged in local/inbox/delta-asb03512hb-f00/."
 notes: High-output 3515 12V Delta axial fan specified in Armchair Heavy Industries Archetype Atrocity cooling assemblies.
 updated: "2026-11-26"

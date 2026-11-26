@@ -26,6 +26,14 @@ specs:
   max_temp_c: 130.0
   shaft_diameter_mm: 6.35
   mass_g: 700.0
+curves:
+  torque_speed:
+    path: data/curves/motors/stepperonline-23hs22-2804s__torque_speed.csv
+    description: "Pull-out torque vs speed, the 12 plotted data markers of the '23HS22-2804S PULL OUT TORQUE (2.5A/P 24V HALF STEP)' chart (23HS22-2804S_Torque_Curve.pdf, 1 page): 24 V, 2.5 A/phase (below the 2.8 A rating), half step, 500-6000 PPS = 75-900 RPM (RPM axis as printed). Marker centres were located by pixel analysis of the embedded 2156x1298 chart image, calibrated on the labelled gridlines; torque converted from N.cm (x 0.01); speeds snapped to the 500-PPS gridlines the markers sit on."
+    conditions:
+      voltage_v: 24.0
+      current_a: 2.5
+      step_mode: half_step
 relations:
 - rel: governed_by
   target_id: references/electromechanical/stepper-torque-bemf
@@ -40,5 +48,11 @@ sources:
   url: https://www.omc-stepperonline.com/nema-23-bipolar-57x57x56mm-4-wires-1-26nm-178-5oz-in-2-8a-23hs22-2804s
   accessed: '2026-11-26'
   notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+- type: datasheet
+  title: "STEPPERONLINE 23HS22-2804S Pull-Out Torque Curve PDF (OYOSTEPPER-hosted copy)"
+  url: https://www.oyostepper.com/images/upload/File/23HS22-2804S_Torque_Curve.pdf
+  sha256: 9d009ca3d87265821634fd41d39ac359be375683839c4279b3967485d3d7b732
+  accessed: '2026-11-26'
+  notes: "Chart read as 81 / 76 / 73 / 70 / 61 / 55 / 47 / 43 / 36 / 32 / 26 / 21.5 N.cm at 500-6000 PPS (digitised to within about 0.1 N.cm). Test current is 2.5 A/phase, not the 2.8 A rated current. omc-stepperonline.com/download/... answers HTTP 403 to automated access, so the same-named file on the OYOSTEPPER store was used."
 notes: 56 mm 1.8 deg 2.8 A 1.26 N*m NEMA 23 stepper (6.35 mm shaft) for heavy large-format motion systems.
 updated: '2026-11-26'

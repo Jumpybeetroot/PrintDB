@@ -1,0 +1,31 @@
+id: components/boards/fysetc-spider-v2-2
+schema_version: 1
+record_type: component
+category: boards
+name: FYSETC Spider V2.2
+manufacturer: FYSETC
+model: Spider V2.2
+aliases:
+  - FYSETC Spider
+  - Spider V2.2
+  - FYSETC-SPIDER
+tags:
+  - mcu
+  - mainboard
+  - fysetc
+  - spider
+  - stm32f446
+  - voron
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32F446
+  bus: usb
+sources:
+  - type: github
+    title: FYSETC/FYSETC-SPIDER repository README
+    url: https://github.com/FYSETC/FYSETC-SPIDER
+    accessed: "2026-11-26"
+    notes: "mcu ('Based on STM32F446 180Mhz'); bus (Type-C and Type-B USB connector optional); 8 TMC stepper drivers with UART and SPI support; V2.2 adds two 60V-max stepper driver slots; V2.2 power: 28V input max, 12V@3A and 5V@5A DC-DC; compact size 155.3 x 76.5 mm."
+notes: "Eight-socket mainboard; drivers are plug-in modules, so onboard_driver is empty. The MCU is recorded as the README words it (STM32F446, no package suffix). bus is usb because the README only documents a CAN-bus connection for V2.x through a wiring picture and states an onboard CAN transceiver only for Spider V3.0. Board outline is 155.3 x 76.5 mm; the mounting-hole pattern and mass are not stated."
+updated: "2026-11-26"

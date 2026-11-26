@@ -1,0 +1,53 @@
+id: components/heaters/stego-cs-028-150w-230v
+schema_version: 1
+record_type: component
+category: heaters
+name: STEGO CS 028 PTC Fan Heater 150 W 230 V (DIN clip)
+manufacturer: STEGO
+model: CS 028 02800.0-00
+aliases:
+- CS 028 150W 230V
+- STEGO 02800.0-00
+- CS028
+tags:
+- heater
+- ptc
+- fan-heater
+- chamber-heater
+- 230v
+- 150w
+- mains
+- stego
+verification: datasheet
+specs:
+  heater_type: ptc_fan_heater
+  voltage_v: 230.0
+  power_w: 150.0
+  ac_powered: true
+  dimensions_mm:
+  - 75.0
+  - 65.0
+  - 92.0
+  mass_g: 300.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/heater-power-electronics
+  notes: 'Resistive load: PWM/SSR switching, I = V/R current draw and wiring/MOSFET sizing'
+- rel: governed_by
+  target_id: references/thermal/enclosure-chamber-heat-balance
+  notes: Active heat input term of the chamber heat balance
+sources:
+- type: datasheet
+  title: STEGO CS 028 / CSL 028 compact semiconductor fan heater (product data page)
+  url: https://www.stego-group.com/products/cs-028
+  accessed: '2026-11-26'
+  notes: 'Article 02800.0-00: operating voltage 230 V (50/60 Hz), heating capacity 150 W at +20 C ambient, inrush
+    current 12 A, clip mounting for 35 mm DIN rail, H x W x D 75 x 65 x 92 mm, weight 300 g; PTC resistor heating
+    element with temperature safety cut-out, axial fan 13.8 m3/h, operating temperature -45 to +70 C, IP20, protection
+    class II.'
+notes: Compact touch-safe PTC fan heater for enclosures, usable as an active chamber heater. dimensions_mm is the
+  manufacturer's H x W x D (75 x 65 x 92 mm) for the DIN-clip version, not a flat-mat [x, y, thickness]; the screw-fixing
+  version is 90 x 85 x 107 mm. power_w is the heating capacity at +20 C ambient; a PTC element self-limits, so output
+  falls as intake air warms and cold inrush current reaches 12 A. No fixed resistance applies, so resistance_ohm
+  is omitted. The +70 C figure is the maximum operating ambient, not an element temperature, so max_temp_c is omitted.
+updated: '2026-11-26'

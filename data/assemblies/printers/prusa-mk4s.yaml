@@ -1,0 +1,33 @@
+id: assemblies/printers/prusa-mk4s
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Original Prusa MK4S"
+manufacturer: "Prusa Research"
+model: "MK4S"
+aliases:
+  - "Prusa MK4S"
+  - "Original Prusa MK4S 3D Printer"
+tags:
+  - "printer"
+  - "bedslinger"
+  - "open-frame"
+  - "prusa"
+verification: datasheet
+specs:
+  dressed_mass_g: 7000.0
+  kinematics: bedslinger
+  build_volume_mm: [250.0, 210.0, 220.0]
+sources:
+  - type: product_page
+    title: "Prusa Research - Original Prusa MK4S 3D Printer product page, Technical Parameters"
+    url: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/
+    accessed: "2026-11-26"
+    notes: "'Printer dimensions (without spool)': 7 kg, 500x550x400 mm (XxYxZ); Build Volume 250 x 210 x 220 mm; page text describes 'The open bed-slinger design'."
+  - type: product_page
+    title: "Prusa Research - Prusa CORE One+ (Gen 2) product page, model comparison table"
+    url: https://www.prusa3d.com/product/prusa-core-one/
+    accessed: "2026-11-26"
+    notes: "Comparison table lists the MK4S kinematics as 'Cartesian' and build volume 250 x 210 x 220 mm."
+notes: "Manufacturer machine mass 7 kg (stored as 7000 g), published in the 'Printer dimensions (without spool)' row, i.e. without a filament spool. Prusa calls the layout an open 'bed-slinger' on the MK4S page and 'Cartesian' in its comparison table; recorded here as bedslinger (moving-bed Cartesian). Published outer dimensions 500 x 550 x 400 mm. No BOM is itemised, so mass reconciliation is skipped. No PrintDB kinematics reference exists yet for bed-slinger machines, so no governed_by link is set."
+updated: "2026-11-26"

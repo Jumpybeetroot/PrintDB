@@ -26,6 +26,14 @@ specs:
   max_temp_c: 130.0
   shaft_diameter_mm: 5.0
   mass_g: 390.0
+curves:
+  torque_speed:
+    path: data/curves/motors/stepperonline-17hm19-2004s__torque_speed.csv
+    description: "Pull-out torque vs speed, the 10 plotted data markers of the '17HM19-2004S PULL OUT TORQUE (2A/PHASE 24V CONSTANT CURRENT FULL STEP)' chart (17HM19-2004S_Torque_Curve.pdf, 1 page): 24 V, 2.0 A/phase, full step, 500-5000 PPS = 75-750 RPM (0.9 deg motor, RPM axis as printed). Marker centres were located by pixel analysis of the embedded 2156x1353 chart image, calibrated on the labelled gridlines; torque converted from gf.cm (x 9.80665e-5); speeds snapped to the 500-PPS gridlines the markers sit on. The low first point (75 RPM) is as published."
+    conditions:
+      voltage_v: 24.0
+      current_a: 2.0
+      step_mode: full_step
 relations:
 - rel: governed_by
   target_id: references/electromechanical/stepper-torque-bemf
@@ -40,5 +48,11 @@ sources:
   url: https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-46ncm-65-1oz-in-2a-2-9v-42x42x48mm-4-wires-17hm19-2004s
   accessed: '2026-11-26'
   notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+- type: datasheet
+  title: "STEPPERONLINE 17HM19-2004S Pull-Out Torque Curve PDF (OYOSTEPPER-hosted copy)"
+  url: https://www.oyostepper.com/images/upload/File/17HM19-2004S_Torque_Curve.pdf
+  sha256: 2f2ecfea3eab1b233251b7c5bb542f08f01e74f5c4d99581d1f6726ee2d6bd8e
+  accessed: '2026-11-26'
+  notes: "Chart read as 2200 / 3300 / 3400 / 3700 / 3600 / 3500 / 3450 / 2800 / 2200 / 1300 gf.cm at 500-5000 PPS (digitised to within about 5 gf.cm). omc-stepperonline.com/download/17HM19-2004S_Torque_Curve.pdf answers HTTP 403 to automated access, so the same-named file on the OYOSTEPPER store was used."
 notes: Budget 48 mm 0.9 deg (400 steps/rev) 2.0 A 0.46 N*m NEMA 17 stepper.
 updated: '2026-11-26'

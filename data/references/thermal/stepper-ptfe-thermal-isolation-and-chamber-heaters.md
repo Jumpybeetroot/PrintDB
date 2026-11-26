@@ -72,7 +72,7 @@ $$R_{\text{th,PTFE}} = \frac{t}{k \, A} \approx \frac{0.002}{0.25 \times 1.35 \t
 | **Direct Metal-to-Mount (No Spacer)** | **109.1 °C** | **104.1 °C** | Baseline |
 | **With 2 mm PTFE Thermal Spacer** | **95.7 °C** | **90.0 °C** | **-13.4 °C / -14.1 °C** |
 
-This 13–14 °C drop keeps printed mounts safely below the HDT of engineering filaments such as `materials/treed-pc-pbt-gf` (132 °C) and protects standard ABS/ASA parts in 65–75 °C chambers while requiring Class H (180 °C) steppers (`components/motors/ldo-42sth48-2504ah-s45r`) to carry the slightly elevated motor body temperature.
+This 13–14 °C drop keeps printed mounts safely below the HDT of engineering filaments such as `materials/treed-pc-pbt-gf` (120 °C at 1.8 MPa on the TreeD data sheet) and protects standard ABS/ASA parts in 65–75 °C chambers while requiring Class H (180 °C) steppers (`components/motors/ldo-42sth48-2504ah-s45r`) to carry the slightly elevated motor body temperature.
 
 ## 2. Active SLM PTC Chamber Heaters & PIR Rigid Foam Insulation
 

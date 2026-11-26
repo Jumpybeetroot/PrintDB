@@ -26,6 +26,7 @@ specs:
   thermal_conductivity_w_per_mk: 138.0
   specific_heat_j_per_kgk: 880.0
   cte_um_per_mk: 23.8
+  electrical_resistivity_ohm_m: 4.95e-08
 relations:
   - rel: governed_by
     target_id: references/materials_mechanics/gantry-beam-deflection
@@ -36,5 +37,10 @@ sources:
     url: https://www.matweb.com/
     accessed: "2026-11-26"
     notes: Solidus 607 C (liquidus 649 C), Cp 880-963 J/(kg*K). Standard flat-sheet laser-cut structural enclosure panel alloy.
-notes: Corrosion-resistant, formable aluminum sheet alloy; 4-5 mm bolted directly to extrusions is the community standard for structural shear panels.
+  - type: datasheet
+    title: Aalco Metals datasheet - Aluminium Alloy 5052 - H32 Sheet and Treadplate
+    url: https://www.aalco.co.uk/datasheets/Aluminium-Alloy-5052-H32-Sheet-and-Treadplate_138.ashx
+    accessed: "2026-11-26"
+    notes: "Source of electrical_resistivity_ohm_m. Physical properties table lists electrical resistivity 0.0495 x10^-6 Ohm.m (= 4.95e-8 Ohm.m) for 5052 (H32 sheet datasheet); measurement temperature not stated. Same table gives density 2.68 g/cm^3, thermal conductivity 138 W/m.K, thermal expansion 23.7 x10^-6 /K, modulus 70 GPa, melting point 605 C. Aalco is a metals stockholder, not the mill. No emissivity listed."
+notes: Corrosion-resistant, formable aluminum sheet alloy; 4-5 mm bolted directly to extrusions is the community standard for structural shear panels. Added 2026-11-26 - electrical resistivity 4.95e-8 Ohm.m (0.0495 x10^-6 Ohm.m) from the Aalco 5052-H32 datasheet.
 updated: "2026-11-26"

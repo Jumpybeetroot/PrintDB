@@ -1,0 +1,37 @@
+id: components/boards/ldo-nitehawk-36
+schema_version: 1
+record_type: component
+category: boards
+name: LDO Nitehawk-36 Toolboard
+manufacturer: LDO Motors
+model: Nitehawk-36
+aliases:
+  - Nitehawk 36
+  - LDO Nitehawk-36
+  - NHK-36
+tags:
+  - toolhead-board
+  - usb
+  - ldo
+  - rp2040
+  - tmc2209
+  - adxl345
+verification: datasheet
+specs:
+  board_type: toolhead_board
+  mcu: RP2040
+  bus: usb
+  onboard_driver: TMC2209
+  onboard_accel: ADXL345
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard TMC2209 extruder driver
+sources:
+  - type: github
+    title: MotorDynamicsLab/Nitehawk-36 repository README
+    url: https://github.com/MotorDynamicsLab/Nitehawk-36
+    accessed: "2026-11-26"
+    notes: "All spec values: toolboard featuring RP2040 MCU, TMC2209 stepper driver, ADXL345 accelerometer and a USB-based Klipper connection (plus a secondary USB port)."
+notes: "Round USB toolhead board for 36 mm extruder motors, connected by a single combined USB data + power cable. LDO does not state the mounting-hole pattern or mass in the README (a universal mount guide is in the STLs folder), so mount_pattern and mass_g are omitted."
+updated: "2026-11-26"

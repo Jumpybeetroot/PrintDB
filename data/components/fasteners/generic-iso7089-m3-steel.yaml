@@ -1,0 +1,37 @@
+id: components/fasteners/generic-iso7089-m3-steel
+schema_version: 1
+record_type: component
+category: fasteners
+name: ISO 7089 Plain Washer M3 (Steel)
+manufacturer: Generic
+model: ISO7089-M3
+aliases:
+- DIN 125 M3 washer
+- M3 flat washer
+tags:
+- fastener
+- washer
+- plain-washer
+- m3
+- iso7089
+- din125
+- steel
+verification: datasheet
+specs:
+  standard: ISO7089
+  thread: M3
+  length_mm: 0.5
+  material: steel
+  mass_g: 0.119
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-joint-preload-stiffness
+  notes: Thread size and grip length set bolt stiffness and achievable preload in the joint model
+sources:
+- type: datasheet
+  title: Fasten.it fastener standards directory - DIN EN ISO 7089 dimension and weight table (kg x1000 pcs)
+  url: https://www.fasten.it/en/norms/norm/din_en_iso_7089
+  accessed: '2026-11-26'
+  notes: 'mass_g from the mass table on this page: 0.119 kg per 1000 pcs for ISO7089-M3 (steel, density 7.85 kg/dm3).'
+notes: 'Raw table figure: 0.119 kg per 1000 pcs = 0.119 g each, an approximate mass tabulated for steel at 7.85 kg/dm3. length_mm is the washer thickness s nom (0.5 mm); inner diameter 3.2 mm, outer diameter 7 mm.'
+updated: '2026-11-26'

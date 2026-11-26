@@ -1,0 +1,64 @@
+id: components/heaters/e3d-revo-heatercore-24v-40w
+schema_version: 1
+record_type: component
+category: heaters
+name: E3D Revo HeaterCore 24 V 40 W (104NT)
+manufacturer: E3D
+model: Revo HeaterCore 40W 104NT (24V)
+aliases:
+- Revo HeaterCore 40W
+- HeaterCore 40W 24V
+tags:
+- heater
+- ptc
+- ceramic
+- 24v
+- 40w
+- revo
+- hotend
+- e3d
+verification: datasheet
+specs:
+  heater_type: ptc_ceramic
+  voltage_v: 24.0
+  power_w: 40.0
+  ac_powered: false
+  resistance_ohm: 14.4
+  max_temp_c: 300.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/e3d-revo-voron
+  notes: Hotend record ships with the 40 W 24 V HeaterCore
+- rel: compatible_with
+  target_id: components/hotends/e3d-revo-six
+  notes: Hotend record ships with the 40 W 24 V HeaterCore
+- rel: compatible_with
+  target_id: components/hotends/e3d-revo-micro
+  notes: Hotend record ships with the 40 W 24 V HeaterCore
+- rel: governed_by
+  target_id: references/electromechanical/heater-power-electronics
+  notes: 'Resistive load: PWM/SSR switching, I = V/R current draw and wiring/MOSFET sizing'
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: Heater power input term of the hotend lumped thermal model
+sources:
+- type: datasheet
+  title: 'E3D Revo Support: 40W 104NT HeaterCore (datasheet page)'
+  url: https://e3d-online.com/pages/revo-support-40w-104nt-heatercore
+  accessed: '2026-11-26'
+  notes: 'power_w (40 W), resistance_ohm (initial resistance of the 40 W, 24 V heater at 23 C: 14.4 ohm), max_temp_c
+    (max printing temperature 300 C), temperature coefficient of the HeaterCore 0.002078 per C, Semitec 104NT-4-R025H42G
+    thermistor, materials alumina + bronze, Molex Micro-Fit 3.0 2-pin connectors; drawing shows 115 mm / 130 mm
+    lead lengths.'
+- type: product_page
+  title: E3D Revo HeaterCores
+  url: https://e3d-online.com/products/revo-heatercore
+  accessed: '2026-11-26'
+  notes: Voltage 12 V or 24 V, power 40 W or 60 W, 104NT or 100K thermistor; positive temperature coefficient (PTC)
+    heater whose power reduces as it gets hotter; rated to 300 C (limited by the integrated thermistor).
+notes: 'Integrated heater + thermistor for RapidChange Revo nozzles. Classified ptc_ceramic: alumina heater with
+  a stated positive temperature coefficient (0.002078 per C), so resistance rises and power falls as it heats. resistance_ohm
+  is E3D''s stated cold (23 C) resistance; nominal V^2/P would be 14.4 ohm. power_w is the nominal cold rating;
+  delivered power at print temperature is lower (E3D shows a power-vs-temperature graph but no table). E3D gives
+  no mass or body dimensions in text for the HeaterCore.'
+updated: '2026-11-26'

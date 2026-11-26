@@ -1,0 +1,33 @@
+id: assemblies/printers/bambu-lab-x1-carbon
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Bambu Lab X1 Carbon"
+manufacturer: "Bambu Lab"
+model: "X1 Carbon"
+aliases:
+  - "X1C"
+  - "Bambu Lab X1-Carbon"
+  - "Bambu X1C"
+tags:
+  - "printer"
+  - "corexy"
+  - "bambu-lab"
+  - "x1-series"
+verification: datasheet
+specs:
+  dressed_mass_g: 14130.0
+  kinematics: corexy
+  build_volume_mm: [256.0, 256.0, 256.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Bambu Lab describes the X1 series motion system as CoreXY."
+sources:
+  - type: product_page
+    title: "Bambu Lab X1 Series product page - 'Tech specs of the X1 Series' table"
+    url: https://bambulab.com/en-us/x1
+    accessed: "2026-11-26"
+    notes: "X1C column of the tech-spec table: Net Weight 14.13kg; Build Volume (WxDxH) 256mm*256mm*256mm; Dimensions 389mm*389mm*457mm. Page headline feature list and 'Designed for Speed' chapter state CoreXY."
+notes: "Manufacturer net machine mass 14.13 kg (stored as 14130 g) for the X1C printer as listed in the X1C column of Bambu Lab's tech-spec table; the same table lists the non-Carbon X1 at 13.18 kg. Published outer dimensions 389 x 389 x 457 mm. No BOM is itemised, so mass reconciliation is skipped. On the access date the Bambu Lab US store product URL for the X1 Carbon redirected to the printer collection page (model no longer listed for sale there); the values above come from the bambulab.com X1 series page."
+updated: "2026-11-26"

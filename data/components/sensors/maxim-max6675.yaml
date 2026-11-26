@@ -1,0 +1,47 @@
+id: components/sensors/maxim-max6675
+schema_version: 1
+record_type: component
+category: sensors
+name: Maxim MAX6675 Type-K Thermocouple-to-Digital Converter
+manufacturer: Maxim Integrated (Analog Devices)
+model: MAX6675ISA
+aliases:
+- MAX6675
+- Type K Thermocouple MAX6675
+tags:
+- thermocouple
+- type-k
+- spi
+- amplifier
+- high-temp
+- hotend
+- maxim
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: thermocouple
+  interface: spi
+  kalico_sensor_type: MAX6675
+  min_temp_c: 0.0
+  max_temp_c: 1024.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/temperature-sensor-signal-chain
+  notes: Thermocouple converter scaling and cold-junction compensation in the Klipper/Kalico temperature signal chain
+- rel: variant_of
+  target_id: components/sensors/maxim-max31855k
+  notes: Earlier 12-bit K-type-only converter in the same Maxim SPI thermocouple family
+sources:
+- type: datasheet
+  title: Maxim MAX6675 Cold-Junction-Compensated K-Thermocouple-to-Digital Converter (0 C to +1024 C) data sheet, 19-2235 Rev 1 (3/02)
+  url: https://cdn-shop.adafruit.com/datasheets/MAX6675.pdf
+  accessed: '2026-11-26'
+  notes: 'Distributor-hosted copy of the Maxim PDF (analog.com timed out). Title range 0 C to +1024 C (source of min/max_temp_c; the digitization text gives all-ones = +1023.75 C); 12-bit, 0.25 C resolution; SPI-compatible read-only serial interface; temperature error at TA = +25 C: +/-8 LSB (3.3 V) / +/-9 LSB (5 V) for 0 to +700 C, +/-17 / +/-19 LSB for +700 to +1000 C; cold-junction compensation error +/-3.0 C (TA -20 to +85 C); IC operating range -20 to +85 C; VCC 3.0 to 5.5 V; conversion time typ 0.17 / max 0.22 s; 8-SO package.'
+- type: github
+  title: Kalico Config Reference and klippy/extras/spi_temperature.py (MAX6675 / MAX31855 / MAX31856 / MAX31865 SPI temperature sensors)
+  url: https://github.com/KalicoCrew/kalico/blob/main/docs/Config_Reference.md
+  accessed: '2026-11-26'
+  notes: sensor_type string 'MAX6675' (spi_temperature sensor table), read over SPI mode 0.
+notes: Older 12-bit type-K thermocouple converter still supported by Klipper/Kalico. Cannot read below 0 C. min/max_temp_c are the measurable thermocouple range from the datasheet title, not the IC ambient limit (-20 C to +85 C).
+updated: '2026-11-26'

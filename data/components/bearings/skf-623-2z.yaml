@@ -1,0 +1,43 @@
+id: components/bearings/skf-623-2z
+schema_version: 1
+record_type: component
+category: bearings
+name: SKF 623-2Z Deep Groove Ball Bearing (3x10x4 mm, Shielded)
+manufacturer: SKF
+model: 623-2Z
+aliases:
+- 623ZZ
+- 623-ZZ
+- 623 2Z
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- shielded
+- 2z
+- bore-3mm
+- skf
+verification: datasheet
+specs:
+  bearing_type: deep_groove
+  designation: 623-2Z
+  bore_mm: 3.0
+  outer_diameter_mm: 10.0
+  width_mm: 4.0
+  dynamic_load_n: 540.0
+  static_load_n: 180.0
+  limiting_speed_rpm: 60000.0
+  seal_type: 2Z (non-contact shield on both sides)
+  mass_g: 1.6
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: SKF product page - 623-2Z deep groove ball bearing
+  url: https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-623-2Z
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 3 mm, D 10 mm, B 4 mm, basic dynamic load rating C 0.54 kN, basic static load rating C0 0.18 kN, limiting speed 60,000 r/min (reference speed 130,000 r/min), product net weight 0.0016 kg, sealing: shield on both sides, non-contact.'
+notes: 'Single-row deep groove ball bearing with non-contact shields on both sides, bearing steel, grease lubricated, CN radial clearance. Raw catalogue figures: C 0.54 kN, C0 0.18 kN, net weight 0.0016 kg. limiting_speed_rpm is SKF''s mechanical limiting speed; the thermal reference speed is 130,000 r/min.'
+updated: '2026-11-26'

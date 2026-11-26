@@ -1,0 +1,34 @@
+id: assemblies/printers/prusa-core-one-plus
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Prusa CORE One+ (Gen 2)"
+manufacturer: "Prusa Research"
+model: "CORE One+ (Gen 2)"
+aliases:
+  - "Prusa CORE One+"
+  - "CORE One+ Gen 2"
+  - "Prusa CORE One Plus"
+tags:
+  - "printer"
+  - "corexy"
+  - "enclosed"
+  - "prusa"
+  - "core-one"
+verification: datasheet
+specs:
+  dressed_mass_g: 22500.0
+  kinematics: corexy
+  build_volume_mm: [250.0, 220.0, 270.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Prusa describes the CORE One+ as a fully enclosed CoreXY printer."
+sources:
+  - type: product_page
+    title: "Prusa Research - Prusa CORE One+ (Gen 2) product page, Technical Parameters"
+    url: https://www.prusa3d.com/product/prusa-core-one/
+    accessed: "2026-11-26"
+    notes: "'Printer dimensions': 22.5 kg, 415 x 444 x 555 mm (XxYxZ); Build Volume 250 x 220 x 270 mm; description 'fully enclosed CoreXY 3D printer'; comparison table Kinematics 'CoreXY'."
+notes: "Manufacturer machine mass 22.5 kg (stored as 22500 g), published inside the 'Printer dimensions' row. On the access date Prusa's /product/prusa-core-one/ URL describes the 'Prusa CORE One+ (Gen 2)'; the mass of the original (first-generation) CORE One was not separately verified, so this record is scoped to the CORE One+ (Gen 2). Published outer dimensions 415 x 444 x 555 mm. No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

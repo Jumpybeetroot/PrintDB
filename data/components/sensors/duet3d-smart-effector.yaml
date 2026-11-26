@@ -1,0 +1,42 @@
+id: components/sensors/duet3d-smart-effector
+schema_version: 1
+record_type: component
+category: sensors
+name: Duet3D Smart Effector (Delta Effector with Strain-Gauge Nozzle Probe)
+manufacturer: Duet3D
+model: Smart Effector
+aliases:
+- Duet Smart Effector
+- Duet3D Delta Smart Effector
+tags:
+- probe
+- z-probe
+- strain-gauge
+- nozzle-probe
+- delta
+- duet3d
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: gpio
+  kalico_sensor_type: smart_effector
+  max_temp_c: 85.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/bed-probe-sensor-physics
+  notes: 'Strain-gauge nozzle-contact probing: tap detection limits and probe repeatability statistics'
+sources:
+- type: product_page
+  title: Duet3D documentation - Smart Effector and carriage adapters for delta printers
+  url: https://docs.duet3d.com/Duet3D_hardware/Accessories/Smart_Effector
+  accessed: '2026-11-26'
+  notes: Manufacturer documentation. Built-in nozzle contact detection (Z probe) using a strain gauge sensor; maximum ambient temperature 85 C (source of max_temp_c); nozzle-contact sensor needs a 3.3 V or 5 V supply; digital trigger output on pin 5 of the 8-way signal connector (JST PH on v4.0, Molex KK on v2.0/v3.0), programming input on pin 7; sensitivity programmable 0-255, default 50 (unitless); recommended probe recovery time 0.4 s; heater/fan power 12 V or 24 V. Mass and trigger force are not stated.
+- type: github
+  title: Kalico Config Reference - [smart_effector]
+  url: https://github.com/KalicoCrew/kalico/blob/main/docs/Config_Reference.md
+  accessed: '2026-11-26'
+  notes: 'Config section [smart_effector]: ''The "Smart Effector" from Duet3d implements a Z probe using a force sensor'', with runtime commands to adjust its parameters.'
+notes: Delta effector PCB whose strain gauges turn the nozzle into the Z probe. kalico_sensor_type holds the config section name ([smart_effector]) since this is not a sensor_type-string device. max_temp_c is the stated maximum ambient temperature. No mass is published in the manufacturer documentation.
+updated: '2026-11-26'

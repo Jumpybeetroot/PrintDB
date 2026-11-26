@@ -1,0 +1,32 @@
+id: components/sensors/vishay-tcst2103
+schema_version: 1
+record_type: component
+category: sensors
+name: Vishay TCST2103 Transmissive Optical Sensor (Slotted Photointerrupter)
+manufacturer: Vishay
+model: TCST2103
+aliases:
+- TCST2103
+- Optical Endstop Interrupter
+- Opto Endstop TCST2103
+tags:
+- endstop
+- optical
+- photointerrupter
+- vishay
+- non-contact
+verification: datasheet
+specs:
+  sensor_type: endstop
+  interface: gpio
+  min_temp_c: -55.0
+  max_temp_c: 85.0
+  mass_g: 0.9
+sources:
+- type: datasheet
+  title: Vishay TCST2103, TCST2202, TCST2300 Transmissive Optical Sensor with Phototransistor Output, Document Number 81147, Rev. 1.0, 17-Aug-09
+  url: https://www.vishay.com/docs/81147/tcst2103.pdf
+  accessed: '2026-11-26'
+  notes: 'TCST2103: gap 3.1 mm, aperture width 1 mm, typical output current 4 mA (collector current min 2 / typ 4 mA and CTR min 10 / typ 20 % at VCE = 5 V, IF = 20 mA), resolution (shutter path for 10-90 % relative collector current) typ 0.6 mm, emitter wavelength 950 nm, daylight blocking filter, turn-on / turn-off time typ 10 / 8 us (IC = 2 mA, VS = 5 V, RL = 100 Ohm). Absolute maximum ratings: ambient temperature range -55 to +85 C (source of min/max_temp_c), storage -55 to +100 C, total power dissipation 250 mW, emitter forward current 60 mA. Package 24.5 x 6.3 x 10.8 mm with mounting flange, hole pitch 19 mm; package drawing notes ''weight: ca. 0.90 g'' (source of mass_g).'
+notes: Bare slotted photointerrupter of the kind used on RepRap-style optical endstop boards; the datasheet covers only the interrupter, not any carrier PCB. interface is recorded as gpio because the phototransistor output is read as a switched logic level on an endstop_pin. min/max_temp_c are the absolute-maximum ambient range (no separate operating range is given). Switching resolution is typ 0.6 mm of flag travel.
+updated: '2026-11-26'

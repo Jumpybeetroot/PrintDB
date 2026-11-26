@@ -1,0 +1,43 @@
+id: components/bearings/skf-625-2z
+schema_version: 1
+record_type: component
+category: bearings
+name: SKF 625-2Z Deep Groove Ball Bearing (5x16x5 mm, Shielded)
+manufacturer: SKF
+model: 625-2Z
+aliases:
+- 625ZZ
+- 625-ZZ
+- 625 2Z
+tags:
+- bearing
+- deep-groove
+- ball-bearing
+- shielded
+- 2z
+- bore-5mm
+- skf
+verification: datasheet
+specs:
+  bearing_type: deep_groove
+  designation: 625-2Z
+  bore_mm: 5.0
+  outer_diameter_mm: 16.0
+  width_mm: 5.0
+  dynamic_load_n: 1140.0
+  static_load_n: 380.0
+  limiting_speed_rpm: 48000.0
+  seal_type: 2Z (non-contact shield on both sides)
+  mass_g: 5.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/rolling-element-life-load-rating
+  notes: Basic dynamic/static load ratings C and C0 feed the L10 life and static safety factor model
+sources:
+- type: datasheet
+  title: SKF product page - 625-2Z deep groove ball bearing
+  url: https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-625-2Z
+  accessed: '2026-11-26'
+  notes: 'All spec values from this page: d 5 mm, D 16 mm, B 5 mm, basic dynamic load rating C 1.14 kN, basic static load rating C0 0.38 kN, limiting speed 48,000 r/min (reference speed 95,000 r/min), product net weight 0.005 kg, sealing: shield on both sides, non-contact.'
+notes: 'Single-row deep groove ball bearing with non-contact shields on both sides, bearing steel, grease lubricated, CN radial clearance. Raw catalogue figures: C 1.14 kN, C0 0.38 kN, net weight 0.005 kg. limiting_speed_rpm is SKF''s mechanical limiting speed; the thermal reference speed is 95,000 r/min.'
+updated: '2026-11-26'

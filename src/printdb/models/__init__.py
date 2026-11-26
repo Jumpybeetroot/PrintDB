@@ -17,23 +17,28 @@ from printdb.models.common import (
 )
 from printdb.models.components import (
     CATEGORY_SPEC_MODELS,
+    BearingSpecs,
     BedMountSpecs,
     BeltSpecs,
     BoardSpecs,
     ComponentCategory,
     ComponentRecord,
+    DriverSpecs,
     ExtruderSpecs,
     FanSpecs,
     FastenerSpecs,
+    HeaterSpecs,
     HotendSpecs,
     LinearRailSpecs,
     MotorSpecs,
+    NozzleSpecs,
+    PowerSupplySpecs,
     ProfileSpecs,
     PulleySpecs,
     SensorSpecs,
     ZDriveSpecs,
 )
-from printdb.models.materials import MaterialRecord, MaterialSpecs
+from printdb.models.materials import CrossWlfParams, MaterialRecord, MaterialSpecs, TaitPvtParams
 from printdb.models.references import ReferenceDomain, ReferenceRecord, VariableDef
 
 AnyRecord = ComponentRecord | MaterialRecord | AssemblyRecord | ReferenceRecord
@@ -58,6 +63,7 @@ __all__ = [
     "AssemblyRecord",
     "AssemblySpecs",
     "BaseRecord",
+    "BearingSpecs",
     "BedMountSpecs",
     "BeltSpecs",
     "BoardSpecs",
@@ -66,6 +72,7 @@ __all__ = [
     "ComponentCategory",
     "ComponentRecord",
     "CurveRef",
+    "DriverSpecs",
     "ExtruderSpecs",
     "FanSpecs",
     "FastenerSpecs",

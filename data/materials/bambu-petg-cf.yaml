@@ -25,11 +25,19 @@ specs:
   melt_temp_c: 225.0
   print_temp_c: 255.0
   bed_temp_c: 70.0
+  tensile_strength_mpa: 35.0
+  z_tensile_strength_mpa: 29.0
+  water_absorption_pct: 0.3
 sources:
   - type: datasheet
     title: Bambu Lab PETG-CF Technical Data Sheet
     url: https://bambulab.com/
     accessed: "2026-11-26"
     notes: Density 1.25 g/cm^3, XY tensile E 2460 MPa / UTS 35 MPa (Z E 1340 MPa / UTS 29 MPa), XY flex E 2910 MPa / strength 70 MPa, HDT 68 C @ 1.8 MPa (74 C @ 0.45 MPa), Tg 68 C, Tm 225 C. Print 240-270 C, bed 65-75 C.
-notes: Easy-printing matte carbon-fiber PETG; unsuitable for enclosed high-temp printer parts due to 68 C HDT.
+  - type: datasheet
+    title: Bambu Filament Technical Data Sheet V3.0 - PETG-CF
+    url: https://store.bblcdn.com/626e4f424bf345ae965ad0ddfcaf2459.pdf
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. ISO 527 / GB/T 1040 tensile strength X-Y 35 +/- 5 MPa, Z 29 +/- 4 MPa; saturated water absorption rate 0.30 % at 25 C, 55 % RH. Printed specimens (nozzle 255 C, 100 % infill), annealed and dried at 65 C for 8 h before testing. Also confirms density 1.25, E 2460 (Z 1340), bending modulus 2910 (Z 1560), HDT 68 C @ 1.8 MPa / 74 C @ 0.45 MPa, Tg 68 C, Tm 225 C. The superseded V2.0 sheet still circulating on reseller sites lists higher strengths (X-Y 59, Z 38 MPa) and was not used. No CTE, thermal conductivity or specific heat listed. Official PDF linked as 'Filament TDS' on the us.store.bambulab.com product page."
+notes: Easy-printing matte carbon-fiber PETG; unsuitable for enclosed high-temp printer parts due to 68 C HDT. Added 2026-11-26 from the Bambu TDS V3.0 (printed specimens annealed/dried 65 C for 8 h, ISO 527) - XY tensile strength 35 MPa, Z (interlayer) tensile strength 29 MPa, saturated water absorption 0.30 % at 25 C / 55 % RH.
 updated: "2026-11-26"

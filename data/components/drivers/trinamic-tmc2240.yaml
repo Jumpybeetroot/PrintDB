@@ -1,0 +1,53 @@
+id: components/drivers/trinamic-tmc2240
+schema_version: 1
+record_type: component
+category: drivers
+name: Trinamic TMC2240 Stepper Driver IC
+manufacturer: Trinamic (Analog Devices)
+model: TMC2240
+aliases:
+  - TMC2240ATJ+
+  - ADI Trinamic TMC2240
+tags:
+  - stepper-driver
+  - tmc
+  - tmc2240
+  - spi
+  - stealthchop
+  - stallguard4
+  - ic
+verification: datasheet
+specs:
+  driver_ic: TMC2240
+  package_type: ic
+  control_interface: spi
+  integrated_mosfets: true
+  supply_voltage_min_v: 4.5
+  supply_voltage_max_v: 36.0
+  max_rms_current_a: 2.1
+  peak_current_a: 3.0
+  rds_on_hs_ohm: 0.12
+  rds_on_ls_ohm: 0.11
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard2 + StallGuard4
+  kalico_config_section: tmc2240
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction loss model uses the high-/low-side RDS(on) and RMS coil current
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: StealthChop / SpreadCycle chopper current regulation
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-stallguard-coolstep
+    notes: StallGuard load measurement and CoolStep current scaling
+sources:
+  - type: datasheet
+    title: TMC2240 36V 2Arms+ Smart Integrated Stepper Driver with S/D and SPI - Analog Devices data sheet (Rev 0, 02/22 copy)
+    url: https://jlcpcb.com/partdetail/8428031-TMC2240ATJT/C7429724
+    accessed: "2026-11-26"
+    notes: "Analog Devices datasheet PDF downloaded through the datasheet link on the JLCPCB part page for TMC2240ATJ+T (analog.com was unreachable). The copy served is revision 0 (02/22) and carries a PRELIMINARY mark on one page; newer revisions exist at analog.com and were not checked. All spec values: page 1 (voltage range 4.5...36 V DC, Rdson HS+LS 230 mOhm typical at TA = 25 C, IRMS = 2.1 A RMS, 3 A sine-wave peak / IFS = 3.0 A, IMAX = 5.0 A, SPI and single-wire UART, 256 microsteps, StealthChop2, SpreadCycle, StallGuard2 and StallGuard4) and the Electrical Characteristics table (supply voltage range, output ON-resistance rows)."
+notes: "SPI (or single-wire UART) stepper driver with integrated MOSFETs and lossless integrated current sensing (no sense resistors; full-scale current is set by the RREF resistor on IREF, 12-24 kOhm, IFS = KIFS / RREF). Raw datasheet figures (typical values at TA = 25 C, VS = 24 V): output ON-resistance low-side 0.11 ohm typ / 0.2 ohm max with full-scale bits = 10 (3 A range), 0.15 ohm typ with bits = 01 and 0.28 ohm typ with bits = 00; high-side 0.12 ohm typ / 0.22 ohm max. rds_on_ls_ohm is the 3 A-range value, matching the cover figure of 230 mOhm HS+LS. max_rms_current_a is 2.1 A RMS per H-bridge at room temperature on a 4-layer PCB; peak_current_a is the maximum full-scale (sine-wave peak) current of 3.0 A, not the 5.0 A overcurrent-protection limit (IMAX)."
+updated: "2026-11-26"

@@ -1,0 +1,49 @@
+id: components/heaters/e3d-heater-cartridge-24v-30w
+schema_version: 1
+record_type: component
+category: heaters
+name: E3D Heater Cartridge 24 V 30 W
+manufacturer: E3D
+model: Heater Cartridge 30W (24V)
+aliases:
+- E3D 30W heater cartridge
+- E3D 24V 30W cartridge
+tags:
+- heater
+- cartridge
+- 24v
+- 30w
+- hotend
+- e3d
+verification: datasheet
+field_provenance:
+  resistance_ohm: calculated
+specs:
+  heater_type: cartridge
+  voltage_v: 24.0
+  power_w: 30.0
+  ac_powered: false
+  resistance_ohm: 19.2
+  max_temp_c: 500.0
+relations:
+- rel: compatible_with
+  target_id: components/hotends/e3d-v6-groove
+  notes: E3D V6 datasheet gives 30 W as the nominal V6 heater power
+- rel: governed_by
+  target_id: references/electromechanical/heater-power-electronics
+  notes: 'Resistive load: PWM/SSR switching, I = V/R current draw and wiring/MOSFET sizing'
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: Heater power input term of the hotend lumped thermal model
+sources:
+- type: datasheet
+  title: 'E3D Classics Support: V6 HotEnd (datasheet page)'
+  url: https://e3d-online.com/pages/e3d-classics-support-v6-hotend
+  accessed: '2026-11-26'
+  notes: 'voltage_v and power_w (nominal heater power 30 W, 12 V or 24 V), max_temp_c (maximum rated operating temperature
+    of heater 500 C), multimeter resistance window for 24 V 30 W: 16.7-22.6 ohm (brackets the calculated 19.2 ohm).'
+notes: resistance_ohm is calculated as V^2/P = 24^2/30 = 19.2 ohm; E3D's datasheet gives an acceptance range of
+  16.7-22.6 ohm. The 30 W cartridge is documented in the V6 hotend datasheet but was not listed as a standalone
+  product in E3D's heater cartridge collection when accessed (only 40 W variants). E3D does not state cartridge
+  diameter, length or mass on the pages opened, so those fields are omitted.
+updated: '2026-11-26'

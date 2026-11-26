@@ -1,0 +1,34 @@
+id: assemblies/printers/bambu-lab-a1-mini
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Bambu Lab A1 mini"
+manufacturer: "Bambu Lab"
+model: "A1 mini"
+aliases:
+  - "Bambu A1 mini"
+  - "A1 mini 3D Printer"
+tags:
+  - "printer"
+  - "bedslinger"
+  - "open-frame"
+  - "bambu-lab"
+  - "a1-series"
+verification: datasheet
+specs:
+  dressed_mass_g: 5500.0
+  kinematics: bedslinger
+  build_volume_mm: [180.0, 180.0, 180.0]
+sources:
+  - type: product_page
+    title: "Bambu Lab US Store - A1 mini product page, 'A1 mini Tech Specs' table"
+    url: https://us.store.bambulab.com/products/a1-mini
+    accessed: "2026-11-26"
+    notes: "Physical Dimensions row: A1 mini 347*315*365 mm3, Net weight 5.5 kg, Gross weight 8.2 kg; Build Volume(W*D*H) 180*180*180 mm3. Page also uses the phrase 'Bed Slinger, with CoreXY Speed And Quality'."
+  - type: product_page
+    title: "Bambu Lab A1 mini product page"
+    url: https://bambulab.com/en-us/a1-mini
+    accessed: "2026-11-26"
+    notes: "Kinematics: page calls the A1 mini a bed-slinger ('One of the very first bed-slinger printers to run auto resonance calibration on both X & Y axes')."
+notes: "Manufacturer net machine mass 5.5 kg (stored as 5500 g), printer only (the AMS lite combo is listed separately by gross weight). Published outer dimensions 347 x 315 x 365 mm. No BOM is itemised, so mass reconciliation is skipped. No PrintDB kinematics reference exists yet for bed-slinger machines, so no governed_by link is set."
+updated: "2026-11-26"

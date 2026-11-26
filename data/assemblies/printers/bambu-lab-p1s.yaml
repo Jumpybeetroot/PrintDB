@@ -1,0 +1,38 @@
+id: assemblies/printers/bambu-lab-p1s
+schema_version: 1
+record_type: assembly
+category: printers
+name: "Bambu Lab P1S"
+manufacturer: "Bambu Lab"
+model: "P1S"
+aliases:
+  - "Bambu P1S"
+  - "P1S 3D Printer"
+tags:
+  - "printer"
+  - "corexy"
+  - "enclosed"
+  - "bambu-lab"
+  - "p1-series"
+verification: datasheet
+specs:
+  dressed_mass_g: 12950.0
+  kinematics: corexy
+  build_volume_mm: [256.0, 256.0, 256.0]
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Bambu Lab describes the P1 series motion system as CoreXY."
+sources:
+  - type: product_page
+    title: "Bambu Lab US Store - P1S product page, 'Parameters Comparison' table"
+    url: https://us.store.bambulab.com/products/p1s
+    accessed: "2026-11-26"
+    notes: "P1S: Net weight 12.95kg, Gross weight 17.60 kg, Physical Dimensions 389 * 389 * 458 mm3; Build Volume(WxDxH) 256 x 256 x 256 mm3 (footnoted); Shell 'Enclosed (Plastic & Glass)'. Same table lists the P1P at Net weight 9.65kg."
+  - type: product_page
+    title: "Bambu Lab P1 Series product page"
+    url: https://bambulab.com/en-us/p1
+    accessed: "2026-11-26"
+    notes: "Kinematics: page states 'CoreXY up to 20000 mm/s2 Acceleration'."
+notes: "Manufacturer net machine mass 12.95 kg (stored as 12950 g), printer only (the AMS combo is listed separately by gross weight). Build volume is the published 256 x 256 x 256 mm; Bambu Lab's footnote says the default printable height in Bambu Studio is set to 250 mm to prevent heatbed damage from collisions with foreign objects. Published outer dimensions 389 x 389 x 458 mm. No BOM is itemised, so mass reconciliation is skipped."
+updated: "2026-11-26"

@@ -1,0 +1,53 @@
+id: components/drivers/trinamic-tmc2209
+schema_version: 1
+record_type: component
+category: drivers
+name: Trinamic TMC2209 Stepper Driver IC
+manufacturer: Trinamic (Analog Devices)
+model: TMC2209
+aliases:
+  - TMC2209-LA
+  - ADI Trinamic TMC2209
+tags:
+  - stepper-driver
+  - tmc
+  - tmc2209
+  - uart
+  - stealthchop
+  - stallguard4
+  - ic
+verification: datasheet
+specs:
+  driver_ic: TMC2209
+  package_type: ic
+  control_interface: uart
+  integrated_mosfets: true
+  supply_voltage_min_v: 4.75
+  supply_voltage_max_v: 29.0
+  max_rms_current_a: 2.0
+  peak_current_a: 2.8
+  rds_on_hs_ohm: 0.17
+  rds_on_ls_ohm: 0.17
+  max_microsteps_count: 256
+  stealthchop: true
+  spreadcycle: true
+  stall_detection: StallGuard4
+  kalico_config_section: tmc2209
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-driver-power-dissipation
+    notes: Conduction loss model uses the high-/low-side RDS(on) and RMS coil current
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-chopper-current-regulation
+    notes: StealthChop / SpreadCycle chopper current regulation
+  - rel: governed_by
+    target_id: references/electromechanical/tmc-stallguard-coolstep
+    notes: StallGuard load measurement and CoolStep current scaling
+sources:
+  - type: datasheet
+    title: TMC2209 Datasheet Rev. 1.08 (2022-MAY-25), TRINAMIC Motion Control
+    url: https://media.digikey.com/pdf/Data%20Sheets/Trinamic%20Motion%20Control%20PDFs/TMC2209_Rev.1.08.pdf
+    accessed: "2026-11-26"
+    notes: "DigiKey-hosted copy of the Trinamic datasheet (analog.com was unreachable). All spec values: cover features (2.8 A peak / 2 A RMS, LS 170 mOhm and HS 170 mOhm typ. at 25 C, voltage range 4.75...29 V DC, StealthChop2, SpreadCycle, StallGuard4, 256 microsteps by MicroPlyer, single-wire UART), section 20.1 Operational Range and the RDSON rows of the DC characteristics table."
+notes: "UART/STEP-DIR stepper driver with integrated MOSFETs (QFN package). Raw datasheet figures: RDSON low-side 0.170 ohm typ / 0.21 ohm max and high-side 0.170 ohm typ / 0.21 ohm max, measured at 200 mA, 25 C, static state (170 mOhm each). Operational range: VS 5.5-29 V using the internal 5 V regulator, or 4.7-5.4 V with the regulator bridged (cover states 4.75...29 V). max_rms_current_a is the cover figure (2 A RMS); the operational-range table gives 1.4 A RMS as the continuous design guideline and 2.0 A RMS only with a duty-cycle limit (e.g. 1 s on, 1 s standby). Peak 2.8 A is sine-wave peak per coil. Sense resistor is a board-level choice (an internal RDSon-based sensing option also exists), so sense_resistor_ohm is left empty."
+updated: "2026-11-26"

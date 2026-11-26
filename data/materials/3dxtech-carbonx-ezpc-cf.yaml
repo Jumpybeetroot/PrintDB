@@ -26,11 +26,17 @@ specs:
   flexural_modulus_mpa: 6540.0
   hd_temp_c: 119.0
   glass_transition_c: 127.0
+  tensile_strength_mpa: 73.0
 sources:
   - type: datasheet
     title: 3DXTech CarbonX ezPC+CF Official Technical Data Sheet
     url: https://www.3dxtech.com/pages/tech-data-sheets-safety-data-sheets
     accessed: "2026-11-26"
     notes: ISO 1183 density 1.36 g/cm^3, ISO 527 tensile modulus 6980 MPa, ISO 178 flexural modulus 6540 MPa, ISO 75 HDT 119 C @ 0.45 MPa, DSC Tg 127 C.
-notes: Low-creep carbon-fiber polycarbonate explicitly recommended in VORONDesign #voron_tap and Monolith #polymers pins for heated-chamber gantry and Tap parts.
+  - type: datasheet
+    title: 3DXTECH CarbonX Carbon Fiber ezPC Technical Data Sheet Rev 1.0 (reseller-hosted copy)
+    url: https://nl.3ddruckboss.de/cdn/shop/files/CarbonX_CF_ezPC_TDSv1.pdf
+    accessed: "2026-11-26"
+    notes: "Source of tensile_strength_mpa. ISO 527 tensile strength at break 73 MPa (elongation at break 2.1 %), printed specimens, XY flat orientation, 0.4 mm nozzle, 0.25 mm layers, 100 % infill +/-45 deg, 275 C extrusion, 95 C bed. Also confirms density 1.36, tensile modulus 6980 MPa, flexural modulus 6540 MPa, Tg 127 C, HDT 119 C @ 0.45 MPa. Only surface resistance (>10^9 Ohm/sq, ASTM D257) is given, no volume resistivity; no CTE, thermal conductivity or specific heat. 3DXTECH-authored PDF opened from a reseller-hosted copy because the 3dxtech.com TDS index URL in the first source now returns 404."
+notes: "Low-creep carbon-fiber polycarbonate explicitly recommended in VORONDesign #voron_tap and Monolith #polymers pins for heated-chamber gantry and Tap parts. Added 2026-11-26 from the 3DXTECH TDS Rev 1.0 - tensile strength at break 73 MPa (ISO 527, printed XY-flat specimens)."
 updated: "2026-11-26"

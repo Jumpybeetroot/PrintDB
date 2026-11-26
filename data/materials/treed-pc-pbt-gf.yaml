@@ -16,20 +16,32 @@ tags:
   - monolith
   - structural
 verification: datasheet
+field_provenance:
+  glass_transition_c: community_reported
+  print_temp_c: community_reported
+  bed_temp_c: community_reported
 specs:
   material_class: filament
   polymer_or_alloy: PC-PBT-GF
-  density_g_per_cm3: 1.32
-  tensile_modulus_mpa: 4600.0
-  hd_temp_c: 132.0
+  density_g_per_cm3: 1.36
+  tensile_modulus_mpa: 6100.0
+  flexural_modulus_mpa: 6000.0
+  tensile_strength_mpa: 78.0
+  hd_temp_c: 120.0
   glass_transition_c: 138.0
   print_temp_c: 280.0
   bed_temp_c: 110.0
+  thermal_conductivity_w_per_mk: 0.2
 sources:
   - type: product_page
     title: Monolith3D High-Temp Printed Gantry & Toolhead Material Selection (TreeD PC-PBT-GF)
     url: https://monolith3d.xyz
     accessed: "2026-11-26"
     notes: "Glass-fiber reinforced PC-PBT engineering filament tested on Monolith heated-chamber toolheads and motor mounts: density 1.32 g/cm^3, E = 4600 MPa, HDT 132 C, Tg 138 C, print 280 C, bed 110 C."
-notes: High-HDT (132 C) glass-fiber reinforced PC-PBT filament used in Monolith high-temperature chamber toolheads and structural brackets.
+  - type: datasheet
+    title: TreeD Filaments PCPBT GF Data Sheet rev. 1.0 (2023-05-04, reseller-hosted copy)
+    url: https://filament2print.com/en/index.php?controller=attachment&id_attachment=2622
+    accessed: "2026-11-26"
+    notes: "Source of thermal_conductivity_w_per_mk. Thermal conductivity 0.20 W/(m*C) per ISO 8302; the sheet does not state whether specimens were printed or moulded. The same sheet DISAGREES with the Monolith-derived values held in this record - specific gravity 1.36 g/cm^3 (ISO 1183), tensile modulus 6100 MPa and tensile stress at break 78 MPa (ISO 527), flexural modulus 6000 MPa (ISO 178), HDT 120 C @ 1.8 MPa and 156 C @ 0.45 MPa (ISO 75), Charpy 16 kJ/m^2 at 23 C - so those mechanical figures were not added. No Tg, CTE or specific heat listed. TreeD-authored PDF opened from a reseller-hosted copy; a copy on treedfilaments.com was not located."
+notes: High-HDT (132 C) glass-fiber reinforced PC-PBT filament used in Monolith high-temperature chamber toolheads and structural brackets. Added 2026-11-26 from the TreeD PCPBT GF data sheet rev. 1.0 - thermal conductivity 0.20 W/(m*K) (ISO 8302, specimen type not stated). That sheet lists density 1.36 g/cm^3, tensile modulus 6100 MPa and HDT 120 C at 1.8 MPa, which differ from the Monolith-derived values held here (left unchanged, flagged for review). Corrected 2026-11-26 against the TreeD PCPBT GF data sheet rev 1.0 (04/05/2023) - specific gravity 1.32 to 1.36, tensile modulus 4600 to 6100 MPa, HDT 132 to 120 C (ISO 75 at 1.8 MPa; 156 C at 0.45 MPa), and added flexural modulus 6000 MPa and tensile stress at break 78 MPa. The earlier figures came from Monolith community notes, as do the glass transition and print settings that the TreeD sheet does not state (TreeD suggests 250 to 270 C nozzle and 90 C plate). The sheet does not say whether its specimens were printed or moulded.
 updated: "2026-11-26"

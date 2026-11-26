@@ -1,0 +1,59 @@
+id: components/sensors/generic-ntc-100k-b3950
+schema_version: 1
+record_type: component
+category: sensors
+name: Generic NTC 100K B3950 Thermistor
+manufacturer: Generic
+model: NTC 100K B3950
+aliases:
+- Generic 3950
+- NTC 3950
+- 100K 3950
+- NTC100K B3950
+- Keenovo NTC 100K 3950
+tags:
+- thermistor
+- ntc
+- 100k
+- b3950
+- generic
+- heated-bed
+- hotend
+- klipper
+- kalico
+verification: datasheet
+specs:
+  sensor_type: thermistor
+  interface: analog
+  kalico_sensor_type: Generic 3950
+  nominal_resistance_ohm: 100000.0
+  beta_k: 3950.0
+curves:
+  rt:
+    path: data/curves/sensors/generic-ntc-100k-b3950__rt.csv
+    description: Keenovo NTC 100K B3950 R-T table, nominal (Rnor) column, -30 C to 300 C in 1 C steps (kOhm converted to ohm)
+    conditions:
+      nominal_r25_ohm: 100000.0
+      beta_25_50_k: 3950.0
+      r25_tolerance_pct: 1.0
+      beta_tolerance_pct: 1.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/temperature-sensor-signal-chain
+  notes: NTC pull-up divider transfer function, ADC quantisation and Steinhart-Hart conversion as implemented by Klipper/Kalico
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: Temperature feedback element of the hotend lumped thermal model / heater control loop
+sources:
+- type: datasheet
+  title: NTC Thermistor R-T Table Sheet by KEENOVO (R25 = 100 kOhm +/-1%, B25/50 = 3950 +/-1%)
+  url: https://www.keenovo.com/NTC-Thermistor-R-T-Table.pdf
+  accessed: '2026-11-26'
+  notes: 'Header: ''R25C=100KOhm +/-1%  B25C/50C=3950 +/-1%''. Rmax / Rnor / Rmin table in kOhm for every 1 C from -30 C to 300 C; the rt curve is the Rnor column converted kOhm -> ohm. No operating-temperature rating, package or mass is stated in this sheet.'
+- type: github
+  title: Kalico / Klipper built-in thermistor definitions (klippy/extras/temperature_sensors.cfg), [thermistor Generic 3950]
+  url: https://github.com/KalicoCrew/kalico/blob/main/klippy/extras/temperature_sensors.cfg
+  accessed: '2026-11-26'
+  notes: sensor_type string 'Generic 3950'; calibration points 25 C = 100000 ohm, 150 C = 1770 ohm, 250 C = 230 ohm, with the Keenovo R-T table cited as the definition source (these equal the Keenovo Rnor values 1.7700 and 0.2300 kOhm).
+notes: Commodity 100 k NTC with B25/50 = 3950 K. Values are from one vendor's (Keenovo) published R-T table, which is the table the Klipper/Kalico 'Generic 3950' definition is derived from; other vendors' '3950' parts can deviate, especially above 200 C. min_temp_c / max_temp_c are omitted because the sheet gives a table span (-30 C to 300 C) but no rated operating range. Raw table units are kOhm (e.g. 150 C = 1.7700 kOhm).
+updated: '2026-11-26'

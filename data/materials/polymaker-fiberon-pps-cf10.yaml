@@ -23,11 +23,23 @@ specs:
   hd_temp_c: 133.0
   print_temp_c: 330.0
   bed_temp_c: 85.0
+  tensile_modulus_mpa: 5446.7
+  flexural_modulus_mpa: 4646.9
+  tensile_strength_mpa: 59.4
+  z_tensile_strength_mpa: 32.0
+  glass_transition_c: 97.7
+  melt_temp_c: 279.7
+  water_absorption_pct: 0.225
 sources:
   - type: datasheet
     title: Polymaker Fiberon PPS-CF10 Technical Data Sheet
     url: https://polymaker.com/
     accessed: "2026-11-26"
     notes: Annealed at 125 C for 16 h. ISO 527 tensile strength 59.4 MPa, ISO 178 bending strength 94.3 MPa, HDT 133 C @ 1.8 MPa (252.5 C @ 0.45 MPa). Print 310-350 C, bed 80-90 C.
-notes: Semi-crystalline 10% CF polyphenylene sulfide designed for high-temperature structural printer parts.
+  - type: datasheet
+    title: Fiberon PPS-CF10 Technical Data Sheet V1.1 (EN)
+    url: https://fiberon.polymaker.com/wp-content/uploads/TDS_FIBERON-PPS-CF10_V1.1_EN.pdf
+    accessed: "2026-11-26"
+    notes: "Linked from wiki.polymaker.com technical-data-sheets/pps/fiberon-tm-pps-cf10. Source of tensile_modulus_mpa, flexural_modulus_mpa, tensile_strength_mpa, z_tensile_strength_mpa, glass_transition_c, melt_temp_c and water_absorption_pct. Printed specimens annealed at 125 C for 16 h: ISO 527 Young's modulus X-Y 5446.7 +/- 149.0 MPa (Z 2790.0), tensile strength X-Y 59.4 +/- 1.3 MPa, Z 32.0 +/- 5.1 MPa; ISO 178 bending modulus X-Y 4646.9 +/- 136.9 MPa (Z 2619.3); DSC 10 C/min Tg 97.7 C, Tm 279.7 C; moisture absorption curve at 70 % RH, 23 C gives equilibrium water absorption 0.225 %. Also confirms density 1.29 and HDT 133 C @ 1.8 MPa (252.5 C @ 0.45 MPa). No CTE, thermal conductivity or specific heat listed."
+notes: Semi-crystalline 10% CF polyphenylene sulfide designed for high-temperature structural printer parts. Added 2026-11-26 from the Fiberon TDS V1.1 (printed specimens annealed 125 C for 16 h) - XY tensile modulus 5446.7 MPa and XY tensile strength 59.4 MPa (ISO 527), Z (interlayer) tensile strength 32.0 MPa, XY flexural modulus 4646.9 MPa (ISO 178), Tg 97.7 C and Tm 279.7 C (DSC), equilibrium water absorption 0.225 % at 70 % RH / 23 C. hd_temp_c is the 1.8 MPa value.
 updated: "2026-11-26"

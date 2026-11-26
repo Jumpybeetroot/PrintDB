@@ -1,0 +1,53 @@
+id: components/power_supplies/meanwell-uhp-350-24
+schema_version: 1
+record_type: component
+category: power_supplies
+name: Mean Well UHP-350-24 (24 V 14.6 A slim fanless PFC PSU)
+manufacturer: Mean Well
+model: UHP-350-24
+aliases:
+  - UHP-350-24
+  - MW UHP-350-24
+tags:
+  - psu
+  - 24v
+  - enclosed
+  - fanless
+  - pfc
+  - slim
+  - meanwell
+  - uhp
+verification: datasheet
+specs:
+  output_voltage_v: 24.0
+  rated_current_a: 14.6
+  rated_power_w: 350.4
+  efficiency_pct: 94.0
+  input_voltage_min_v: 90.0
+  input_voltage_max_v: 264.0
+  output_adjust_min_v: 22.8
+  output_adjust_max_v: 25.2
+  fanless: true
+  full_load_max_ambient_c: 50.0
+  dimensions_mm: [220.0, 62.0, 31.0]
+  mass_g: 680.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/heater-power-electronics
+    notes: DC bus supply for heater, bed and driver loads; rated current and derating bound the heater power budget
+sources:
+  - type: datasheet
+    title: MEAN WELL UHP-350 series specification (UHP-350-SPEC, 2024-11-23)
+    url: https://www.meanwell.com/Upload/PDF/UHP-350(R)/UHP-350-SPEC.PDF
+    accessed: "2026-11-26"
+    notes: >-
+      All spec values. UHP-350-24 column: 24 V, 14.6 A, 350.4 W, voltage adj. 22.8-25.2 V, efficiency 94 % typ.
+      (230 VAC, rated load, 25 C). Voltage range 90-264 VAC (127-370 VDC). Dimension 220*62*31 mm (L*W*H).
+      Packing 0.68 kg. Features: fanless design, 350 W convection, built-in active PFC.
+      Derating curve (on aluminium plate): 100 % rated current up to 50 C ambient, falling to 60 % at 70 C.
+notes: >-
+  Raw datasheet weight 0.68 kg (packing line, per unit) converted to 680 g.
+  full_load_max_ambient_c read from the derating-curve graph; working range is -30 to +70 C.
+  The derating curve assumes the unit is mounted on the aluminium plate (or equivalent cabinet wall) specified in the datasheet; a separate 'without aluminum plate' curve in the same datasheet derates the unit substantially at all ambients.
+  The -R variant (DC-OK signal + redundancy) has slightly lower efficiency per the datasheet notes and is not covered by this record.
+updated: "2026-11-26"
