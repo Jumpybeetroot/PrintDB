@@ -1,0 +1,124 @@
+# PrintDB
+
+**PrintDB** is an open, version-controlled, machine- and agent-friendly engineering database for 3D printing hardware, assemblies, materials, and simulation physics/math references.
+
+It is built to serve as a shared source of truth for **printsim**, **Kalico**, related 3D printer projects, AI engineering agents, and the broader 3D printing community on GitHub.
+
+---
+
+## What Lives in PrintDB
+
+- **Hardware Components (`data/components/`)** — Stepper motors, fans, linear rails & carriages, belts, pulleys/idlers, hotends, extruders, probes/sensors, toolhead/MCU boards, heaters, and fasteners.
+- **Dressed & Printed Assemblies (`data/assemblies/`)** — Complete printed + dressed toolheads, gantries, and motion systems with composable BOM references, printed-part mass breakdowns, center-of-gravity estimates, and scale-measured vs. BOM-summed mass checks.
+- **Materials (`data/materials/`)** — Filaments (ABS, ASA, PETG, PLA, CF-PA, PC, etc.) and structural metals/composites (6061-T6 aluminum, carbon fiber tube, stainless steel) with density, stiffness, and thermal properties.
+- **Performance Curves (`data/curves/`)** — Tidy CSV sidecars for motor torque-speed curves, fan P–Q (airflow vs. static pressure) curves, and thermistor R–T tables ready for direct interpolation in `printsim`.
+- **Physics & Math References (`data/references/`)** — Curated Markdown references with structured YAML frontmatter covering kinematics (CoreXY, Cartesian, Delta), dynamics (belt stiffness, resonance, input shaping), electromechanics (stepper BEMF, TMC drivers), thermal models, and cooling airflow — complete with equations, units, assumptions, and citations.
+
+---
+
+## Core Design Principles
+
+1. **GitHub-Native Source of Truth** — One human-readable file per record (YAML for structured specs, Markdown+frontmatter for physics/math references, CSV for curves) so community pull requests are clean, reviewable, and conflict-free.
+2. **Single Schema Source of Truth (Pydantic v2 → JSON Schema)** — Typed Pydantic v2 models (`src/printdb/models/`) enforce physical bounds, unit suffixes, and BOM reconciliation at Rust speed (`pydantic-core`), and auto-export standard **JSON Schema (Draft 2020-12)** files to `schemas/` for editor autocomplete, CI, and non-Python tools.
+3. **Fast Local Querying + Lightweight Knowledge Graph** — A local, auto-rebuilt **SQLite + FTS5 + `edges` graph** (`build/printdb.sqlite`), compact JSON catalog (`build/catalog.json`), and LLM-friendly map (`build/index.md`) make keyword search, numeric filtering, and multi-hop relationship traversal sub-millisecond and 100% offline.
+4. **First-Class AI Agent Access (CLI + Optional Local MCP)** — Agents can query PrintDB via `printdb` CLI (`--json`), Python API, or an optional local **FastMCP** server (`printdb mcp` over `stdio`) usable seamlessly from `printsim`, `kalico`, or any other repo workspace.
+5. **Local Overlay & Raw Inbox (`local/`)** — A gitignored `local/` layer holds personal bench measurements or unreleased prototypes (promotable to `data/` via `printdb promote`), plus `local/inbox/` as a raw staging folder for vendor PDFs/notes that agents extract into YAML/CSV + SHA-256 without committing binaries.
+6. **Zero Unit Ambiguity & Verifiable Provenance** — Every numeric field ends with an explicit unit suffix (`_g`, `_mm`, `_nm`, `_mh`, `_g_cm2`, `_pa`, `_cfm`) with lossless `.to_si()` conversion for `printsim`, paired with verification tiers (`measured`, `datasheet`, `cad_estimate`, `calculated`, `community_reported`, `unverified`) and cited sources.
+
+---
+
+## Repository Structure
+
+```text
+PrintDB/
+├── README.md                 # You are here
+├── ARCHITECTURE.md           # Format & backend decisions, graph/index design, roadmap
+├── AGENTS.md                 # Entry-point guide for AI agents
+├── docs/agent/
+│   ├── CREATING.md           # Bootstrapping, Pydantic models -> schemas, categories, indexing
+│   ├── ADDING.md             # Adding/updating entries, local/inbox ingestion, linting
+│   └── SEARCHING.md          # Fast local & cross-repo search (MCP, CLI, SQLite/graph, Python)
+├── schemas/                  # Auto-generated JSON Schema (Draft 2020-12) from Pydantic v2 models
+├── data/                     # Canonical community database (Git-tracked)
+│   ├── components/
+│   ├── materials/
+│   ├── assemblies/
+│   ├── curves/
+│   └── references/
+├── local/                    # Gitignored personal/WIP overlay + raw staging inbox
+│   ├── inbox/                # Drop vendor PDFs/notes here for agent extraction (never committed)
+│   └── (mirrors data/)
+├── build/                    # Gitignored local index artifacts (rebuilt via `printdb build`)
+│   ├── printdb.sqlite        # SQLite + FTS5 + lightweight property graph (`edges`)
+│   ├── catalog.json          # Compact machine-readable summary manifest
+│   ├── index.md              # Auto-generated 1-file LLM-wiki style catalog map
+│   └── manifest.json         # File fingerprints for auto-rebuild staleness checks
+├── src/printdb/              # Python library, Pydantic v2 models, CLI & optional FastMCP server
+└── tests/                    # Model, schema, unit, graph, query, and lint tests
+```
+
+---
+
+## Quick Links
+
+- **Architecture & Decision Record:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **For AI Agents:** Start with [AGENTS.md](AGENTS.md), then use:
+  - [docs/agent/CREATING.md](docs/agent/CREATING.md) — Create models, schemas, categories, and local builds
+  - [docs/agent/ADDING.md](docs/agent/ADDING.md) — Add/ingest entries, curves, references, and run lint checks
+  - [docs/agent/SEARCHING.md](docs/agent/SEARCHING.md) — Search and consume PrintDB via MCP, CLI, SQLite/graph, or Python
+
+---
+
+## Usage
+
+```bash
+# Install editable locally (with optional MCP server extra) using uv or pip
+uv venv --python 3.11
+uv pip install --python .venv/bin/python -e "/path/to/PrintDB[mcp]"
+
+# Validate all records, cross-references, curves, and BOM mass reconciliation
+printdb validate
+
+# Run health/consistency lints (orphan refs, schema sync, unverified drafts)
+printdb lint
+
+# Build/refresh local SQLite + FTS5 + graph index, catalog.json, and index.md
+printdb build
+
+# Fast structured, full-text, and graph queries
+printdb search "5015 24v" --category fans --json
+printdb search --category motors --where "mass_g <= 400 and holding_torque_nm >= 0.5"
+printdb get assemblies/toolheads/voron-stealthburner-cw2-revo-baseline --resolve-bom --json
+printdb graph components/motors/ldo-36sth20-1004ahg --direction in --json
+
+# Run local stdio MCP server for cross-repo AI agents (printsim, kalico, etc.)
+printdb mcp
+
+# Promote a tested local/ entry into data/ for a community PR
+printdb promote assemblies/toolheads/my-custom-toolhead
+```
+
+```python
+import printdb
+
+db = printdb.open()  # Auto-discovers local PrintDB & refreshes SQLite cache if stale
+motor = db.get("components/motors/ldo-42sth48-2504ac")
+si = motor.to_si()   # mass_kg=0.35, holding_torque_nm=0.55, phase_inductance_h=0.0015, rotor_inertia_kg_m2=8.45e-6
+related = db.neighbors(motor.id, rel="governed_by", direction="out")  # Linked physics/math references
+```
+
+---
+
+## Project Status
+
+- **Phase 0 (Complete):** Architecture review, format & backend decision record, and AI agent documentation (`ARCHITECTURE.md`, `AGENTS.md`, `docs/agent/*`).
+- **Phase 1 (Complete):** Pydantic v2 models (`src/printdb/models/`), 14 auto-exported Draft 2020-12 JSON Schemas (`schemas/`), canonical unit conversion registry (`src/printdb/units.py`), and verified seed dataset (`data/` — 7 hardware components, 2 materials, 1 composable toolhead assembly, 1 thermistor R–T curve CSV, and 6 physics/math references).
+- **Phase 2 (Complete):** Python `printdb` CLI, validator, linter (`printdb lint`), local SQLite + FTS5 + graph indexer (`build/printdb.sqlite`, `build/catalog.json`, `build/index.md`), `local/` overlay & `promote`, Python `.to_si()` API, optional local MCP server (`printdb mcp`), and `pytest` suite.
+- **Phase 3 (In Progress):** GitHub CI, PR/issue templates, `CONTRIBUTING.md`, and dual open licensing (`MIT` + `CC0-1.0`) are live. Next up: `printsim` direct integration, Kalico config export helpers (`printdb export kalico`), expanded community hardware/toolhead catalog, and automated GitHub Release bundles.
+
+---
+
+## Contributing & License
+
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+- **License:** Dual-licensed to be as open as possible — **MIT** for code/tooling ([LICENSE](LICENSE)) and **CC0 1.0 Public Domain Dedication** for all data & references under `data/` ([DATA_LICENSE](DATA_LICENSE)).

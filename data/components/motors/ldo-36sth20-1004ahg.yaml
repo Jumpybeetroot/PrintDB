@@ -1,0 +1,42 @@
+id: components/motors/ldo-36sth20-1004ahg
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 36STH20-1004AHG
+manufacturer: LDO Motors
+model: 36STH20-1004AHG
+aliases:
+  - LDO 36mm Pancake
+  - LDO 1004AHG
+  - CW2 Extruder Motor
+tags:
+  - nema14
+  - pancake
+  - extruder
+  - high-temp
+  - voron
+verification: datasheet
+specs:
+  frame_size: NEMA14
+  body_length_mm: 20.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.1
+  rated_current_a: 1.0
+  rated_voltage_v: 2.1
+  phase_resistance_ohm: 2.1
+  phase_inductance_mh: 1.6
+  rotor_inertia_g_cm2: 16.0
+  max_temp_c: 180.0
+  mass_g: 85.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Electrical and inertial parameters for geared direct-drive extrusion simulation
+sources:
+  - type: datasheet
+    title: LDO-36STH20-1004AHG Official Technical Datasheet
+    url: https://ldomotion.com/p/36sth20-1004ahg
+    accessed: "2026-11-26"
+    notes: Holding torque 100 mN*m min, Class H 180 C insulation, 10-tooth integrated pinion variant commonly shipped for Clockwork 2 / Sherpa Mini.
+notes: Round 36mm NEMA14 high-temperature pancake stepper standard on Voron Clockwork 2 and compact direct-drive extruders.
+updated: "2026-11-26"

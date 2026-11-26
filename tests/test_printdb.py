@@ -1,0 +1,218 @@
+"""End-to-end test suite for PrintDB models, schemas, units, validation, SQLite/FTS5/graph, and overlays."""
+
+from __future__ import annotations
+
+import json
+import math
+import shutil
+from pathlib import Path
+
+import pytest
+
+import printdb
+from printdb.cli import main as cli_main
+from printdb.db import build_index, open_db
+from printdb.paths import resolve_paths
+from printdb.schema_export import check_schemas_in_sync, export_schemas
+from printdb.units import is_valid_numeric_key, specs_to_si
+from printdb.validator import lint_repo, validate_repo
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_units_conversion_to_si() -> None:
+    raw = {
+        "mass_g": 350.0,
+        "body_length_mm": 48.0,
+        "step_angle_deg": 1.8,
+        "phase_inductance_mh": 1.5,
+        "rotor_inertia_g_cm2": 84.5,
+        "max_temp_c": 130.0,
+        "max_airflow_cfm": 5.36,
+        "max_rpm": 6000.0,
+        "density_g_per_cm3": 2.7,
+        "tensile_modulus_mpa": 68900.0,
+        "cte_um_per_mk": 23.6,
+        "dimensions_mm": [50.0, 50.0, 15.0],
+        "frame_size": "NEMA17",
+    }
+    si = specs_to_si(raw)
+
+    assert math.isclose(si["mass_kg"], 0.35, rel_tol=1e-9)
+    assert math.isclose(si["body_length_m"], 0.048, rel_tol=1e-9)
+    assert math.isclose(si["step_angle_rad"], math.radians(1.8), rel_tol=1e-9)
+    assert math.isclose(si["phase_inductance_h"], 0.0015, rel_tol=1e-9)
+    assert math.isclose(si["rotor_inertia_kg_m2"], 8.45e-6, rel_tol=1e-9)
+    assert math.isclose(si["max_temp_k"], 403.15, rel_tol=1e-9)
+    assert math.isclose(si["max_airflow_m3_per_s"], 5.36 * 4.719474e-4, rel_tol=1e-9)
+    assert math.isclose(si["max_rpm_rad_per_s"] if "max_rpm_rad_per_s" in si else si["max_rad_per_s"], 6000.0 * 2 * math.pi / 60.0, rel_tol=1e-9)
+    assert math.isclose(si["density_kg_per_m3"], 2700.0, rel_tol=1e-9)
+    assert math.isclose(si["tensile_modulus_pa"], 6.89e10, rel_tol=1e-9)
+    assert math.isclose(si["cte_per_k"], 23.6e-6, rel_tol=1e-9)
+    assert si["dimensions_m"] == [0.05, 0.05, 0.015]
+    assert si["frame_size"] == "NEMA17"
+
+    assert is_valid_numeric_key("mass_g")
+    assert is_valid_numeric_key("teeth")
+    assert not is_valid_numeric_key("weight")
+
+
+def test_repo_validation_and_lint_pass() -> None:
+    paths = resolve_paths(REPO_ROOT)
+    report, records = validate_repo(paths, include_local=False)
+    assert report.ok, f"Validation failed: {[i.to_dict() for i in report.errors]}"
+    assert len(records) >= 15
+
+    # Exported schemas must stay in sync with Pydantic v2 models
+    assert check_schemas_in_sync(paths.schemas_dir) == []
+
+    lint = lint_repo(paths, include_local=False)
+    assert lint.ok, f"Lint errors: {[i.to_dict() for i in lint.errors]}"
+    assert len(lint.warnings) == 0, f"Unexpected lint warnings: {[i.to_dict() for i in lint.warnings]}"
+
+
+def test_build_search_graph_bom_and_curves(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    build_dir = tmp_path / "build"
+    local_dir = tmp_path / "local"
+    monkeypatch.setenv("PRINTDB_BUILD_DIR", str(build_dir))
+    monkeypatch.setenv("PRINTDB_LOCAL_DIR", str(local_dir))
+
+    paths = resolve_paths(REPO_ROOT)
+    stats = build_index(paths, include_local=True)
+    assert stats.records_indexed >= 15
+    assert stats.edges_indexed >= 10
+    assert stats.curves_indexed >= 1
+    assert paths.sqlite_path.is_file()
+    assert paths.catalog_path.is_file()
+    assert paths.index_md_path.is_file()
+    assert "components/motors/ldo-42sth48-2504ac" in paths.index_md_path.read_text(encoding="utf-8")
+
+    with printdb.open(REPO_ROOT) as db:
+        # FTS5 search
+        fans = db.search("5015 24v", category="fans")
+        assert [f.id for f in fans] == ["components/fans/gdstime-gdb5015-24v-dual-ball"]
+
+        # Structured numeric filtering + SI conversion
+        motors = db.search(
+            category="motors",
+            where="mass_g <= 400 and holding_torque_nm >= 0.5",
+            sort="holding_torque_nm:desc",
+        )
+        assert [m.id for m in motors] == ["components/motors/ldo-42sth48-2504ac"]
+        si = motors[0].to_si()
+        assert math.isclose(si["mass_kg"], 0.35, rel_tol=1e-9)
+        assert math.isclose(si["rotor_inertia_kg_m2"], 8.45e-6, rel_tol=1e-9)
+
+        # Physics reference full-text search (matches markdown body prose)
+        refs = db.search("Steinhart-Hart MPC", record_type="reference")
+        assert any(r.id == "references/thermal/hotend-lumped-thermal-model" for r in refs)
+
+        # Graph traversal (reverse backlinks: which assemblies use the pancake motor?)
+        incoming = db.neighbors(
+            "components/motors/ldo-36sth20-1004ahg",
+            rel="uses_component",
+            direction="in",
+        )
+        assert any(n["id"] == "assemblies/toolheads/voron-stealthburner-cw2-revo-baseline" for n in incoming)
+
+        # Graph traversal (forward: physics references governing the LDO 2504AC motor)
+        physics = db.neighbors(
+            "components/motors/ldo-42sth48-2504ac",
+            rel="governed_by",
+            direction="out",
+        )
+        assert {n["id"] for n in physics} == {
+            "references/electromechanical/stepper-torque-bemf",
+            "references/kinematics/corexy-motion",
+        }
+
+        # BOM resolution & mass reconciliation
+        bom = db.resolve_bom("assemblies/toolheads/voron-stealthburner-cw2-revo-baseline")
+        assert bom["mass_summary"]["delta_g"] == 0.0
+        assert bom["mass_summary"]["dressed_mass_g"] == 382.0
+
+        # Curve CSV loading
+        sensor = db.get("components/sensors/atc-semitec-104nt-4")
+        rows = sensor.load_curve("rt")
+        assert len(rows) == 3
+        assert rows[0]["temp_c"] == 25.0
+        assert rows[0]["resistance_ohm"] == 100000.0
+
+
+def test_local_overlay_and_auto_rebuild_and_promote(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Copy repo data/schemas into an isolated temp workspace to test local overlay + promote safely
+    work = tmp_path / "repo"
+    shutil.copytree(REPO_ROOT / "data", work / "data")
+    shutil.copytree(REPO_ROOT / "schemas", work / "schemas")
+    monkeypatch.delenv("PRINTDB_BUILD_DIR", raising=False)
+    monkeypatch.delenv("PRINTDB_LOCAL_DIR", raising=False)
+
+    # First open auto-builds community index
+    with open_db(work) as db:
+        assert len(db.search(category="fasteners")) == 0
+
+    # Drop a personal measured fastener into local/ -> next open auto-rebuilds!
+    local_file = work / "local" / "components" / "fasteners" / "generic-din912-m3x8-steel.yaml"
+    local_file.parent.mkdir(parents=True, exist_ok=True)
+    local_file.write_text(
+        """id: components/fasteners/generic-din912-m3x8-steel
+schema_version: 1
+record_type: component
+category: fasteners
+name: Generic DIN 912 M3x8 Socket Head Cap Screw (Steel)
+manufacturer: Generic
+tags:
+  - m3
+  - fastener
+verification: measured
+specs:
+  standard: DIN912
+  thread: M3
+  length_mm: 8.0
+  material: alloy_steel
+  mass_g: 0.72
+sources:
+  - type: measurement
+    title: Bench scale average of 20x DIN912 M3x8 black oxide screws
+    accessed: "2026-11-26"
+updated: "2026-11-26"
+""",
+        encoding="utf-8",
+    )
+
+    with open_db(work) as db:
+        fasteners = db.search(category="fasteners")
+        assert len(fasteners) == 1
+        assert fasteners[0].origin == "local"
+        assert db.search(category="fasteners", community_only=True) == []
+
+    # Promote via CLI -> moves to data/ and validates cleanly
+    rc = cli_main(["--root", str(work), "promote", "components/fasteners/generic-din912-m3x8-steel"])
+    assert rc == 0
+    assert not local_file.exists()
+    assert (work / "data" / "components" / "fasteners" / "generic-din912-m3x8-steel.yaml").is_file()
+
+    with open_db(work) as db:
+        promoted = db.get("components/fasteners/generic-din912-m3x8-steel")
+        assert promoted.origin == "community"
+
+
+def test_cli_json_outputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setenv("PRINTDB_BUILD_DIR", str(tmp_path / "build"))
+    monkeypatch.setenv("PRINTDB_LOCAL_DIR", str(tmp_path / "local"))
+
+    assert cli_main(["--root", str(REPO_ROOT), "build", "--json"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["records_indexed"] >= 15
+
+    assert cli_main(["--root", str(REPO_ROOT), "get", "components/motors/ldo-42sth48-2504ac", "--si", "--json"]) == 0
+    got = json.loads(capsys.readouterr().out)
+    assert math.isclose(got["specs_si"]["mass_kg"], 0.35, rel_tol=1e-9)
+
+
+def test_mcp_server_instantiates() -> None:
+    pytest.importorskip("mcp")
+    from printdb.mcp_server import create_mcp_server
+
+    server = create_mcp_server(REPO_ROOT)
+    assert server.name == "PrintDB"

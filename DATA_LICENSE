@@ -1,0 +1,18 @@
+CC0 1.0 Universal — Public Domain Dedication
+
+The contributors to PrintDB have dedicated the engineering datasets,
+component specifications, assembly BOMs, performance curves, and reference
+documents under `data/` to the public domain by waiving all of their rights
+to the work worldwide under copyright law, including all related and
+neighboring rights, to the extent allowed by law.
+
+You can copy, modify, distribute, and use the data — even for commercial
+purposes, firmware, slicers, and simulation software — all without asking
+permission.
+
+Full legal code:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Note: Vendor names, model numbers, and linked external datasheets remain the
+property of their respective manufacturers. PrintDB never redistributes
+copyrighted vendor PDF binaries.

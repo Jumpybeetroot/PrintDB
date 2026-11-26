@@ -1,0 +1,40 @@
+name: PrintDB CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python 3.11
+        run: uv python install 3.11
+
+      - name: Create virtualenv and install PrintDB
+        run: |
+          uv venv --python 3.11
+          uv pip install --python .venv/bin/python -e ".[dev,mcp]"
+
+      - name: Verify exported JSON Schemas are in sync
+        run: .venv/bin/printdb export-schemas --check
+
+      - name: Validate community records, units, curves, and BOMs
+        run: .venv/bin/printdb validate --community-only
+
+      - name: Lint community records and graph references
+        run: .venv/bin/printdb lint --community-only
+
+      - name: Build SQLite, catalog.json, and index.md
+        run: .venv/bin/printdb build --community-only
+
+      - name: Run pytest suite
+        run: .venv/bin/pytest -v

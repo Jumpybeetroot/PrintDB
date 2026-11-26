@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "printdb"
+version = "0.1.0"
+description = "Open 3D printer hardware, dressed assembly, material, curve, and physics reference database for printsim, Kalico, and AI agents."
+readme = "README.md"
+license = { text = "MIT AND CC0-1.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "PyYAML>=6.0.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/Jumpybeetroot/PrintDB"
+Repository = "https://github.com/Jumpybeetroot/PrintDB"
+Issues = "https://github.com/Jumpybeetroot/PrintDB/issues"
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.2",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+printdb = "printdb.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/printdb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

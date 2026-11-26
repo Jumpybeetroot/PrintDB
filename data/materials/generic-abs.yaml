@@ -1,0 +1,39 @@
+id: materials/generic-abs
+schema_version: 1
+record_type: material
+category: materials
+name: ABS (Generic Printed Filament)
+manufacturer: Generic
+aliases:
+  - ABS Filament
+  - Acrylonitrile Butadiene Styrene
+tags:
+  - filament
+  - abs
+  - enclosed
+  - voron
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ABS
+  density_g_per_cm3: 1.04
+  tensile_modulus_mpa: 2100.0
+  flexural_modulus_mpa: 2200.0
+  hd_temp_c: 95.0
+  glass_transition_c: 105.0
+  print_temp_c: 245.0
+  thermal_conductivity_w_per_mk: 0.17
+  specific_heat_j_per_kgk: 1400.0
+  cte_um_per_mk: 90.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Specific heat (1400 J/(kg*K)) and density (1.04 g/cm^3) set filament melt power demand during extrusion
+sources:
+  - type: datasheet
+    title: Standard Engineering Thermoplastic Property Reference (ABS Molding/Filament Grade)
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Representative bulk ABS properties. Printed part effective modulus depends on raster orientation, infill percentage, and layer bonding.
+notes: Standard structural filament recommended for enclosed 3D printer parts such as Voron printed toolheads and gantry mounts.
+updated: "2026-11-26"

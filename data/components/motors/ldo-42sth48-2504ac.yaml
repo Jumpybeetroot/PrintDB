@@ -1,0 +1,46 @@
+id: components/motors/ldo-42sth48-2504ac
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH48-2504AC
+manufacturer: LDO Motors
+model: 42STH48-2504AC
+aliases:
+  - LDO 2504AC
+  - Voron Speedy Power A/B
+tags:
+  - nema17
+  - corexy
+  - high-speed
+  - voron
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.55
+  rated_current_a: 2.5
+  rated_voltage_v: 3.0
+  phase_resistance_ohm: 1.2
+  phase_inductance_mh: 1.5
+  rotor_inertia_g_cm2: 84.5
+  detent_torque_nm: 0.02
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 24.0
+  mass_g: 350.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Phase inductance (1.5 mH) and rotor inertia (84.5 g*cm^2) govern high-RPM torque roll-off
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Common A/B drive motor for Voron 2.4 and Trident CoreXY gantries
+sources:
+  - type: datasheet
+    title: LDO-42STH48-2504AC Official Technical Datasheet
+    url: https://ldomotion.com/p/42sth48-2504ac
+    accessed: "2026-11-26"
+    notes: Holding torque 55 N*cm (5.5 kg*cm = 0.55 N*m), detent torque 20 mN*m, Class B 130 C insulation, approx 0.35 kg.
+notes: Low-inductance 1.8 deg NEMA17 bipolar stepper widely used on high-speed CoreXY A/B axes. Resistance tolerance +/-20%, inductance tolerance +/-20%.
+updated: "2026-11-26"

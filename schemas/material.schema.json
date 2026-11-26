@@ -1,0 +1,465 @@
+{
+  "$defs": {
+    "CurveRef": {
+      "additionalProperties": false,
+      "description": "Reference to a tidy CSV sidecar curve table.",
+      "properties": {
+        "conditions": {
+          "additionalProperties": true,
+          "title": "Conditions",
+          "type": "object"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "path": {
+          "description": "Repo-relative path to curve CSV, e.g. data/curves/...",
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "description"
+      ],
+      "title": "CurveRef",
+      "type": "object"
+    },
+    "GraphRelation": {
+      "additionalProperties": false,
+      "description": "Explicit directed knowledge-graph edge between PrintDB records.",
+      "properties": {
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "rel": {
+          "enum": [
+            "uses_component",
+            "made_of",
+            "default_motor",
+            "mounts_to",
+            "compatible_with",
+            "governed_by",
+            "related_to",
+            "variant_of",
+            "supersedes"
+          ],
+          "title": "Rel",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rel",
+        "target_id"
+      ],
+      "title": "GraphRelation",
+      "type": "object"
+    },
+    "MaterialSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "cte_um_per_mk": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cte Um Per Mk"
+        },
+        "density_g_per_cm3": {
+          "exclusiveMinimum": 0,
+          "title": "Density G Per Cm3",
+          "type": "number"
+        },
+        "flexural_modulus_mpa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flexural Modulus Mpa"
+        },
+        "glass_transition_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Glass Transition C"
+        },
+        "hd_temp_c": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hd Temp C"
+        },
+        "material_class": {
+          "enum": [
+            "filament",
+            "metal",
+            "composite",
+            "polymer"
+          ],
+          "title": "Material Class",
+          "type": "string"
+        },
+        "polymer_or_alloy": {
+          "minLength": 1,
+          "title": "Polymer Or Alloy",
+          "type": "string"
+        },
+        "print_temp_c": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Print Temp C"
+        },
+        "specific_heat_j_per_kgk": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Specific Heat J Per Kgk"
+        },
+        "tensile_modulus_mpa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tensile Modulus Mpa"
+        },
+        "thermal_conductivity_w_per_mk": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thermal Conductivity W Per Mk"
+        },
+        "yield_strength_mpa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Yield Strength Mpa"
+        }
+      },
+      "required": [
+        "material_class",
+        "polymer_or_alloy",
+        "density_g_per_cm3"
+      ],
+      "title": "MaterialSpecs",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Provenance citation for a hardware spec, measurement, or physics reference.",
+      "properties": {
+        "accessed": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accessed"
+        },
+        "archive_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Archive Url"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "datasheet",
+            "measurement",
+            "product_page",
+            "cad",
+            "paper",
+            "github",
+            "slicer"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "type",
+        "title"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "$id": "https://printdb.org/schemas/material.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Canonical material record stored under data/materials/.",
+  "properties": {
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "category": {
+      "const": "materials",
+      "default": "materials",
+      "title": "Category",
+      "type": "string"
+    },
+    "curves": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CurveRef"
+      },
+      "title": "Curves",
+      "type": "object"
+    },
+    "field_provenance": {
+      "additionalProperties": {
+        "enum": [
+          "measured",
+          "datasheet",
+          "cad_estimate",
+          "calculated",
+          "community_reported",
+          "unverified"
+        ],
+        "type": "string"
+      },
+      "title": "Field Provenance",
+      "type": "object"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Manufacturer"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "record_type": {
+      "const": "material",
+      "default": "material",
+      "title": "Record Type",
+      "type": "string"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/GraphRelation"
+      },
+      "title": "Relations",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "specs": {
+      "$ref": "#/$defs/MaterialSpecs"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "updated": {
+      "format": "date",
+      "title": "Updated",
+      "type": "string"
+    },
+    "verification": {
+      "enum": [
+        "measured",
+        "datasheet",
+        "cad_estimate",
+        "calculated",
+        "community_reported",
+        "unverified"
+      ],
+      "title": "Verification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "verification",
+    "sources",
+    "updated",
+    "specs"
+  ],
+  "title": "MaterialRecord",
+  "type": "object"
+}

@@ -1,0 +1,37 @@
+id: materials/aluminum-6061-t6
+schema_version: 1
+record_type: material
+category: materials
+name: Aluminum 6061-T6
+manufacturer: Generic
+aliases:
+  - 6061-T6
+  - Al 6061-T6
+tags:
+  - metal
+  - aluminum
+  - frame
+  - gantry
+  - extrusion
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: 6061-T6 Aluminum Alloy
+  density_g_per_cm3: 2.7
+  tensile_modulus_mpa: 68900.0
+  yield_strength_mpa: 276.0
+  thermal_conductivity_w_per_mk: 167.0
+  specific_heat_j_per_kgk: 896.0
+  cte_um_per_mk: 23.6
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Thermal mass and conductivity for aluminum heater blocks, beds, and heatsinks
+sources:
+  - type: datasheet
+    title: ASM Aerospace Specification Metals — Aluminum 6061-T6
+    url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma6061t6
+    accessed: "2026-11-26"
+    notes: Standard handbook values for 6061-T6 temper.
+notes: Common structural alloy for CNC gantry parts, 2020 extrusions (often 6063-T5/6061-T6), hotend heatsinks, and toolplate beds.
+updated: "2026-11-26"

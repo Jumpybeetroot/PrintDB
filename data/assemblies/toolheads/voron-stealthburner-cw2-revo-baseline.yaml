@@ -1,0 +1,65 @@
+id: assemblies/toolheads/voron-stealthburner-cw2-revo-baseline
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Voron StealthBurner (CW2 + Revo Voron, Baseline Calculated)
+manufacturer: Voron Design
+aliases:
+  - StealthBurner CW2 Revo
+  - SB CW2 Baseline
+tags:
+  - toolhead
+  - voron
+  - direct-drive
+  - "5015"
+verification: calculated
+field_provenance:
+  printed_mass_g: cad_estimate
+  hardware_mass_g: calculated
+  dressed_mass_g: calculated
+specs:
+  mount_interface: voron-mgn12h-carriage
+  printed_mass_g: 130.0
+  hardware_mass_g: 137.0
+  misc_mass_g: 115.0
+  dressed_mass_g: 382.0
+printed_parts:
+  - name: StealthBurner Main Body + Faceplate (ABS 4 walls, 40% infill)
+    material_id: materials/generic-abs
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 68.0
+    verification: cad_estimate
+  - name: Clockwork 2 Extruder Body + Latch + Guidler (ABS 4 walls, 40% infill)
+    material_id: materials/generic-abs
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 62.0
+    verification: cad_estimate
+bom:
+  - component_id: components/motors/ldo-36sth20-1004ahg
+    qty: 1
+  - component_id: components/hotends/e3d-revo-voron
+    qty: 1
+  - component_id: components/fans/gdstime-gdb5015-24v-dual-ball
+    qty: 1
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+    notes: Mounts to X-axis MGN12H carriage via Voron X-carriage printed bracket
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Dressed toolhead mass m_t directly sets X-axis effective inertia in CoreXY dynamics
+  - rel: governed_by
+    target_id: references/dynamics/belt-stiffness-resonance
+    notes: Moving toolhead mass lowers fundamental belt-spring natural frequency f_n ~ 1 / sqrt(m_t)
+sources:
+  - type: cad
+    title: Voron StealthBurner + Clockwork 2 Official CAD Assembly & Slicer Estimate
+    url: https://github.com/VoronDesign/Voron-Stealthburner
+    accessed: "2026-11-26"
+    notes: Baseline calculated assembly combining datasheet-verified BOM items (137 g) + ABS printed-part estimates (130 g) + misc allowance (115 g for 4010 axial fan, BMG gearset/bearings, toolhead PCB, probe, fasteners, and short umbilical stub). Replace with scale-measured entries as physical weigh-ins are logged.
+notes: Composable baseline StealthBurner CW2 + Revo assembly for printsim prototyping. For exact bench accuracy, log a scale-measured variant in local/ or submit a measured PR.
+updated: "2026-11-26"

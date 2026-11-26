@@ -1,0 +1,576 @@
+{
+  "$defs": {
+    "AssemblySpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "cg_datum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cg Datum"
+        },
+        "cg_offset_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cg Offset Mm"
+        },
+        "dressed_mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Dressed Mass G",
+          "type": "number"
+        },
+        "hardware_mass_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hardware Mass G"
+        },
+        "inertia_g_cm2": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inertia G Cm2"
+        },
+        "misc_mass_g": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Misc Mass G",
+          "type": "number"
+        },
+        "mount_interface": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mount Interface"
+        },
+        "printed_mass_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Printed Mass G"
+        }
+      },
+      "required": [
+        "dressed_mass_g"
+      ],
+      "title": "AssemblySpecs",
+      "type": "object"
+    },
+    "BomItem": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "title": "Component Id",
+          "type": "string"
+        },
+        "mass_override_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass Override G"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "qty": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Qty",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "component_id"
+      ],
+      "title": "BomItem",
+      "type": "object"
+    },
+    "CurveRef": {
+      "additionalProperties": false,
+      "description": "Reference to a tidy CSV sidecar curve table.",
+      "properties": {
+        "conditions": {
+          "additionalProperties": true,
+          "title": "Conditions",
+          "type": "object"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "path": {
+          "description": "Repo-relative path to curve CSV, e.g. data/curves/...",
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "description"
+      ],
+      "title": "CurveRef",
+      "type": "object"
+    },
+    "GraphRelation": {
+      "additionalProperties": false,
+      "description": "Explicit directed knowledge-graph edge between PrintDB records.",
+      "properties": {
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "rel": {
+          "enum": [
+            "uses_component",
+            "made_of",
+            "default_motor",
+            "mounts_to",
+            "compatible_with",
+            "governed_by",
+            "related_to",
+            "variant_of",
+            "supersedes"
+          ],
+          "title": "Rel",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rel",
+        "target_id"
+      ],
+      "title": "GraphRelation",
+      "type": "object"
+    },
+    "PrintedPart": {
+      "additionalProperties": false,
+      "properties": {
+        "infill_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Infill Pct"
+        },
+        "layer_height_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer Height Mm"
+        },
+        "mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Mass G",
+          "type": "number"
+        },
+        "material_id": {
+          "title": "Material Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "verification": {
+          "default": "cad_estimate",
+          "enum": [
+            "measured",
+            "datasheet",
+            "cad_estimate",
+            "calculated",
+            "community_reported",
+            "unverified"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "walls": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Walls"
+        }
+      },
+      "required": [
+        "name",
+        "material_id",
+        "mass_g"
+      ],
+      "title": "PrintedPart",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Provenance citation for a hardware spec, measurement, or physics reference.",
+      "properties": {
+        "accessed": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accessed"
+        },
+        "archive_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Archive Url"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "datasheet",
+            "measurement",
+            "product_page",
+            "cad",
+            "paper",
+            "github",
+            "slicer"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "type",
+        "title"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "$id": "https://printdb.org/schemas/assembly.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Composable hardware assembly record stored under data/assemblies/<category>/.",
+  "properties": {
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "bom": {
+      "items": {
+        "$ref": "#/$defs/BomItem"
+      },
+      "title": "Bom",
+      "type": "array"
+    },
+    "category": {
+      "enum": [
+        "toolheads",
+        "gantries",
+        "printers"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "curves": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CurveRef"
+      },
+      "title": "Curves",
+      "type": "object"
+    },
+    "field_provenance": {
+      "additionalProperties": {
+        "enum": [
+          "measured",
+          "datasheet",
+          "cad_estimate",
+          "calculated",
+          "community_reported",
+          "unverified"
+        ],
+        "type": "string"
+      },
+      "title": "Field Provenance",
+      "type": "object"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Manufacturer"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "printed_parts": {
+      "items": {
+        "$ref": "#/$defs/PrintedPart"
+      },
+      "title": "Printed Parts",
+      "type": "array"
+    },
+    "record_type": {
+      "const": "assembly",
+      "default": "assembly",
+      "title": "Record Type",
+      "type": "string"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/GraphRelation"
+      },
+      "title": "Relations",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "specs": {
+      "$ref": "#/$defs/AssemblySpecs"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "updated": {
+      "format": "date",
+      "title": "Updated",
+      "type": "string"
+    },
+    "verification": {
+      "enum": [
+        "measured",
+        "datasheet",
+        "cad_estimate",
+        "calculated",
+        "community_reported",
+        "unverified"
+      ],
+      "title": "Verification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "verification",
+    "sources",
+    "updated",
+    "category",
+    "specs"
+  ],
+  "title": "AssemblyRecord",
+  "type": "object"
+}

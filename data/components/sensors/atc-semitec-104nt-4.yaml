@@ -1,0 +1,50 @@
+id: components/sensors/atc-semitec-104nt-4
+schema_version: 1
+record_type: component
+category: sensors
+name: ATC Semitec 104NT-4-R025H42G Thermistor
+manufacturer: ATC Semitec
+model: 104NT-4-R025H42G
+aliases:
+  - Semitec 104NT
+  - 104NT-4
+  - 104GT-2 Replacement
+tags:
+  - thermistor
+  - ntc
+  - hotend
+  - kalico
+  - klipper
+verification: datasheet
+specs:
+  sensor_type: thermistor
+  interface: analog
+  kalico_sensor_type: ATC Semitec 104NT-4-R025H42G
+  nominal_resistance_ohm: 100000.0
+  beta_k: 4267.0
+  min_temp_c: -50.0
+  max_temp_c: 300.0
+curves:
+  rt:
+    path: data/curves/sensors/atc-semitec-104nt-4__rt.csv
+    description: Canonical 3-point Steinhart-Hart calibration table used by Klipper/Kalico
+    conditions:
+      nominal_r25_ohm: 100000.0
+      beta_25_85_k: 4267.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Steinhart-Hart / Beta resistance-to-temperature conversion for hotend control loops
+sources:
+  - type: datasheet
+    title: ATC Semitec NT-4 Series Glass-Encapsulated NTC Thermistor Datasheet
+    url: https://www.atcsemitec.co.uk/nt-4-glass-encapsulated-ntc-thermistor/
+    accessed: "2026-11-26"
+    notes: R25 = 100 kOhm (+/-3%), B(25/85) = 4267 K (+/-2%), operating range -50 C to +300 C.
+  - type: github
+    title: Klipper / Kalico Built-in Thermistor Calibration Table (thermistor.py)
+    url: https://github.com/KalicoCrew/kalico
+    accessed: "2026-11-26"
+    notes: 3-point Steinhart-Hart calibration points (25 C = 100000 ohm, 160 C = 1074 ohm, 300 C = 82.78 ohm).
+notes: Standard 300 C glass-bead NTC thermistor built into E3D Revo and many modern high-temp hotends. Natively supported in Kalico/Klipper.
+updated: "2026-11-26"

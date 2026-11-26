@@ -1,0 +1,1498 @@
+{
+  "$defs": {
+    "BeltSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "breaking_strength_n": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Breaking Strength N"
+        },
+        "core_material": {
+          "enum": [
+            "fiberglass",
+            "steel",
+            "aramid",
+            "other"
+          ],
+          "title": "Core Material",
+          "type": "string"
+        },
+        "mass_g_per_m": {
+          "exclusiveMinimum": 0,
+          "title": "Mass G Per M",
+          "type": "number"
+        },
+        "max_working_tension_n": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Working Tension N"
+        },
+        "min_pulley_diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Pulley Diameter Mm"
+        },
+        "pitch_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Pitch Mm",
+          "type": "number"
+        },
+        "profile": {
+          "enum": [
+            "2GT",
+            "3GT",
+            "5GT",
+            "MXL",
+            "HTD3M",
+            "other"
+          ],
+          "title": "Profile",
+          "type": "string"
+        },
+        "tensile_stiffness_n_per_strain": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tensile Stiffness N Per Strain"
+        },
+        "tooth_height_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tooth Height Mm"
+        },
+        "total_height_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Height Mm"
+        },
+        "width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Width Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "profile",
+        "pitch_mm",
+        "width_mm",
+        "core_material",
+        "mass_g_per_m"
+      ],
+      "title": "BeltSpecs",
+      "type": "object"
+    },
+    "BoardSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "board_type": {
+          "enum": [
+            "mcu",
+            "toolhead_board",
+            "driver",
+            "other"
+          ],
+          "title": "Board Type",
+          "type": "string"
+        },
+        "bus": {
+          "anyOf": [
+            {
+              "enum": [
+                "usb",
+                "can",
+                "usb_can",
+                "spi",
+                "uart",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bus"
+        },
+        "mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Mass G",
+          "type": "number"
+        },
+        "mcu": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mcu"
+        },
+        "mount_pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mount Pattern"
+        },
+        "onboard_accel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Onboard Accel"
+        },
+        "onboard_driver": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Onboard Driver"
+        }
+      },
+      "required": [
+        "board_type",
+        "mass_g"
+      ],
+      "title": "BoardSpecs",
+      "type": "object"
+    },
+    "CurveRef": {
+      "additionalProperties": false,
+      "description": "Reference to a tidy CSV sidecar curve table.",
+      "properties": {
+        "conditions": {
+          "additionalProperties": true,
+          "title": "Conditions",
+          "type": "object"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "path": {
+          "description": "Repo-relative path to curve CSV, e.g. data/curves/...",
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "description"
+      ],
+      "title": "CurveRef",
+      "type": "object"
+    },
+    "ExtruderSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "default_motor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Motor Id"
+        },
+        "drive_type": {
+          "enum": [
+            "dual_gear",
+            "planetary",
+            "single_gear",
+            "direct",
+            "bowden"
+          ],
+          "title": "Drive Type",
+          "type": "string"
+        },
+        "filament_diameter_mm": {
+          "default": 1.75,
+          "exclusiveMinimum": 0,
+          "title": "Filament Diameter Mm",
+          "type": "number"
+        },
+        "gear_ratio": {
+          "description": "Nominal ratio, e.g. '50:10' or '7.5:1'",
+          "minLength": 1,
+          "title": "Gear Ratio",
+          "type": "string"
+        },
+        "mass_with_motor_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass With Motor G"
+        },
+        "mass_without_motor_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass Without Motor G"
+        },
+        "max_push_force_n": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Push Force N"
+        }
+      },
+      "required": [
+        "drive_type",
+        "gear_ratio"
+      ],
+      "title": "ExtruderSpecs",
+      "type": "object"
+    },
+    "FanSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "bearing_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bearing Type"
+        },
+        "dimensions_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dimensions Mm"
+        },
+        "fan_type": {
+          "enum": [
+            "axial",
+            "blower"
+          ],
+          "title": "Fan Type",
+          "type": "string"
+        },
+        "mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Mass G",
+          "type": "number"
+        },
+        "max_airflow_cfm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Airflow Cfm"
+        },
+        "max_rpm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Rpm"
+        },
+        "max_static_pressure_pa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Static Pressure Pa"
+        },
+        "noise_dba": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Noise Dba"
+        },
+        "power_w": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Power W"
+        },
+        "pwm_control": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pwm Control"
+        },
+        "rated_current_a": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rated Current A"
+        },
+        "size_code": {
+          "description": "Common size code, e.g. 5015, 4010, 4028",
+          "minLength": 2,
+          "title": "Size Code",
+          "type": "string"
+        },
+        "tach_output": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tach Output"
+        },
+        "voltage_v": {
+          "exclusiveMinimum": 0,
+          "title": "Voltage V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "size_code",
+        "fan_type",
+        "voltage_v",
+        "mass_g"
+      ],
+      "title": "FanSpecs",
+      "type": "object"
+    },
+    "FastenerSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "length_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Length Mm",
+          "type": "number"
+        },
+        "mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Mass G",
+          "type": "number"
+        },
+        "material": {
+          "minLength": 1,
+          "title": "Material",
+          "type": "string"
+        },
+        "standard": {
+          "description": "e.g. DIN912, ISO7380, heatset-m3x5x4",
+          "minLength": 1,
+          "title": "Standard",
+          "type": "string"
+        },
+        "thread": {
+          "description": "e.g. M3, M5",
+          "minLength": 2,
+          "title": "Thread",
+          "type": "string"
+        }
+      },
+      "required": [
+        "standard",
+        "thread",
+        "length_mm",
+        "material",
+        "mass_g"
+      ],
+      "title": "FastenerSpecs",
+      "type": "object"
+    },
+    "GraphRelation": {
+      "additionalProperties": false,
+      "description": "Explicit directed knowledge-graph edge between PrintDB records.",
+      "properties": {
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "rel": {
+          "enum": [
+            "uses_component",
+            "made_of",
+            "default_motor",
+            "mounts_to",
+            "compatible_with",
+            "governed_by",
+            "related_to",
+            "variant_of",
+            "supersedes"
+          ],
+          "title": "Rel",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rel",
+        "target_id"
+      ],
+      "title": "GraphRelation",
+      "type": "object"
+    },
+    "HotendSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "heater_power_w": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heater Power W"
+        },
+        "heater_voltage_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heater Voltage V"
+        },
+        "mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Mass G",
+          "type": "number"
+        },
+        "max_flow_mm3_per_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Flow Mm3 Per S"
+        },
+        "max_temp_c": {
+          "exclusiveMinimum": 0,
+          "title": "Max Temp C",
+          "type": "number"
+        },
+        "meltzone_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Meltzone Length Mm"
+        },
+        "mount_pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mount Pattern"
+        },
+        "nozzle_standard": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nozzle Standard"
+        },
+        "thermistor_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thermistor Type"
+        }
+      },
+      "required": [
+        "max_temp_c",
+        "mass_g"
+      ],
+      "title": "HotendSpecs",
+      "type": "object"
+    },
+    "LinearRailSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "carriage_mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Carriage Mass G",
+          "type": "number"
+        },
+        "carriage_type": {
+          "enum": [
+            "C",
+            "H",
+            "other"
+          ],
+          "title": "Carriage Type",
+          "type": "string"
+        },
+        "dynamic_load_n": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dynamic Load N"
+        },
+        "mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Total kit mass if rail_length_mm is fixed",
+          "title": "Mass G"
+        },
+        "preload": {
+          "default": "unknown",
+          "enum": [
+            "Z0",
+            "Z1",
+            "ZF",
+            "unknown"
+          ],
+          "title": "Preload",
+          "type": "string"
+        },
+        "profile": {
+          "enum": [
+            "MGN7",
+            "MGN9",
+            "MGN12",
+            "MGN15",
+            "MGW7",
+            "MGW9",
+            "MGW12",
+            "MGW15",
+            "other"
+          ],
+          "title": "Profile",
+          "type": "string"
+        },
+        "rail_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rail Length Mm"
+        },
+        "rail_mass_g_per_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rail Mass G Per M"
+        },
+        "stack_height_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stack Height Mm"
+        },
+        "static_load_n": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Static Load N"
+        }
+      },
+      "required": [
+        "profile",
+        "carriage_type",
+        "carriage_mass_g"
+      ],
+      "title": "LinearRailSpecs",
+      "type": "object"
+    },
+    "MotorSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "body_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Length Mm"
+        },
+        "detent_torque_nm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detent Torque Nm"
+        },
+        "frame_size": {
+          "enum": [
+            "NEMA8",
+            "NEMA11",
+            "NEMA14",
+            "NEMA17",
+            "NEMA23",
+            "other"
+          ],
+          "title": "Frame Size",
+          "type": "string"
+        },
+        "holding_torque_nm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Holding Torque Nm"
+        },
+        "mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Mass G",
+          "type": "number"
+        },
+        "max_temp_c": {
+          "anyOf": [
+            {
+              "minimum": 40,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Temp C"
+        },
+        "phase_inductance_mh": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phase Inductance Mh"
+        },
+        "phase_resistance_ohm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phase Resistance Ohm"
+        },
+        "rated_current_a": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rated Current A"
+        },
+        "rated_voltage_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rated Voltage V"
+        },
+        "rotor_inertia_g_cm2": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotor Inertia G Cm2"
+        },
+        "shaft_diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shaft Diameter Mm"
+        },
+        "shaft_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shaft Length Mm"
+        },
+        "step_angle_deg": {
+          "enum": [
+            0.9,
+            1.8,
+            7.5
+          ],
+          "title": "Step Angle Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame_size",
+        "step_angle_deg",
+        "mass_g"
+      ],
+      "title": "MotorSpecs",
+      "type": "object"
+    },
+    "PulleySpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "belt_width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Belt Width Mm",
+          "type": "number"
+        },
+        "bore_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Bore Mm",
+          "type": "number"
+        },
+        "inertia_g_cm2": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inertia G Cm2"
+        },
+        "mass_g": {
+          "exclusiveMinimum": 0,
+          "title": "Mass G",
+          "type": "number"
+        },
+        "pitch_diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pitch Diameter Mm"
+        },
+        "profile": {
+          "enum": [
+            "2GT",
+            "3GT",
+            "5GT",
+            "MXL",
+            "HTD3M",
+            "other"
+          ],
+          "title": "Profile",
+          "type": "string"
+        },
+        "pulley_type": {
+          "enum": [
+            "toothed_pulley",
+            "toothed_idler",
+            "smooth_idler"
+          ],
+          "title": "Pulley Type",
+          "type": "string"
+        },
+        "teeth": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Teeth"
+        }
+      },
+      "required": [
+        "pulley_type",
+        "profile",
+        "belt_width_mm",
+        "bore_mm",
+        "mass_g"
+      ],
+      "title": "PulleySpecs",
+      "type": "object"
+    },
+    "SensorSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "beta_k": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beta K"
+        },
+        "interface": {
+          "enum": [
+            "usb",
+            "can",
+            "spi",
+            "i2c",
+            "analog",
+            "gpio",
+            "other"
+          ],
+          "title": "Interface",
+          "type": "string"
+        },
+        "kalico_sensor_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kalico Sensor Type"
+        },
+        "mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
+        },
+        "max_temp_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Temp C"
+        },
+        "min_temp_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Temp C"
+        },
+        "nominal_resistance_ohm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nominal Resistance Ohm"
+        },
+        "sensor_type": {
+          "enum": [
+            "probe",
+            "thermistor",
+            "accelerometer",
+            "loadcell",
+            "endstop",
+            "other"
+          ],
+          "title": "Sensor Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sensor_type",
+        "interface"
+      ],
+      "title": "SensorSpecs",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Provenance citation for a hardware spec, measurement, or physics reference.",
+      "properties": {
+        "accessed": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accessed"
+        },
+        "archive_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Archive Url"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "datasheet",
+            "measurement",
+            "product_page",
+            "cad",
+            "paper",
+            "github",
+            "slicer"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "type",
+        "title"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "$id": "https://printdb.org/schemas/component.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Canonical hardware component record stored under data/components/<category>/.",
+  "properties": {
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "category": {
+      "enum": [
+        "motors",
+        "fans",
+        "linear_rails",
+        "belts",
+        "pulleys",
+        "hotends",
+        "extruders",
+        "sensors",
+        "boards",
+        "fasteners"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "curves": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CurveRef"
+      },
+      "title": "Curves",
+      "type": "object"
+    },
+    "field_provenance": {
+      "additionalProperties": {
+        "enum": [
+          "measured",
+          "datasheet",
+          "cad_estimate",
+          "calculated",
+          "community_reported",
+          "unverified"
+        ],
+        "type": "string"
+      },
+      "title": "Field Provenance",
+      "type": "object"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Manufacturer"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "record_type": {
+      "const": "component",
+      "default": "component",
+      "title": "Record Type",
+      "type": "string"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/GraphRelation"
+      },
+      "title": "Relations",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "specs": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MotorSpecs"
+        },
+        {
+          "$ref": "#/$defs/FanSpecs"
+        },
+        {
+          "$ref": "#/$defs/LinearRailSpecs"
+        },
+        {
+          "$ref": "#/$defs/BeltSpecs"
+        },
+        {
+          "$ref": "#/$defs/PulleySpecs"
+        },
+        {
+          "$ref": "#/$defs/HotendSpecs"
+        },
+        {
+          "$ref": "#/$defs/ExtruderSpecs"
+        },
+        {
+          "$ref": "#/$defs/SensorSpecs"
+        },
+        {
+          "$ref": "#/$defs/BoardSpecs"
+        },
+        {
+          "$ref": "#/$defs/FastenerSpecs"
+        }
+      ],
+      "title": "Specs"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "updated": {
+      "format": "date",
+      "title": "Updated",
+      "type": "string"
+    },
+    "verification": {
+      "enum": [
+        "measured",
+        "datasheet",
+        "cad_estimate",
+        "calculated",
+        "community_reported",
+        "unverified"
+      ],
+      "title": "Verification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "verification",
+    "sources",
+    "updated",
+    "category",
+    "specs"
+  ],
+  "title": "ComponentRecord",
+  "type": "object"
+}

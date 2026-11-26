@@ -1,0 +1,44 @@
+id: components/fans/gdstime-gdb5015-24v-dual-ball
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDB5015 24V Dual Ball Blower
+manufacturer: GDSTIME
+model: GDB5015-24V-DB
+aliases:
+  - GDSTIME 5015 24V
+  - 5015 Blower 24V
+tags:
+  - "5015"
+  - blower
+  - 24v
+  - part-cooling
+  - voron
+verification: community_reported
+specs:
+  size_code: "5015"
+  fan_type: blower
+  dimensions_mm: [50.0, 50.0, 15.0]
+  voltage_v: 24.0
+  rated_current_a: 0.1
+  power_w: 2.2
+  max_rpm: 6000.0
+  max_airflow_cfm: 5.36
+  max_static_pressure_pa: 47.1
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 38.7
+  mass_g: 27.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Blower P-Q operating point against part-cooling duct resistance
+sources:
+  - type: product_page
+    title: GDSTIME 5015 24V Dual Ball Bearing Blower Vendor Specs
+    url: https://www.gdstime.com/
+    accessed: "2026-11-26"
+    notes: Static pressure converted from ~0.19 inH2O (~4.8 mmH2O * 9.80665 = 47.1 Pa). Note that higher-RPM GDSTIME 5015 sub-SKUs (up to 8200 RPM) exist with higher static pressure; verify SKU label before high-precision CFD.
+notes: Standard 2-pin 24V 5015 centrifugal blower commonly used in Voron StealthBurner and similar part-cooling ducts.
+updated: "2026-11-26"

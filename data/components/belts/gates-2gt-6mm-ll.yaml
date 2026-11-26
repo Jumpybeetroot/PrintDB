@@ -1,0 +1,44 @@
+id: components/belts/gates-2gt-6mm-ll
+schema_version: 1
+record_type: component
+category: belts
+name: Gates PowerGrip 2GT 6mm Open Belt (LL-2GT-6)
+manufacturer: Gates
+model: LL-2GT-6
+aliases:
+  - Gates GT2 6mm
+  - 2GT 6mm Fiberglass Belt
+tags:
+  - 2gt
+  - gt2
+  - belt
+  - 6mm
+  - corexy
+  - voron
+verification: datasheet
+field_provenance:
+  tensile_stiffness_n_per_strain: calculated
+  mass_g_per_m: community_reported
+specs:
+  profile: 2GT
+  pitch_mm: 2.0
+  width_mm: 6.0
+  total_height_mm: 1.38
+  tooth_height_mm: 0.75
+  core_material: fiberglass
+  mass_g_per_m: 8.4
+  tensile_stiffness_n_per_strain: 15500.0
+  max_working_tension_n: 27.5
+  breaking_strength_n: 550.0
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/belt-stiffness-resonance
+    notes: Specific axial rigidity EA (~15500 N) governs CoreXY span spring stiffness k = EA / L and fundamental resonance frequency
+sources:
+  - type: datasheet
+    title: Gates PowerGrip GT2 2M Synchronous Belt Engineering Data
+    url: https://www.gates.com/us/en/power-transmission/synchronous-belts.html
+    accessed: "2026-11-26"
+    notes: Nominal 1-inch (25.4 mm) 2M PowerGrip tensile modulus is ~18000 lbf (~80068 N). Scaling linearly to 6 mm (0.2362 in) with Gates narrow-width reduction factor (~0.82) yields EA ~ 15500 N.
+notes: Standard 6 mm wide fiberglass-corded 2GT belt for 3D printer motion systems. Typical installed span tension is 15-28 N (roughly 110 Hz over a 150 mm free span).
+updated: "2026-11-26"
