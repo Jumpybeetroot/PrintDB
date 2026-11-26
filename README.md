@@ -1,5 +1,7 @@
 # PrintDB
 
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20work-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/jumpybeetroot)
+
 **PrintDB** is an open, version-controlled, machine- and agent-friendly engineering database for 3D printing hardware, assemblies, materials, and simulation physics/math references.
 
 It is built to serve as a shared source of truth for **printsim**, **Kalico**, related 3D printer projects, AI engineering agents, and the broader 3D printing community on GitHub.
