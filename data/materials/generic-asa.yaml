@@ -1,0 +1,40 @@
+id: materials/generic-asa
+schema_version: 1
+record_type: material
+category: materials
+name: ASA (Generic Printed Filament)
+manufacturer: Generic
+aliases:
+  - ASA Filament
+  - Acrylonitrile Styrene Acrylate
+tags:
+  - filament
+  - asa
+  - enclosed
+  - uv-resistant
+  - voron
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ASA
+  density_g_per_cm3: 1.07
+  tensile_modulus_mpa: 2200.0
+  flexural_modulus_mpa: 2200.0
+  hd_temp_c: 96.0
+  glass_transition_c: 100.0
+  print_temp_c: 250.0
+  thermal_conductivity_w_per_mk: 0.17
+  specific_heat_j_per_kgk: 1400.0
+  cte_um_per_mk: 88.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Thermal properties for enclosed high-temp extrusion and Kalico MPC
+sources:
+  - type: datasheet
+    title: Standard Acrylonitrile Styrene Acrylate (ASA) Engineering Property Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Representative bulk ASA properties; closely matches ABS stiffness and heat resistance with improved UV stability.
+notes: Standard enclosed-printer structural filament alongside ABS for toolheads and gantry brackets.
+updated: "2026-11-26"

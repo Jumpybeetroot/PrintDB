@@ -1,0 +1,44 @@
+id: components/motors/ldo-42sth48-2804ah
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH48-2804AH
+manufacturer: LDO Motors
+model: 42STH48-2804AH
+aliases:
+  - LDO 2804AH
+  - LDO Super Power
+tags:
+  - nema17
+  - corexy
+  - high-speed
+  - high-temp
+  - awd
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.42
+  rated_current_a: 2.8
+  rated_voltage_v: 1.4
+  phase_resistance_ohm: 0.7
+  phase_inductance_mh: 0.6
+  rotor_inertia_g_cm2: 84.5
+  max_temp_c: 180.0
+  mass_g: 350.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Ultra-low 0.6 mH phase inductance pushes chopper corner speed significantly higher for 24V/48V high-speed CoreXY & AWD setups
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: High-RPM CoreXY and AWD A/B motor
+sources:
+  - type: datasheet
+    title: LDO-42STH48-2804AH Official Technical Datasheet
+    url: https://ldomotion.com/p/42sth48-2804ah
+    accessed: "2026-11-26"
+    notes: Holding torque 420 mN*m (4.2 kgf*cm = 0.42 N*m), R = 0.7 ohm (+/-20%), L = 0.6 mH (+/-20%), J_rotor = 84.5 g*cm^2, Class H 180 C insulation with 200 C FEP leads, approx 0.35 kg.
+notes: Ultra-low-inductance high-temperature NEMA17 motor built for extreme travel speeds and 24V/48V TMC5160 drives.
+updated: "2026-11-26"

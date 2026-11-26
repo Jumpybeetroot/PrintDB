@@ -1,0 +1,38 @@
+id: materials/generic-pla
+schema_version: 1
+record_type: material
+category: materials
+name: PLA (Generic Printed Filament)
+manufacturer: Generic
+aliases:
+  - PLA Filament
+  - Polylactic Acid
+tags:
+  - filament
+  - pla
+  - high-stiffness
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PLA
+  density_g_per_cm3: 1.24
+  tensile_modulus_mpa: 3500.0
+  flexural_modulus_mpa: 3600.0
+  hd_temp_c: 55.0
+  glass_transition_c: 60.0
+  print_temp_c: 210.0
+  thermal_conductivity_w_per_mk: 0.13
+  specific_heat_j_per_kgk: 1800.0
+  cte_um_per_mk: 68.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Density (1.24 g/cm^3) and specific heat (1800 J/(kg*K)) parameterize Kalico MPC melt power feedforward
+sources:
+  - type: datasheet
+    title: Standard Polylactic Acid (Ingeo 4043D / Generic PLA) Engineering Property Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Representative bulk PLA properties widely used for Kalico MPC (filament_density=1.24, filament_heat_capacity=1.80 J/(g*K)).
+notes: High-stiffness, low-HDT filament. Not recommended for enclosed structural toolhead parts due to low glass transition (~60 C).
+updated: "2026-11-26"

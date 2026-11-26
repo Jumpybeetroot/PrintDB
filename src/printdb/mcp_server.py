@@ -9,6 +9,7 @@ from typing import Any, Literal
 import yaml
 
 from printdb.db import build_index, open_db
+from printdb.exporters import TmcDriver, export_kalico_snippet
 from printdb.models import parse_record
 from printdb.paths import resolve_paths
 from printdb.validator import lint_repo, validate_repo
@@ -107,6 +108,23 @@ def create_mcp_server(root: Path | str | None = None) -> Any:
             },
             indent=2,
         )
+
+    @mcp.tool()
+    def printdb_export_kalico(
+        record_id: str,
+        section: str | None = None,
+        driver: TmcDriver = "tmc2209",
+        run_current_a: float | None = None,
+    ) -> str:
+        """Generate a Kalico / Klipper config snippet for a motor, thermistor sensor, or filament material."""
+        with open_db(paths.root) as db:
+            return export_kalico_snippet(
+                db,
+                record_id,
+                section=section,
+                driver=driver,
+                run_current_a=run_current_a,
+            )
 
     @mcp.tool()
     def printdb_validate(community_only: bool = False, lint: bool = False) -> str:

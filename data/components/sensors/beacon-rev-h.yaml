@@ -1,0 +1,36 @@
+id: components/sensors/beacon-rev-h
+schema_version: 1
+record_type: component
+category: sensors
+name: Beacon Probe Rev H
+manufacturer: Beacon3D
+model: Rev H
+aliases:
+  - Beacon Rev H
+  - Beacon Contact
+  - Beacon Eddy Probe
+tags:
+  - probe
+  - eddy-current
+  - accelerometer
+  - usb
+  - lightweight
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: usb
+  kalico_sensor_type: beacon
+  max_temp_c: 110.0
+  mass_g: 3.3
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/input-shaping-zv-mzv-ei
+    notes: Integrated high-temperature accelerometer supports direct resonance measurement for input shaper calibration
+sources:
+  - type: product_page
+    title: Beacon3D Rev H Official Technical Specifications
+    url: https://beacon3d.com/
+    accessed: "2026-11-26"
+    notes: Official mass 3.3 g, USB interface, eddy-current surface scanner with contact probing and onboard accelerometer.
+notes: Ultralight USB eddy-current bed scanner and contact probe with integrated accelerometer.
+updated: "2026-11-26"

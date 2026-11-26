@@ -1,0 +1,38 @@
+id: components/linear_rails/hiwin-mgn9h
+schema_version: 1
+record_type: component
+category: linear_rails
+name: HIWIN MGN9H Linear Guideway
+manufacturer: HIWIN
+model: MGN9H
+aliases:
+  - MGN9H
+  - HIWIN 9mm Long Block
+tags:
+  - mgn9
+  - linear-rail
+  - lightweight
+  - motion
+  - voron
+verification: datasheet
+specs:
+  profile: MGN9
+  carriage_type: H
+  preload: Z0
+  rail_mass_g_per_m: 380.0
+  carriage_mass_g: 26.0
+  stack_height_mm: 10.0
+  dynamic_load_n: 2550.0
+  static_load_n: 4020.0
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Lighter carriage (26 g vs 54 g MGN12H) and rail (380 g/m vs 650 g/m) reduce moving X/Y inertia on lightweight gantries
+sources:
+  - type: datasheet
+    title: HIWIN Miniature Guideway MGN Series Technical Catalog (MGN9H)
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: "2026-11-26"
+    notes: Carriage weight 0.026 kg (26 g), rail weight 0.38 kg/m (380 g/m), C = 2.55 kN, C0 = 4.02 kN, assembly height H = 10 mm.
+notes: Compact 9 mm miniature linear rail with long (H) carriage block used on Voron 0, Trident/2.4 Y-rails, and ultralight carbon X-beams.
+updated: "2026-11-26"

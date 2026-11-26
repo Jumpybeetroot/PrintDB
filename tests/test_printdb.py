@@ -92,14 +92,20 @@ def test_build_search_graph_bom_and_curves(tmp_path: Path, monkeypatch: pytest.M
         fans = db.search("5015 24v", category="fans")
         assert [f.id for f in fans] == ["components/fans/gdstime-gdb5015-24v-dual-ball"]
 
-        # Structured numeric filtering + SI conversion
+        # Structured numeric filtering + SI conversion (resilient as catalog grows)
         motors = db.search(
             category="motors",
             where="mass_g <= 400 and holding_torque_nm >= 0.5",
             sort="holding_torque_nm:desc",
         )
-        assert [m.id for m in motors] == ["components/motors/ldo-42sth48-2504ac"]
-        si = motors[0].to_si()
+        motor_ids = [m.id for m in motors]
+        assert "components/motors/moons-ms17hd6p420i-04" in motor_ids
+        assert "components/motors/ldo-42sth48-2504ac" in motor_ids
+        assert motor_ids.index("components/motors/moons-ms17hd6p420i-04") < motor_ids.index(
+            "components/motors/ldo-42sth48-2504ac"
+        )
+        ldo = db.get("components/motors/ldo-42sth48-2504ac")
+        si = ldo.to_si()
         assert math.isclose(si["mass_kg"], 0.35, rel_tol=1e-9)
         assert math.isclose(si["rotor_inertia_kg_m2"], 8.45e-6, rel_tol=1e-9)
 
@@ -216,3 +222,44 @@ def test_mcp_server_instantiates() -> None:
 
     server = create_mcp_server(REPO_ROOT)
     assert server.name == "PrintDB"
+
+
+def test_kalico_exporters(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setenv("PRINTDB_BUILD_DIR", str(tmp_path / "build"))
+    monkeypatch.setenv("PRINTDB_LOCAL_DIR", str(tmp_path / "local"))
+
+    # Motor export (TMC5160)
+    rc = cli_main(
+        [
+            "--root",
+            str(REPO_ROOT),
+            "export",
+            "kalico",
+            "components/motors/ldo-42sth48-2804ah",
+            "--section",
+            "stepper_y",
+            "--driver",
+            "tmc5160",
+        ]
+    )
+    assert rc == 0
+    motor_cfg = capsys.readouterr().out
+    assert "[stepper_y]" in motor_cfg
+    assert "full_steps_per_rotation: 200" in motor_cfg
+    assert "[tmc5160 stepper_y]" in motor_cfg
+    assert "L=0.6 mH" in motor_cfg
+
+    # Thermistor export (includes built-in sensor_type + 3-point curve comments)
+    rc = cli_main(["--root", str(REPO_ROOT), "export", "kalico", "components/sensors/atc-semitec-104nt-4"])
+    assert rc == 0
+    sensor_cfg = capsys.readouterr().out
+    assert "sensor_type: ATC Semitec 104NT-4-R025H42G" in sensor_cfg
+    assert "temperature1: 25.0" in sensor_cfg
+
+    # Filament material export for Kalico MPC (converts J/(kg*K) -> J/(g*K))
+    rc = cli_main(["--root", str(REPO_ROOT), "export", "kalico", "materials/generic-pla"])
+    assert rc == 0
+    mat_cfg = capsys.readouterr().out
+    assert "control: mpc" in mat_cfg
+    assert "filament_density: 1.24" in mat_cfg
+    assert "filament_heat_capacity: 1.800" in mat_cfg

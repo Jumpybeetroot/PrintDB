@@ -28,6 +28,7 @@ When `printdb mcp` is configured as a local `stdio` MCP server, agents in `print
 | `printdb_resolve_bom` | Resolve an assembly's full BOM tree, printed parts, and mass reconciliation |
 | `printdb_graph_neighbors` | Traverse forward/reverse/multi-hop edges (`uses_component`, `mounts_to`, `compatible_with`, `governed_by`, `made_of`) |
 | `printdb_get_curve` | Return structured curve rows + test conditions (torque-speed, fan P–Q, thermistor R–T) |
+| `printdb_export_kalico` | Generate a Kalico/Klipper config snippet for a motor, thermistor, or MPC filament material |
 | `printdb_add_local` | Stage a validated draft or bench measurement into `local/` and refresh the local cache |
 
 ---

@@ -1,0 +1,44 @@
+id: components/fans/sunon-mf40102vx-1000u-a99
+schema_version: 1
+record_type: component
+category: fans
+name: Sunon MF40102VX-1000U-A99 (4010 24V MagLev Axial)
+manufacturer: Sunon
+model: MF40102VX-1000U-A99
+aliases:
+  - Sunon 4010 24V VX
+  - MF40102VX
+tags:
+  - "4010"
+  - axial
+  - 24v
+  - hotend-cooling
+  - voron
+verification: datasheet
+specs:
+  size_code: "4010"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.08
+  power_w: 1.92
+  max_rpm: 10000.0
+  max_airflow_cfm: 11.0
+  max_static_pressure_pa: 71.6
+  bearing_type: vapo_maglev
+  pwm_control: false
+  tach_output: false
+  noise_dba: 36.8
+  mass_g: 15.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High-speed 4010 heatsink fan operating point across hotend fin arrays
+sources:
+  - type: datasheet
+    title: Sunon MagLev MF40102VX-1000U-A99 Technical Datasheet
+    url: https://www.sunon.com/
+    accessed: "2026-11-26"
+    notes: Static pressure converted from 0.29 inH2O (~7.3 mmH2O * 9.80665 = 71.6 Pa). Datasheet mass listed ~14.4-15.6 g (midpoint 15.0 g recorded).
+notes: High-RPM 24V Vapo/MagLev 4010 axial fan widely used for Voron hotend heatsink cooling.
+updated: "2026-11-26"

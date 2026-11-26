@@ -1,0 +1,49 @@
+id: components/belts/gates-2gt-9mm-ll
+schema_version: 1
+record_type: component
+category: belts
+name: Gates PowerGrip 2GT 9mm Open Belt (LL-2GT-9)
+manufacturer: Gates
+model: LL-2GT-9
+aliases:
+  - Gates GT2 9mm
+  - 2GT 9mm Fiberglass Belt
+tags:
+  - 2gt
+  - gt2
+  - belt
+  - 9mm
+  - corexy
+  - high-accel
+verification: calculated
+field_provenance:
+  pitch_mm: datasheet
+  width_mm: datasheet
+  tensile_stiffness_n_per_strain: calculated
+  mass_g_per_m: calculated
+specs:
+  profile: 2GT
+  pitch_mm: 2.0
+  width_mm: 9.0
+  total_height_mm: 1.38
+  tooth_height_mm: 0.75
+  core_material: fiberglass
+  mass_g_per_m: 12.6
+  tensile_stiffness_n_per_strain: 25500.0
+  max_working_tension_n: 41.2
+  breaking_strength_n: 825.0
+relations:
+  - rel: variant_of
+    target_id: components/belts/gates-2gt-6mm-ll
+    notes: 1.5x wider variant of 6 mm 2GT fiberglass belt for higher axial stiffness and reduced belt resonance
+  - rel: governed_by
+    target_id: references/dynamics/belt-stiffness-resonance
+    notes: Higher EA (~25500 N) raises belt-limited natural frequency on high-acceleration CoreXY and AWD gantries
+sources:
+  - type: datasheet
+    title: Gates PowerGrip GT2 2M Synchronous Belt Engineering Data (9 mm width scaling)
+    url: https://www.gates.com/us/en/power-transmission/synchronous-belts.html
+    accessed: "2026-11-26"
+    notes: "Scaled from Gates 1-inch (25.4 mm) 2M PowerGrip tensile modulus (~18000 lbf = 80068 N): 9/25.4 * 80068 * 0.90 narrow-belt factor ~ 25500 N. Mass scaled 1.5x from 6 mm belt (8.4 * 1.5 = 12.6 g/m)."
+notes: Wide 9 mm 2GT timing belt popular for high-acceleration CoreXY, VzBoT, and AWD printers seeking higher belt stiffness than 6 mm 2GT.
+updated: "2026-11-26"

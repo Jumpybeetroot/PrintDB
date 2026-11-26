@@ -91,6 +91,10 @@ printdb search --category motors --where "mass_g <= 400 and holding_torque_nm >=
 printdb get assemblies/toolheads/voron-stealthburner-cw2-revo-baseline --resolve-bom --json
 printdb graph components/motors/ldo-36sth20-1004ahg --direction in --json
 
+# Export Kalico / Klipper config snippets (motors, thermistors, MPC filament parameters)
+printdb export kalico components/motors/ldo-42sth48-2504ac --section stepper_x --driver tmc2209
+printdb export kalico materials/generic-pla
+
 # Run local stdio MCP server for cross-repo AI agents (printsim, kalico, etc.)
 printdb mcp
 
@@ -112,9 +116,9 @@ related = db.neighbors(motor.id, rel="governed_by", direction="out")  # Linked p
 ## Project Status
 
 - **Phase 0 (Complete):** Architecture review, format & backend decision record, and AI agent documentation (`ARCHITECTURE.md`, `AGENTS.md`, `docs/agent/*`).
-- **Phase 1 (Complete):** Pydantic v2 models (`src/printdb/models/`), 14 auto-exported Draft 2020-12 JSON Schemas (`schemas/`), canonical unit conversion registry (`src/printdb/units.py`), and verified seed dataset (`data/` — 7 hardware components, 2 materials, 1 composable toolhead assembly, 1 thermistor R–T curve CSV, and 6 physics/math references).
+- **Phase 1 (Complete):** Pydantic v2 models (`src/printdb/models/`), 14 auto-exported Draft 2020-12 JSON Schemas (`schemas/`), canonical unit conversion registry (`src/printdb/units.py`), and verified seed dataset (`data/` — 14 hardware components, 6 materials, 1 composable toolhead assembly, 1 thermistor R–T curve CSV, and 9 physics/math references).
 - **Phase 2 (Complete):** Python `printdb` CLI, validator, linter (`printdb lint`), local SQLite + FTS5 + graph indexer (`build/printdb.sqlite`, `build/catalog.json`, `build/index.md`), `local/` overlay & `promote`, Python `.to_si()` API, optional local MCP server (`printdb mcp`), and `pytest` suite.
-- **Phase 3 (In Progress):** GitHub CI, PR/issue templates, `CONTRIBUTING.md`, and dual open licensing (`MIT` + `CC0-1.0`) are live. Next up: `printsim` direct integration, Kalico config export helpers (`printdb export kalico`), expanded community hardware/toolhead catalog, and automated GitHub Release bundles.
+- **Phase 3 (In Progress):** GitHub CI, automated release bundle workflow (`release.yml`), PR/issue templates, `CONTRIBUTING.md`, dual open licensing (`MIT` + `CC0-1.0`), and `printdb export kalico` (steppers, thermistors, MPC filaments) are live. Next up: direct `printsim` integration and expanded community toolhead & curve coverage.
 
 ---
 

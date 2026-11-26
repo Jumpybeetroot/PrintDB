@@ -12,6 +12,7 @@ from typing import Any
 import yaml
 
 from printdb.db import build_index, open_db
+from printdb.exporters import export_kalico_snippet
 from printdb.paths import PrintDBPaths, resolve_paths
 from printdb.schema_export import check_schemas_in_sync, export_schemas
 from printdb.validator import lint_repo, validate_repo
@@ -249,6 +250,23 @@ def _cmd_promote(args: argparse.Namespace, paths: PrintDBPaths) -> int:
     return 0
 
 
+def _cmd_export_kalico(args: argparse.Namespace, paths: PrintDBPaths) -> int:
+    with open_db(paths.root, include_local=not args.community_only) as db:
+        try:
+            snippet = export_kalico_snippet(
+                db,
+                args.record_id,
+                section=args.section,
+                driver=args.driver,
+                run_current_a=args.run_current,
+            )
+        except (KeyError, ValueError) as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print(snippet, end="")
+    return 0
+
+
 def _cmd_mcp(_args: argparse.Namespace, paths: PrintDBPaths) -> int:
     from printdb.mcp_server import run_mcp_server
 
@@ -325,6 +343,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_prom = sub.add_parser("promote", help="Promote a record (and local curves) from local/ into data/")
     p_prom.add_argument("record_id")
     p_prom.set_defaults(func=_cmd_promote)
+
+    p_export = sub.add_parser("export", help="Export records to external tool formats (e.g. kalico)")
+    export_sub = p_export.add_subparsers(dest="export_target", required=True)
+    p_ek = export_sub.add_parser("kalico", help="Emit a Kalico/Klipper config snippet for a motor, sensor, or material")
+    p_ek.add_argument("record_id")
+    p_ek.add_argument("--section", default=None, help="Config section name (e.g. stepper_x, extruder)")
+    p_ek.add_argument("--driver", choices=["tmc2209", "tmc5160", "tmc2240"], default="tmc2209")
+    p_ek.add_argument("--run-current", type=float, default=None, help="Override RMS run_current (A)")
+    p_ek.add_argument("--community-only", action="store_true")
+    p_ek.set_defaults(func=_cmd_export_kalico)
 
     p_mcp = sub.add_parser("mcp", help="Run the optional local FastMCP stdio server")
     p_mcp.set_defaults(func=_cmd_mcp)

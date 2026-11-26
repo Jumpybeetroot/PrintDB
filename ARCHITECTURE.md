@@ -261,6 +261,6 @@ This enables instant bidirectional and multi-hop queries (e.g., *"which toolhead
 
 ### Phase 3 — `printsim` & Kalico Integration + Community Readiness *(In Progress)*
 - [x] Add GitHub Actions CI (`printdb validate --community-only`, `printdb lint --community-only`, schema-export drift check, `pytest`), PR/issue templates, `CONTRIBUTING.md`, and open dual license (`MIT` for code + `CC0-1.0` Public Domain for data/references).
+- [x] Add `printdb export kalico` helpers for stepper/TMC, thermistor, and Kalico MPC filament configs (CLI + MCP tool `printdb_export_kalico`).
+- [x] Add automated GitHub Release bundle workflow (`.github/workflows/release.yml` publishing `printdb.sqlite`, `catalog.json`, and `index.md` on `v*` tags).
 - [ ] Integrate `printdb` into `printsim` as editable/pinned dependency + configure local `printdb mcp` for cross-repo agent workflows.
-- [ ] Add `printdb export kalico` helpers for stepper/TMC/thermistor presets.
-- [ ] Add automated GitHub Release bundles (`printdb.sqlite`, `catalog.json`, `index.md`).

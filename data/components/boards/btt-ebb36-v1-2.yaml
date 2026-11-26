@@ -1,0 +1,39 @@
+id: components/boards/btt-ebb36-v1-2
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech EBB36 CAN v1.2
+manufacturer: BigTreeTech
+model: EBB36 v1.2
+aliases:
+  - BTT EBB36
+  - EBB36 CAN
+tags:
+  - toolhead-board
+  - canbus
+  - tmc2209
+  - adxl345
+  - voron
+verification: community_reported
+field_provenance:
+  mass_g: community_reported
+specs:
+  board_type: toolhead_board
+  mcu: STM32G0B1CBT6
+  bus: usb_can
+  onboard_driver: TMC2209
+  onboard_accel: ADXL345
+  mount_pattern: NEMA14-36mm
+  mass_g: 12.0
+relations:
+  - rel: compatible_with
+    target_id: components/motors/ldo-36sth20-1004ahg
+    notes: Mounts directly to the rear of 36 mm round NEMA14 pancake extruder motors
+sources:
+  - type: github
+    title: BigTreeTech EBB36 v1.2 Official Hardware Repository & Manual
+    url: https://github.com/bigtreetech/EBB
+    accessed: "2026-11-26"
+    notes: STM32G0B1 MCU, onboard TMC2209 UART extruder driver, onboard ADXL345 SPI accelerometer, USB/CAN interface. Bare board mass reported ~10-15 g (12.0 g nominal midpoint pending scale weigh-in).
+notes: Compact 36 mm circular CAN/USB toolhead MCU board widely paired with Sherpa Mini, Orbiter, and Clockwork 2 extruders.
+updated: "2026-11-26"

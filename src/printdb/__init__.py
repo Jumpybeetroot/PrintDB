@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from printdb.db import BuildStats, PrintDB, RecordView, build_index, open_db
+from printdb.exporters import export_kalico_snippet
 from printdb.paths import PrintDBPaths, resolve_paths
 from printdb.schema_export import export_schemas
 from printdb.units import specs_to_si
@@ -18,6 +19,7 @@ __all__ = [
     "ValidationIssue",
     "ValidationReport",
     "build_index",
+    "export_kalico_snippet",
     "export_schemas",
     "lint_repo",
     "open",

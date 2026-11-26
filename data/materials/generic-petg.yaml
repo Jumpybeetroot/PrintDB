@@ -1,0 +1,37 @@
+id: materials/generic-petg
+schema_version: 1
+record_type: material
+category: materials
+name: PETG (Generic Printed Filament)
+manufacturer: Generic
+aliases:
+  - PETG Filament
+  - Polyethylene Terephthalate Glycol
+tags:
+  - filament
+  - petg
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PETG
+  density_g_per_cm3: 1.27
+  tensile_modulus_mpa: 2100.0
+  flexural_modulus_mpa: 2100.0
+  hd_temp_c: 70.0
+  glass_transition_c: 80.0
+  print_temp_c: 240.0
+  thermal_conductivity_w_per_mk: 0.2
+  specific_heat_j_per_kgk: 1200.0
+  cte_um_per_mk: 60.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Density (1.27 g/cm^3) and specific heat (1200 J/(kg*K)) for hotend melt power and Kalico MPC
+sources:
+  - type: datasheet
+    title: Standard Glycol-Modified PET (PETG) Engineering Property Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Representative bulk PETG thermal and mechanical properties.
+notes: Chemical-resistant amorphous copolyester filament suitable for unenclosed printer parts.
+updated: "2026-11-26"

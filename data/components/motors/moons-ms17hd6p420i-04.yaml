@@ -1,0 +1,43 @@
+id: components/motors/moons-ms17hd6p420i-04
+schema_version: 1
+record_type: component
+category: motors
+name: MOONS' MS17HD6P420I-04
+manufacturer: MOONS'
+model: MS17HD6P420I-04
+aliases:
+  - Moons 420I-04
+  - Moons MS17HD6P4200
+  - Voron Moons A/B Motor
+tags:
+  - nema17
+  - corexy
+  - voron
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.3
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.67
+  rated_current_a: 2.0
+  phase_resistance_ohm: 1.3
+  phase_inductance_mh: 2.7
+  rotor_inertia_g_cm2: 82.0
+  detent_torque_nm: 0.025
+  max_temp_c: 130.0
+  mass_g: 360.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: High holding torque (0.67 N*m) with 2.7 mH inductance trades peak RPM against low-speed torque compared to 1.5 mH LDO 2504AC
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Popular Voron 2.4 / Trident A/B and Z drive motor
+sources:
+  - type: datasheet
+    title: MOONS' MS17HD6P4200 / MS17HD6P420I-04 NEMA 17 Stepper Motor Datasheet
+    url: https://www.moonsindustries.com/
+    accessed: "2026-11-26"
+    notes: Holding torque 0.67 N*m (MS17HD6P420I-04; baseline 4200 is 0.63 N*m), R = 1.3 ohm, L = 2.7 mH, J_rotor = 82 g*cm^2, detent torque 25 mN*m, Class B 130 C, mass 0.36 kg.
+notes: High-torque 2.0 A NEMA17 stepper widely used in Voron kits for A/B and Z drives.
+updated: "2026-11-26"

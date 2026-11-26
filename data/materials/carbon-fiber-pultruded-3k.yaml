@@ -1,0 +1,36 @@
+id: materials/carbon-fiber-pultruded-3k
+schema_version: 1
+record_type: material
+category: materials
+name: Pultruded / Roll-Wrapped Carbon Fiber Tube (T300 Epoxy)
+manufacturer: Generic
+aliases:
+  - Carbon Fiber Tube
+  - CF X-Beam
+  - 3K Carbon Fiber
+tags:
+  - composite
+  - carbon-fiber
+  - gantry
+  - lightweight
+verification: datasheet
+specs:
+  material_class: composite
+  polymer_or_alloy: T300 Carbon Fiber / Epoxy Matrix (quasi-unidirectional)
+  density_g_per_cm3: 1.55
+  tensile_modulus_mpa: 120000.0
+  flexural_modulus_mpa: 110000.0
+  thermal_conductivity_w_per_mk: 5.0
+  cte_um_per_mk: 0.5
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: High specific stiffness (E/rho ~ 3x aluminum 6061-T6) reduces Y-axis moving gantry mass while preserving beam bending stiffness
+sources:
+  - type: datasheet
+    title: Standard T300 Carbon/Epoxy Composite Tube Engineering Reference (60% fiber volume fraction)
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: "Longitudinal modulus (~110-135 GPa depending on layup angle: unidirectional pultruded is higher, +/-45 deg twill roll-wrapped is ~65-90 GPa). Low axial CTE (~0.5 um/(m*K)) vs steel linear rail (~11.5 um/(m*K)) causes bimetallic bowing when heated unless accounted for."
+notes: Widely used for lightweight CoreXY X-gantry beams (e.g., 20x20x1.5 mm square CF tube). Account for CTE mismatch with MGN steel rails in heated chambers.
+updated: "2026-11-26"
