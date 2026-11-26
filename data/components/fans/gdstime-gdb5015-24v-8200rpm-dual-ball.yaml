@@ -1,0 +1,45 @@
+id: components/fans/gdstime-gdb5015-24v-8200rpm-dual-ball
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDB5015 24V High-Speed Dual Ball Blower (8200 RPM)
+manufacturer: GDSTIME
+model: GDB5015-24V-HS-DB
+aliases:
+  - GDSTIME 5015 24V 8200RPM
+  - GDSTIME High Speed 5015 24V
+tags:
+  - "5015"
+  - blower
+  - 24v
+  - part-cooling
+  - high-speed
+  - voron
+verification: community_reported
+specs:
+  size_code: "5015"
+  fan_type: blower
+  dimensions_mm: [50.0, 50.0, 15.0]
+  voltage_v: 24.0
+  rated_current_a: 0.15
+  power_w: 2.4
+  max_rpm: 8200.0
+  max_airflow_cfm: 5.42
+  max_static_pressure_pa: 294.2
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 48.7
+  mass_g: 27.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High-RPM 5015 blower P-Q operating point for high-resistance part-cooling ducts
+sources:
+  - type: product_page
+    title: GDSTIME 5015 24V High-Speed (8200 RPM) Dual Ball Blower Distributor Specs (DREMC / Replimat)
+    url: https://www.gdstime.com/
+    accessed: "2026-11-26"
+    notes: "50x50x15 mm, 24 V, 0.15 A, 2.4 W, 8200 +/-10% RPM, 5.42 CFM, 30 mmH2O (294.2 Pa / 1.18 inH2O), dual ball bearing, 48.7 dBA. Note: 8500 RPM batches are also listed up to 5.53 CFM and ~36 mmH2O."
+notes: "High-speed 8200 RPM 24V 5015 centrifugal blower variant favored on high-flow Voron / VzBoT / StealthBurner builds where cooling outweighs acoustic noise."
+updated: "2026-11-26"

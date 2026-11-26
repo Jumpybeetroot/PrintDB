@@ -120,7 +120,7 @@ related = db.neighbors(motor.id, rel="governed_by", direction="out")  # Linked p
 - **Phase 0 (Complete):** Architecture review, format & backend decision record, and AI agent documentation (`ARCHITECTURE.md`, `AGENTS.md`, `docs/agent/*`).
 - **Phase 1 (Complete):** Pydantic v2 models (`src/printdb/models/`), 14 auto-exported Draft 2020-12 JSON Schemas (`schemas/`), canonical unit conversion registry (`src/printdb/units.py`), and verified seed dataset (`data/` — 14 hardware components, 6 materials, 1 composable toolhead assembly, 1 thermistor R–T curve CSV, and 9 physics/math references).
 - **Phase 2 (Complete):** Python `printdb` CLI, validator, linter (`printdb lint`), local SQLite + FTS5 + graph indexer (`build/printdb.sqlite`, `build/catalog.json`, `build/index.md`), `local/` overlay & `promote`, Python `.to_si()` API, optional local MCP server (`printdb mcp`), and `pytest` suite.
-- **Phase 3 (Complete):** GitHub CI, automated release bundle workflow (`release.yml`), PR/issue templates, `CONTRIBUTING.md`, dual open licensing (`MIT` + `CC0-1.0`), `printdb export kalico` (steppers, thermistors, MPC filaments), and expanded `printsim` + community hardware/material/profile/assembly/physics catalog integration (**353 verified records**, 17 exported JSON Schemas, 9 digitized performance curves, 940 graph edges).
+- **Phase 3 (Complete):** GitHub CI, automated release bundle workflow (`release.yml`), PR/issue templates, `CONTRIBUTING.md`, dual open licensing (`MIT` + `CC0-1.0`), `printdb export kalico` (steppers, thermistors, MPC filaments), and expanded `printsim` + community hardware/material/profile/assembly/physics catalog integration (**354 verified records**, 17 exported JSON Schemas, 9 digitized performance curves, 941 graph edges).
 
 ---
 
