@@ -40,8 +40,10 @@ constants:
   annex_k3_y_mzv_hz: 96.0
   ratrig_vc31_300_x_mzv_hz: 74.0
   ratrig_vc31_300_y_mzv_hz: 54.0
-  vzbot_330_awd_x_zv_hz: 128.0
-  vzbot_330_awd_y_mzv_hz: 82.0
+  vzbot_330_awd_x_zv_hz: 118.0
+  vzbot_330_awd_y_mzv_hz: 77.0
+  vzbot_330_awd_x_range_lo_hz: 75.6
+  vzbot_330_awd_y_range_lo_hz: 47.0
   monolith_v24_awd_x_mzv_hz: 140.8
   monolith_v24_awd_y_mzv_hz: 110.8
   monolith_dderg_300_awd_x_hz: 186.0
@@ -67,6 +69,11 @@ sources:
     title: Multi-Server Discord Raw ADXL345 PSD CSV & Shake&Tune Harvest (VORONDesign, ANNEX, Monolith, Klipper, Kalico — 2026-11-26)
     accessed: "2026-11-26"
   - type: github
+    title: VzBot 330 / 235 published Klipper [input_shaper] sections (replaces uncited 128 / 82 Hz row, 2026-11-26)
+    url: https://github.com/Travis90x/Klipper-configuration/blob/HEAD/config/PRINTER_%26_START_CONFIG_examples/VzBot_330_Mellow_printer.cfg
+    accessed: "2026-11-26"
+    notes: "Travis90x 330 AWD ZV 118 / MZV 77 (20k accel); techyg/VzBot MZV 107.4 / 76.0; keefo/vzbot MZV 75.6 / 47.0; Lippy1968/Klippervzbot 2hump_ei 74.8 / 3hump_ei 78.8; FlashSavage 2WD ZV 83.8 / 67.8; ckvsoft 2WD MZV 82.4 / 58.2; andersevenrud my-vz235 MZV 110 / 84.8; lukascechovic 235 MZV 149.8 / 85.6."
+  - type: github
     title: Klipper klippy/extras/shaper_calibrate.py — find_shaper_max_accel and _get_shaper_smoothing
     url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/shaper_calibrate.py
     accessed: "2026-11-26"
@@ -88,8 +95,9 @@ Real-world ADXL345 / Shake&Tune input-shaper logs serve as ground-truth calibrat
 | **Voron 2.4 300 Lightweight Toolhead** | 2020 V2.4 300 | 2WD, 6 mm 2GT @ 110 Hz | XOL 2 (~250 g), clip-in acrylic | MZV @ **66.2 Hz** (<=12,900) | MZV @ **51.4 Hz** (<=7,800) |
 | **RatRig V-Core 3.1 300** | 3030 V-Core 300 | 2WD, 9 mm 2GT | EVA 3, 3030 cast corner brackets | MZV @ **74.0 Hz** (<=16,100) | MZV @ **54.0 Hz** (<=8,600) |
 | **RatRig V-Core 3.1 400** | 3030 V-Core 400 | 2WD, 9 mm 2GT | EVA 3, enclosed 3030 frame | MZV @ **64.0 Hz** (<=12,000) | MZV @ **46.5 Hz** (<=6,400) |
-| **VzBot 330 AWD** | 2020 VzBot 330 | AWD, 6–9 mm 2GT | CF / CNC Al gantry, Goliath Air | ZV @ **128.0 Hz** (<=40,000) | MZV @ **82.0 Hz** (<=19,800) |
-| **VzBot 235 AWD** | 2020 VzBot 235 | AWD, 6 mm 2GT | Lightweight CNC Al gantry | ZV @ **142.0 Hz** (<=48,000) | MZV @ **92.0 Hz** (<=24,800) |
+| **VzBot 330 AWD** (Mellow CNC, Travis90x cfg) | 2040 uprights + 2020 VzBot 330 | AWD 4x LDO 2804AC @ 48 V, 6 mm GT2 | 20x20x1 CF tube + top MGN9H, Vz-Printhead + Goliath | ZV @ **118.0 Hz** | MZV @ **77.0 Hz** |
+| **VzBot 330 AWD** (community spread: techyg, keefo, Lippy1968) | 2040 + 2020 VzBot 330 | AWD, 6 mm GT2 | CF tube + MGN9H | MZV @ **75.6–107.4 Hz** | MZV @ **47.0–78.8 Hz** |
+| **VzBot 235 AWD** (andersevenrud, lukascechovic) | 2040 + 2020 VzBot 235 | AWD, 6 mm GT2 | CF tube + MGN9H | MZV @ **110.0–149.8 Hz** | MZV @ **84.8–85.6 Hz** |
 | **Ender 3 V2 Klipper** | 2020/4020 Bedslinger | 2WD, 6 mm GT2 | Stock gantry + moving Y bed | MZV @ **56.0 Hz** (<=9,200) | EI @ **37.5 Hz** (<=3,400) |
 | **Prusa MK4S Input Shaper** | 3030 / Sheet Metal | 2WD, 6 mm GT2 | Nextruder + moving Y bed | MZV @ **54.0 Hz** (<=8,600) | MZV @ **42.0 Hz** (<=5,200) |
 | **FLSUN V400 Klipper** | 3-Column Delta | 6–10 mm GT2 | Carbon arms, direct-drive effector | MZV @ **68.0 Hz** (<=13,600) | MZV @ **67.0 Hz** (<=13,200) |

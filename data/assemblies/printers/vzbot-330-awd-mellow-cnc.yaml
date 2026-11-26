@@ -1,0 +1,57 @@
+id: assemblies/printers/vzbot-330-awd-mellow-cnc
+schema_version: 1
+record_type: assembly
+category: printers
+name: VzBoT Vz330 AWD CoreXY Printer (Mellow CNC Kit)
+manufacturer: VzBoT / Mellow
+aliases:
+  - VzBot 330
+  - Vz330 AWD
+  - VzBot 330 AWD
+tags:
+  - printer
+  - corexy
+  - awd
+  - vzbot
+  - 6mm
+  - "2020"
+  - "2040"
+  - 48v
+verification: cad_estimate
+specs:
+  mount_interface: 2020-corexy-frame
+  printed_mass_g: 0.0
+  hardware_mass_g: 1400.0
+  misc_mass_g: 0.0
+  dressed_mass_g: 1400.0
+bom:
+  - component_id: components/motors/ldo-42sth48-2804ac
+    qty: 4
+    notes: 4x LDO 42STH48-2804AC-R AWD XY steppers on external TMC5160HV at 48 V (run_current 1.9 A)
+relations:
+  - rel: uses_component
+    target_id: assemblies/toolheads/vzbot-vz-printhead-cnc-hextrudort-goliath
+  - rel: governed_by
+    target_id: references/dynamics/empirical-printer-shaper-benchmarks
+    notes: Community Klipper results X ZV 118 / MZV 75.6-107.4 Hz, Y MZV 47-80 Hz (Y always lower).
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: github
+    title: VzBoT3D/VzBoT-Vz330 official BOM, manuals, Firmware/330AWD-printer.cfg and Vz-330_v1.2 CAD
+    url: https://github.com/VzBoT3D/VzBoT-Vz330
+    accessed: "2026-11-26"
+    notes: >-
+      Frame 530x500x570 (4x 2040x530 uprights, 2020x530 X / 2020x460 Y rings, blind joints + corner brackets),
+      Y MGN12H 400 rails on the inner faces of the top-ring Y extrusions, 440 mm 20x20x1 CF tube with MGN9H 400 on top,
+      6 mm GT2 belts with 20T pulleys/idlers (AWD 4 toothed + 4 smooth), 330x330 6/8 mm cast plate on 4 silicone
+      spacers (M3x50 countersunk), 750 W AC heater, 2x TR8x8-4 leadscrews belt-synced 20T->40T by one 60 mm NEMA17,
+      4x 10 mm smooth rods with LMK10LUU, 3 mm aluminium rear/bottom + PC sides, hinged top hat.
+  - type: github
+    title: VzBot docs belt tensioning (150-189 Hz CNC build over a 150 mm span)
+    url: https://docs.vzbot.org/general/belt-tensioning
+    accessed: "2026-11-26"
+notes: >-
+  Frame outer 530x500x570 mm, build 330x330x400 mm (~320 mm usable Y in AWD), belts tensioned to 150-189 Hz over
+  150 mm (~17-27 N). Dressed mass covers the BOM-listed AWD stepper set only (full machine mass not published).
+updated: "2026-11-26"

@@ -1,0 +1,53 @@
+id: components/motors/ldo-42sth48-2804ac
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH48-2804AC-R
+manufacturer: LDO Motors
+model: 42STH48-2804AC-R
+aliases:
+  - LDO 2804AC
+  - LDO Super Motor 2804AC
+tags:
+  - nema17
+  - corexy
+  - high-speed
+  - awd
+  - vzbot
+verification: community_reported
+field_provenance:
+  holding_torque_nm: unverified
+  phase_resistance_ohm: unverified
+  phase_inductance_mh: unverified
+  rotor_inertia_g_cm2: unverified
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.42
+  rated_current_a: 2.8
+  phase_resistance_ohm: 0.7
+  phase_inductance_mh: 0.6
+  rotor_inertia_g_cm2: 84.5
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  mass_g: 350.0
+relations:
+  - rel: variant_of
+    target_id: components/motors/ldo-42sth48-2804ah
+    notes: Same 2.8 A / 0.6 mH Super Power winding as the datasheeted 2804AH; AC suffix is the standard Class B (130 C) insulation build.
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+sources:
+  - type: github
+    title: VzBoT Vz330 Official BOM (Stepper X/Y Option 1)
+    url: https://github.com/VzBoT3D/VzBoT-Vz330/tree/master/BOM
+    accessed: "2026-11-26"
+    notes: "Lists 'LDO Super Motor 42STH48 2804AC-R', 2 or 4 pcs, 'Recommended with 48V and external steppers' (TMC5160HV at run_current 1.9 A in Firmware/330AWD-printer.cfg)."
+  - type: datasheet
+    title: LDO-42STH48-2804AH Official Technical Datasheet (Rev A) - winding reference
+    url: https://raw.githubusercontent.com/ApexInvent/Datasheets/main/HT-LDO-42STH48-2804AH-RevA.pdf
+    accessed: "2026-11-26"
+    notes: No public AC-suffix datasheet found; electrical winding values taken from the 2804AH sheet (0.42 N*m, 0.7 ohm, 0.6 mH, 84.5 g*cm^2, 0.35 kg).
+notes: 48 V high-speed NEMA17 recommended by the VzBot 330 BOM for 2WD/AWD XY with external TMC5160HV drivers.
+updated: "2026-11-26"

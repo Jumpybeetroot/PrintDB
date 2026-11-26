@@ -1,0 +1,39 @@
+id: components/bed_mounts/vzbot-silicone-4pt-m3-clamped
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: 4-Point Silicone Spacers, Torqued M3x50 Through-Bolt (VzBot)
+manufacturer: Generic / VzBoT
+model: Silicone 4-Pt Clamped
+aliases:
+- silicone_4pt_clamped
+- VzBot silicone bed spacers
+tags:
+- bed-mount
+- compliant
+- bed
+- vzbot
+- preloaded-joint
+verification: calculated
+specs:
+  mount_points_count: 4
+  kinematic_type: compliant
+  axial_stiffness_n_per_mm: 2000.0
+  lateral_stiffness_n_per_mm: 400.0
+  thermal_restraint_n_per_mm: 64.0
+  standoff_height_mm: 16.0
+  damping_delta_ratio: 0.006
+relations:
+- rel: variant_of
+  target_id: components/bed_mounts/generic-silicone-4pt-70a
+  notes: Same 16 mm 70A spacers, but torqued through-bolts make a preloaded joint for small-amplitude vibration.
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+sources:
+- type: github
+  title: VzBoT Vz330 BOM (Bed Spacer silicone x4; M3 50mm flat head for 4 bed plate corners spring/silicon spacers)
+  url: https://github.com/VzBoT3D/VzBoT-Vz330/tree/master/BOM
+  accessed: '2026-11-26'
+  notes: "Preloaded-joint estimate: screw EA/L = 200 GPa x 4.5 mm^2 / 50 mm ~ 18 kN/mm, capped at 2,000 N/mm by knob and 2020 bed-frame flex; lateral M3 minor-diameter (2.39 mm) shank bending over 16 mm, 3EI/L^3..12EI/L^3 = 235..940 N/mm (400 used)."
+notes: Stiff for vibration while knob preload holds; reverts to free-elastomer behaviour (48 / 16 N/mm) under large shocks or loose knobs. Thermal growth slips through M3 hole clearance, so radial restraint stays low.
+updated: '2026-11-26'

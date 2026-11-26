@@ -1,0 +1,76 @@
+id: assemblies/toolheads/vzbot-vz-printhead-cnc-hextrudort-goliath
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: VzBoT Vz-Printhead CNC (Vz-HextrudORT Low + Goliath Air + CPAP + Beacon)
+manufacturer: VzBoT / Mellow
+aliases:
+  - Vz-Printhead
+  - VzBot printhead
+  - Vz-Printhead CNC MGN9
+tags:
+  - toolhead
+  - vzbot
+  - cpap
+  - direct-drive
+  - mgn9
+  - top-mounted-rail
+verification: cad_estimate
+specs:
+  mount_interface: mgn9h-top-mounted-carriage
+  printed_mass_g: 28.1
+  hardware_mass_g: 263.3
+  misc_mass_g: 51.0
+  dressed_mass_g: 342.4
+  cg_datum: X-beam (20x20 CF tube) axis (+X right, -Y front, +Z up)
+  cg_offset_mm: [1.9, -10.3, 13.4]
+printed_parts:
+  - name: CPAP lower duct, 15 mm rear sliding CPAP mount, Goliath 2510 shroud, cable holder, belt clips & X endstop body (ASA)
+    material_id: materials/generic-asa
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 28.1
+    verification: cad_estimate
+    notes: Volumes from the official Vz-330_v1.2 STEP / Vz-Printhead-CNC STLs (duct 8.36 cm^3, CPAP sliding mount 11.4 cm^3, shroud 2.52 cm^3, cable holder 1.20 cm^3, 2x belt clip 0.62 cm^3, endstop 1.1 cm^3).
+bom:
+  - component_id: components/hotends/mellow-goliath-air
+    qty: 1
+    notes: Goliath Air 69.2 mm OAL (96 g); CAD nozzle tip 22.4 mm in front of / 54.2 mm below the CF tube axis
+  - component_id: components/extruders/vzbot-vz-hextrudort-low-plus-cnc
+    qty: 1
+    mass_override_g: 47.0
+    notes: Standard Vz-HextrudORT Low CNC 50:8 (6.25:1) is ~47 g bare (Plus 60T variant is 58.1 g)
+  - component_id: components/motors/moons-cse14hra1l410a
+    qty: 1
+    notes: Moons round NEMA14 extruder motor (85 g; BOM "Set 13 (Moons 10T)")
+  - component_id: components/linear_rails/hiwin-mgn9h
+    qty: 1
+    mass_override_g: 26.0
+    notes: MGN9H X carriage block on the top-mounted MGN9 rail (26 g)
+  - component_id: components/fans/gdstime-gda2510-24v-12000rpm
+    qty: 1
+    notes: 2510 Goliath heatsink fan (6.0 g)
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Beacon Rev H eddy probe (3.3 g); the official config ships without a probe, Beacon is the community default
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn9h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: cad
+    title: VzBoT3D/VzBoT-Vz330 Vz-330_v1.2 full-printer STEP (Vz-Printhead_Printed_MGN9-revised_v24 subtree)
+    url: https://github.com/VzBoT3D/VzBoT-Vz330/tree/master/CAD/Full%20Printer
+    accessed: "2026-11-26"
+    notes: "Exact solid CoMs: extruder mock-up (6.1, 47.7, 88.9), carriage plates (0.1, 61.0, 54.0), MGN9H block (0, 58.26, 61.5), Goliath tip (-0.06, 35.9, -9.24); CF tube axis (0, 58.26, 45)."
+  - type: github
+    title: VzBoT3D/Vz-Printhead-CNC (27 g full aluminium / 22 g hybrid CF+Al printhead)
+    url: https://github.com/VzBoT3D/Vz-Printhead-CNC
+    accessed: "2026-11-26"
+notes: >-
+  Misc mass = 27 g CNC 6061 Vz-Printhead plates + 14 g standoffs/fasteners + 4 g Beacon cable + 5 g CPAP hose stub
+  + 1 g endstop switch. 247 g on-rail excl. hotend with the real MGN9H (275 g in the PrintSim 54 g MGN12H-baseline
+  convention). The extruder stack rides above the top-mounted rail, putting the dressed CoG 13.4 mm above the tube axis.
+updated: "2026-11-26"
