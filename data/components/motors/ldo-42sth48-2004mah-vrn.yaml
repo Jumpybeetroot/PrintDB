@@ -1,0 +1,45 @@
+id: components/motors/ldo-42sth48-2004mah-vrn
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH48-2004MAH(VRN)
+manufacturer: LDO Motors
+model: 42STH48-2004MAH(VRN)
+aliases:
+  - LDO 2004MAH
+  - LDO 42STH48-2004MAH
+tags:
+  - nema17
+  - corexy
+  - high-temp
+  - low-vfa
+  - voron
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 0.9
+  holding_torque_nm: 0.40
+  rated_current_a: 2.0
+  rated_voltage_v: 2.9
+  phase_resistance_ohm: 1.45
+  phase_inductance_mh: 2.0
+  rotor_inertia_g_cm2: 71.0
+  max_temp_c: 180.0
+  shaft_diameter_mm: 5.0
+  mass_g: 350.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 0.9 deg (100 rotor teeth) doubles electrical frequency at a given RPM; 2.0 mH inductance governs torque roll-off
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: High-temperature Class H 0.9 deg Voron CoreXY A/B drive option
+sources:
+  - type: datasheet
+    title: LDO-42STH48-2004MAH(VRN) Official Technical Datasheet
+    url: https://ldomotion.com/p/42sth48-2004mah
+    accessed: "2026-11-26"
+    notes: Holding torque >=0.40 N*m, 2.0 A/phase, 1.45 ohm +/-15%, 2.0 mH +/-20%, rotor inertia 71 g*cm^2, Class H 180 C, 48 mm length, ~0.35 kg.
+notes: High-temperature (Class H 180 C) 0.9 deg (400 steps/rev, 100 rotor teeth) NEMA17 bipolar stepper for low-VFA CoreXY A/B drives. 2x small-angle magnetic stiffness vs 1.8 deg at equal holding torque.
+updated: "2026-11-26"

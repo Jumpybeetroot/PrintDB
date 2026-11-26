@@ -1,0 +1,43 @@
+id: components/motors/moons-ms17ha2p4200
+schema_version: 1
+record_type: component
+category: motors
+name: "MOONS' MS17HA2P4200"
+manufacturer: "MOONS'"
+model: MS17HA2P4200
+aliases:
+  - Moons MS17HA2P4200
+  - Moons 0.9deg 40mm
+tags:
+  - nema17
+  - corexy
+  - low-vfa
+  - high-precision
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 39.8
+  step_angle_deg: 0.9
+  holding_torque_nm: 0.39
+  rated_current_a: 2.0
+  phase_resistance_ohm: 1.05
+  phase_inductance_mh: 2.8
+  rotor_inertia_g_cm2: 57.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  mass_g: 280.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 0.9 deg (100 rotor teeth), 1.05 ohm, 2.8 mH inductance, 57 g*cm^2 low rotor inertia
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Compact 39.8 mm 0.9 deg CoreXY A/B drive motor
+sources:
+  - type: datasheet
+    title: "MOONS' MS17HA2P4200 NEMA 17 0.9 deg Hybrid Stepper Datasheet"
+    url: https://www.moonsindustries.com/p/nema-17-standard-hybrid-stepper-motors/ms17ha2p4200-000004611110008907
+    accessed: "2026-11-26"
+    notes: Holding torque 0.39 N*m (55 oz-in), 2.0 A/phase, 1.05 ohm, 2.8 mH, rotor inertia 57 g*cm^2, 39.8 mm length, 0.28 kg.
+notes: High-precision 0.9 deg (400 steps/rev, 100 rotor teeth) compact 39.8 mm NEMA17 bipolar stepper motor from MOONS' for low-VFA 3D printer A/B drives.
+updated: "2026-11-26"
