@@ -122,7 +122,28 @@ related = db.neighbors(motor.id, rel="governed_by", direction="out")  # Linked p
 
 ---
 
-## Contributing & License
+## Support
+
+If PrintDB or any of my other 3D printing tools have helped you out, consider [supporting my work on Ko-fi](https://ko-fi.com/jumpybeetroot).
+
+---
+
+## Contributing, Support & License
 
 - **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+- **MCP Setup (Antigravity / MCP Clients):** Add PrintDB to `~/.gemini/config/mcp_config.json` (or your MCP client config) so cross-repo sessions (`printsim`, `kalico`, etc.) can query PrintDB natively:
+  ```json
+  {
+    "mcpServers": {
+      "printdb": {
+        "command": "/path/to/PrintDB/.venv/bin/printdb",
+        "args": ["mcp"],
+        "env": {
+          "PRINTDB_ROOT": "/path/to/PrintDB"
+        }
+      }
+    }
+  }
+  ```
+- **Support the Project:** If PrintDB helps your 3D printing or simulation builds, you can support the author on [Ko-fi](https://ko-fi.com/jumpybeetroot).
 - **License:** Dual-licensed to be as open as possible — **MIT** for code/tooling ([LICENSE](LICENSE)) and **CC0 1.0 Public Domain Dedication** for all data & references under `data/` ([DATA_LICENSE](DATA_LICENSE)).

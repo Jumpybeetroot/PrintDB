@@ -19,7 +19,23 @@ Use this guide whenever an AI agent — working inside **PrintDB**, **`printsim`
 
 ## 2. MCP Tools (Phase 2+ — Cross-Repo Agent Access)
 
-When `printdb mcp` is configured as a local `stdio` MCP server, agents in `printsim` or `kalico` can call these structured tools directly:
+Register `printdb mcp` in your MCP client config (e.g., `~/.gemini/config/mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "printdb": {
+      "command": "/path/to/PrintDB/.venv/bin/printdb",
+      "args": ["mcp"],
+      "env": {
+        "PRINTDB_ROOT": "/path/to/PrintDB"
+      }
+    }
+  }
+}
+```
+
+Once configured, agents in `printsim` or `kalico` can call these structured tools directly:
 
 | MCP Tool | Purpose |
 | :--- | :--- |
