@@ -2,54 +2,65 @@ id: assemblies/toolheads/ahi-a4t-wristwatch-g2-dragon
 schema_version: 1
 record_type: assembly
 category: toolheads
-name: Armchair Heavy Industries A4T (Wristwatch G2 + Dragon HF + Beacon)
+name: Armchair Heavy Industries A4T (WW-BMG/WWG2 + Dragon HF + Beacon)
 manufacturer: Armchair Heavy Industries
 aliases:
-- A4T
-- A4T Beacon
+  - A4T
+  - A4T Beacon
 tags:
-- toolhead
-- a4t
-- lightweight
-- beacon
-- direct-drive
-verification: community_reported
+  - toolhead
+  - a4t
+  - lightweight
+  - beacon
+  - direct-drive
+verification: cad_estimate
 specs:
   mount_interface: voron-mgn12h-carriage
-  printed_mass_g: 58.0
-  hardware_mass_g: 135.2
-  misc_mass_g: 56.8
-  dressed_mass_g: 250.0
+  printed_mass_g: 60.3
+  hardware_mass_g: 273.65
+  misc_mass_g: 10.05
+  dressed_mass_g: 344.0
   cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
-  cg_offset_mm:
-  - 0.0
-  - -13.0
-  - -15.0
+  cg_offset_mm: [0.0, -19.0, 8.0]
 printed_parts:
-- name: A4T Main Body, Ducts & Wristwatch G2 Housing (ABS/ASA)
-  material_id: materials/generic-abs
-  walls: 4
-  infill_pct: 40.0
-  layer_height_mm: 0.2
-  mass_g: 58.0
-  verification: community_reported
+  - name: A4T Cowling (47.33 cm^3), Dragon HE Duct (4.90 cm^3) & Xol Carriage (19.55 cm^3) — 71.78 cm^3 ASA
+    material_id: materials/generic-abs
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 60.3
+    verification: cad_estimate
+    notes: Exact solid volumes from official A4T STEP CAD (excl. 4.41 cm^3 removable built-in supports) + Xol_Carriage_MGN12H STEP = 71.78 cm^3 -> 60.3 g @ 0.84 g/cm^3 ASA (~67.5 g in PPA-CF).
 bom:
-- component_id: components/motors/ldo-36sth20-1004ahg
-  qty: 1
-- component_id: components/hotends/phaetus-dragon-hf
-  qty: 1
-- component_id: components/sensors/beacon-rev-h
-  qty: 1
+  - component_id: components/extruders/ahi-wristwatch-g2
+    qty: 1
+    mass_override_g: 134.0
+    notes: Representative WW-BMG / Wristwatch G2 direct extruder w/ NEMA14 pancake (125 g WW-BMG to 150 g WWG2)
+  - component_id: components/hotends/phaetus-dragon-hf
+    qty: 1
+    notes: Phaetus Dragon HF hotend (46.0 g)
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: Standard HIWIN MGN12H carriage block (54.0 g)
+  - component_id: components/fans/gdstime-gdb4010-24v-12000rpm
+    qty: 2
+    notes: Dual 4010 part-cooling blowers (2 x 15.0 g = 30.0 g)
+  - component_id: components/fans/delta-asb02505sha-ay6b
+    qty: 1
+    notes: Delta 5V 2510 axial heatsink fan per A4T BOM (6.35 g)
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Beacon Rev H eddy probe (3.3 g)
 relations:
-- rel: mounts_to
-  target_id: components/linear_rails/hiwin-mgn12h
-- rel: governed_by
-  target_id: references/kinematics/corexy-motion
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
 sources:
-- type: github
-  title: Armchair Heavy Industries A4T Repository & Community Scale Weigh-Ins
-  url: https://github.com/Armchair-Heavy-Industries/A4T
-  accessed: '2026-11-26'
-  notes: Community scale-weighed ~250 g dressed with Wristwatch G2 + Dragon HF + Beacon; 52 mm nozzle drop.
-notes: Low-CoG open-cage high-cooling toolhead with static eddy probe support (~250 g dressed).
-updated: '2026-11-26'
+  - type: cad
+    title: Armchair Heavy Industries A4T Official STEP CAD & BOM
+    url: https://github.com/Armchair-Heavy-Industries/A4T
+    accessed: "2026-11-26"
+    notes: "Exact CAD volumes (A4T Cowling - Dragon_Rapido 47.33 cm^3 + HE Duct 4.90 cm^3 + Xol Carriage 19.55 cm^3 = 71.78 cm^3) + PrintDB datasheets: 298.0 g on-rail excl. hotend + 46 g Dragon HF = 344.0 g on-rail (290 g off-rail; ~275 g off-rail w/ WW-BMG & no toolboard). Mounts on Xol-Carriage datum (nozzle ~[0, -28.0, -50.0] mm, CoG ~[0, -19.0, +8.0] mm)."
+notes: Open-cage dual-4010 high-cooling toolhead with static Beacon probe (~298 g on-rail excl. hotend / 344 g dressed w/ MGN12H + WW-BMG/WWG2 + Dragon HF; ~290 g off-rail).
+updated: "2026-11-26"

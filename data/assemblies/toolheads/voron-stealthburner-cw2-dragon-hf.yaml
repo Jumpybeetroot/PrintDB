@@ -5,55 +5,61 @@ category: toolheads
 name: Voron StealthBurner (CW2 + Phaetus Dragon HF)
 manufacturer: Voron Design
 aliases:
-- StealthBurner CW2 Dragon HF
-- SB CW2 Dragon
+  - StealthBurner CW2 Dragon HF
+  - SB CW2 Dragon
 tags:
-- toolhead
-- voron
-- direct-drive
-- '5015'
-verification: community_reported
+  - toolhead
+  - voron
+  - direct-drive
+  - '5015'
+verification: cad_estimate
 specs:
   mount_interface: voron-mgn12h-carriage
-  printed_mass_g: 130.0
-  hardware_mass_g: 158.0
-  misc_mass_g: 127.0
-  dressed_mass_g: 415.0
+  printed_mass_g: 158.0
+  hardware_mass_g: 227.0
+  misc_mass_g: 59.0
+  dressed_mass_g: 444.0
   cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
-  cg_offset_mm:
-  - 0.0
-  - -22.0
-  - -28.0
+  cg_offset_mm: [0.0, -24.0, 16.0]
 printed_parts:
-- name: StealthBurner Body + Faceplate + CW2 (ABS 4 walls, 40% infill)
-  material_id: materials/generic-abs
-  walls: 4
-  infill_pct: 40.0
-  layer_height_mm: 0.2
-  mass_g: 130.0
-  verification: community_reported
+  - name: StealthBurner Shroud (42.4 cm^3), Main Body (57.4 cm^3), CW2 (57.9 cm^3) & X-Carriage (40.3 cm^3) — 198 cm^3 ABS
+    material_id: materials/generic-abs
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 158.0
+    verification: cad_estimate
+    notes: Exact solid volumes from official Stealthburner_CW2.5_Assembly.step (198.0 cm^3 total printed ABS -> ~158-162 g @ 0.80-0.82 g/cm^3 for 4 walls / 40% infill).
 bom:
-- component_id: components/motors/ldo-36sth20-1004ahg
-  qty: 1
-- component_id: components/hotends/phaetus-dragon-hf
-  qty: 1
-- component_id: components/fans/gdstime-gdb5015-24v-dual-ball
-  qty: 1
+  - component_id: components/motors/ldo-36sth20-1004ahg
+    qty: 1
+    notes: LDO 36STH20-1004AHG NEMA14 pancake stepper (85.0 g)
+  - component_id: components/hotends/phaetus-dragon-hf
+    qty: 1
+    notes: Phaetus Dragon HF hotend (46.0 g)
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: Standard HIWIN MGN12H carriage block (54.0 g)
+  - component_id: components/fans/gdstime-gdb5015-24v-dual-ball
+    qty: 1
+    notes: 5015 part-cooling blower (27.0 g)
+  - component_id: components/fans/gdstime-gda4010-24v-dual-ball
+    qty: 1
+    notes: 4010 axial hotend heatsink fan (15.0 g)
 relations:
-- rel: mounts_to
-  target_id: components/linear_rails/hiwin-mgn12h
-  notes: Voron MGN12H X-carriage
-- rel: governed_by
-  target_id: references/kinematics/corexy-motion
-- rel: governed_by
-  target_id: references/dynamics/empirical-printer-shaper-benchmarks
-  notes: Reference toolhead for Stock Voron Trident 300 (52.5/46.0 Hz) and Voron 2.4 300 (58.4/48.2 Hz) baselines.
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+    notes: Voron MGN12H X-carriage
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+  - rel: governed_by
+    target_id: references/dynamics/empirical-printer-shaper-benchmarks
+    notes: Reference toolhead for Stock Voron Trident 300 (52.5/46.0 Hz) and Voron 2.4 300 (58.4/48.2 Hz) baselines.
 sources:
-- type: github
-  title: Voron Design StealthBurner Official Repository & Community Scale Weigh-Ins
-  url: https://github.com/VoronDesign/Voron-Stealthburner
-  accessed: '2026-11-26'
-  notes: 415 g dressed with CW2, 5015/4010 fans, LEDs, BMG gearset, fasteners, and Dragon HF.
-notes: Standard Voron Design enclosed direct-drive toolhead (~365 g body + 46 g Dragon HF ~= 415 g dressed; nozzle
-  drop 66 mm).
-updated: '2026-11-26'
+  - type: cad
+    title: Voron Design Stealthburner_CW2.5_Assembly.step Official CAD & Community Weigh-Ins
+    url: https://github.com/VoronDesign/Voron-Stealthburner/blob/main/CAD/Stealthburner_CW2.5_Assembly.step
+    accessed: "2026-11-26"
+    notes: Exact STEP solid volumes (198 cm^3 printed ABS) + PrintDB datasheets + BMG gearset (~26 g) + PCB/LEDs/screws/heatsets/wires (~33 g) = 398.0 g on-rail excl. hotend + 46 g Dragon HF = 444.0 g on-rail (390 g off-rail; matches Voron community weigh-ins of 433-450 g including carriage). Exact CAD CoG rel MGN12H center = [0, -24.0, +16.0] mm (CW2 motor + 5015 sit above rail); nozzle = [0, -34.0, -51.0] mm (Revo) / -60.0 mm (Dragon HF).
+notes: Standard Voron Design enclosed direct-drive toolhead (398 g on-rail excl. hotend + 46 g Dragon HF = 444 g dressed w/ MGN12H; ~390 g off-rail; CAD CoG Z=+16 mm, nozzle Y=-34 mm, Z=-60 mm).
+updated: "2026-11-26"

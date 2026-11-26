@@ -20,26 +20,26 @@ field_provenance:
   gear_ratio: datasheet
   filament_diameter_mm: datasheet
   max_push_force_n: community_reported
-  mass_without_motor_g: cad_estimate
-  mass_with_motor_g: cad_estimate
+  mass_without_motor_g: calculated
+  mass_with_motor_g: calculated
   default_motor_id: datasheet
 specs:
   drive_type: single_gear
   gear_ratio: "37:1"
   filament_diameter_mm: 1.75
   max_push_force_n: 72.0
-  mass_without_motor_g: 42.0
-  mass_with_motor_g: 108.0
-  default_motor_id: components/motors/ldo-36sth20-1004ahg
+  mass_without_motor_g: 26.0
+  mass_with_motor_g: 96.0
+  default_motor_id: components/motors/ldo-36sth17-1004ahg
 relations:
   - rel: governed_by
     target_id: references/dynamics/pressure-advance-extruder-flow
-    notes: 37:1 double-start worm reduction driving an LGX/HGX large filament gear (rotation_distance 55) with 15.8 mm OD grooved idler.
+    notes: 37:1 double-start worm reduction driving a plastic LGX/HGX large filament gear (rotation_distance 55) with 15.8 mm OD grooved idler.
 sources:
   - type: product_page
-    title: Monolith3D 37:1 Double-Start Worm Extruder Project Updates
-    url: https://monolith3d.xyz
+    title: Monolith3D 37:1 Double-Start Worm Extruder Project Updates & Klipper Config
+    url: https://monolith3d.xyz/updates/toolhead/klipper-config-toolhead-development.html
     accessed: "2026-11-26"
-    notes: Double-start worm gear drive (37:1 ratio, Klipper rotation_distance 55), LGX/HGX large filament gear paired with 15.8 mm OD grooved idler, ~72 N push force, 42 g without motor / 108 g with LDO-36STH20-1004AHG pancake stepper.
-notes: Compact 37:1 double-start worm-drive direct extruder using an LGX/HGX drive gear and 15.8 mm OD grooved idler (Klipper rotation_distance = 55; 42 g bare, 108 g with LDO-36STH20-1004AHG).
+    notes: Double-start worm gear drive (37:1 ratio, Klipper rotation_distance 55), plastic LGX/HGX gear + 15.8 mm OD grooved idler; supports LDO-36STH17-1004AHG (70 g @ 0.50 A, used in 750 g comparison) or LDO-36STH20-1004AHG (85 g @ 0.80 A, integrated double-start worm). Internals (~26 g integrated into SLM toolhead body) + 70 g 17 mm motor = ~96 g (~111-115 g w/ 20 mm integrated-worm stepper).
+notes: Integrated 37:1 double-start worm-drive direct extruder using a plastic LGX/HGX drive gear and 15.8 mm OD grooved idler (rotation_distance 55; ~26 g internals + 70 g LDO-36STH17 = ~96 g, or ~111 g w/ 85 g LDO-36STH20).
 updated: "2026-11-26"

@@ -12,35 +12,44 @@ tags:
   - cpap
   - front-rail
   - mgn12h
-  - ultra-lightweight
+  - slm-aluminum
   - monolith
-verification: cad_estimate
+verification: calculated
 specs:
   mount_interface: mgn12h-front-rail
-  printed_mass_g: 14.0
-  hardware_mass_g: 176.0
-  misc_mass_g: 5.0
-  dressed_mass_g: 195.0
+  printed_mass_g: 55.0
+  hardware_mass_g: 207.1
+  misc_mass_g: 7.9
+  dressed_mass_g: 270.0
   cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
-  cg_offset_mm: [0.0, -9.5, -10.5]
+  cg_offset_mm: [0.0, -11.5, -1.5]
 printed_parts:
-  - name: Monolith CPAP Nozzle Duct & Front-Rail Shroud (PC-PBT-GF)
-    material_id: materials/treed-pc-pbt-gf
-    walls: 4
-    infill_pct: 40.0
-    layer_height_mm: 0.2
-    mass_g: 14.0
-    verification: cad_estimate
+  - name: Monolith Toolhead Main Body & Integrated CPAP Ducts-as-Heatsink (SLM AlSi10Mg)
+    material_id: materials/slm-alsi10mg-aluminum
+    mass_g: 48.0
+    verification: calculated
+    notes: Toolhead_body.stl ordered in SLM Aluminum-Glassbead blasted ($30.02, 19 Jul 2025 update); uses CPAP ducts as hotend heatsink.
+  - name: Monolith Hotend Shield / Bottom Brace (SLM Ti-6Al-4V)
+    material_id: materials/titanium-grade5-ti6al4v
+    mass_g: 7.0
+    verification: calculated
+    notes: Hotend_brace.stl ordered in SLM Titanium-Glassbead blasted ($12.40, 19 Jul 2025 update).
 bom:
   - component_id: components/hotends/monolith-50mm-hf-hotend
     qty: 1
-    notes: Monolith 50mm+V6 80W HF hotend (52.0 g)
+    notes: Monolith 50mm+V6 80W HF hotend (52.0 g; SS/Cu vs Al block varies +/-15 g)
   - component_id: components/extruders/monolith-37-1-worm-extruder
     qty: 1
-    notes: Monolith 37:1 double-start worm extruder with LDO-36STH20-1004AHG motor (108.0 g)
+    notes: Monolith 37:1 double-start worm extruder internals + LDO-36STH17-1004AHG 17 mm pancake (96.0 g; +15 g w/ 20 mm motor)
   - component_id: assemblies/gantries/monolith-belt-clamp-slm
     qty: 1
-    notes: Single-piece SLM 316L MGN12H clip-on belt clamp (16.0 g)
+    notes: Exact CAD 2.472 cm^3 SLM AlSi10Mg MGN12H belt clamp (6.6 g bare, 7.5 g w/ fasteners)
+  - component_id: components/linear_rails/ldo-mgn12h
+    qty: 1
+    notes: Scale-weighed bare LDO MGN12H carriage block (48.3 g)
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Rear-mounted Beacon Rev H eddy probe (3.3 g; 15-18 mm Y offset)
 relations:
   - rel: mounts_to
     target_id: components/linear_rails/monolith-hollow-mgn12h
@@ -50,12 +59,12 @@ relations:
     notes: Remote CPAP part cooling delivered via 15 mm HT flexible hose.
   - rel: governed_by
     target_id: references/kinematics/corexy-motion
-    notes: ~195 g dressed moving mass maximizes X-axis resonance and acceleration ceiling.
+    notes: Back-solved ~265 +/-15 g on-rail dressed mass from CloakedWayne ~750 g 300 mm AWD moving Y-gantry benchmark (218 g excl. 52 g hotend, incl. 48.3 g MGN12H).
 sources:
   - type: product_page
-    title: Monolith3D Front-Rail Belt-Coplanar CPAP Toolhead Project
-    url: https://monolith3d.xyz
+    title: Monolith3D A 750g Comparison, XY-Joint Weigh-In & SLM Part Prices
+    url: https://monolith3d.xyz/updates/gantry/a-750g-comparison.html
     accessed: "2026-11-26"
-    notes: Combines Monolith 50mm+V6 HF hotend (52 g), 37:1 worm extruder (108 g), single-piece SLM belt clamp (16 g), PC-PBT-GF CPAP duct (14 g), and fasteners/wiring (~5 g) for ~195 g dressed mass.
-notes: Ultra-compact ~195 g dressed front-rail MGN12H CPAP toolhead aligning the belt drive plane directly with the carriage CoG to suppress pitch/yaw coupling.
+    notes: Isolated toolhead weight is not published on monolith3d.xyz. Back-solved from CloakedWayne ~750 g moving Y-mass minus 210 g LDO CNC XY-joints w/ MGN9H (verified by 67.6 g Dderg delta = 2x101.1 - 2x67.3 g), 121 g Carbonara 300 mm, and ~154 g 350 mm hollow MGN12 X-rail = ~265 g dressed on-rail (+/-15 g). Matches bottom-up SLM BOM (48 g SLM Al body + 7 g SLM Ti brace + 7.5 g SLM Al clamp + 48.3 g LDO MGN12H + 96 g 37:1 worm w/ 17 mm motor + 3.3 g Beacon + 7.9 g fasteners = 218 g excl. hotend; 270 g dressed w/ 52 g hotend).
+notes: SLM AlSi10Mg front-rail belt-coplanar CPAP toolhead (~218 g on-rail excl. hotend / ~270 g dressed w/ 17 mm motor, LDO MGN12H, and 50 mm HF hotend; ~285 g w/ 20 mm motor). Back-solved from CloakedWayne ~750 g moving Y-gantry benchmark.
 updated: "2026-11-26"

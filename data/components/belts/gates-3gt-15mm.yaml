@@ -26,7 +26,7 @@ specs:
   body_material: epdm
   mass_g_per_m: 30.0
   tensile_stiffness_n_per_strain: 73400.0
-  dynamic_stiffening_ratio: 2.0
+  dynamic_stiffening_ratio: 1.85
   tooth_stiffness_n_per_m_mm: 78000.0
   min_pulley_diameter_mm: 20.0
   max_working_tension_n: 627.2

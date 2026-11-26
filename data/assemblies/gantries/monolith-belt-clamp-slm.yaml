@@ -10,22 +10,22 @@ aliases:
 tags:
   - gantry
   - belt-clamp
-  - slm-316l
+  - slm-alsi10mg
   - mgn12h
   - monolith
 verification: cad_estimate
 specs:
   mount_interface: mgn12h-carriage
-  printed_mass_g: 14.0
+  printed_mass_g: 6.6
   hardware_mass_g: 0.0
-  misc_mass_g: 2.0
-  dressed_mass_g: 16.0
+  misc_mass_g: 0.9
+  dressed_mass_g: 7.5
 printed_parts:
-  - name: Monolith Single-Piece SLM Belt Clamp Body (316L Stainless)
-    material_id: materials/slm-316l-stainless
-    mass_g: 14.0
+  - name: Monolith Single-Piece SLM Belt Clamp Body (AlSi10Mg Aluminum, 2.472 cm^3)
+    material_id: materials/slm-alsi10mg-aluminum
+    mass_g: 6.6
     verification: cad_estimate
-    notes: Single-piece metal additive clamp engaging >=6 timing belt teeth per side for up to 12 mm wide belts; clips directly onto MGN12H carriage.
+    notes: Exact solid volume 2.472 cm^3 from official Monolith_SLM_Belt_Clamp.step (6.60 g in SLM AlSi10Mg @ 2.67 g/cm^3 per monolith3d.xyz 19 Jul 2025 SLM order; 19.65 g if printed in 316L stainless steel). Engages >=6 timing belt teeth per side for up to 12 mm wide belts.
 bom: []
 relations:
   - rel: mounts_to
@@ -35,10 +35,15 @@ relations:
     target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
     notes: Engages >=6 belt teeth per termination for rigid slip-free belt retention up to 12 mm belt width.
 sources:
-  - type: product_page
-    title: Monolith3D Single-Piece SLM Belt Clamp Product & Development Notes
-    url: https://monolith3d.xyz
+  - type: cad
+    title: Monolith3D/Toolheads_for_Monolith Monolith_SLM_Belt_Clamp.step
+    url: https://github.com/Monolith3D/Toolheads_for_Monolith/blob/main/Monolith_Belt_Clamp/SLM/CAD/Monolith_SLM_Belt_Clamp.step
     accessed: "2026-11-26"
-    notes: ~16 g single-piece metal belt clamp, >=6 teeth engaged, supports 6/9/10/12 mm belts, MGN12H clip-on mount.
-notes: Ultra-compact ~16 g single-piece SLM metal belt clamp clipping directly onto an MGN12H carriage with >=6 engaged belt teeth and support for belts up to 12 mm wide.
+    notes: Exact solid volume 2.472 cm^3, bbox 50.5 x 6.24 x 29.2 mm -> 6.60 g in SLM AlSi10Mg (+~0.9 g fasteners = 7.5 g dressed).
+  - type: product_page
+    title: Monolith3D SLM Part Prices Update (19 Jul 2025)
+    url: https://monolith3d.xyz/updates/toolhead/slm-part-prices-toolhead-development.html
+    accessed: "2026-11-26"
+    notes: Belt_clamp.stl ordered in SLM Aluminum-Glassbead blasted ($6.45), >=6 teeth engaged, supports up to 12 mm belts.
+notes: Ultra-compact 2.472 cm^3 single-piece SLM AlSi10Mg belt clamp (6.6 g bare, ~7.5 g w/ fasteners; ~19.7 g if 316L SS) clipping onto an MGN12H carriage with >=6 engaged belt teeth.
 updated: "2026-11-26"

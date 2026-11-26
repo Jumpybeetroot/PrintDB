@@ -2,51 +2,60 @@ id: assemblies/toolheads/chirpy-dragon-burner-orbiter2-dragon
 schema_version: 1
 record_type: assembly
 category: toolheads
-name: Dragon Burner (Orbiter 2 + Phaetus Dragon HF)
+name: Dragon Burner V8 (Orbiter 2 + Phaetus Dragon HF)
 manufacturer: Chirpy2605
 aliases:
-- Dragon Burner
-- Rapid Burner
+  - Dragon Burner
+  - Rapid Burner
 tags:
-- toolhead
-- dragon-burner
-- lightweight
-- direct-drive
-verification: community_reported
+  - toolhead
+  - dragon-burner
+  - lightweight
+  - direct-drive
+verification: cad_estimate
 specs:
   mount_interface: voron-mgn12h-carriage
-  printed_mass_g: 52.0
-  hardware_mass_g: 131.0
-  misc_mass_g: 62.0
-  dressed_mass_g: 245.0
+  printed_mass_g: 37.5
+  hardware_mass_g: 267.0
+  misc_mass_g: 13.5
+  dressed_mass_g: 318.0
   cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
-  cg_offset_mm:
-  - 0.0
-  - -14.0
-  - -16.0
+  cg_offset_mm: [0.0, -14.0, 4.5]
 printed_parts:
-- name: Dragon Burner Cowl, Mount & Dual-4010 Shroud (ABS/ASA)
-  material_id: materials/generic-abs
-  walls: 4
-  infill_pct: 40.0
-  layer_height_mm: 0.2
-  mass_g: 52.0
-  verification: community_reported
+  - name: Dragon Burner V8 MainBody, Ducts, Dragon Mount (27.73 cm^3) + MGN12H Carriage (~18 cm^3) — ABS/ASA
+    material_id: materials/generic-abs
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 37.5
+    verification: cad_estimate
+    notes: Exact solid volumes from official Dragon_Burner_v0.2_v8.step (MainBody 12.00 + 2x Standard Ducts 4.82 + Orbiter2 Dragon_Mount 10.91 = 27.73 cm^3 -> 22.7 g @ 0.82 g/cm^3 ABS) plus ~18 cm^3 (~14.8 g) MGN12H carriage adapter.
 bom:
-- component_id: components/motors/ldo-36sth20-1004ahg
-  qty: 1
-- component_id: components/hotends/phaetus-dragon-hf
-  qty: 1
+  - component_id: components/extruders/ldo-orbiter-v2-0
+    qty: 1
+    notes: LDO Orbiter v2.0 direct-drive extruder w/ integrated 20 mm motor (135.0 g datasheet)
+  - component_id: components/hotends/phaetus-dragon-hf
+    qty: 1
+    notes: Phaetus Dragon HF hotend (46.0 g)
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: Standard HIWIN MGN12H carriage block (54.0 g)
+  - component_id: components/fans/gdstime-gdb4010-24v-9500rpm
+    qty: 2
+    notes: Dual 4010 part-cooling blowers (2 x 12.0 g = 24.0 g)
+  - component_id: components/fans/gdstime-gda3010-24v-dual-ball
+    qty: 1
+    notes: 3010 axial hotend heatsink fan (8.0 g)
 relations:
-- rel: mounts_to
-  target_id: components/linear_rails/hiwin-mgn12h
-- rel: governed_by
-  target_id: references/kinematics/corexy-motion
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
 sources:
-- type: github
-  title: Chirpy2605 Dragon Burner Repository & Community Weigh-Ins
-  url: https://github.com/chirpy2605/voron
-  accessed: '2026-11-26'
-  notes: Community scale-weighed ~245 g dressed with Orbiter 2 + Dragon HF; 50 mm nozzle drop.
-notes: Compact lightweight toolhead popular across Voron 0, Trident, and 2.4 (~245 g dressed).
-updated: '2026-11-26'
+  - type: cad
+    title: Chirpy2605 Dragon_Burner_v0.2_v8.step Official CAD & Community Weigh-Ins
+    url: https://github.com/chirpy2605/voron/blob/main/V0/Dragon_Burner/CAD/Dragon_Burner_v0.2_v8.step
+    accessed: "2026-11-26"
+    notes: "Exact CAD volumes + PrintDB datasheets: 272.0 g on-rail excl. hotend + 46 g Dragon HF = 318.0 g on-rail (264.0 g off-rail, matching community scale weigh-ins of 253-272 g without MGN12H). CoG ~[0, -14.0, +4.5] mm, nozzle ~[0, -20.0, -50.0] mm."
+notes: Ultra-compact dual-4010 toolhead (272 g on-rail excl. hotend / 318 g dressed w/ MGN12H + Orbiter v2.0 + Dragon HF; ~264 g off-rail).
+updated: "2026-11-26"

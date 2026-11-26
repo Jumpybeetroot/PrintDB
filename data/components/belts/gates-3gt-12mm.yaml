@@ -21,8 +21,8 @@ specs:
   core_material: fiberglass
   body_material: epdm
   mass_g_per_m: 24.0
-  tensile_stiffness_n_per_strain: 63000.0
-  dynamic_stiffening_ratio: 2.0
+  tensile_stiffness_n_per_strain: 56500.0
+  dynamic_stiffening_ratio: 1.85
   tooth_stiffness_n_per_m_mm: 78000.0
   min_pulley_diameter_mm: 20.0
   max_working_tension_n: 240.0
@@ -43,6 +43,8 @@ sources:
 notes: Theoretical (datasheet-extrapolated from Gates 3GT tensile ratios; not empirically validated on CoreXY 3D
   printers).
   Gates Table 6 (Light Power & Precision manual, p. 59) lists 3MGT long-length belting only in 6, 9 and 15 mm widths, so this 12 mm
-  record's stiffness and working tension remain width-scaled estimates on the older basis; they are not consistent with the 9 mm
-  and 15 mm records, which were corrected to the Gates table on 2026-11-26.
+  record's stiffness is an estimate. Corrected 2026-11-26 from 63000 to 56500 N, the midpoint of the Table 6 9 mm (39600 N) and
+  15 mm (73400 N) rows; the 3M unit-strain modulus (30,000 lb/in per inch) x 12 / 25.4 x 0.90 narrow-belt factor gives 56700 N.
+  The working tension remains a width-scaled estimate on the older basis. dynamic_stiffening_ratio 2.0 -> 1.85 follows the 2GT
+  ratio set from controlled measurements (same neoprene / fiberglass construction; not validated on a printer).
 updated: '2026-11-26'

@@ -17,7 +17,7 @@ tags:
 verification: measured
 field_provenance:
   mass_g_per_m: measured
-  tensile_stiffness_n_per_strain: community_reported
+  tensile_stiffness_n_per_strain: calculated
 specs:
   profile: 2MGT
   pitch_mm: 2.0
@@ -25,8 +25,8 @@ specs:
   core_material: fiberglass
   body_material: epdm
   mass_g_per_m: 14.99
-  tensile_stiffness_n_per_strain: 31500.0
-  dynamic_stiffening_ratio: 2.0
+  tensile_stiffness_n_per_strain: 28300.0
+  dynamic_stiffening_ratio: 1.7945
   tooth_stiffness_n_per_m_mm: 55000.0
   min_pulley_diameter_mm: 12.0
   max_working_tension_n: 105.0
@@ -47,5 +47,7 @@ sources:
   notes: Scale-weighed 2x1658 mm (3.316 m) pair at 49.7 g (14.99 g/m); softer base elastomer requires higher tension/elongation
     and exhibits higher rolling resistance (257 Hz pluck @ 150 mm -> 110.6 Hz ZV).
 notes: 'Monolith3D scale-weighed at 14.99 g/m (49.7 g / 3.316 m). Softer base elastomer requires higher tension/elongation
-  and incurs higher rolling resistance; achieved 257 Hz pluck -> 110.6 Hz ZV at ~89 N matched tension.'
+  and incurs higher rolling resistance; achieved 257 Hz pluck -> 110.6 Hz ZV at ~89 N matched tension. Corrected 2026-11-26:
+  tensile_stiffness_n_per_strain 31500 -> 28300 N (same tension cords as the Gates 2GT 10 mm record); dynamic_stiffening_ratio
+  2.0 -> 1.7945 = 1.85 (2GT family ratio from controlled testbed measurements) x 0.97 (GT3 vs GT2 at matched tension in the shootout).'
 updated: '2026-11-26'

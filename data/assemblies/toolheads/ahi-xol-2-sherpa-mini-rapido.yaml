@@ -5,52 +5,61 @@ category: toolheads
 name: Armchair Heavy Industries XOL 2 (Sherpa Mini + Rapido 2 HF)
 manufacturer: Armchair Heavy Industries
 aliases:
-- XOL 2
-- XOL Compact Dual-5015
+  - XOL 2
+  - XOL Compact Dual-4010
 tags:
-- toolhead
-- xol
-- lightweight
-- direct-drive
-- voron
-verification: community_reported
+  - toolhead
+  - xol
+  - lightweight
+  - direct-drive
+  - voron
+verification: cad_estimate
 specs:
   mount_interface: voron-mgn12h-carriage
-  printed_mass_g: 55.0
-  hardware_mass_g: 135.0
-  misc_mass_g: 60.0
-  dressed_mass_g: 250.0
+  printed_mass_g: 50.8
+  hardware_mass_g: 255.35
+  misc_mass_g: 21.85
+  dressed_mass_g: 328.0
   cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
-  cg_offset_mm:
-  - 0.0
-  - -15.0
-  - -18.0
+  cg_offset_mm: [0.0, -18.0, 10.0]
 printed_parts:
-- name: XOL 2 Carriage, Toolhead Cage & Dual-4010/5015 Shroud (ABS/ASA)
-  material_id: materials/generic-abs
-  walls: 4
-  infill_pct: 40.0
-  layer_height_mm: 0.2
-  mass_g: 55.0
-  verification: community_reported
+  - name: XOL 2 Carriage, Main Body, Faceplate & Sherpa Mount (60.4 cm^3 ASA)
+    material_id: materials/generic-abs
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 50.8
+    verification: cad_estimate
+    notes: Exact solid volumes from Xol Toolhead Assembly Guide 20240615.step (Xol_Carriage 19.55 + Main HF body 25.32 + Faceplate/LED 3.42 + Sherpa mount 12.14 = 60.43 cm^3 -> 50.8 g @ 0.84 g/cm^3 ASA).
 bom:
-- component_id: components/motors/ldo-36sth20-1004ahg
-  qty: 1
-- component_id: components/hotends/phaetus-rapido-2-hf
-  qty: 1
+  - component_id: components/extruders/annex-sherpa-mini
+    qty: 1
+    notes: Sherpa Mini w/ LDO-36STH20-1004AHG pancake stepper (115.0 g)
+  - component_id: components/hotends/phaetus-rapido-2-hf
+    qty: 1
+    notes: Phaetus Rapido 2 HF hotend (50.0 g; nozzle at [0, -28.9, -49.3] mm rel MGN12H center)
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: Standard HIWIN MGN12H carriage block (54.0 g)
+  - component_id: components/fans/gdstime-gdb4010-24v-12000rpm
+    qty: 2
+    notes: Dual 4010 part-cooling blowers (2 x 15.0 g = 30.0 g)
+  - component_id: components/fans/delta-asb02505sha-ay6b
+    qty: 1
+    notes: 2510 axial heatsink fan (6.35 g)
 relations:
-- rel: mounts_to
-  target_id: components/linear_rails/hiwin-mgn12h
-- rel: governed_by
-  target_id: references/kinematics/corexy-motion
-- rel: governed_by
-  target_id: references/dynamics/empirical-printer-shaper-benchmarks
-  notes: Voron 2.4 300 with XOL 2 (~250 g) raises X shaper from 58.4 Hz to 66.2 Hz.
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+  - rel: governed_by
+    target_id: references/dynamics/empirical-printer-shaper-benchmarks
+    notes: Voron 2.4 300 with XOL 2 raises X shaper from 58.4 Hz to 66.2 Hz (~116 g lighter than StealthBurner CW2 on-rail).
 sources:
-- type: github
-  title: Armchair Heavy Industries Xol-Toolhead Repository & Community Scale Weigh-Ins
-  url: https://github.com/Armchair-Heavy-Industries/Xol-Toolhead
-  accessed: '2026-11-26'
-  notes: Community scale-weighed ~250 g dressed with Sherpa Mini + Rapido; 54 mm nozzle drop.
-notes: Compact lightweight open-cage toolhead (~250 g dressed; ~165 g lighter than StealthBurner CW2).
-updated: '2026-11-26'
+  - type: cad
+    title: Armchair Heavy Industries Xol-Toolhead Official Assembly STEP (20240615)
+    url: https://github.com/Armchair-Heavy-Industries/Xol-Toolhead/tree/main/CAD/assemblies
+    accessed: "2026-11-26"
+    notes: "Exact STEP solid volumes & coordinates + PrintDB datasheets: 278.0 g on-rail excl. hotend + 50 g Rapido 2 HF = 328.0 g on-rail (274 g off-rail; ~258-262 g off-rail without EBB36 PCB, matching AHI ~260 g advertised weight). Exact CAD nozzle rel MGN12H center = [0, -28.9, -49.3] mm (UHF -57.8 mm); CoG = [0, -18.0, +10.0] mm."
+notes: Compact open-cage dual-4010 toolhead (278 g on-rail excl. hotend / 328 g dressed w/ MGN12H + Sherpa Mini + Rapido 2 HF; ~274 g off-rail).
+updated: "2026-11-26"
