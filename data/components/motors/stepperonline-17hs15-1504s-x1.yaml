@@ -1,0 +1,41 @@
+id: components/motors/stepperonline-17hs15-1504s-x1
+schema_version: 1
+record_type: component
+category: motors
+name: StepperOnline 17HS15-1504S-X1
+manufacturer: OMC StepperOnline
+model: 17HS15-1504S-X1
+aliases:
+  - 17HS15-1504S-X1
+  - OMC 17HS15-1504S
+tags:
+  - nema17
+  - stepper
+  - budget
+  - voron
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 39.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.45
+  rated_current_a: 1.5
+  phase_resistance_ohm: 2.3
+  phase_inductance_mh: 4.4
+  rotor_inertia_g_cm2: 54.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 24.0
+  mass_g: 280.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: General-purpose 39 mm 1.5 A NEMA17 with 4.4 mH phase inductance
+sources:
+  - type: datasheet
+    title: StepperOnline 17HS15-1504S-X1 Official Datasheet
+    url: https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-63-74oz-in-1-5a-42x42x39mm-4-wires-w-1m-pin-connector-17hs15-1504s-x1
+    accessed: "2026-11-26"
+    notes: 39 mm body, 1.8 deg, 45 N*cm (0.45 N*m), 1.5 A, 2.3 ohm +/-10%, 4.4 mH +/-20%, 54 g*cm^2, Class B 130 C, 5x24 mm D-cut shaft, 280 g.
+notes: Widely used budget 39 mm 1.5 A NEMA17 stepper for Z-axes and Cartesian printers.
+updated: "2026-11-26"

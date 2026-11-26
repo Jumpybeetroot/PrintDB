@@ -1,0 +1,38 @@
+id: components/hotends/phaetus-dragonfly-bmo
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus Dragonfly BMO Hotend
+manufacturer: Phaetus
+model: Dragonfly BMO
+aliases:
+  - Dragonfly BMO
+  - Phaetus BMO
+tags:
+  - hotend
+  - v6
+  - groove-mount
+  - all-metal
+  - phaetus
+verification: datasheet
+field_provenance:
+  max_flow_mm3_per_s: community_reported
+specs:
+  max_temp_c: 500.0
+  max_flow_mm3_per_s: 15.0
+  nozzle_standard: V6
+  overall_length_mm: 62.35
+  mount_pattern: J-Head Groove Mount (16mm)
+  mass_g: 38.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Conical-fit bimetallic plated-copper/titanium-alloy hotend sold bare without heater or thermistor
+sources:
+  - type: datasheet
+    title: Phaetus Dragonfly BMO Official Specification
+    url: https://www.phaetus.com/
+    accessed: "2026-11-26"
+    notes: 62.35x21.7x18 mm, 38 g bare net weight (~45 g w/ hardware), V6 M6 nozzle, J-Head 16 mm groove mount, 500 C all-metal hardware rating, ~13-15 mm^3/s standard flow.
+notes: Drop-in V6-compatible bimetallic all-metal hotend with conical heatbreak-to-heatsink press fit.
+updated: "2026-11-26"

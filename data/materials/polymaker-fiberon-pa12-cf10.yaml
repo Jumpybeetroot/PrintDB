@@ -1,0 +1,40 @@
+id: materials/polymaker-fiberon-pa12-cf10
+schema_version: 1
+record_type: material
+category: materials
+name: Polymaker Fiberon PA12-CF10
+manufacturer: Polymaker
+model: Fiberon PA12-CF10
+aliases:
+  - Polymaker PA12-CF10
+  - PolyMide PA12-CF
+tags:
+  - filament
+  - pa12-cf
+  - nylon
+  - carbon-fiber
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PA12-CF10 (Nylon 12 + 10% Carbon Fiber)
+  density_g_per_cm3: 1.06
+  tensile_modulus_mpa: 3311.0
+  flexural_modulus_mpa: 3212.0
+  yield_strength_mpa: 71.6
+  creep_limit_n: 65.0
+  hd_temp_c: 105.0
+  glass_transition_c: 108.0
+  melt_temp_c: 165.0
+  print_temp_c: 280.0
+  bed_temp_c: 40.0
+field_provenance:
+  creep_limit_n: community_reported
+sources:
+  - type: datasheet
+    title: Polymaker Fiberon PA12-CF10 Technical Data Sheet
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: "Dry/annealed TDS: ISO 1183 density 1.06 g/cm^3, ISO 527 X-Y tensile modulus 3311 MPa (Z 1801 MPa), X-Y tensile strength 71.6 MPa, ISO 178 flexural modulus 2890-3535 MPa (midpoint 3212 MPa), HDT 105 C @ 1.8 MPa (131 C @ 0.45 MPa). Print 260-300 C, bed 25-50 C."
+notes: Low-warp nylon-12 carbon-fiber filament; exhibits lower modulus and higher creep under sustained AWD belt tension than PPA-CF or PPS-CF once moisture-conditioned.
+updated: "2026-11-26"

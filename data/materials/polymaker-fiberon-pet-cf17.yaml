@@ -1,0 +1,36 @@
+id: materials/polymaker-fiberon-pet-cf17
+schema_version: 1
+record_type: material
+category: materials
+name: Polymaker Fiberon PET-CF17
+manufacturer: Polymaker
+model: Fiberon PET-CF17
+aliases:
+  - Polymaker PET-CF17
+  - Fiberon PET-CF
+tags:
+  - filament
+  - pet-cf
+  - carbon-fiber
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PET-CF17 (17% Carbon Fiber)
+  density_g_per_cm3: 1.34
+  tensile_modulus_mpa: 5481.0
+  flexural_modulus_mpa: 4744.0
+  yield_strength_mpa: 65.9
+  hd_temp_c: 147.5
+  glass_transition_c: 79.3
+  melt_temp_c: 241.3
+  print_temp_c: 285.0
+  bed_temp_c: 75.0
+sources:
+  - type: datasheet
+    title: Polymaker Fiberon PET-CF17 Technical Data Sheet
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: ISO 1183 density 1.34 g/cm^3, ISO 527 X-Y tensile modulus 5481 MPa (Z 3558 MPa), X-Y tensile strength 65.9 MPa, ISO 178 flexural modulus 4744 MPa, ISO 75 HDT 147.5 C @ 0.45 MPa, Tg 79.3 C, Tm 241.3 C. Print 270-300 C, bed 70-80 C.
+notes: 17% carbon-fiber PET filament with low moisture absorption and good sustained-load stability.
+updated: "2026-11-26"

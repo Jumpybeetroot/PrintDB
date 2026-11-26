@@ -1,0 +1,47 @@
+id: components/fans/sunon-mf25101v1-1000u-g99
+schema_version: 1
+record_type: component
+category: fans
+name: Sunon MF25101V1-1000U-G99 (2510 12V MagLev Axial)
+manufacturer: Sunon
+model: MF25101V1-1000U-G99
+aliases:
+  - Sunon 2510 12V MagLev
+  - MF25101V1-1000U-G99
+tags:
+  - fan
+  - axial
+  - "2510"
+  - 12v
+  - maglev
+  - hotend-cooling
+  - xol
+  - sunon
+verification: datasheet
+specs:
+  size_code: "2510"
+  fan_type: axial
+  dimensions_mm: [25.0, 25.0, 10.0]
+  voltage_v: 12.0
+  rated_current_a: 0.050
+  power_w: 0.60
+  max_rpm: 14000.0
+  max_airflow_cfm: 3.8
+  max_static_pressure_pa: 67.3
+  bearing_type: vapo_maglev
+  pwm_control: false
+  tach_output: true
+  noise_dba: 26.0
+  mass_g: 6.8
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Quiet 26 dBA MagLev 2510 hotend fan (3.8 CFM, 67.3 Pa) recommended for Xol toolhead
+sources:
+  - type: datasheet
+    title: Sunon MF25101V1-1000U-G99 Official Datasheet (Mouser / DigiKey)
+    url: https://www.sunon.com/
+    accessed: "2026-11-26"
+    notes: 25x25x10 mm, 12 V, 0.050 A (0.058 A max), 0.60 W, 14000 RPM +/-15%, 3.8 CFM, 0.27 inH2O (67.3 Pa), Vapo MagLev, 3-wire tach, 26.0 dBA, 6.8 g.
+notes: Quiet 12V Vapo MagLev 2510 axial hotend fan with tach output listed in the Xol toolhead recommended fan BOM.
+updated: "2026-11-26"

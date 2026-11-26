@@ -1,0 +1,40 @@
+id: components/motors/ldo-36sth17-1004ahg
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 36STH17-1004AHG
+manufacturer: LDO Motors
+model: 36STH17-1004AHG
+aliases:
+  - LDO 17mm Pancake
+  - LDO 36STH17
+tags:
+  - nema14
+  - pancake
+  - extruder
+  - high-temp
+  - lightweight
+verification: datasheet
+specs:
+  frame_size: NEMA14
+  body_length_mm: 17.5
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.10
+  rated_current_a: 1.0
+  phase_resistance_ohm: 10.0
+  phase_inductance_mh: 6.0
+  rotor_inertia_g_cm2: 13.7
+  max_temp_c: 180.0
+  mass_g: 70.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Compact 17.5 mm Class H pancake stepper with integrated 10T Mod 0.5 gear
+sources:
+  - type: datasheet
+    title: LDO 36STH17-1004AHG Datasheet & Klipper TMC Autotune Motor Database
+    url: https://github.com/Klipper3d/klipper_tmc_autotune/blob/main/motor_database.cfg
+    accessed: "2026-11-26"
+    notes: 17.5 mm max body, 1.8 deg, >100 mN*m (0.10 N*m), 1.0 A, 10.0 ohm +/-10%, 6.0 mH +/-20%, 13.7 g*cm^2, Class H 180 C, 70 g bare (~73-85 g w/ Teflon leads), integrated 10T Mod 0.5 pinion.
+notes: Ultra-compact Class H 17 mm NEMA14 round pancake extruder motor used on Sherpa Mini/Micro and ultralight direct-drive toolheads.
+updated: "2026-11-26"

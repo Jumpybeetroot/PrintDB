@@ -1,8 +1,82 @@
 {
   "$defs": {
+    "BedMountSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "axial_stiffness_n_per_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Axial Stiffness N Per Mm",
+          "type": "number"
+        },
+        "damping_delta_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Damping Delta Ratio"
+        },
+        "kinematic_type": {
+          "enum": [
+            "kinematic",
+            "semi_kinematic",
+            "rigid",
+            "compliant"
+          ],
+          "title": "Kinematic Type",
+          "type": "string"
+        },
+        "lateral_stiffness_n_per_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Lateral Stiffness N Per Mm",
+          "type": "number"
+        },
+        "mount_points_count": {
+          "exclusiveMinimum": 0,
+          "title": "Mount Points Count",
+          "type": "integer"
+        },
+        "standoff_height_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Standoff Height Mm",
+          "type": "number"
+        },
+        "thermal_restraint_n_per_mm": {
+          "minimum": 0,
+          "title": "Thermal Restraint N Per Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mount_points_count",
+        "kinematic_type",
+        "axial_stiffness_n_per_mm",
+        "lateral_stiffness_n_per_mm",
+        "thermal_restraint_n_per_mm",
+        "standoff_height_mm"
+      ],
+      "title": "BedMountSpecs",
+      "type": "object"
+    },
     "BeltSpecs": {
       "additionalProperties": false,
       "properties": {
+        "body_material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Material"
+        },
         "breaking_strength_n": {
           "anyOf": [
             {
@@ -25,6 +99,19 @@
           ],
           "title": "Core Material",
           "type": "string"
+        },
+        "dynamic_stiffening_ratio": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dynamic Stiffening Ratio"
         },
         "mass_g_per_m": {
           "exclusiveMinimum": 0,
@@ -65,10 +152,13 @@
         "profile": {
           "enum": [
             "2GT",
+            "2MGT",
             "3GT",
             "5GT",
             "MXL",
             "HTD3M",
+            "AT3",
+            "AT5",
             "other"
           ],
           "title": "Profile",
@@ -99,6 +189,19 @@
           ],
           "default": null,
           "title": "Tooth Height Mm"
+        },
+        "tooth_stiffness_n_per_m_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tooth Stiffness N Per M Mm"
         },
         "total_height_mm": {
           "anyOf": [
@@ -592,6 +695,19 @@
     "HotendSpecs": {
       "additionalProperties": false,
       "properties": {
+        "block_mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Mass G"
+        },
         "heater_power_w": {
           "anyOf": [
             {
@@ -678,6 +794,19 @@
           "default": null,
           "title": "Nozzle Standard"
         },
+        "overall_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overall Length Mm"
+        },
         "thermistor_type": {
           "anyOf": [
             {
@@ -689,6 +818,19 @@
           ],
           "default": null,
           "title": "Thermistor Type"
+        },
+        "tip_stiffness_n_per_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tip Stiffness N Per Mm"
         }
       },
       "required": [
@@ -701,6 +843,32 @@
     "LinearRailSpecs": {
       "additionalProperties": false,
       "properties": {
+        "ball_diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ball Diameter Mm"
+        },
+        "ball_rows_count": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ball Rows Count"
+        },
         "carriage_mass_g": {
           "exclusiveMinimum": 0,
           "title": "Carriage Mass G",
@@ -710,6 +878,8 @@
           "enum": [
             "C",
             "H",
+            "CA",
+            "UU",
             "other"
           ],
           "title": "Carriage Type",
@@ -727,6 +897,19 @@
           ],
           "default": null,
           "title": "Dynamic Load N"
+        },
+        "effective_block_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Block Length Mm"
         },
         "mass_g": {
           "anyOf": [
@@ -748,6 +931,8 @@
             "Z0",
             "Z1",
             "ZF",
+            "ZA",
+            "ZB",
             "unknown"
           ],
           "title": "Preload",
@@ -763,6 +948,10 @@
             "MGW9",
             "MGW12",
             "MGW15",
+            "HGH15",
+            "LM8UU",
+            "LM10UU",
+            "LM12UU",
             "other"
           ],
           "title": "Profile",
@@ -793,6 +982,32 @@
           ],
           "default": null,
           "title": "Rail Mass G Per M"
+        },
+        "roll_half_span_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Roll Half Span Mm"
+        },
+        "seal_drag_n": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seal Drag N"
         },
         "stack_height_mm": {
           "anyOf": [
@@ -1008,6 +1223,103 @@
         "mass_g"
       ],
       "title": "MotorSpecs",
+      "type": "object"
+    },
+    "ProfileSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "area_mm2": {
+          "exclusiveMinimum": 0,
+          "title": "Area Mm2",
+          "type": "number"
+        },
+        "default_material_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Material Id"
+        },
+        "iy_mm4": {
+          "exclusiveMinimum": 0,
+          "title": "Iy Mm4",
+          "type": "number"
+        },
+        "iz_mm4": {
+          "exclusiveMinimum": 0,
+          "title": "Iz Mm4",
+          "type": "number"
+        },
+        "j_mm4": {
+          "exclusiveMinimum": 0,
+          "title": "J Mm4",
+          "type": "number"
+        },
+        "mass_g_per_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G Per M"
+        },
+        "outer_height_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Outer Height Mm",
+          "type": "number"
+        },
+        "outer_width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Outer Width Mm",
+          "type": "number"
+        },
+        "profile_type": {
+          "enum": [
+            "extrusion",
+            "tube",
+            "cnc_beam",
+            "rail",
+            "rod",
+            "flat_bar",
+            "other"
+          ],
+          "title": "Profile Type",
+          "type": "string"
+        },
+        "wall_thickness_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wall Thickness Mm"
+        }
+      },
+      "required": [
+        "profile_type",
+        "outer_width_mm",
+        "outer_height_mm",
+        "area_mm2",
+        "iy_mm4",
+        "iz_mm4",
+        "j_mm4"
+      ],
+      "title": "ProfileSpecs",
       "type": "object"
     },
     "PulleySpecs": {
@@ -1300,6 +1612,130 @@
       ],
       "title": "SourceRef",
       "type": "object"
+    },
+    "ZDriveSpecs": {
+      "additionalProperties": false,
+      "properties": {
+        "backlash_um": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Backlash Um"
+        },
+        "diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diameter Mm"
+        },
+        "drive_kind": {
+          "enum": [
+            "leadscrew",
+            "ballscrew",
+            "belted_z",
+            "other"
+          ],
+          "title": "Drive Kind",
+          "type": "string"
+        },
+        "drive_stiffness_n_per_um": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Drive Stiffness N Per Um"
+        },
+        "lead_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lead Mm"
+        },
+        "mass_g_per_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G Per M"
+        },
+        "nut_stiffness_n_per_um": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nut Stiffness N Per Um"
+        },
+        "root_area_mm2": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Root Area Mm2"
+        },
+        "thrust_stiffness_n_per_um": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thrust Stiffness N Per Um"
+        }
+      },
+      "required": [
+        "drive_kind"
+      ],
+      "title": "ZDriveSpecs",
+      "type": "object"
     }
   },
   "$id": "https://printdb.org/schemas/component.schema.json",
@@ -1325,7 +1761,10 @@
         "extruders",
         "sensors",
         "boards",
-        "fasteners"
+        "fasteners",
+        "profiles",
+        "z_drives",
+        "bed_mounts"
       ],
       "title": "Category",
       "type": "string"
@@ -1455,6 +1894,15 @@
         },
         {
           "$ref": "#/$defs/FastenerSpecs"
+        },
+        {
+          "$ref": "#/$defs/ProfileSpecs"
+        },
+        {
+          "$ref": "#/$defs/ZDriveSpecs"
+        },
+        {
+          "$ref": "#/$defs/BedMountSpecs"
         }
       ],
       "title": "Specs"

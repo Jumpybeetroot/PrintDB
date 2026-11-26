@@ -1,0 +1,40 @@
+id: components/hotends/e3d-revo-micro
+schema_version: 1
+record_type: component
+category: hotends
+name: E3D Revo Micro (40W 24V)
+manufacturer: E3D
+model: Revo Micro
+aliases:
+  - Revo Micro
+  - E3D Revo Micro
+tags:
+  - hotend
+  - revo
+  - lightweight
+  - 24v
+  - compact
+verification: datasheet
+specs:
+  max_temp_c: 300.0
+  heater_power_w: 40.0
+  heater_voltage_v: 24.0
+  thermistor_type: ATC Semitec 104NT-4-R025H42G
+  nozzle_standard: Revo
+  mount_pattern: M12x1.5 Threaded Mount (5mm depth)
+  mass_g: 30.0
+relations:
+  - rel: compatible_with
+    target_id: components/sensors/atc-semitec-104nt-4
+    notes: Revo HeaterCore integrates an ATC Semitec 104NT-4 thermistor
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: 40 W ceramic Revo HeaterCore thermal capacitance
+sources:
+  - type: datasheet
+    title: E3D Revo Micro Official Datasheet
+    url: https://e3d-online.com/
+    accessed: "2026-11-26"
+    notes: 30.0 g complete, 40 W 12V/24V HeaterCore, 300 C max temp, M12x1.5 (5 mm depth) threaded heatsink mount.
+notes: Compact lightweight threaded-mount E3D Revo hotend for small and ultralight direct-drive toolheads.
+updated: "2026-11-26"

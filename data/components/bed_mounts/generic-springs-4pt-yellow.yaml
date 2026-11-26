@@ -1,0 +1,35 @@
+id: components/bed_mounts/generic-springs-4pt-yellow
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: 4-Point Yellow Die Springs
+manufacturer: Generic
+model: Springs 4-Pt
+aliases:
+- springs_4pt
+- Springs 4-Pt
+tags:
+- bed-mount
+- compliant
+- bed
+verification: calculated
+specs:
+  mount_points_count: 4
+  kinematic_type: compliant
+  axial_stiffness_n_per_mm: 16.0
+  lateral_stiffness_n_per_mm: 4.5
+  thermal_restraint_n_per_mm: 9.0
+  standoff_height_mm: 20.0
+  damping_delta_ratio: 0.004
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: paper
+  title: 4-Point Yellow Die Compression Bed Springs
+  url: https://www.matweb.com/
+  accessed: '2026-11-26'
+  notes: Classic leveling die springs; very low lateral & vertical stiffness prone to bed ringing and Z-bounce
+notes: Classic leveling die springs; very low lateral & vertical stiffness prone to bed ringing and Z-bounce
+updated: '2026-11-26'

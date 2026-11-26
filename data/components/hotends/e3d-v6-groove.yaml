@@ -1,0 +1,44 @@
+id: components/hotends/e3d-v6-groove
+schema_version: 1
+record_type: component
+category: hotends
+name: E3D V6 Groove-Mount Hotend (40W)
+manufacturer: E3D
+model: V6
+aliases:
+- E3D V6
+- V6 Groove-Mount
+tags:
+- hotend
+- v6
+- groove-mount
+- 24v
+verification: datasheet
+specs:
+  max_temp_c: 285.0
+  heater_power_w: 40.0
+  heater_voltage_v: 24.0
+  nozzle_standard: V6
+  meltzone_length_mm: 12.5
+  overall_length_mm: 62.3
+  mount_pattern: J-Head Groove Mount (16mm)
+  tip_stiffness_n_per_mm: 45.0
+  block_mass_g: 12.0
+  mass_g: 42.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 40.0 W heater block (12.0 g) and 12.5 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+sources:
+- type: datasheet
+  title: E3D V6 Official CAD Drawing & Specification
+  url: https://e3d-online.com/products/v6-all-metal-hotend
+  accessed: '2026-11-26'
+  notes: Classic all-metal groove-mount hotend (62.3 mm OAL, 12.5 mm melt zone, 40 W cartridge); narrow stainless
+    neck gives ~45 N/mm lateral tip stiffness.
+notes: Classic all-metal groove-mount hotend (62.3 mm OAL, 12.5 mm melt zone, 40 W cartridge); narrow stainless
+  neck gives ~45 N/mm lateral tip stiffness.
+updated: '2026-11-26'

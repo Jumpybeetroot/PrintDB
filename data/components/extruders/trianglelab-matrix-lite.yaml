@@ -1,0 +1,33 @@
+id: components/extruders/trianglelab-matrix-lite
+schema_version: 1
+record_type: component
+category: extruders
+name: Trianglelab Matrix Lite Direct Drive Extruder
+manufacturer: Trianglelab
+model: Matrix Lite
+aliases:
+  - Matrix Lite
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - integrated
+  - trianglelab
+verification: datasheet
+specs:
+  drive_type: dual_gear
+  gear_ratio: "3:1"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 256.0
+relations:
+  - rel: variant_of
+    target_id: components/extruders/trianglelab-matrix
+    notes: Compact slim-motor Matrix variant saving ~101 g vs standard Matrix
+sources:
+  - type: product_page
+    title: Trianglelab Matrix Lite Official Product Specification
+    url: https://www.trianglelab.net/
+    accessed: "2026-11-26"
+    notes: 256 g complete with hotside and slim stepper, 3:1 dual-gear reduction.
+notes: Slimmer, ~100 g lighter variant of the Trianglelab Matrix integrated direct-drive extruder.
+updated: "2026-11-26"

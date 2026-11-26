@@ -1,0 +1,31 @@
+id: components/sensors/omron-tl-q5mc2-z
+schema_version: 1
+record_type: component
+category: sensors
+name: Omron TL-Q5MC2-Z Inductive Proximity Probe
+manufacturer: Omron
+model: TL-Q5MC2-Z
+aliases:
+  - Omron TL-Q5MC2
+  - TL-Q5MC2-Z
+tags:
+  - probe
+  - inductive
+  - voron
+  - omron
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: gpio
+  kalico_sensor_type: probe
+  min_temp_c: -25.0
+  max_temp_c: 70.0
+  mass_g: 60.0
+sources:
+  - type: datasheet
+    title: Omron TL-Q5 Series Proximity Sensor Datasheet
+    url: https://www.rs-online.com/
+    accessed: "2026-11-26"
+    notes: NPN NC 3-wire 10-30 VDC, 5.0 mm +/-10% sensing distance (set 0-4 mm on iron), -25 C to +70 C, 60 g with 2 m pre-wired cable (90 g packaged).
+notes: Industrial Japanese inductive proximity switch used as the original Voron 2.4 / Trident stock bed probe.
+updated: "2026-11-26"

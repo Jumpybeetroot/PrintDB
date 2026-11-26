@@ -88,9 +88,9 @@ def test_build_search_graph_bom_and_curves(tmp_path: Path, monkeypatch: pytest.M
     assert "components/motors/ldo-42sth48-2504ac" in paths.index_md_path.read_text(encoding="utf-8")
 
     with printdb.open(REPO_ROOT) as db:
-        # FTS5 search
+        # FTS5 search (resilient as catalog grows)
         fans = db.search("5015 24v", category="fans")
-        assert [f.id for f in fans] == ["components/fans/gdstime-gdb5015-24v-dual-ball"]
+        assert "components/fans/gdstime-gdb5015-24v-dual-ball" in [f.id for f in fans]
 
         # Structured numeric filtering + SI conversion (resilient as catalog grows)
         motors = db.search(

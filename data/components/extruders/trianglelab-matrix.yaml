@@ -1,0 +1,33 @@
+id: components/extruders/trianglelab-matrix
+schema_version: 1
+record_type: component
+category: extruders
+name: Trianglelab Matrix Direct Drive Extruder
+manufacturer: Trianglelab
+model: Matrix
+aliases:
+  - Trianglelab Matrix
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - integrated
+  - trianglelab
+verification: community_reported
+specs:
+  drive_type: dual_gear
+  gear_ratio: "3:1"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 357.0
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: Hemera-style 3:1 integrated direct-drive extruder + hotend assembly (357 g complete)
+sources:
+  - type: product_page
+    title: Trianglelab Matrix Review & Measured Weight (3DPrintBeginner)
+    url: https://www.3dprintbeginner.com/
+    accessed: "2026-11-26"
+    notes: 357 g complete with hotside and stepper motor, 3:1 dual-gear drive.
+notes: Integrated Hemera-style direct-drive extruder and heatsink assembly from Trianglelab.
+updated: "2026-11-26"

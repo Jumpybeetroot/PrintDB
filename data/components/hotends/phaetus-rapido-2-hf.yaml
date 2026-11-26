@@ -1,0 +1,45 @@
+id: components/hotends/phaetus-rapido-2-hf
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus Rapido 2 HF Hotend (85W)
+manufacturer: Phaetus
+model: Rapido 2 HF
+aliases:
+- Rapido 2 HF
+- Rapido V2 HF
+tags:
+- hotend
+- v6
+- ceramic-heater
+- high-flow
+- voron
+verification: datasheet
+specs:
+  max_temp_c: 350.0
+  heater_power_w: 85.0
+  heater_voltage_v: 24.0
+  nozzle_standard: V6
+  meltzone_length_mm: 22.0
+  overall_length_mm: 71.0
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  tip_stiffness_n_per_mm: 500.0
+  block_mass_g: 14.0
+  mass_g: 50.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 85.0 W heater block (14.0 g) and 22.0 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+sources:
+- type: datasheet
+  title: Phaetus Rapido 2 HF Official Specification
+  url: https://www.phaetus.com/products/rapido-hotend-2
+  accessed: '2026-11-26'
+  notes: Cylindrical 85 W ceramic-heater high-flow hotend (71.0 mm OAL, 22 mm melt zone, 50 g dressed, ~500 N/mm
+    tip stiffness).
+notes: Cylindrical 85 W ceramic-heater high-flow hotend (71.0 mm OAL, 22 mm melt zone, 50 g dressed, ~500 N/mm tip
+  stiffness).
+updated: '2026-11-26'

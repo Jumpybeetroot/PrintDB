@@ -1,0 +1,40 @@
+id: materials/generic-pom-delrin
+schema_version: 1
+record_type: material
+category: materials
+name: POM / Delrin (Acetal Homopolymer)
+manufacturer: DuPont / Generic
+model: Delrin Homopolymer
+aliases:
+  - Delrin
+  - Acetal
+  - POM
+tags:
+  - polymer
+  - pom
+  - delrin
+  - low-friction
+  - z-nut
+  - hardware
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: POM (Polyoxymethylene Homopolymer)
+  density_g_per_cm3: 1.41
+  tensile_modulus_mpa: 3100.0
+  flexural_modulus_mpa: 2760.0
+  poissons_ratio: 0.35
+  yield_strength_mpa: 72.0
+  hd_temp_c: 124.0
+  melt_temp_c: 175.0
+  thermal_conductivity_w_per_mk: 0.37
+  specific_heat_j_per_kgk: 1470.0
+  cte_um_per_mk: 122.0
+sources:
+  - type: datasheet
+    title: DuPont Delrin Homopolymer / MatWeb Engineering Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Density 1.41-1.42 g/cm^3, E 3100 MPa, Flex E 2620-2900 MPa (2760 nom), Poisson 0.35, yield 69-76 MPa, HDT 121-136 C @ 1.8 MPa (169-175 C @ 0.45 MPa), Tm 175-178 C, k 0.37 W/(m*K), Cp 1470-1500 J/(kg*K), CTE 120-137 um/(m*K).
+notes: Low-friction wear-resistant acetal homopolymer standard for TR8 anti-backlash Z-nuts, V-wheel rollers, and machined bushings.
+updated: "2026-11-26"

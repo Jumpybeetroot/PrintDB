@@ -1,0 +1,43 @@
+id: components/extruders/annex-sherpa-mini
+schema_version: 1
+record_type: component
+category: extruders
+name: Annex Engineering Sherpa Mini Extruder
+manufacturer: Annex Engineering
+model: Sherpa Mini
+aliases:
+  - Sherpa Mini
+  - Annex Sherpa Mini
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - lightweight
+  - annex
+  - open-source
+verification: community_reported
+field_provenance:
+  drive_type: datasheet
+  gear_ratio: datasheet
+  default_motor_id: datasheet
+  mass_without_motor_g: community_reported
+  mass_with_motor_g: community_reported
+specs:
+  drive_type: dual_gear
+  gear_ratio: "50:10"
+  filament_diameter_mm: 1.75
+  mass_without_motor_g: 40.0
+  mass_with_motor_g: 115.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: Open-source BMG dual-gear extruder (50:10 with 10T pinion or 50:8 R2 with 8T pinion)
+sources:
+  - type: github
+    title: Annex Engineering Sherpa Mini Official GitHub Repository
+    url: https://github.com/Annex-Engineering/Sherpa_Mini-Extruder
+    accessed: "2026-11-26"
+    notes: Supports 50:10 (5:1) or 50:8 (6.25:1 R2) gear ratios with NEMA14 17 mm or 20 mm pancake motors; ~40 g hardware+printed, ~110-117 g complete with motor.
+notes: Ubiquitous lightweight open-source direct-drive extruder used on Xol, Dragon Burner, Annex K3, and compact CoreXY toolheads.
+updated: "2026-11-26"

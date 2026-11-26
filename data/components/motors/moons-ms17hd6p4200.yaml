@@ -1,0 +1,44 @@
+id: components/motors/moons-ms17hd6p4200
+schema_version: 1
+record_type: component
+category: motors
+name: MOONS' MS17HD6P4200
+manufacturer: MOONS'
+model: MS17HD6P4200
+aliases:
+  - MS17HD6P4200
+  - MOONS 48mm 2A NEMA17
+tags:
+  - nema17
+  - moons
+  - voron
+  - corexy
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.3
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.63
+  rated_current_a: 2.0
+  phase_resistance_ohm: 1.3
+  phase_inductance_mh: 2.9
+  rotor_inertia_g_cm2: 82.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 24.0
+  mass_g: 360.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Baseline 1.8 deg 2.0 A NEMA17 (0.63 N*m vs 0.67 N*m on MS17HD6P420I-04)
+  - rel: variant_of
+    target_id: components/motors/moons-ms17hd6p420i-04
+    notes: Standard-shaft 0.63 N*m sibling of MS17HD6P420I-04
+sources:
+  - type: datasheet
+    title: MOONS' MS17HD6P4200 Official Datasheet
+    url: https://www.moonsindustries.com/ms17hd6p4200-p
+    accessed: "2026-11-26"
+    notes: 48.3 mm body, 1.8 deg, 89.22 oz-in (0.63 N*m), 2.0 A, 1.3 ohm +/-10%, 2.9 mH, 82 g*cm^2, Class B 130 C, 5x24 mm shaft, 360 g.
+notes: Standard 48 mm MOONS' 1.8 deg 2.0 A NEMA17 stepper widely used in Formbot/community Voron kits.
+updated: "2026-11-26"

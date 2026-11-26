@@ -1,0 +1,44 @@
+id: components/pulleys/generic-2gt-20t-6mm-drive-pulley
+schema_version: 1
+record_type: component
+category: pulleys
+name: Generic 20T 2GT Aluminum Drive Pulley (6mm Belt, 5mm Bore)
+manufacturer: Generic
+model: 2GT-20T-6mm-5mm
+aliases:
+  - 20T GT2 Pulley 6mm
+  - GT2 20T 5mm Bore
+tags:
+  - pulley
+  - 2gt
+  - 20t
+  - 6mm
+  - aluminum
+  - corexy
+verification: datasheet
+field_provenance:
+  pitch_diameter_mm: datasheet
+  mass_g: community_reported
+specs:
+  pulley_type: toothed_pulley
+  profile: 2GT
+  teeth: 20
+  belt_width_mm: 6.0
+  bore_mm: 5.0
+  pitch_diameter_mm: 12.732
+  mass_g: 5.5
+relations:
+  - rel: compatible_with
+    target_id: components/belts/gates-2gt-6mm-ll
+    notes: 20T x 2 mm pitch = 40 mm rotation_distance per motor revolution
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Pitch radius r = 6.366 mm maps stepper torque to linear belt force F = T / r
+sources:
+  - type: datasheet
+    title: Gates 2GT / Misumi 20T 2GT Pulley Geometry Standard
+    url: https://www.misumi-ec.com/
+    accessed: "2026-11-26"
+    notes: Exact pitch diameter 20 * 2 / pi = 12.7324 mm (OD 12.22 mm), 5 mm bore, 6 mm belt groove; typical aluminum mass with grub screws 5.0-6.0 g (nominal 5.5 g).
+notes: Standard 20-tooth 2GT aluminum stepper drive pulley for 6 mm CoreXY and Cartesian belts (40 mm/rev).
+updated: "2026-11-26"

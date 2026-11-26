@@ -1,0 +1,35 @@
+id: components/hotends/dropeffect-next-g
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus / DropEffect neXt G Hotend
+manufacturer: Phaetus / DropEffect
+model: neXt G
+aliases:
+  - DropEffect neXt G
+  - Phaetus neXt G
+tags:
+  - hotend
+  - ceramic-heater
+  - dragon-mount
+  - compact
+  - high-flow
+verification: datasheet
+specs:
+  max_temp_c: 320.0
+  max_flow_mm3_per_s: 45.0
+  overall_length_mm: 52.4
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  mass_g: 40.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Compact 52.4 mm ceramic-plate hotend (280 C w/ 104NT; 320-350 C w/ PT1000)
+sources:
+  - type: datasheet
+    title: DropEffect / Phaetus neXt G Official Product Specification (3DJake / DFH)
+    url: https://dfh.fm/
+    accessed: "2026-11-26"
+    notes: 40.0 g, 52.4x23.0x30.0 mm, Dragon 4-bolt rigid mount, planar ceramic heater, 280 C (104NT) / 320-350 C (PT1000), up to 45 mm^3/s with UHF nut.
+notes: Compact lightweight ceramic-heated hotend co-developed by DropEffect and Phaetus using the standard 4-bolt Dragon mount.
+updated: "2026-11-26"

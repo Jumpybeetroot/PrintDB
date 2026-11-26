@@ -1,0 +1,52 @@
+id: assemblies/toolheads/ahi-archetype-cpap-goliath-air
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Armchair Heavy Industries Archetype CPAP (Goliath Air)
+manufacturer: Armchair Heavy Industries
+aliases:
+- Archetype CPAP
+- Archetype Breakneck
+tags:
+- toolhead
+- archetype
+- cpap
+- ultra-lightweight
+verification: community_reported
+specs:
+  mount_interface: voron-mgn12h-carriage
+  printed_mass_g: 38.0
+  hardware_mass_g: 100.2
+  misc_mass_g: 96.8
+  dressed_mass_g: 235.0
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm:
+  - 0.0
+  - -11.0
+  - -12.0
+printed_parts:
+- name: Archetype CPAP Nozzle Duct & Mount (PPA-CF / ABS)
+  material_id: materials/generic-ppa-cf-annealed
+  walls: 4
+  infill_pct: 40.0
+  layer_height_mm: 0.2
+  mass_g: 38.0
+  verification: community_reported
+bom:
+- component_id: components/hotends/mellow-goliath-air
+  qty: 1
+- component_id: components/sensors/beacon-rev-h
+  qty: 1
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/hiwin-mgn12h
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: github
+  title: Armchair Heavy Industries Archetype Repository
+  url: https://github.com/Armchair-Heavy-Industries/Archetype
+  accessed: '2026-11-26'
+  notes: Remote-cooling CPAP ultra-low-CoG toolhead (~235 g with Goliath Air; 48 mm nozzle drop).
+notes: Remote-blower CPAP plate-sandwich toolhead for high-acceleration AWD builds (~235 g dressed).
+updated: '2026-11-26'

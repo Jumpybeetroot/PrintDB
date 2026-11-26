@@ -55,8 +55,8 @@ sources:
     url: https://www.pearson.com/
     accessed: "2026-11-26"
   - type: datasheet
-    title: Gates PowerGrip GT2 Belt Drive Design Manual
-    url: https://www.gates.com/us/en/power-transmission/synchronous-belts.html
+    title: Gates Light Power & Precision Drive Design Manual (PowerGrip GT2/GT3; distributor-hosted copy)
+    url: https://www.maxiparts.com.au/Documents/Supplier/Gates/light-power-and-precision-manual.pdf
     accessed: "2026-11-26"
 updated: "2026-11-26"
 ---

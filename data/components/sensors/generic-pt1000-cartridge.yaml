@@ -1,0 +1,44 @@
+id: components/sensors/generic-pt1000-cartridge
+schema_version: 1
+record_type: component
+category: sensors
+name: Generic PT1000 3x15mm Platinum RTD Cartridge (500C)
+manufacturer: Generic
+model: PT1000 3x15mm
+aliases:
+  - PT1000 Cartridge
+  - PT1000 500C
+tags:
+  - thermistor
+  - rtd
+  - pt1000
+  - high-temp
+  - klipper
+  - kalico
+verification: datasheet
+specs:
+  sensor_type: thermistor
+  interface: analog
+  kalico_sensor_type: PT1000
+  nominal_resistance_ohm: 1000.0
+  min_temp_c: 0.0
+  max_temp_c: 500.0
+curves:
+  rt:
+    path: data/curves/sensors/generic-pt1000-cartridge__rt.csv
+    description: Official IEC 60751 Callendar-Van Dusen resistance vs temperature table (0 C to 500 C in 25 C steps; R0=1000 ohm, alpha=0.00385)
+    conditions:
+      r0_ohm: 1000.0
+      alpha: 0.00385
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Linear platinum RTD (IEC 60751, 1000 ohm @ 0 C) enabling high-temp printing up to 500 C
+sources:
+  - type: datasheet
+    title: IEC 60751 PT1000 & Klipper Config Reference
+    url: https://www.klipper3d.org/Config_Reference.html
+    accessed: "2026-11-26"
+    notes: 1000 ohm at 0 C, 2-wire direct ADC (4.7 kOhm or 2.2 kOhm pull-up) or SPI via MAX31865 amplifier, rated to 500 C in 3x15 mm stainless cartridge.
+notes: Standard high-temperature platinum RTD cartridge sensor used in Chube, Rapido 2 Plus, Goliath, and high-temp PPS/PEEK hotends.
+updated: "2026-11-26"

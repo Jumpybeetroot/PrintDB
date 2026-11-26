@@ -1,0 +1,39 @@
+id: materials/generic-fr4-g10-garolite
+schema_version: 1
+record_type: material
+category: materials
+name: FR4 / G10 Garolite (Woven Fiberglass Epoxy Laminate)
+manufacturer: Generic
+aliases:
+  - Garolite G10
+  - FR4 Sheet
+  - G10 Fiberglass
+tags:
+  - composite
+  - fiberglass
+  - g10
+  - fr4
+  - build-plate
+  - insulator
+verification: datasheet
+specs:
+  material_class: composite
+  polymer_or_alloy: Woven Fiberglass / Epoxy Laminate (G10 / FR4)
+  density_g_per_cm3: 1.80
+  tensile_modulus_mpa: 16000.0
+  flexural_modulus_mpa: 18600.0
+  poissons_ratio: 0.14
+  yield_strength_mpa: 310.0
+  hd_temp_c: 140.0
+  glass_transition_c: 125.0
+  thermal_conductivity_w_per_mk: 0.30
+  specific_heat_j_per_kgk: 1200.0
+  cte_um_per_mk: 12.5
+sources:
+  - type: datasheet
+    title: MatWeb / Laminated Plastics NEMA G10 / FR4 Engineering Properties
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Density 1.75-1.85 g/cm^3, in-plane E 13-18.6 GPa (16 GPa nom), Flex E 17-24 GPa (18.6 GPa nom), Poisson 0.12-0.17, LW UTS 310-345 MPa (CW 262-290 MPa), HDT >130-140 C, Tg 115-135 C (thermoset), k 0.25-0.40 W/(m*K), Cp 1000-1400 J/(kg*K), in-plane CTE 10-15 um/(m*K).
+notes: High-stiffness, low-CTE thermoset epoxy-glass laminate used for nylon/PETG build surfaces, thermal bed standoffs, and PCB substrates.
+updated: "2026-11-26"

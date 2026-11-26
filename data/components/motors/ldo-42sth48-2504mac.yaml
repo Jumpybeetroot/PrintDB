@@ -1,0 +1,46 @@
+id: components/motors/ldo-42sth48-2504mac
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH48-2504MAC
+manufacturer: LDO Motors
+model: LDO 42STH48-2504MAC
+aliases:
+- LDO 2504MAC
+- LDO 0.9deg 2504
+tags:
+- nema17
+- 0-9deg
+- corexy
+- low-vfa
+- high-speed
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 0.9
+  holding_torque_nm: 0.45
+  rated_current_a: 2.5
+  phase_resistance_ohm: 1.2
+  phase_inductance_mh: 1.5
+  rotor_inertia_g_cm2: 85.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  mass_g: 340.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (1.5 mH), resistance (1.2 ohm), and rotor inertia (85.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: LDO-42STH48-2504MAC Official Technical Datasheet
+  url: https://ldomotion.com/p/42sth48-2504mac
+  accessed: '2026-11-26'
+  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: 48 mm 0.9 deg (400 steps/rev) 2.5 A 1.5 mH NEMA 17 delivering 2x electromagnetic spring stiffness (100 pole
+  pairs) and lower VFA.
+updated: '2026-11-26'

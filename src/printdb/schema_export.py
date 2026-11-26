@@ -30,6 +30,9 @@ CATEGORY_SINGULAR_NAMES: dict[str, str] = {
     "sensors": "sensor",
     "boards": "board",
     "fasteners": "fastener",
+    "profiles": "profile",
+    "z_drives": "z_drive",
+    "bed_mounts": "bed_mount",
 }
 
 

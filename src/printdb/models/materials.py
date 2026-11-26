@@ -17,13 +17,20 @@ class MaterialSpecs(BaseModel):
     density_g_per_cm3: float = Field(gt=0)
     tensile_modulus_mpa: float | None = Field(default=None, gt=0)
     flexural_modulus_mpa: float | None = Field(default=None, gt=0)
+    shear_modulus_mpa: float | None = Field(default=None, gt=0)
+    poissons_ratio: float | None = Field(default=None, gt=0, lt=0.5)
     yield_strength_mpa: float | None = Field(default=None, gt=0)
+    creep_limit_n: float | None = Field(default=None, gt=0)
+    damping_ratio: float | None = Field(default=None, ge=0, le=0.5)
     hd_temp_c: float | None = Field(default=None, gt=0)
     glass_transition_c: float | None = Field(default=None)
+    melt_temp_c: float | None = Field(default=None, gt=0)
     print_temp_c: float | None = Field(default=None, gt=0)
+    bed_temp_c: float | None = Field(default=None, ge=0)
+    power_law_index_ratio: float | None = Field(default=None, gt=0, le=1.5)
     thermal_conductivity_w_per_mk: float | None = Field(default=None, gt=0)
     specific_heat_j_per_kgk: float | None = Field(default=None, gt=0)
-    cte_um_per_mk: float | None = Field(default=None, gt=0)
+    cte_um_per_mk: float | None = Field(default=None)
 
 
 class MaterialRecord(BaseRecord):

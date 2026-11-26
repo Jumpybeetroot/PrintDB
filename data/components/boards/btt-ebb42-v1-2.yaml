@@ -1,0 +1,41 @@
+id: components/boards/btt-ebb42-v1-2
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech EBB42 CAN v1.2
+manufacturer: BigTreeTech
+model: EBB42 CAN v1.2
+aliases:
+  - BTT EBB42
+  - EBB42 v1.2
+tags:
+  - toolhead-board
+  - can
+  - usb
+  - tmc2209
+  - adxl345
+  - nema17
+  - btt
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  board_type: toolhead_board
+  mcu: STM32G0B1CBT6
+  bus: usb_can
+  onboard_driver: TMC2209
+  onboard_accel: ADXL345
+  mount_pattern: NEMA17 31x31mm M3
+  mass_g: 32.0
+relations:
+  - rel: variant_of
+    target_id: components/boards/btt-ebb36-v1-2
+    notes: Square 40x40 mm NEMA17-mount sibling of the round NEMA14 EBB36 CAN v1.2
+sources:
+  - type: github
+    title: BigTreeTech EBB Series Official GitHub & Wiki
+    url: https://github.com/bigtreetech/EBB
+    accessed: "2026-11-26"
+    notes: STM32G0B1CBT6 64 MHz, USB+CAN, onboard TMC2209 (UART) + ADXL345, 40x40 mm PCB (31x31 mm M3 NEMA17 mount). Vendor-listed weight 32 g (bare board w/o heatsink ~15-20 g community reported).
+notes: CAN/USB toolhead PCB sized for rear mounting on NEMA17 direct-drive extruders.
+updated: "2026-11-26"

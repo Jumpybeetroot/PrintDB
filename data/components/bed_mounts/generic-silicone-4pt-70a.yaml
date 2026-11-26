@@ -1,0 +1,35 @@
+id: components/bed_mounts/generic-silicone-4pt-70a
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: 4-Point Silicone Spacers (70A)
+manufacturer: Generic
+model: Silicone 4-Pt
+aliases:
+- silicone_4pt
+- Silicone 4-Pt
+tags:
+- bed-mount
+- compliant
+- bed
+verification: calculated
+specs:
+  mount_points_count: 4
+  kinematic_type: compliant
+  axial_stiffness_n_per_mm: 48.0
+  lateral_stiffness_n_per_mm: 16.0
+  thermal_restraint_n_per_mm: 32.0
+  standoff_height_mm: 16.0
+  damping_delta_ratio: 0.008
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: paper
+  title: 4-Point 70A Shore Silicone Bed Spacers
+  url: https://www.matweb.com/
+  accessed: '2026-11-26'
+  notes: Compliant 70A silicone columns relieve thermal stress and add damping, but allow noticeable bed bounce/tilt
+notes: Compliant 70A silicone columns relieve thermal stress and add damping, but allow noticeable bed bounce/tilt
+updated: '2026-11-26'

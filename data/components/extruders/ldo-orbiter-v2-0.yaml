@@ -1,0 +1,37 @@
+id: components/extruders/ldo-orbiter-v2-0
+schema_version: 1
+record_type: component
+category: extruders
+name: LDO Orbiter v2.0 Extruder
+manufacturer: LDO Motors
+model: Orbiter v2.0
+aliases:
+  - Orbiter 2
+  - Orbiter v2
+  - Orbiter 2.0
+tags:
+  - extruder
+  - planetary
+  - direct-drive
+  - lightweight
+  - ldo
+verification: datasheet
+specs:
+  drive_type: planetary
+  gear_ratio: "7.5:1"
+  filament_diameter_mm: 1.75
+  max_push_force_n: 92.0
+  mass_with_motor_g: 135.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 7.5:1 planetary drive with ~92 N (9.4 kg @ 1.0 A) push force overcomes high-flow nozzle pressure drop
+sources:
+  - type: datasheet
+    title: Orbiter Projects / LDO Orbiter v2.0 Specification
+    url: https://www.orbiterprojects.com/orbiter-v2-0/
+    accessed: "2026-11-26"
+    notes: 7.5:1 single-stage planetary driving 12 mm hardened dual gears, ~135-140 g with custom LDO-36STH20-1004AHG motor, 9.4 kg (~92 N) push force @ 1.0 A.
+notes: Benchmark lightweight planetary direct-drive extruder designed by Dr. R. Lorincz and manufactured by LDO Motors.
+updated: "2026-11-26"

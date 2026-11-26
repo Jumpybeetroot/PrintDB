@@ -1,0 +1,37 @@
+id: components/profiles/profile-steel-rod-8mm
+schema_version: 1
+record_type: component
+category: profiles
+name: Hardened Linear Rod 8mm
+manufacturer: Misumi
+model: PROFILE-STEEL-ROD-8MM
+aliases:
+- steel_rod_8mm
+- Hardened Linear Rod 8mm
+tags:
+- profile
+- rod
+- structure
+verification: datasheet
+specs:
+  profile_type: rod
+  outer_width_mm: 8.0
+  outer_height_mm: 8.0
+  area_mm2: 50.265
+  iy_mm4: 201.06
+  iz_mm4: 201.06
+  j_mm4: 402.12
+  mass_g_per_m: 395.0
+  default_material_id: materials/steel-4140
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: datasheet
+  title: 8mm Precision Ground Linear Shaft Section Properties
+  url: https://us.misumi-ec.com/
+  accessed: '2026-11-26'
+  notes: Solid 8 mm hardened precision steel linear rod.
+notes: Solid 8 mm hardened precision steel linear rod.
+updated: '2026-11-26'

@@ -1,0 +1,41 @@
+id: assemblies/gantries/cnc-lightweight-al-350-mgn12h-x-gantry
+schema_version: 1
+record_type: assembly
+category: gantries
+name: CNC Lightweight Pocketed Al 350mm X-Beam + 350mm MGN12H Rail
+manufacturer: Generic
+aliases:
+- CNC Lightweight Al Beam + MGN12H
+tags:
+- gantry
+- x-beam
+- cnc
+- mgn12h
+verification: community_reported
+specs:
+  mount_interface: voron-300-xy-joints
+  printed_mass_g: 0.0
+  hardware_mass_g: 375.0
+  misc_mass_g: 0.0
+  dressed_mass_g: 375.0
+printed_parts: []
+bom:
+- component_id: components/profiles/cnc-al-beam-20x20
+  qty: 1
+  mass_override_g: 110.0
+  notes: 350 mm pocketed CNC 6061-T6 X-beam
+- component_id: components/linear_rails/hiwin-mgn12h
+  qty: 1
+  mass_override_g: 265.0
+  notes: 350 mm MGN12R rail + fasteners/carriage allowance
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+sources:
+- type: product_page
+  title: CNC Pocketed 6061-T6 Lightweight X-Beam Community Weigh-In
+  url: https://github.com/VoronDesign
+  accessed: '2026-11-26'
+  notes: Pocketed CNC 6061-T6 beam (~110 g) + 350 mm MGN12H rail (~265 g) = 375 g.
+notes: Pocketed CNC 6061-T6 lightweight aluminum X-beam + MGN12H rail subassembly (~375 g; -85 g vs Misumi 2020).
+updated: '2026-11-26'

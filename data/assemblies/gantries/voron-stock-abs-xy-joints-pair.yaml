@@ -1,0 +1,41 @@
+id: assemblies/gantries/voron-stock-abs-xy-joints-pair
+schema_version: 1
+record_type: assembly
+category: gantries
+name: Voron Trident / 2.4 Stock Printed ABS XY-Joints (Pair)
+manufacturer: Voron Design
+aliases:
+- Stock Voron ABS XY-Joints
+tags:
+- gantry
+- xy-joint
+- voron
+- abs
+- printed
+verification: community_reported
+specs:
+  mount_interface: mgn12h-y-rail
+  printed_mass_g: 55.0
+  hardware_mass_g: 0.0
+  misc_mass_g: 70.0
+  dressed_mass_g: 125.0
+printed_parts:
+- name: Voron Left + Right XY-Joints (ABS 4 walls, 40% infill)
+  material_id: materials/generic-abs
+  walls: 4
+  infill_pct: 40.0
+  layer_height_mm: 0.2
+  mass_g: 55.0
+  verification: community_reported
+bom: []
+relations:
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: github
+  title: Voron Design Trident / 2.4 Printed XY-Joints Weigh-In
+  url: https://github.com/VoronDesign/Voron-Trident
+  accessed: '2026-11-26'
+  notes: 125 g pair with F695 bearings and M5 idler stack hardware.
+notes: Stock printed ABS Voron CoreXY XY-joint pair with F695 bearings and M5 hardware (125 g pair).
+updated: '2026-11-26'

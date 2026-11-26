@@ -1,0 +1,41 @@
+id: components/hotends/bambu-lab-x1c-p1s-hotend
+schema_version: 1
+record_type: component
+category: hotends
+name: Bambu Lab X1C / P1S Hotend (48W 24V)
+manufacturer: Bambu Lab
+model: X1C/P1S Hotend
+aliases:
+  - Bambu X1C Hotend
+  - Bambu P1S Hotend
+tags:
+  - hotend
+  - bambu
+  - ceramic-heater
+  - ultralight
+  - compact
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  max_temp_c: 300.0
+  max_flow_mm3_per_s: 32.0
+  heater_power_w: 48.0
+  heater_voltage_v: 24.0
+  thermistor_type: Bambu Proprietary NTC
+  nozzle_standard: Bambu X1/P1 Integrated
+  overall_length_mm: 47.3
+  mount_pattern: Bambu X1/P1 2-Bolt Front Flange
+  mass_g: 15.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Low-thermal-mass ~15 g bare integrated assembly with 48 W ceramic heater
+sources:
+  - type: datasheet
+    title: Bambu Lab X1/P1 Hotend Official Store Specification
+    url: https://store.bambulab.com/
+    accessed: "2026-11-26"
+    notes: 47.3 mm OAL, 24 V 48 W ceramic heater, 300 C max temp, 32 mm^3/s rated flow; bare hotend mass ~15 g community weighed (~30-40 g complete w/ fan & packaged).
+notes: Ultralight compact integrated hotend widely adapted onto open-source Dragon Burner and Voron toolheads.
+updated: "2026-11-26"

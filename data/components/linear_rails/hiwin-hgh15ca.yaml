@@ -1,0 +1,44 @@
+id: components/linear_rails/hiwin-hgh15ca
+schema_version: 1
+record_type: component
+category: linear_rails
+name: HIWIN HGH15CA Heavy Linear Guideway
+manufacturer: HIWIN
+model: HGH15CA
+aliases:
+- HGH15CA
+- HIWIN HGH15CA
+tags:
+- hgh15
+- linear-rail
+- motion
+verification: datasheet
+specs:
+  profile: HGH15
+  carriage_type: CA
+  preload: ZA
+  rail_mass_g_per_m: 1450.0
+  carriage_mass_g: 180.0
+  stack_height_mm: 28.0
+  dynamic_load_n: 11380.0
+  static_load_n: 16970.0
+  ball_diameter_mm: 3.175
+  roll_half_span_mm: 7.5
+  ball_rows_count: 4
+  effective_block_length_mm: 39.4
+  seal_drag_n: 1.2
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/hertzian-linear-rail-contact
+  notes: Ball diameter, roll half-span, and preload govern Hertzian carriage radial/roll/pitch contact stiffness.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: Carriage block and rail linear mass contribute directly to moving X/Y inertia.
+sources:
+- type: datasheet
+  title: HIWIN HG Series Heavy-Load Linear Guideway Catalog
+  accessed: '2026-11-26'
+  notes: 4-row circular-arc heavy-duty 15 mm guideway (180 g block, 1450 g/m rail, C = 11.38 kN, H = 28 mm).
+  url: https://www.hiwin.co.uk/products/linear-guideways/hg-series
+notes: 4-row circular-arc heavy-duty 15 mm guideway (180 g block, 1450 g/m rail, C = 11.38 kN, H = 28 mm).
+updated: '2026-11-26'

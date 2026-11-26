@@ -1,0 +1,37 @@
+id: components/bed_mounts/annex-dual-leaf-ti-kinematic
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: Dual-Blade Ti/301 Leaf-Spring Kinematic (Annex / Heavy Pochard)
+manufacturer: Annex Engineering
+model: Dual-Blade Ti Leaf
+aliases:
+- dual_leaf_ti_kinematic
+- Dual-Blade Ti Leaf
+tags:
+- bed-mount
+- kinematic
+- bed
+verification: calculated
+specs:
+  mount_points_count: 3
+  kinematic_type: kinematic
+  axial_stiffness_n_per_mm: 38000.0
+  lateral_stiffness_n_per_mm: 26000.0
+  thermal_restraint_n_per_mm: 0.0
+  standoff_height_mm: 14.0
+  damping_delta_ratio: 0.003
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: paper
+  title: Dual-Blade Ti-6Al-4V / 301 Leaf-Spring Kinematic Mount
+  url: https://github.com/Annex-Engineering
+  accessed: '2026-11-26'
+  notes: 'Stacked twin spring-steel/Ti-6Al-4V radial leaf flexures: +58% higher Z stiffness than single-blade Pochard
+    with zero play, zero thermal taco, and Tap rating'
+notes: 'Stacked twin spring-steel/Ti-6Al-4V radial leaf flexures: +58% higher Z stiffness than single-blade Pochard
+  with zero play, zero thermal taco, and Tap rating'
+updated: '2026-11-26'

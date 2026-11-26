@@ -1,0 +1,45 @@
+id: components/profiles/carbonara-20x20-cf-xbeam
+schema_version: 1
+record_type: component
+category: profiles
+name: Carbonara 20x20mm CF X-Beam (196 g/m)
+manufacturer: Brazuka / Monolith
+model: CARBONARA-20X20-CF-XBEAM
+aliases:
+- cf_tube_20x20_carbonara
+- Carbonara 20x20mm CF X-Beam (196 g/m)
+tags:
+- profile
+- tube
+- structure
+verification: measured
+specs:
+  profile_type: tube
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  area_mm2: 126.096
+  iy_mm4: 6852.83
+  iz_mm4: 6852.83
+  j_mm4: 11127.79
+  mass_g_per_m: 196.1
+  default_material_id: materials/carbon-fiber-torsional-45-high-tg
+  wall_thickness_mm: 1.8
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+- rel: governed_by
+  target_id: references/materials_mechanics/newmark-composite-beam-rail
+  notes: Calibrated via 268k-DOF 3D orthotropic Tet10 continuum FEA for bolted rail composite shear-lag and local
+    wall seat compliance.
+sources:
+- type: measurement
+  title: Carbonara_assembly_v7.STEP, Eric Zimmerman 0.01g Scale Weights & The_Adeo Torsion Log
+  url: https://github.com/Brazuka-1/Carbonara_CF_tube
+  accessed: '2026-11-26'
+  notes: 'High-Tg (125 C onset) +/-45/0 20x20 mm CF X-beam (measured 196.1 g/m: 64.7/74.5/84.3 g at 330/380/430
+    mm; 100% torsion retention after 10h @ 100 C, 92.3% @ 110 C). Requires two-wall clamped internal PET-CF/PC-CF
+    inserts.'
+notes: 'High-Tg (125 C onset) +/-45/0 20x20 mm CF X-beam (measured 196.1 g/m: 64.7/74.5/84.3 g at 330/380/430 mm;
+  100% torsion retention after 10h @ 100 C, 92.3% @ 110 C). Requires two-wall clamped internal PET-CF/PC-CF inserts.'
+updated: '2026-11-26'

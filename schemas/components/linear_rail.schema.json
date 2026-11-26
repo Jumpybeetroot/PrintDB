@@ -75,6 +75,32 @@
     "LinearRailSpecs": {
       "additionalProperties": false,
       "properties": {
+        "ball_diameter_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ball Diameter Mm"
+        },
+        "ball_rows_count": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ball Rows Count"
+        },
         "carriage_mass_g": {
           "exclusiveMinimum": 0,
           "title": "Carriage Mass G",
@@ -84,6 +110,8 @@
           "enum": [
             "C",
             "H",
+            "CA",
+            "UU",
             "other"
           ],
           "title": "Carriage Type",
@@ -101,6 +129,19 @@
           ],
           "default": null,
           "title": "Dynamic Load N"
+        },
+        "effective_block_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Block Length Mm"
         },
         "mass_g": {
           "anyOf": [
@@ -122,6 +163,8 @@
             "Z0",
             "Z1",
             "ZF",
+            "ZA",
+            "ZB",
             "unknown"
           ],
           "title": "Preload",
@@ -137,6 +180,10 @@
             "MGW9",
             "MGW12",
             "MGW15",
+            "HGH15",
+            "LM8UU",
+            "LM10UU",
+            "LM12UU",
             "other"
           ],
           "title": "Profile",
@@ -167,6 +214,32 @@
           ],
           "default": null,
           "title": "Rail Mass G Per M"
+        },
+        "roll_half_span_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Roll Half Span Mm"
+        },
+        "seal_drag_n": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seal Drag N"
         },
         "stack_height_mm": {
           "anyOf": [

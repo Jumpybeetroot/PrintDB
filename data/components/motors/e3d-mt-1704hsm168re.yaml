@@ -1,0 +1,41 @@
+id: components/motors/e3d-mt-1704hsm168re
+schema_version: 1
+record_type: component
+category: motors
+name: E3D / Motech MT-1704HSM168RE (0.9deg High Torque NEMA17)
+manufacturer: E3D / Motech
+model: MT-1704HSM168RE
+aliases:
+  - E3D High Torque 0.9deg
+  - Motech MT-1704HSM168RE
+tags:
+  - nema17
+  - e3d
+  - high-resolution
+  - corexy
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 40.0
+  step_angle_deg: 0.9
+  holding_torque_nm: 0.431
+  rated_current_a: 1.68
+  phase_resistance_ohm: 1.65
+  phase_inductance_mh: 2.8
+  rotor_inertia_g_cm2: 68.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 24.0
+  mass_g: 350.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 0.9 deg 400-step NEMA17 with 1.65 ohm / 2.8 mH phase winding (Klipper motor_constants verified)
+sources:
+  - type: datasheet
+    title: Motech MT-1704HSM168RE / E3D High Torque Stepper Datasheet
+    url: https://e3d-online.com/products/motors
+    accessed: "2026-11-26"
+    notes: 40 mm E3D SKU body (generic MT-1704 up to 48 mm), 0.9 deg, 4.4 kg*cm (0.431 N*m), 1.68 A, 1.65 ohm +/-10%, 2.8-3.6 mH (2.8 mH Klipper motor_constants), 68 g*cm^2, Class B 130 C, 5x24 mm shaft, 350 g.
+notes: Classic 0.9-degree 1.68 A E3D/Motech stepper motor widely used for smooth surface finish on CoreXY axes.
+updated: "2026-11-26"

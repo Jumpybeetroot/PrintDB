@@ -1,0 +1,125 @@
+---
+id: references/dynamics/empirical-printer-shaper-benchmarks
+schema_version: 1
+record_type: reference
+domain: dynamics
+title: Empirical 3D Printer ADXL345 & Klipper Input-Shaper Community Benchmarks
+summary: Curated, source-cited real-world Klipper SHAPER_CALIBRATE and Shake&Tune ADXL345 resonance measurements spanning Voron Trident, Voron 2.4, RatRig V-Core 3.1, VzBot AWD, Monolith AWD, Bedslingers, and Deltas.
+tags:
+  - benchmark
+  - adxl345
+  - input-shaping
+  - voron
+  - voron-0
+  - annex
+  - monolith
+  - vzbot
+  - ratrig
+  - printsim
+verification: measured
+used_by:
+  - printsim
+  - kalico
+variables:
+  - symbol: "f_X, f_Y"
+    unit: Hz
+    description: Measured Klipper recommended input-shaper frequency on X and Y axes
+  - symbol: "a_{\\max}"
+    unit: mm/s^2
+    description: Recommended maximum acceleration from Klipper SHAPER_CALIBRATE
+constants:
+  voron_trident_300_x_mzv_hz: 52.5
+  voron_trident_300_y_mzv_hz: 46.0
+  voron_24_300_x_mzv_hz: 58.4
+  voron_24_300_y_mzv_hz: 48.2
+  voron_24_350_x_mzv_hz: 51.0
+  voron_24_350_y_mzv_hz: 41.8
+  voron_02_x_mzv_hz: 74.0
+  voron_02_y_mzv_hz: 75.4
+  annex_k3_x_mzv_hz: 88.6
+  annex_k3_y_mzv_hz: 96.0
+  ratrig_vc31_300_x_mzv_hz: 74.0
+  ratrig_vc31_300_y_mzv_hz: 54.0
+  vzbot_330_awd_x_zv_hz: 128.0
+  vzbot_330_awd_y_mzv_hz: 82.0
+  monolith_v24_awd_x_mzv_hz: 140.8
+  monolith_v24_awd_y_mzv_hz: 110.8
+  monolith_dderg_300_awd_x_hz: 186.0
+  monolith_dderg_300_awd_y_hz: 122.0
+related_ids:
+  - references/dynamics/input-shaping-zv-mzv-ei
+  - references/materials_mechanics/bolted-enclosure-panels-mitc4
+  - references/materials_mechanics/newmark-composite-beam-rail
+  - assemblies/toolheads/voron-stealthburner-cw2-dragon-hf
+  - assemblies/toolheads/ahi-xol-2-sherpa-mini-rapido
+  - assemblies/gantries/carbonara-300-cf-x-beam-kit
+sources:
+  - type: measurement
+    title: Voron Design, Klipper Discourse, RatRig, VzBoT & Monolith Discord SHAPER_CALIBRATE Archive
+    url: https://github.com/Jumpybeetroot/printsim/blob/main/docs/community_touchstones.md
+    accessed: "2026-11-26"
+  - type: measurement
+    title: Monolith Discord Empirical Engineering Benchmarks (Hanarius, onewayne, Stas_Robotmaker, Beattune, CloakedWayne, dderg, HVFDesigns)
+    url: https://github.com/Jumpybeetroot/printsim/blob/main/docs/monolith_discord_benchmarks.md
+    accessed: "2026-11-26"
+  - type: measurement
+    title: Multi-Server Discord Raw ADXL345 PSD CSV & Shake&Tune Harvest (VORONDesign, ANNEX, Monolith, Klipper, Kalico — 2026-11-26)
+    accessed: "2026-11-26"
+updated: "2026-11-26"
+---
+
+## Overview
+
+Real-world ADXL345 / Shake&Tune input-shaper logs serve as ground-truth calibration touchstones for `printsim` and `kalico`. Across CoreXY printers, **X resonance is consistently ~1.4x–1.6x higher than Y resonance** due to toolhead-only mass vs. full X-beam + rail + XY-joint moving mass.
+
+## 1. Standard Community Printer Baselines
+| Build | Frame | Drive & Belts | Gantry / Toolhead | Measured X Shaper | Measured Y Shaper |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Stock Voron Trident 300 (Baseline)** | 2020 Trident 300 | 2WD, 6 mm 2GT @ 110 Hz | StealthBurner + CW2, clip-in acrylic | MZV @ **52.5 Hz** (<=8,000) | MZV @ **46.0 Hz** (<=6,200) |
+| **Stock Voron Trident 300 (LDO Kit)** | 2020 Trident 300 | 2WD, 6 mm 2GT @ 110 Hz | StealthBurner + CW2, LDO rails | MZV @ **56.0 Hz** (<=9,200) | MZV @ **48.2 Hz** (<=6,800) |
+| **Stock Voron 2.4 300 (Flying Gantry)** | 2020 V2.4 300 | 2WD, 6 mm 2GT @ 110 Hz | StealthBurner + CW2, clip-in acrylic | MZV @ **58.4 Hz** (<=10,000) | MZV @ **48.2 Hz** (<=6,800) |
+| **Stock Voron 2.4 350 (Flying Gantry)** | 2020 V2.4 350 | 2WD, 6 mm 2GT @ 110 Hz | StealthBurner + CW2, clip-in acrylic | MZV @ **51.0 Hz** (<=7,600) | MZV @ **41.8 Hz** (<=5,100) |
+| **Voron 2.4 300 Lightweight Toolhead** | 2020 V2.4 300 | 2WD, 6 mm 2GT @ 110 Hz | XOL 2 (~250 g), clip-in acrylic | MZV @ **66.2 Hz** (<=12,900) | MZV @ **51.4 Hz** (<=7,800) |
+| **RatRig V-Core 3.1 300** | 3030 V-Core 300 | 2WD, 9 mm 2GT | EVA 3, 3030 cast corner brackets | MZV @ **74.0 Hz** (<=16,100) | MZV @ **54.0 Hz** (<=8,600) |
+| **RatRig V-Core 3.1 400** | 3030 V-Core 400 | 2WD, 9 mm 2GT | EVA 3, enclosed 3030 frame | MZV @ **64.0 Hz** (<=12,000) | MZV @ **46.5 Hz** (<=6,400) |
+| **VzBot 330 AWD** | 2020 VzBot 330 | AWD, 6–9 mm 2GT | CF / CNC Al gantry, Goliath Air | ZV @ **128.0 Hz** (<=40,000) | MZV @ **82.0 Hz** (<=19,800) |
+| **VzBot 235 AWD** | 2020 VzBot 235 | AWD, 6 mm 2GT | Lightweight CNC Al gantry | ZV @ **142.0 Hz** (<=48,000) | MZV @ **92.0 Hz** (<=24,800) |
+| **Ender 3 V2 Klipper** | 2020/4020 Bedslinger | 2WD, 6 mm GT2 | Stock gantry + moving Y bed | MZV @ **56.0 Hz** (<=9,200) | EI @ **37.5 Hz** (<=3,400) |
+| **Prusa MK4S Input Shaper** | 3030 / Sheet Metal | 2WD, 6 mm GT2 | Nextruder + moving Y bed | MZV @ **54.0 Hz** (<=8,600) | MZV @ **42.0 Hz** (<=5,200) |
+| **FLSUN V400 Klipper** | 3-Column Delta | 6–10 mm GT2 | Carbon arms, direct-drive effector | MZV @ **68.0 Hz** (<=13,600) | MZV @ **67.0 Hz** (<=13,200) |
+| **Doron Velta** | 2020 3-Tower Delta | 6 mm GT2 | Lightweight carbon arms | MZV @ **88.0 Hz** (<=22,800) | MZV @ **86.0 Hz** (<=21,800) |
+
+## 2. Monolith Discord High-Stiffness & AWD Builds
+| Build | Frame | Drive & Belts | Gantry / Panels | Measured X Shaper | Measured Y Shaper |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Hanarius (VT 250)** | 2020 Trident 250 | 2WD, 6 mm | Printed Monolith | MZV @ **86.8 Hz** (<=22,000) | MZV @ **56.8 Hz** (<=9,400) |
+| **onewayne (Doomish)** | 4040+2020 Trident | 2WD/AWD, 9 mm | 4 mm Al + PIR panels | MZV @ **100.4 Hz** (29,700) | MZV @ **67.6 Hz** (13,500) |
+| **Stas_Robotmaker (HM350)** | 3030 350 | 2WD, 9 mm @ 190 Hz | Laser-cut gantry | MZV (~27,000) | `smooth_zv` (~9,000) |
+| **Beattune** | Stiff CoreXY | AWD, 9–10 mm (217–285 Hz) | Kalico >150 Hz scan | Raw **~136 Hz** (46,000) | Raw **~83 Hz** |
+| **CloakedWayne (300mm)** | Stiff 300mm | AWD, 10 mm | Monolith testbed | MZV @ **175 Hz** | ZV @ **115 Hz** |
+| **dderg (VT 300 AWD)** | 4040 Trident 300 | AWD, 12 mm, 48V 5160Plus | K3Z SLM milled gantry | `smooth_mzv` @ **186 Hz** (50,000) | `smooth_zv` @ **122 Hz** (50,000) |
+| **HVFDesigns (2020 -> Carbonara)** | Siboor CoreXY | 2WD/AWD | 2020 -> Carbonara X-beam | MZV **85.8 -> 89.4 Hz** (w0 84.2->88.8) | MZV **62.2 -> 65.0 Hz** (w0 61.2->65.8, zeta 0.044->0.063) |
+| **CloakedWayne (Monolith V2.4 Flying)** | V2.4 Flying Gantry | AWD, 9 mm 2GT | Monolith 9 mm AWD | MZV @ **140.8 Hz** (<=66,100) / ZV @ 169.3 Hz (<=97,500) | MZV @ **110.8 Hz** (<=36,100) / ZV @ 106.0 Hz (<=44,500) |
+
+## 3. Raw ADXL345 CSV Calibrated Sweeps & Extended Community Benchmarks (Nov 2026 Discord Harvest)
+
+Calibrated directly from verbatim Klipper `resonances_*.csv` PSD files (via `printsim.fea.adxl_calibration`) alongside Shake&Tune / Klipper multi-server logs harvested from `VORONDesign`, `ANNEX Engineering`, `Monolith`, `Klipper`, and `Kalico`:
+
+| Build (Source) | Architecture / Frame | Drive & Belts | Gantry / Toolhead | Measured X Shaper (Peak / Damping) | Measured Y Shaper (Peak / Damping) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Annex K3 (`MathematicalPotato`, raw CSV)** | Crossed-Gantry K3 | Dual-axis crossed belts | Symmetric crossed gantry | **MZV @ 88.6 Hz** (<=23,100, peak 91.5 Hz, `zeta=0.020`) / EI @ 116.2 Hz (<=25,100) | **ZV @ 92.6 Hz** (<=33,400) / **MZV @ 96.0 Hz** (<=27,200, peak 91.5 Hz, `zeta=0.048`) |
+| **Formbot Voron Trident R2 + Tap (`AchillesUltimate`, raw CSV)** | 2020 Trident R2 | 2WD, 6 mm 2GT | Voron Tap carriage (strong 51.8 Hz Z-coupling on Y sweep) | **3HUMP_EI @ 91.5 Hz** (<=6,100) / MZV @ 51.1 Hz (<=7,700, peak 50.3 Hz, `zeta=0.122`) | **MZV @ 36.6 Hz** (<=4,000, peak 36.1 Hz, `zeta=0.098`, Tap `psd_z` peak 1.22e6 @ 51.8 Hz) |
+| **Voron 2.4 250 CNC XOL (`TechnocraticBlight`)** | 2020 V2.4 250 | 2WD, 6 mm 2GT | Vitalii CNC carriage & XY joints, Fysetc LW gantry, HIWIN MGN12H, LDO 2504AH | **MZV @ 87.6 Hz** (`zeta=0.095`) | **MZV @ 59.8 Hz** (`zeta=0.062`) |
+| **Voron 2.4 300 CNC XOL / A4T (`yami_sam`)** | 2020 V2.4 300 (Formbot) | 2WD, 6 mm Gates, BFI | CNC XOL carriage + A4T + WW-BMG + TZ-V6 2.0 + NH-36 + Beacon RevH | **EI @ 102.2 Hz** (~19,000) | **EI @ 54.4 Hz** (~5,500) |
+| **Voron Trident 300 Cold vs Hot Tension (`jeff.k`, LIS2DW)** | 2020 Trident 300 | 2WD, 6 mm 2GT, LDO 2004MAH | EBB36 Gen2 LIS2DW; belt tension 1.4 (26 °C cold) -> 2.2 (hot) PFMakes | Cold: **MZV @ 55.4 Hz** (9,000) -> Hot: **MZV @ 61.4–64.0 Hz** (11,050–11,990) | Cold: **MZV @ 34.4 Hz** (3,470) -> Hot: **MZV @ 40.8–42.2 Hz** (4,860–5,090) |
+| **Voron 2.4 350 Tap (`Pfuggs`)** | 2020 V2.4 350 (Formbot) | 2WD, 6 mm 2GT | Voron Tap + G2E + Revo + SB2209 | **MZV @ 44.8 Hz** (<=5,870, `zeta=0.055`) | **MZV @ 31.0 Hz** (<=2,820, `zeta=0.071`) |
+| **Voron Trident 350 (`vakulenko.il`)** | 2020 Trident 350 | 2WD, 6 mm @ 110 Hz | Standard CoreXY gantry | **MZV @ 59.4 Hz** (`zeta=0.058`) | **ZV @ 39.2 Hz** (`zeta=0.066`) |
+| **Voron Trident 300 Cartographer (`Crowdedlight`)** | 2020 Trident 300 | 2WD, 6 mm 2GT | Cartographer probe | **MZV @ 58.6 Hz** (`zeta=0.058`) | **MZV @ 44.2 Hz** (`zeta=0.078`) |
+| **Voron Trident 380 AWD (`Nick Bivins`)** | Trident 380 | AWD, 180 Hz belts | CPAP toolhead | **EI @ 118.2–118.8 Hz** (`zeta=0.028–0.029`) | **EI @ 76.4 Hz** (`zeta=0.018`) |
+| **Voron 0.2 (`Gabriel Mermer`)** | 1515 CoreXY 120 mm | 2WD, 6 mm 2GT | Mini StealthBurner / V0.2 gantry | **MZV @ 74.0 Hz** (`zeta=0.042`) | **MZV @ 75.4 Hz** (`zeta=0.071`) |
+| **RatRig V-Core 3.1 200 (`Fruitz`)** | 3030 V-Core 200 | 2WD, 9 mm 2GT | Short-span 3030 gantry | **EI @ 124.6 Hz** (`zeta=0.029`) | **EI @ 99.8 Hz** (`zeta=0.122`) |
+
+### Controlled A/B Gantry Mass & Measurement Notes (`komikaze`, Monolith Trident Testbed)
+- **Lightweight X-axis vs 2020 + rail + backer (~180 g moving-Y delta, 9 mm belts):** Reducing X-beam assembly mass by ~180 g increased Y MZV recommended acceleration from **12,630 -> 14,540 mm/s^2** (+15.1%).
+- **Mass redistribution on 10 mm belts:** Moving mass off the toolhead into the XY joints (`368 g` toolhead -> `185 g` toolhead + `182 g` XY joints, constant total Y mass) shifted MZV accel only slightly (**14,470 -> 14,810 mm/s^2**), confirming Y resonance is governed primarily by total moving Y mass while X resonance tracks toolhead-only mass.
+- **Damping-ratio estimator bias:** Shake&Tune estimates damping ratio from the `peak / sqrt(2)` (-3 dB amplitude) half-power width on PSD plots, whereas stock Klipper uses `peak / 2` (-3 dB power); compare `zeta` values across tools accordingly.

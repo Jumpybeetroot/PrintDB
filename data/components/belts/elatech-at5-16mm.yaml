@@ -1,0 +1,46 @@
+id: components/belts/elatech-at5-16mm
+schema_version: 1
+record_type: component
+category: belts
+name: Breco / Elatech AT5 16mm Belt (Heavy Steel / TPU)
+manufacturer: Elatech
+model: AT5-16
+aliases:
+- AT5 16mm
+- Breco AT5 16mm
+tags:
+- at5
+- belt
+- 16mm
+- steel-core
+- tpu
+verification: datasheet
+specs:
+  profile: AT5
+  pitch_mm: 5.0
+  width_mm: 16.0
+  core_material: steel
+  body_material: tpu
+  mass_g_per_m: 54.4
+  tensile_stiffness_n_per_strain: 280000.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 130000.0
+  min_pulley_diameter_mm: 60.0
+  max_working_tension_n: 1120.0
+relations:
+- rel: governed_by
+  target_id: references/dynamics/belt-stiffness-resonance
+  notes: Belt axial rigidity EA governs span spring stiffness k = EA / L and axis natural frequency.
+- rel: governed_by
+  target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+  notes: Includes tooth-flank shear stiffness, pulley wrap flexural compliance, and dynamic stiffening factor.
+sources:
+- type: datasheet
+  title: Elatech / Breco AT5 Heavy Steel-Cord Timing Belt C_spez Datasheet
+  url: https://www.elatech.com/en/products/timing-belts/at-series/
+  accessed: '2026-11-26'
+  notes: Theoretical CNC upper-bound benchmark only (extrapolated from heavy industrial AT5 datasheets; completely
+    impractical on standard CoreXY printers).
+notes: Theoretical CNC upper-bound benchmark only (extrapolated from heavy industrial AT5 datasheets; completely
+  impractical on standard CoreXY printers).
+updated: '2026-11-26'

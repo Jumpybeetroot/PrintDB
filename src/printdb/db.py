@@ -225,6 +225,14 @@ def _headline_for_record(rec: AnyRecord) -> str:
             bits.append(f"max {s['max_temp_c']} °C")
         if "tensile_stiffness_n_per_strain" in s:
             bits.append(f"EA {s['tensile_stiffness_n_per_strain']:.0f} N")
+        if "area_mm2" in s and "iy_mm4" in s:
+            bits.append(f"A={s['area_mm2']:.1f} mm², Iy={s['iy_mm4']:.0f} mm⁴")
+        if "axial_stiffness_n_per_mm" in s:
+            bits.append(f"kz={s['axial_stiffness_n_per_mm']:.0f} N/mm")
+        if "lead_mm" in s:
+            bits.append(f"lead {s['lead_mm']} mm")
+        if "backlash_um" in s:
+            bits.append(f"backlash {s['backlash_um']} µm")
         return ", ".join(bits)
     if isinstance(rec, MaterialRecord):
         s = rec.specs_dict()

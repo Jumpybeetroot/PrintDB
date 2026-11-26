@@ -1,0 +1,38 @@
+id: components/z_drives/kevinakasam-belted-z
+schema_version: 1
+record_type: component
+category: z_drives
+name: KevinAkaSam Belted-Z (80:16 5:1 + Keybak)
+manufacturer: KevinAkaSam
+model: KevinAkaSam Z
+aliases:
+- kevinakasam_belted_z
+- KevinAkaSam Z
+tags:
+- z-drive
+- belted-z
+- motion
+verification: community_reported
+specs:
+  drive_kind: belted_z
+  lead_mm: 8.0
+  diameter_mm: 6.0
+  root_area_mm2: 9.6
+  backlash_um: 15.0
+  mass_g_per_m: 17.0
+  drive_stiffness_n_per_um: 0.21
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Z-drive axial stiffness acts in series with bed carrier and bed mounts during nozzle probing and Z-axis
+    dynamics.
+sources:
+- type: github
+  title: KevinAkaSam 80:16 (5:1) Dual-Loop 6mm Belted-Z + Keybak
+  url: https://github.com/kevinakasam/BeltDrivenEnder3
+  accessed: '2026-11-26'
+  notes: Popular open-source 80T:16T (5:1) dual-loop 6 mm GT2 belted-Z mod with Keybak retractable counterbalance
+    preventing unpowered drop
+notes: Popular open-source 80T:16T (5:1) dual-loop 6 mm GT2 belted-Z mod with Keybak retractable counterbalance
+  preventing unpowered drop
+updated: '2026-11-26'

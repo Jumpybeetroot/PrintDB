@@ -1,0 +1,42 @@
+id: materials/acm-dibond-panel
+schema_version: 1
+record_type: material
+category: materials
+name: ACM / Dibond Aluminum Composite Enclosure Panel
+manufacturer: Generic
+aliases:
+- ACM Panel
+- Dibond
+tags:
+- composite
+- panel
+- enclosure
+- voron
+verification: datasheet
+specs:
+  material_class: composite
+  polymer_or_alloy: 0.3mm Al Skins + PE Core Composite Panel
+  density_g_per_cm3: 1.35
+  tensile_modulus_mpa: 22000.0
+  poissons_ratio: 0.33
+  yield_strength_mpa: 85.0
+  damping_ratio: 0.032
+  thermal_conductivity_w_per_mk: 1.2
+  specific_heat_j_per_kgk: 1100.0
+  cte_um_per_mk: 24.0
+  shear_modulus_mpa: 8200.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-enclosure-panels-mitc4
+  notes: Enclosure shear panel racking performance and heated-chamber suitability.
+sources:
+- type: datasheet
+  title: 3A Composites Dibond ACM Technical Datasheet
+  url: https://www.display.3acomposites.com/dibond
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (acm_dibond).
+notes: Engineering properties for ACM / Dibond Aluminum Composite Enclosure Panel (E = 22000.0 MPa, rho = 1.35 g/cm^3).
+updated: '2026-11-26'

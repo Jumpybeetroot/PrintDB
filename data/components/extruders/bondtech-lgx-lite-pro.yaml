@@ -1,0 +1,37 @@
+id: components/extruders/bondtech-lgx-lite-pro
+schema_version: 1
+record_type: component
+category: extruders
+name: Bondtech LGX Lite Pro Extruder
+manufacturer: Bondtech
+model: LGX Lite Pro
+aliases:
+  - LGX Lite Pro
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - bondtech
+  - high-temp
+verification: datasheet
+specs:
+  drive_type: dual_gear
+  gear_ratio: "13.5:1"
+  filament_diameter_mm: 1.75
+  max_push_force_n: 68.6
+  mass_with_motor_g: 187.0
+relations:
+  - rel: variant_of
+    target_id: components/extruders/bondtech-lgx-lite-v2
+    notes: Upgraded metal gear train, 7T pinion 22 mm motor, and 2x push force (7.0 kg)
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 7.0 kg (68.6 N) push force @ 550 mA RMS; Klipper rotation_distance 3.99-4.0 (800 steps/mm @ 16 microsteps)
+sources:
+  - type: datasheet
+    title: Bondtech LGX Lite Pro Official Specification
+    url: https://www.bondtech.se/product/lgx-lite-pro-large-gears-extruder/
+    accessed: "2026-11-26"
+    notes: 187 g with Bondtech 22 mm NEMA14 7T motor, 7.0 kg (68.6 N) push force @ 550 mA RMS, 800 steps/mm @ 16 microsteps (Klipper rotation_distance 3.99-4.0).
+notes: High-force full-metal-geartrain LGX Lite variant rated for higher chamber temperatures and double the extrusion force of standard LGX Lite.
+updated: "2026-11-26"

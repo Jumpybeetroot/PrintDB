@@ -75,7 +75,20 @@
     "MaterialSpecs": {
       "additionalProperties": false,
       "properties": {
-        "cte_um_per_mk": {
+        "bed_temp_c": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bed Temp C"
+        },
+        "creep_limit_n": {
           "anyOf": [
             {
               "exclusiveMinimum": 0,
@@ -86,7 +99,33 @@
             }
           ],
           "default": null,
+          "title": "Creep Limit N"
+        },
+        "cte_um_per_mk": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
           "title": "Cte Um Per Mk"
+        },
+        "damping_ratio": {
+          "anyOf": [
+            {
+              "maximum": 0.5,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Damping Ratio"
         },
         "density_g_per_cm3": {
           "exclusiveMinimum": 0,
@@ -141,10 +180,51 @@
           "title": "Material Class",
           "type": "string"
         },
+        "melt_temp_c": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Melt Temp C"
+        },
+        "poissons_ratio": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 0.5,
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Poissons Ratio"
+        },
         "polymer_or_alloy": {
           "minLength": 1,
           "title": "Polymer Or Alloy",
           "type": "string"
+        },
+        "power_law_index_ratio": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Power Law Index Ratio"
         },
         "print_temp_c": {
           "anyOf": [
@@ -158,6 +238,19 @@
           ],
           "default": null,
           "title": "Print Temp C"
+        },
+        "shear_modulus_mpa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shear Modulus Mpa"
         },
         "specific_heat_j_per_kgk": {
           "anyOf": [

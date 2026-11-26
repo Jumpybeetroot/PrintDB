@@ -35,16 +35,26 @@ variables:
     description: Equivalent junction deviation radius tolerance derived from square_corner_velocity
   - symbol: "\\theta"
     unit: rad
-    description: Interior deflection angle between consecutive segments (pi/2 for a 90 deg corner)
+    description: Interior junction angle between consecutive segments (pi/2 for a 90 deg corner, pi for a straight continuation)
 constants:
   default_scv_m_per_s: 0.005
 related_ids:
   - references/kinematics/corexy-motion
   - references/dynamics/input-shaping-zv-mzv-ei
   - references/dynamics/pressure-advance-extruder-flow
+  - references/kinematics/arc-segmentation-chordal-error
 sources:
   - type: github
-    title: Klipper / Kalico Kinematics & Lookahead Cornering Algorithm (toolhead.py)
+    title: Klipper klippy/toolhead.py — Move.calc_junction, _calc_junction_deviation, LookAheadQueue
+    url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/toolhead.py
+    accessed: "2026-11-26"
+    notes: "junction_deviation = scv^2 * (sqrt(2) - 1) / max_accel; junction_cos_theta = -(r1 . r2); R_jd = sin(theta/2) / (1 - sin(theta/2)); centripetal_v2 = 0.5 * move_d * accel * tan(theta/2); mcr_pseudo_accel = max_accel * (1 - minimum_cruise_ratio), default ratio 0.5."
+  - type: github
+    title: Kalico klippy/toolhead.py — same junction equations (pseudo-acceleration stored as max_accel_to_decel)
+    url: https://raw.githubusercontent.com/KalicoCrew/kalico/main/klippy/toolhead.py
+    accessed: "2026-11-26"
+  - type: github
+    title: Kalico Kinematics Documentation — lookahead and cornering overview
     url: https://docs.kalico.gg/Kinematics.html
     accessed: "2026-11-26"
   - type: paper
@@ -72,15 +82,28 @@ v_{\text{peak}} = \sqrt{a\,d + \frac{v_0^2 + v_1^2}{2}}
 $$
 
 ### 2. Klipper / Kalico Junction Deviation from `square_corner_velocity`
-Klipper/Kalico models corners by inscribing a virtual circular arc of centripetal acceleration $a_c$ with maximum chordal deviation $\delta_j$ calibrated so a $90^\circ$ corner allows exactly $v_{\text{scv}}$:
+Klipper/Kalico models a corner by inscribing a virtual circular arc with chordal deviation $\delta_j$, calibrated so that a $90^\circ$ corner allows exactly $v_{\text{scv}}$. The deviation is computed from the full configured acceleration (`toolhead.py`, `_calc_junction_deviation`):
 $$
-\delta_j = \frac{v_{\text{scv}}^2}{a_{\text{centripetal}}}\left(\sqrt{2} - 1\right)
+\delta_j = \frac{v_{\text{scv}}^2}{a_{\max}}\left(\sqrt{2} - 1\right)
 $$
 
-where Klipper/Kalico sets $a_{\text{centripetal}} = 0.5\,a_{\max}$ (configurable via `minimum_cruise_ratio` / legacy `max_accel_to_decel`). For two consecutive unit direction vectors $\hat{u}_1, \hat{u}_2$ with dot product $\cos\phi = -\hat{u}_1 \cdot \hat{u}_2$ ($\sin(\theta/2) = \sqrt{\frac{1 - \hat{u}_1\cdot\hat{u}_2}{2}}$):
+For consecutive unit direction vectors $\hat{u}_1, \hat{u}_2$ the interior junction angle $\theta$ satisfies $\cos\theta = -\hat{u}_1\cdot\hat{u}_2$ ($\theta = \pi$ for a straight continuation, $\pi/2$ for a square corner), so
 $$
-v_{\text{junction}} = \sqrt{\frac{a_{\text{centripetal}}\,\delta_j\,\sin(\theta/2)}{1 - \sin(\theta/2)}}
+\sin\frac{\theta}{2} = \sqrt{\frac{1 + \hat{u}_1\cdot\hat{u}_2}{2}}, \qquad \cos\frac{\theta}{2} = \sqrt{\frac{1 - \hat{u}_1\cdot\hat{u}_2}{2}}
 $$
+and the junction-deviation speed limit is
+$$
+v_{\text{jd}} = \sqrt{\frac{a\,\delta_j\,\sin(\theta/2)}{1 - \sin(\theta/2)}}
+$$
+evaluated with each adjacent move's acceleration $a$ (normally $a_{\max}$). At $\theta = \pi/2$ this returns $v_{\text{scv}}$; as $\theta \to \pi$ it is unbounded.
+
+A second bound keeps the virtual arc from touching either move beyond its midpoint. For each of the two adjacent moves, of length $d$:
+$$
+v_{\text{cent}} = \sqrt{\tfrac{1}{2}\,d\,a\,\tan(\theta/2)}
+$$
+The junction speed is the minimum of $v_{\text{jd}}$ and $v_{\text{cent}}$ for both moves, both moves' cruise speeds, and the speed reachable from the previous junction ($v^2 \le v_{\text{prev}}^2 + 2 a d_{\text{prev}}$). On finely tessellated curves $v_{\text{cent}}$ or the small-angle limit of $v_{\text{jd}}$ governs, not the 90° value (see `references/kinematics/arc-segmentation-chordal-error`).
+
+`minimum_cruise_ratio` (default 0.5; it replaced `max_accel_to_decel`) does not enter $\delta_j$. It is a separate lookahead constraint: a second pass run with the pseudo-acceleration $a_{\max}(1 - \text{mcr})$ caps the peak speed of short accelerate-then-decelerate moves.
 
 ### 3. Bidirectional Lookahead Pass
 Across a queue of $N$ segments, feasible junction speeds $v_i$ satisfy both backward braking and forward acceleration constraints:

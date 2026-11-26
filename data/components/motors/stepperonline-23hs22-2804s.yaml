@@ -1,0 +1,44 @@
+id: components/motors/stepperonline-23hs22-2804s
+schema_version: 1
+record_type: component
+category: motors
+name: STEPPERONLINE 23HS22-2804S
+manufacturer: STEPPERONLINE
+model: STEPPERONLINE 23HS22-2804S
+aliases:
+- 23HS22-2804S
+- NEMA 23 1.26Nm
+tags:
+- nema23
+- 1-8deg
+- high-torque
+- large-format
+verification: datasheet
+specs:
+  frame_size: NEMA23
+  body_length_mm: 56.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 1.26
+  rated_current_a: 2.8
+  phase_resistance_ohm: 0.9
+  phase_inductance_mh: 2.5
+  rotor_inertia_g_cm2: 300.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 6.35
+  mass_g: 700.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (2.5 mH), resistance (0.9 ohm), and rotor inertia (300.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: STEPPERONLINE 23HS22-2804S Official Datasheet
+  url: https://www.omc-stepperonline.com/nema-23-bipolar-57x57x56mm-4-wires-1-26nm-178-5oz-in-2-8a-23hs22-2804s
+  accessed: '2026-11-26'
+  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: 56 mm 1.8 deg 2.8 A 1.26 N*m NEMA 23 stepper (6.35 mm shaft) for heavy large-format motion systems.
+updated: '2026-11-26'

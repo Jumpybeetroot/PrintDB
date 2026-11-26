@@ -1,0 +1,50 @@
+id: materials/generic-pa12-cf15
+schema_version: 1
+record_type: material
+category: materials
+name: PA12-CF15 (Carbon-Fiber Nylon 12 Filament, Conditioned)
+manufacturer: Generic
+aliases:
+- PA12-CF
+- PA12-CF15
+- Nylon CF
+tags:
+- filament
+- pa12-cf
+- carbon-fiber
+- structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PA12 + 15% Chopped Carbon Fiber
+  density_g_per_cm3: 1.18
+  tensile_modulus_mpa: 6200.0
+  poissons_ratio: 0.36
+  yield_strength_mpa: 68.0
+  damping_ratio: 0.038
+  thermal_conductivity_w_per_mk: 0.35
+  specific_heat_j_per_kgk: 1500.0
+  cte_um_per_mk: 30.0
+  glass_transition_c: 56.0
+  hd_temp_c: 135.0
+  creep_limit_n: 65.0
+  print_temp_c: 285.0
+  bed_temp_c: 100.0
+  melt_temp_c: 178.0
+  power_law_index_ratio: 0.44
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+sources:
+- type: datasheet
+  title: Polymaker Fiberon PA12-CF15 & MyTechFun Conditioned TDS
+  url: https://polymaker.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (pa12_cf_printed).
+notes: Engineering properties for PA12-CF15 (Carbon-Fiber Nylon 12 Filament, Conditioned) (E = 6200.0 MPa, rho =
+  1.18 g/cm^3).
+updated: '2026-11-26'

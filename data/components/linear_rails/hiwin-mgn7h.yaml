@@ -1,0 +1,34 @@
+id: components/linear_rails/hiwin-mgn7h
+schema_version: 1
+record_type: component
+category: linear_rails
+name: HIWIN MGN7H Linear Guideway
+manufacturer: HIWIN
+model: MGN7H
+aliases:
+  - MGN7H
+  - HIWIN MGN7H Z0
+tags:
+  - linear-rail
+  - mgn7
+  - mgn7h
+  - hiwin
+  - miniature
+verification: datasheet
+specs:
+  profile: MGN7
+  carriage_type: H
+  preload: Z0
+  rail_mass_g_per_m: 220.0
+  carriage_mass_g: 15.0
+  stack_height_mm: 8.0
+  dynamic_load_n: 1370.0
+  static_load_n: 1960.0
+sources:
+  - type: datasheet
+    title: HIWIN MGN/MGW Miniature Linear Guideway Catalog
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: "2026-11-26"
+    notes: Block W=17 mm, L=30.8 mm, H=8.0 mm, H1=4.8 mm, M2x6 rail screws, C=1.37 kN, C0=1.96 kN, carriage 15 g, rail 0.22 kg/m. Standard preload Z0 (ZF/Z1 also offered).
+notes: Long-block 7 mm miniature linear guideway used on Voron V0 and CNC Tap assemblies.
+updated: "2026-11-26"

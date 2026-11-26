@@ -1,0 +1,37 @@
+id: components/profiles/cnc-al-beam-20x20
+schema_version: 1
+record_type: component
+category: profiles
+name: CNC Pocketed 7075/6061 Aluminum X-Beam (20x20mm)
+manufacturer: Generic
+model: CNC-AL-BEAM-20X20
+aliases:
+- cnc_al_beam_20x20
+- CNC Pocketed 7075/6061 Aluminum X-Beam (20x20mm)
+tags:
+- profile
+- cnc-beam
+- structure
+verification: cad_estimate
+specs:
+  profile_type: cnc_beam
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  area_mm2: 118.0
+  iy_mm4: 6400.0
+  iz_mm4: 6400.0
+  j_mm4: 6800.0
+  mass_g_per_m: 314.3
+  default_material_id: materials/aluminum-6061-t6
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: cad
+  title: CNC Pocketed Lightweight 20x20 Al X-Beam Section Model
+  url: https://github.com/Monolith3D/Monolith_Gantry
+  accessed: '2026-11-26'
+  notes: Pocketed CNC 6061/7075 lightweight X-beam (~110 g at 350 mm length).
+notes: Pocketed CNC 6061/7075 lightweight X-beam (~110 g at 350 mm length).
+updated: '2026-11-26'

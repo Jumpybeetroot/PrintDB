@@ -1,0 +1,44 @@
+id: components/linear_rails/hiwin-mgn15c
+schema_version: 1
+record_type: component
+category: linear_rails
+name: HIWIN MGN15C Linear Guideway
+manufacturer: HIWIN
+model: MGN15C
+aliases:
+- MGN15C
+- HIWIN MGN15C
+tags:
+- mgn15
+- linear-rail
+- motion
+verification: datasheet
+specs:
+  profile: MGN15
+  carriage_type: C
+  preload: Z0
+  rail_mass_g_per_m: 1060.0
+  carriage_mass_g: 59.0
+  stack_height_mm: 16.0
+  dynamic_load_n: 4610.0
+  static_load_n: 5590.0
+  ball_diameter_mm: 3.175
+  roll_half_span_mm: 7.5
+  ball_rows_count: 2
+  effective_block_length_mm: 26.7
+  seal_drag_n: 0.75
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/hertzian-linear-rail-contact
+  notes: Ball diameter, roll half-span, and preload govern Hertzian carriage radial/roll/pitch contact stiffness.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: Carriage block and rail linear mass contribute directly to moving X/Y inertia.
+sources:
+- type: datasheet
+  title: HIWIN MG Series Miniature Guideway Catalog
+  accessed: '2026-11-26'
+  notes: Standard-length (C) 15 mm linear rail carriage (59 g block, 1060 g/m rail, C = 4.61 kN).
+  url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+notes: Standard-length (C) 15 mm linear rail carriage (59 g block, 1060 g/m rail, C = 4.61 kN).
+updated: '2026-11-26'

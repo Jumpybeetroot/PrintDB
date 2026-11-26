@@ -1,0 +1,33 @@
+id: components/extruders/micro-swiss-ng
+schema_version: 1
+record_type: component
+category: extruders
+name: Micro Swiss NG Direct Drive Extruder
+manufacturer: Micro Swiss
+model: NG Direct Drive
+aliases:
+  - Micro Swiss NG
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - integrated
+  - bedslinger
+verification: datasheet
+specs:
+  drive_type: dual_gear
+  gear_ratio: "3:1"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 450.0
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: Bevel-gear 3:1 direct-drive assembly with <41 mm constrained filament path
+sources:
+  - type: datasheet
+    title: Micro Swiss NG Direct Drive Official Product Specification
+    url: https://www.micro-swiss.com/
+    accessed: "2026-11-26"
+    notes: 450 g complete drop-in assembly with LDO motor, bevel-gear 3:1 dual drive, and all-metal hotend (<41 mm filament path).
+notes: Drop-in bevel-geared direct-drive extruder and hotend upgrade for Ender 3 / CR-10 Cartesian bedslingers.
+updated: "2026-11-26"

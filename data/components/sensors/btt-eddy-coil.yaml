@@ -1,0 +1,35 @@
+id: components/sensors/btt-eddy-coil
+schema_version: 1
+record_type: component
+category: sensors
+name: BigTreeTech Eddy Coil (I2C) Eddy-Current Probe
+manufacturer: BigTreeTech
+model: Eddy Coil
+aliases:
+  - BTT Eddy Coil
+tags:
+  - probe
+  - eddy-current
+  - i2c
+  - btt
+  - klipper
+  - kalico
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: i2c
+  kalico_sensor_type: ldc1612
+  max_temp_c: 60.0
+  mass_g: 6.0
+relations:
+  - rel: variant_of
+    target_id: components/sensors/btt-eddy-usb
+    notes: MCU-less I2C coil variant that connects directly to a toolhead board I2C port
+sources:
+  - type: github
+    title: BigTreeTech Eddy Official GitHub & Specification
+    url: https://github.com/bigtreetech/Eddy
+    accessed: "2026-11-26"
+    notes: 6.0 g, 5 V / 30 mA, direct I2C LDC1612 interface to toolhead board (no onboard MCU), 0.5 um standard error, max 60 C ambient.
+notes: Lightweight I2C eddy-current bed probe variant designed to wire straight into CAN/USB toolhead PCBs.
+updated: "2026-11-26"

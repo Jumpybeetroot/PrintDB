@@ -1,0 +1,32 @@
+id: components/boards/btt-octopus-pro-v1-1-h723
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech Octopus Pro v1.1 (STM32H723)
+manufacturer: BigTreeTech
+model: Octopus Pro v1.1 H723
+aliases:
+  - BTT Octopus Pro v1.1
+  - Octopus Pro H723
+tags:
+  - mcu
+  - mainboard
+  - voron
+  - 60v
+  - can
+  - btt
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32H723ZET6
+  bus: usb_can
+  mount_pattern: 150x90mm
+  mass_g: 195.0
+sources:
+  - type: datasheet
+    title: BigTreeTech Octopus Pro Official Wiki & Specification
+    url: https://bttwiki.com/Octopus_Pro.html
+    accessed: "2026-11-26"
+    notes: STM32H723ZET6 550 MHz MCU, 8 socketed stepper slots with up to 60 V HV motor supply, USB+CAN, 160x100 mm PCB (150x90 mm mount holes), 195 g bare board without drivers.
+notes: Flagship 8-stepper Voron/CoreXY mainboard supporting 24-60V TMC5160 high-voltage drivers and CAN bus.
+updated: "2026-11-26"

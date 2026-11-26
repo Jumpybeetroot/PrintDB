@@ -1,0 +1,47 @@
+id: materials/carbon-fiber-torsional-45-high-tg
+schema_version: 1
+record_type: material
+category: materials
+name: Carbon Fiber Tube — +/-45/0 Torsional High-Tg (Carbonara / T700)
+manufacturer: Generic
+aliases:
+- Carbonara CF Laminate
+- Torsional High-Tg CF
+tags:
+- composite
+- carbon-fiber
+- carbonara
+- high-tg
+- gantry
+- monolith
+verification: measured
+specs:
+  material_class: composite
+  polymer_or_alloy: T700 +/-45/0 Carbon / 125 C High-Tg Epoxy
+  density_g_per_cm3: 1.56
+  tensile_modulus_mpa: 87000.0
+  poissons_ratio: 0.39
+  yield_strength_mpa: 540.0
+  damping_ratio: 0.023
+  thermal_conductivity_w_per_mk: 7.2
+  specific_heat_j_per_kgk: 1050.0
+  cte_um_per_mk: 0.2
+  shear_modulus_mpa: 15700.0
+  glass_transition_c: 125.0
+  hd_temp_c: 115.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+sources:
+- type: measurement
+  title: Carbonara High-Tg Epoxy Onset Tg 125 C & The_Adeo 100/110 C Torsion Bench Test
+  url: https://github.com/Brazuka-1/Carbonara_CF_tube
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (carbon_fiber_torsional_45).
+notes: Engineering properties for Carbon Fiber Tube — +/-45/0 Torsional High-Tg (Carbonara / T700) (E = 87000.0
+  MPa, rho = 1.56 g/cm^3).
+updated: '2026-11-26'

@@ -1,0 +1,35 @@
+id: components/bed_mounts/generic-kinematic-3pt-maxwell
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: 3-Point Maxwell Kinematic
+manufacturer: Generic
+model: Kinematic 3-Pt
+aliases:
+- kinematic_3pt
+- Kinematic 3-Pt
+tags:
+- bed-mount
+- kinematic
+- bed
+verification: calculated
+specs:
+  mount_points_count: 3
+  kinematic_type: kinematic
+  axial_stiffness_n_per_mm: 32000.0
+  lateral_stiffness_n_per_mm: 24000.0
+  thermal_restraint_n_per_mm: 0.0
+  standoff_height_mm: 16.0
+  damping_delta_ratio: 0.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: paper
+  title: Slocum Precision Machine Design — 3-Point Maxwell Kinematic Coupling
+  url: https://en.wikipedia.org/wiki/Kinematic_coupling
+  accessed: '2026-11-26'
+  notes: Zero radial thermal constraint (no taco bow) with high Hertzian hardened-steel ball-groove stiffness
+notes: Zero radial thermal constraint (no taco bow) with high Hertzian hardened-steel ball-groove stiffness
+updated: '2026-11-26'

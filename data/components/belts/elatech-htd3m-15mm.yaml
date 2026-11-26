@@ -1,0 +1,44 @@
+id: components/belts/elatech-htd3m-15mm
+schema_version: 1
+record_type: component
+category: belts
+name: Elatech HTD 3M 15mm Belt (Steel / TPU)
+manufacturer: Elatech
+model: HTD3M-15
+aliases:
+- HTD 3M 15mm
+- Elatech HTD3M 15mm
+tags:
+- htd3m
+- belt
+- 15mm
+- steel-core
+- tpu
+verification: datasheet
+specs:
+  profile: HTD3M
+  pitch_mm: 3.0
+  width_mm: 15.0
+  core_material: steel
+  body_material: tpu
+  mass_g_per_m: 30.0
+  tensile_stiffness_n_per_strain: 127500.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 85000.0
+  min_pulley_diameter_mm: 30.0
+  max_working_tension_n: 510.0
+relations:
+- rel: governed_by
+  target_id: references/dynamics/belt-stiffness-resonance
+  notes: Belt axial rigidity EA governs span spring stiffness k = EA / L and axis natural frequency.
+- rel: governed_by
+  target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+  notes: Includes tooth-flank shear stiffness, pulley wrap flexural compliance, and dynamic stiffening factor.
+sources:
+- type: datasheet
+  title: Elatech HTD 3M Steel-Cord Timing Belt Catalog
+  url: https://www.elatech.com/en/products/timing-belts/
+  accessed: '2026-11-26'
+  notes: Theoretical (extrapolated from Elatech HTD 3M steel/TPU industrial catalogs; unproven on 3D printers).
+notes: Theoretical (extrapolated from Elatech HTD 3M steel/TPU industrial catalogs; unproven on 3D printers).
+updated: '2026-11-26'

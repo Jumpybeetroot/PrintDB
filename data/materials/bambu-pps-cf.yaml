@@ -1,0 +1,41 @@
+id: materials/bambu-pps-cf
+schema_version: 1
+record_type: material
+category: materials
+name: Bambu Lab PPS-CF
+manufacturer: Bambu Lab
+model: PPS-CF
+aliases:
+  - Bambu PPS-CF
+  - Polyphenylene Sulfide Carbon Fiber
+tags:
+  - filament
+  - pps-cf
+  - carbon-fiber
+  - high-temp
+  - low-creep
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PPS-CF (Polyphenylene Sulfide + Carbon Fiber)
+  density_g_per_cm3: 1.26
+  tensile_modulus_mpa: 8230.0
+  flexural_modulus_mpa: 7160.0
+  yield_strength_mpa: 87.0
+  creep_limit_n: 140.0
+  hd_temp_c: 235.0
+  glass_transition_c: 100.0
+  melt_temp_c: 284.0
+  print_temp_c: 325.0
+  bed_temp_c: 110.0
+field_provenance:
+  creep_limit_n: community_reported
+sources:
+  - type: datasheet
+    title: Bambu Lab PPS-CF Technical Data Sheet
+    url: https://bambulab.com/
+    accessed: "2026-11-26"
+    notes: ISO 1183 density 1.26 g/cm^3, ISO 527 X-Y tensile modulus 8230 +/- 270 MPa (Z 2850 MPa), tensile strength 87 +/- 5 MPa, ISO 178 flexural modulus 7160 +/- 280 MPa (flexural strength 142 MPa), HDT 235 C @ 1.8 MPa (264 C @ 0.45 MPa), Tg 100 C, Tm 284 C. Print 310-340 C.
+notes: Ultra-high-HDT semi-crystalline PPS-CF with exceptional creep resistance in 70-100 C heated chambers and minimal moisture absorption.
+updated: "2026-11-26"

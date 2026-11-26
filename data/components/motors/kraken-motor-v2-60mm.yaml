@@ -1,0 +1,47 @@
+id: components/motors/kraken-motor-v2-60mm
+schema_version: 1
+record_type: component
+category: motors
+name: Kraken Motor V2 (NEMA 17 60mm High-Speed)
+manufacturer: Kraken
+model: Kraken Motor V2
+aliases:
+- Kraken V2
+- Kraken 60mm AWD
+tags:
+- nema17
+- 1-8deg
+- 60mm
+- corexy
+- awd
+- high-torque
+- class-h
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 60.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.8
+  rated_current_a: 3.0
+  phase_resistance_ohm: 1.0
+  phase_inductance_mh: 1.6
+  rotor_inertia_g_cm2: 100.0
+  max_temp_c: 180.0
+  shaft_diameter_mm: 5.0
+  mass_g: 500.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (1.6 mH), resistance (1.0 ohm), and rotor inertia (100.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: Kraken Motor V2 60mm High-Speed NEMA 17 Datasheet
+  url: https://docs.ldomotors.com/
+  accessed: '2026-11-26'
+  notes: Class H insulation (180 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: 60 mm long high-torque 3.0 A Class H NEMA 17 with 1.6 mH inductance tailored for 48 V AWD 9-12 mm belt gantries.
+updated: '2026-11-26'

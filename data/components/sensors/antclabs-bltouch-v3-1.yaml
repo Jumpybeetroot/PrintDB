@@ -1,0 +1,29 @@
+id: components/sensors/antclabs-bltouch-v3-1
+schema_version: 1
+record_type: component
+category: sensors
+name: Antclabs BLTouch v3.1 (Smart)
+manufacturer: Antclabs
+model: BLTouch v3.1
+aliases:
+  - BLTouch v3.1
+  - BLTouch Smart
+tags:
+  - probe
+  - bltouch
+  - servo
+  - contact-probe
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: gpio
+  kalico_sensor_type: bltouch
+  mass_g: 10.0
+sources:
+  - type: datasheet
+    title: Antclabs BLTouch v3.1 Official Manual & Technical Specification
+    url: https://www.antclabs.com/manual
+    accessed: "2026-11-26"
+    notes: Sensor body 10.0 g, 4.8-5.1 V, 15 mA idle / 300 mA peak, 5.6-6.6 mm pin stroke, repeatability sigma ~0.005 mm, 5-pin 3.3V/5V PWM servo + open-drain endstop interface.
+notes: Widely used electromechanical Hall-effect retractable contact bed leveling probe.
+updated: "2026-11-26"

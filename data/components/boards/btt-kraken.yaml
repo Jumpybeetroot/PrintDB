@@ -1,0 +1,35 @@
+id: components/boards/btt-kraken
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech Kraken (8x TMC2160 60V Mainboard)
+manufacturer: BigTreeTech
+model: Kraken
+aliases:
+  - BTT Kraken
+  - BigTreeTech Kraken
+tags:
+  - mcu
+  - mainboard
+  - awd
+  - 48v
+  - 60v
+  - tmc2160
+  - can
+  - btt
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32H723ZGT6
+  bus: usb_can
+  onboard_driver: 8x TMC2160 (SPI, 24-60V)
+  mount_pattern: 193x106mm
+  mass_g: 357.0
+sources:
+  - type: datasheet
+    title: BigTreeTech Kraken Official Wiki & Specification
+    url: https://bttwiki.com/
+    accessed: "2026-11-26"
+    notes: STM32H723ZGT6 550 MHz MCU, 8 integrated TMC2160 SPI drivers (4x 8A + 4x 4.7A) rated 24-60 V, USB+CAN, 200x113.4 mm PCB (193x106 mm mount), 357 g bare board.
+notes: High-power 8-axis integrated TMC2160 48V/60V mainboard widely used on AWD CoreXY printers (Monolith, VzBoT).
+updated: "2026-11-26"

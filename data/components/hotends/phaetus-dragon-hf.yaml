@@ -1,0 +1,45 @@
+id: components/hotends/phaetus-dragon-hf
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus Dragon HF Hotend
+manufacturer: Phaetus
+model: Dragon HF
+aliases:
+- Dragon HF
+- Phaetus Dragon High Flow
+tags:
+- hotend
+- v6
+- dragon
+- rigid-mount
+- voron
+verification: datasheet
+specs:
+  max_temp_c: 350.0
+  heater_power_w: 50.0
+  heater_voltage_v: 24.0
+  nozzle_standard: V6
+  meltzone_length_mm: 17.5
+  overall_length_mm: 62.2
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  tip_stiffness_n_per_mm: 550.0
+  block_mass_g: 13.0
+  mass_g: 46.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 50.0 W heater block (13.0 g) and 17.5 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+sources:
+- type: datasheet
+  title: Phaetus Dragon HF Official Specification & Community Weigh-In
+  url: https://www.phaetus.com/products/dragon-hotend
+  accessed: '2026-11-26'
+  notes: 4-titanium-standoff rigid-mount high-flow hotend (62.2 mm OAL, 17.5 mm melt zone, 46 g dressed, ~550 N/mm
+    tip stiffness).
+notes: 4-titanium-standoff rigid-mount high-flow hotend (62.2 mm OAL, 17.5 mm melt zone, 46 g dressed, ~550 N/mm
+  tip stiffness).
+updated: '2026-11-26'

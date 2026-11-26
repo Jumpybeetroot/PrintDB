@@ -1,0 +1,56 @@
+id: assemblies/toolheads/voron-stealthburner-cw2-printed-tap
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Voron StealthBurner (CW2 + Dragon HF + Printed Voron Tap)
+manufacturer: Voron Design
+aliases:
+- StealthBurner Printed Tap
+- SB Tap
+tags:
+- toolhead
+- voron
+- tap
+- direct-drive
+verification: calculated
+specs:
+  mount_interface: voron-mgn12h-carriage
+  printed_mass_g: 160.0
+  hardware_mass_g: 236.0
+  misc_mass_g: 97.0
+  dressed_mass_g: 493.0
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm:
+  - 0.0
+  - -30.5
+  - -28.0
+printed_parts:
+- name: StealthBurner + CW2 + Tap Printed Housings (ABS)
+  material_id: materials/generic-abs
+  walls: 4
+  infill_pct: 40.0
+  layer_height_mm: 0.2
+  mass_g: 160.0
+  verification: calculated
+bom:
+- component_id: components/motors/ldo-36sth20-1004ahg
+  qty: 1
+- component_id: components/hotends/phaetus-dragon-hf
+  qty: 1
+- component_id: components/fans/gdstime-gdb5015-24v-dual-ball
+  qty: 1
+- component_id: components/sensors/voron-tap-printed
+  qty: 1
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/hiwin-mgn12h
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: github
+  title: Voron StealthBurner + Voron Tap Official CAD & Community Mass Logs
+  url: https://github.com/VoronDesign/Voron-Tap
+  accessed: '2026-11-26'
+  notes: Adds Printed Tap (+78 g, -8.5 mm CoG Y overhang) on top of StealthBurner CW2 + Dragon HF.
+notes: Voron StealthBurner equipped with Printed Voron Tap optical nozzle-probing rail carriage (~493 g dressed).
+updated: '2026-11-26'

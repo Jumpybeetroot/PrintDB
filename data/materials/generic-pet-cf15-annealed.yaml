@@ -1,0 +1,48 @@
+id: materials/generic-pet-cf15-annealed
+schema_version: 1
+record_type: material
+category: materials
+name: PET-CF15 Annealed (Low-Creep Structural Filament)
+manufacturer: Generic
+aliases:
+- PET-CF
+- PET-CF15
+tags:
+- filament
+- pet-cf
+- carbon-fiber
+- low-creep
+- structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PET + 15% Chopped Carbon Fiber (Annealed)
+  density_g_per_cm3: 1.29
+  tensile_modulus_mpa: 5200.0
+  poissons_ratio: 0.36
+  yield_strength_mpa: 74.0
+  damping_ratio: 0.036
+  thermal_conductivity_w_per_mk: 0.32
+  specific_heat_j_per_kgk: 1350.0
+  cte_um_per_mk: 28.0
+  glass_transition_c: 78.0
+  hd_temp_c: 185.0
+  creep_limit_n: 85.0
+  print_temp_c: 290.0
+  bed_temp_c: 90.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+sources:
+- type: datasheet
+  title: Bambu Lab / Polymaker / MyTechFun Annealed PET-CF15 TDS
+  url: https://bambulab.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (pet_cf_printed).
+notes: Engineering properties for PET-CF15 Annealed (Low-Creep Structural Filament) (E = 5200.0 MPa, rho = 1.29
+  g/cm^3).
+updated: '2026-11-26'

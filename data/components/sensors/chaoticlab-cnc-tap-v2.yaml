@@ -1,0 +1,36 @@
+id: components/sensors/chaoticlab-cnc-tap-v2
+schema_version: 1
+record_type: component
+category: sensors
+name: ChaoticLab CNC Voron Tap V2 (Optical Nozzle Probe)
+manufacturer: ChaoticLab
+model: CNC Tap V2
+aliases:
+- CNC Tap
+- Voron Tap CNC
+tags:
+- probe
+- z-probe
+- tap
+- optical
+- voron
+- cnc
+verification: community_reported
+specs:
+  sensor_type: probe
+  interface: gpio
+  mass_g: 62.0
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/hiwin-mgn12h
+  notes: Mounts between X-axis MGN12H carriage and toolhead body.
+sources:
+- type: github
+  title: Voron Tap & ChaoticLab CNC Tap V2 Specification
+  url: https://github.com/VoronDesign/Voron-Tap
+  accessed: '2026-11-26'
+  notes: CNC 6061 aluminum sliding MGN9 rail nozzle-probing carriage (+62 g added mass, -6.5 mm forward CoG shift,
+    ~0.58x effective carriage stiffness factor; ~12-20 Hz shaper drop vs static eddy probe).
+notes: CNC 6061 aluminum sliding MGN9 rail nozzle-probing carriage (+62 g added mass, -6.5 mm forward CoG shift,
+  ~0.58x effective carriage stiffness factor; ~12-20 Hz shaper drop vs static eddy probe).
+updated: '2026-11-26'

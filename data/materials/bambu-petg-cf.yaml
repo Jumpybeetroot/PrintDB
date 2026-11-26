@@ -1,0 +1,35 @@
+id: materials/bambu-petg-cf
+schema_version: 1
+record_type: material
+category: materials
+name: Bambu Lab PETG-CF
+manufacturer: Bambu Lab
+model: PETG-CF
+aliases:
+  - Bambu PETG-CF
+tags:
+  - filament
+  - petg-cf
+  - carbon-fiber
+  - bambu
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PETG + Carbon Fiber
+  density_g_per_cm3: 1.25
+  tensile_modulus_mpa: 2460.0
+  flexural_modulus_mpa: 2910.0
+  yield_strength_mpa: 35.0
+  hd_temp_c: 68.0
+  glass_transition_c: 68.0
+  melt_temp_c: 225.0
+  print_temp_c: 255.0
+  bed_temp_c: 70.0
+sources:
+  - type: datasheet
+    title: Bambu Lab PETG-CF Technical Data Sheet
+    url: https://bambulab.com/
+    accessed: "2026-11-26"
+    notes: Density 1.25 g/cm^3, XY tensile E 2460 MPa / UTS 35 MPa (Z E 1340 MPa / UTS 29 MPa), XY flex E 2910 MPa / strength 70 MPa, HDT 68 C @ 1.8 MPa (74 C @ 0.45 MPa), Tg 68 C, Tm 225 C. Print 240-270 C, bed 65-75 C.
+notes: Easy-printing matte carbon-fiber PETG; unsuitable for enclosed high-temp printer parts due to 68 C HDT.
+updated: "2026-11-26"

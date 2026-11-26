@@ -1,0 +1,37 @@
+id: components/profiles/al-flat-bar-25x5
+schema_version: 1
+record_type: component
+category: profiles
+name: 25x5mm Aluminum Flat Bar (6061-T6)
+manufacturer: Generic
+model: AL-FLAT-BAR-25X5
+aliases:
+- al_flat_bar_25x5
+- 25x5mm Aluminum Flat Bar (6061-T6)
+tags:
+- profile
+- flat-bar
+- structure
+verification: calculated
+specs:
+  profile_type: flat_bar
+  outer_width_mm: 25.0
+  outer_height_mm: 5.0
+  area_mm2: 125.0
+  iy_mm4: 260.42
+  iz_mm4: 6510.42
+  j_mm4: 910.43
+  mass_g_per_m: 337.5
+  default_material_id: materials/aluminum-6061-t6
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: paper
+  title: Roark Rectangular Bar Section & St. Venant Torsion Formula (25x5 mm)
+  url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma6061t6
+  accessed: '2026-11-26'
+  notes: 25x5 mm aluminum flat bar used for 45-degree corner frame braces.
+notes: 25x5 mm aluminum flat bar used for 45-degree corner frame braces.
+updated: '2026-11-26'

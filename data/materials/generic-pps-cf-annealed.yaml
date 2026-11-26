@@ -1,0 +1,49 @@
+id: materials/generic-pps-cf-annealed
+schema_version: 1
+record_type: material
+category: materials
+name: PPS-CF Annealed (252 C HDT Ultra-Low-Creep Filament)
+manufacturer: Generic
+aliases:
+- PPS-CF
+- PPS-CF10
+tags:
+- filament
+- pps-cf
+- carbon-fiber
+- awd
+- high-temp
+- structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PPS (Polyphenylene Sulfide) + Carbon Fiber (Annealed)
+  density_g_per_cm3: 1.31
+  tensile_modulus_mpa: 9200.0
+  poissons_ratio: 0.35
+  yield_strength_mpa: 98.0
+  damping_ratio: 0.03
+  thermal_conductivity_w_per_mk: 0.45
+  specific_heat_j_per_kgk: 1200.0
+  cte_um_per_mk: 18.0
+  glass_transition_c: 98.0
+  hd_temp_c: 252.0
+  creep_limit_n: 140.0
+  print_temp_c: 330.0
+  bed_temp_c: 110.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+sources:
+- type: datasheet
+  title: Bambu Lab / Siraya Tech / MyTechFun Annealed PPS-CF TDS
+  url: https://bambulab.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (pps_cf_printed).
+notes: Engineering properties for PPS-CF Annealed (252 C HDT Ultra-Low-Creep Filament) (E = 9200.0 MPa, rho = 1.31
+  g/cm^3).
+updated: '2026-11-26'

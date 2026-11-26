@@ -1,0 +1,50 @@
+id: components/hotends/tricorn-long
+schema_version: 1
+record_type: component
+category: hotends
+name: Tricorn Long Hotend (120W 3x40W Inverted Ti)
+manufacturer: Tricorn
+model: Tricorn Long
+aliases:
+- Tricorn Long
+- Tricorn 66mm
+tags:
+- hotend
+- ultra-high-flow
+- inverted-heatbreak
+- titanium
+- cad-cms
+verification: cad_estimate
+specs:
+  max_temp_c: 450.0
+  heater_power_w: 120.0
+  heater_voltage_v: 24.0
+  nozzle_standard: V6 / Fin
+  meltzone_length_mm: 53.5
+  overall_length_mm: 66.0
+  mount_pattern: 3x M3 SLM Ti Crown Flange
+  tip_stiffness_n_per_mm: 265.0
+  block_mass_g: 31.4
+  mass_g: 62.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 120.0 W heater block (31.4 g) and 53.5 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+- rel: governed_by
+  target_id: references/dynamics/craig-bampton-cms-superelements
+  notes: Lateral nozzle tip stiffness (265.0 N/mm) condensed directly from OEM STEP Tet4 Craig-Bampton superelement.
+sources:
+- type: cad
+  title: Tricorn Official STEP (Tricorn Hotends.step) & Heatbreak.pdf
+  url: https://github.com/tricornhotend/tricornhotend.com
+  accessed: '2026-11-26'
+  notes: 66.0 mm OAL, 53.5 mm melt zone, 31.4 g CuCrZr hotblock with 3x 40 W heaters, Ti-6Al-4V inverted heatbreak,
+    ~62 g dressed (59.3 g w/o 2.67 g stock Ti bucket). 116k-elem Tet4 CMS = 265 N/mm unbraced, 2,285 N/mm w/ Microwaved
+    Ti bottom brace.
+notes: 66.0 mm OAL, 53.5 mm melt zone, 31.4 g CuCrZr hotblock with 3x 40 W heaters, Ti-6Al-4V inverted heatbreak,
+  ~62 g dressed (59.3 g w/o 2.67 g stock Ti bucket). 116k-elem Tet4 CMS = 265 N/mm unbraced, 2,285 N/mm w/ Microwaved
+  Ti bottom brace.
+updated: '2026-11-26'

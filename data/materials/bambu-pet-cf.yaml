@@ -1,0 +1,40 @@
+id: materials/bambu-pet-cf
+schema_version: 1
+record_type: material
+category: materials
+name: Bambu Lab PET-CF
+manufacturer: Bambu Lab
+model: PET-CF
+aliases:
+  - Bambu PET-CF
+  - PET-CF15
+tags:
+  - filament
+  - pet-cf
+  - carbon-fiber
+  - low-creep
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PET-CF (Polyethylene Terephthalate + Carbon Fiber)
+  density_g_per_cm3: 1.29
+  tensile_modulus_mpa: 4730.0
+  flexural_modulus_mpa: 5320.0
+  yield_strength_mpa: 75.0
+  creep_limit_n: 85.0
+  hd_temp_c: 182.0
+  glass_transition_c: 75.0
+  melt_temp_c: 250.0
+  print_temp_c: 275.0
+  bed_temp_c: 90.0
+field_provenance:
+  creep_limit_n: community_reported
+sources:
+  - type: datasheet
+    title: Bambu Lab PET-CF Technical Data Sheet
+    url: https://bambulab.com/
+    accessed: "2026-11-26"
+    notes: ISO 1183 density 1.29 g/cm^3, ISO 527 X-Y tensile modulus 4730 +/- 260 MPa (Z 2160 MPa), tensile strength ~75 MPa, ISO 178 flexural modulus 5320 +/- 270 MPa (Z 2210 MPa), ISO 75 HDT 182 C @ 1.8 MPa (205 C @ 0.45 MPa). Print 260-290 C, bed 80-100 C.
+notes: Low-moisture-uptake carbon-fiber PET popular for Carbonara internal rail inserts and belt tensioned mounts.
+updated: "2026-11-26"

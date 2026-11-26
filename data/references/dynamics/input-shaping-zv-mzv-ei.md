@@ -43,18 +43,25 @@ constants:
 related_ids:
   - references/dynamics/belt-stiffness-resonance
   - references/kinematics/corexy-motion
+  - references/dynamics/input-shapers-multi-hump-smooth-extruder-sync
+  - references/dynamics/klipper-resonance-measurement-shaper-autotune
 sources:
   - type: paper
     title: Preshaping Command Inputs to Reduce System Vibration (N. C. Singer & W. P. Seering, ASME JDSMC, 1990)
     url: https://doi.org/10.1115/1.2894142
     accessed: "2026-11-26"
   - type: paper
-    title: Extra-Insensitive Input Shapers for Controlling Flexible Spacecraft (W. Singhose, W. Seering, N. Singer, J. Guidance Control Dynamics, 1994)
-    url: https://doi.org/10.2514/3.21210
+    title: Extra-Insensitive Input Shapers for Controlling Flexible Spacecraft (W. Singhose, S. Derezinski, N. Singer, J. Guidance Control Dynamics 19(2), 385-391, 1996)
+    url: https://doi.org/10.2514/3.21630
+    accessed: "2026-11-26"
+    notes: Citation corrected 2026-11-26 from DOI registry metadata; the DOI previously listed here (10.2514/3.21210) resolves to an unrelated 1994 aircraft-trajectory paper.
+  - type: github
+    title: Kalico klippy/extras/shaper_defs.py (main) — closed-form ZV, ZVD, MZV, EI definitions used in this file
+    url: https://raw.githubusercontent.com/KalicoCrew/kalico/main/klippy/extras/shaper_defs.py
     accessed: "2026-11-26"
   - type: github
-    title: Klipper / Kalico Input Shaper Definitions (klippy/extras/shaper_defs.py)
-    url: https://github.com/KalicoCrew/kalico
+    title: Klipper klippy/extras/shaper_defs.py (master) — generalized MZV(n, t) and damping-ratio polynomial EI fits
+    url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/shaper_defs.py
     accessed: "2026-11-26"
 updated: "2026-11-26"
 ---
@@ -86,13 +93,14 @@ Used widely in Klipper/Kalico as the best smoothing-vs-robustness compromise:
 $$
 \tilde{K} = \exp\!\left(\frac{-0.75\,\zeta\pi}{\sqrt{1-\zeta^2}}\right), \qquad t = \left[0,\; 0.375\,T_d,\; 0.75\,T_d\right]
 $$
-with impulse weights proportional to $[1 - \frac{1}{\sqrt{2}},\; (\sqrt{2} - 1)\tilde{K},\; (1 - \frac{1}{\sqrt{2}})\tilde{K}^2]$ normalized to sum to 1 (Klipper/Kalico exact form in `shaper_defs.py`).
+with impulse weights proportional to $[1 - \frac{1}{\sqrt{2}},\; (\sqrt{2} - 1)\tilde{K},\; (1 - \frac{1}{\sqrt{2}})\tilde{K}^2]$ normalized to sum to 1. This is the exact form in Kalico `main` `shaper_defs.py`; Klipper master now builds MZV from a generalized $n$-impulse definition (default $n = 3$, duration $0.75\,T_d$).
 
 ### 5. Extra-Insensitive (EI) — 3 Impulses (Duration $1.0\,T_d$, $V_{\text{tol}} = 5\%$)
 Allows up to $V_{\text{tol}} = 0.05$ residual vibration at $f_n$ in exchange for a much wider insensitive band ($\pm 20\%$ frequency error). For $\zeta = 0$:
 $$
 A_1 = \frac{1 + V_{\text{tol}}}{4}, \quad A_2 = \frac{1 - V_{\text{tol}}}{2}, \quad A_3 = \frac{1 + V_{\text{tol}}}{4}, \qquad t = \left[0,\; \frac{T_d}{2},\; T_d\right]
 $$
+For $\zeta > 0$ Kalico `main` scales these by $[1, K, K^2]$ and renormalizes; Klipper master instead uses polynomial fits in $\zeta$ and $V_{\text{tol}}$. Those fits, and the `2HUMP_EI` / `3HUMP_EI` impulse tables, are in `references/dynamics/input-shapers-multi-hump-smooth-extruder-sync`.
 
 ### 6. Residual Vibration Ratio at Arbitrary Frequency $\omega$
 $$

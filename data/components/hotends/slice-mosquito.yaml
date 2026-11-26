@@ -1,0 +1,38 @@
+id: components/hotends/slice-mosquito
+schema_version: 1
+record_type: component
+category: hotends
+name: Slice Engineering Mosquito Hotend (Air-Cooled)
+manufacturer: Slice Engineering
+model: Mosquito
+aliases:
+  - Slice Mosquito
+  - Mosquito Standard
+tags:
+  - hotend
+  - v6
+  - rigid-mount
+  - all-metal
+  - high-temp
+  - compact
+verification: datasheet
+specs:
+  max_temp_c: 500.0
+  max_flow_mm3_per_s: 35.0
+  heater_power_w: 50.0
+  nozzle_standard: V6
+  overall_length_mm: 41.0
+  mount_pattern: Slice Mosquito 4-Bolt Top Flange
+  mass_g: 37.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Bimetallic heatbreak decoupled from structural load via external stainless standoffs (up to 50 W cartridge)
+sources:
+  - type: datasheet
+    title: Slice Engineering Mosquito Official Product Datasheet
+    url: https://www.sliceengineering.com/products/the-mosquito-hotend
+    accessed: "2026-11-26"
+    notes: 27x18x41 mm, 37.0 g air-cooled, 500 C max temp, 35 mm^3/s rated max flow (20-25 mm^3/s typical practical), RepRap/V6 M6x1 (7 mm thread) nozzle, supports up to 50 W heater cartridge (sold separately).
+notes: Ultra-compact 41 mm rigid-frame bimetallic hotend enabling one-handed nozzle changes and low thermal creep.
+updated: "2026-11-26"

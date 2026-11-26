@@ -1,0 +1,34 @@
+id: components/sensors/voron-klicky-probe
+schema_version: 1
+record_type: component
+category: sensors
+name: Voron Klicky / Dockable Microswitch Z-Probe
+manufacturer: Voron Community
+model: Klicky
+aliases:
+- Klicky Probe
+- KlickyNG
+tags:
+- probe
+- z-probe
+- microswitch
+- voron
+verification: community_reported
+specs:
+  sensor_type: probe
+  interface: gpio
+  mass_g: 12.0
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/hiwin-mgn12h
+  notes: Mounts between X-axis MGN12H carriage and toolhead body.
+sources:
+- type: github
+  title: Klicky-Probe Open-Source Repository
+  url: https://github.com/jlas1/Klicky-Probe
+  accessed: '2026-11-26'
+  notes: Magnetically docked Omron D2F microswitch Z-probe (~12 g added carriage mount/dock mass, -1.5 mm CoG Y
+    shift, ~0.98x carriage compliance factor).
+notes: Magnetically docked Omron D2F microswitch Z-probe (~12 g added carriage mount/dock mass, -1.5 mm CoG Y shift,
+  ~0.98x carriage compliance factor).
+updated: '2026-11-26'

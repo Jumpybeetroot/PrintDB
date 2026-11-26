@@ -1,0 +1,45 @@
+id: components/belts/gates-3gt-9mm
+schema_version: 1
+record_type: component
+category: belts
+name: Gates PowerGrip 3GT (3MGT) 9mm Belt
+manufacturer: Gates
+model: 3MGT-9
+aliases:
+- Gates 3GT 9mm
+- 3MGT 9mm
+tags:
+- 3gt
+- belt
+- 9mm
+- theoretical
+verification: calculated
+specs:
+  profile: 3GT
+  pitch_mm: 3.0
+  width_mm: 9.0
+  core_material: fiberglass
+  body_material: epdm
+  mass_g_per_m: 18.0
+  tensile_stiffness_n_per_strain: 47250.0
+  dynamic_stiffening_ratio: 2.0
+  tooth_stiffness_n_per_m_mm: 78000.0
+  min_pulley_diameter_mm: 20.0
+  max_working_tension_n: 180.0
+relations:
+- rel: governed_by
+  target_id: references/dynamics/belt-stiffness-resonance
+  notes: Belt axial rigidity EA governs span spring stiffness k = EA / L and axis natural frequency.
+- rel: governed_by
+  target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+  notes: Includes tooth-flank shear stiffness, pulley wrap flexural compliance, and dynamic stiffening factor.
+sources:
+- type: product_page
+  title: Gates PowerGrip 3GT / 3MGT Engineering Catalog
+  url: https://www.gates.com/us/en/power-transmission/synchronous-belts.html
+  accessed: '2026-11-26'
+  notes: Theoretical (datasheet-extrapolated from Gates 3GT tensile ratios; not empirically validated on CoreXY
+    3D printers).
+notes: Theoretical (datasheet-extrapolated from Gates 3GT tensile ratios; not empirically validated on CoreXY 3D
+  printers).
+updated: '2026-11-26'

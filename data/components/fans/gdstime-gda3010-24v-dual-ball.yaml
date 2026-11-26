@@ -1,0 +1,47 @@
+id: components/fans/gdstime-gda3010-24v-dual-ball
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDA3010 24V Dual Ball Axial (12000 RPM)
+manufacturer: GDSTIME
+model: GDA3010-24V-DBB
+aliases:
+  - GDSTIME 3010 Axial 24V
+  - GDA3010 24V
+tags:
+  - fan
+  - axial
+  - "3010"
+  - 24v
+  - hotend-cooling
+  - voron-v0
+  - dragon-burner
+  - gdstime
+verification: datasheet
+specs:
+  size_code: "3010"
+  fan_type: axial
+  dimensions_mm: [30.0, 30.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.06
+  power_w: 1.44
+  max_rpm: 12000.0
+  max_airflow_cfm: 4.7
+  max_static_pressure_pa: 117.0
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 27.46
+  mass_g: 8.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Compact 8 g 3010 axial fan (4.7 CFM, 117 Pa / 0.47 inH2O) for Voron V0 and Dragon Burner hotends
+sources:
+  - type: product_page
+    title: GDSTIME GDA3010 24V Dual Ball Axial Specification (DFH / West3D)
+    url: https://west3d.com/
+    accessed: "2026-11-26"
+    notes: 30x30x10 mm, 24 V, 0.06 A, 1.44 W, 12000 RPM, 4.7 CFM (some batches 4.1 CFM), 0.47 inH2O (117 Pa), dual ball, 27.46 dBA, 8.0 g.
+notes: Standard 24V dual-ball 3010 hotend cooling fan used on Voron V0 Mini StealthBurner and Dragon Burner toolheads.
+updated: "2026-11-26"

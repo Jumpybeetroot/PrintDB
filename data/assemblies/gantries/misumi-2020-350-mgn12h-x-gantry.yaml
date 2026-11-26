@@ -1,0 +1,42 @@
+id: assemblies/gantries/misumi-2020-350-mgn12h-x-gantry
+schema_version: 1
+record_type: assembly
+category: gantries
+name: Misumi 2020 350mm Aluminum X-Beam + 350mm MGN12H Steel Rail
+manufacturer: Misumi / HIWIN
+aliases:
+- 2020 350mm + MGN12H
+tags:
+- gantry
+- x-beam
+- '2020'
+- mgn12h
+- voron
+verification: calculated
+specs:
+  mount_interface: voron-300-xy-joints
+  printed_mass_g: 0.0
+  hardware_mass_g: 460.0
+  misc_mass_g: 0.0
+  dressed_mass_g: 460.0
+printed_parts: []
+bom:
+- component_id: components/profiles/misumi-hfs5-2020
+  qty: 1
+  mass_override_g: 195.0
+  notes: 350-380 mm Misumi 2020 extrusion
+- component_id: components/linear_rails/hiwin-mgn12h
+  qty: 1
+  mass_override_g: 265.0
+  notes: 350 mm MGN12R rail (~227.5 g) + fasteners/carriage allowance
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+sources:
+- type: datasheet
+  title: Misumi HFS5-2020 & HIWIN MGN12H Official Catalog Mass Rollup
+  url: https://us.misumi-ec.com/
+  accessed: '2026-11-26'
+  notes: Baseline 350 mm 2020 + MGN12H gantry beam assembly (~460 g).
+notes: Baseline stock Voron aluminum 2020 X-beam + MGN12H rail subassembly (~460 g).
+updated: '2026-11-26'

@@ -3,6 +3,18 @@
     "BeltSpecs": {
       "additionalProperties": false,
       "properties": {
+        "body_material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Material"
+        },
         "breaking_strength_n": {
           "anyOf": [
             {
@@ -25,6 +37,19 @@
           ],
           "title": "Core Material",
           "type": "string"
+        },
+        "dynamic_stiffening_ratio": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dynamic Stiffening Ratio"
         },
         "mass_g_per_m": {
           "exclusiveMinimum": 0,
@@ -65,10 +90,13 @@
         "profile": {
           "enum": [
             "2GT",
+            "2MGT",
             "3GT",
             "5GT",
             "MXL",
             "HTD3M",
+            "AT3",
+            "AT5",
             "other"
           ],
           "title": "Profile",
@@ -99,6 +127,19 @@
           ],
           "default": null,
           "title": "Tooth Height Mm"
+        },
+        "tooth_stiffness_n_per_m_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tooth Stiffness N Per M Mm"
         },
         "total_height_mm": {
           "anyOf": [

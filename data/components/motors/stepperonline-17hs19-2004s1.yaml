@@ -1,0 +1,59 @@
+id: components/motors/stepperonline-17hs19-2004s1
+schema_version: 1
+record_type: component
+category: motors
+name: STEPPERONLINE 17HS19-2004S1
+manufacturer: STEPPERONLINE
+model: STEPPERONLINE 17HS19-2004S1
+aliases:
+- 17HS19-2004S1
+- StepperOnline 2A 48mm
+tags:
+- nema17
+- 1-8deg
+- budget
+- voron
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.59
+  rated_current_a: 2.0
+  phase_resistance_ohm: 1.4
+  phase_inductance_mh: 3.0
+  rotor_inertia_g_cm2: 82.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  mass_g: 390.0
+curves:
+  torque_speed:
+    path: data/curves/motors/stepperonline-17hs19-2004s1__torque_speed.csv
+    description: Official 10-point pull-out torque vs RPM curve digitized from 17HS19-2004S1_Torque_Curve.pdf (24 V, 2.0 A, half-step, 400-5000 PPS / 60-750 RPM)
+    conditions:
+      voltage_v: 24.0
+      current_a: 2.0
+      step_mode: half_step
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (3.0 mH), resistance (1.4 ohm), and rotor inertia (82.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: STEPPERONLINE 17HS19-2004S1 Official Datasheet
+  url: https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17hs19-2004s1
+  sha256: 7ab128bf5939429c6f09635405b482c3c029de371dab17051ee69f642d247134
+  accessed: '2026-11-26'
+  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG and local/inbox/17HS19-2004S1.pdf.
+- type: datasheet
+  title: STEPPERONLINE 17HS19-2004S1 Official Pull-Out Torque Curve PDF
+  url: https://www.oyostepper.com/images/upload/File/17HS19-2004S1_Torque_Curve.pdf
+  sha256: e644c69f7fe4ebb5a3c5d7ffb8eb058675776c4d2a527196ddd664ac3aa070af
+  accessed: '2026-11-26'
+  notes: Digitized 10-point pull-out torque curve at 24 V, 2.0 A, half-step (400-5000 PPS = 60-750 RPM).
+notes: Widely available budget 48 mm 2.0 A 0.59 N*m 3.0 mH NEMA 17 stepper.
+updated: '2026-11-26'

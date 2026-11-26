@@ -1,0 +1,34 @@
+id: components/hotends/phaetus-conch
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus Conch Hotend (Bambu X1/P1 Drop-In)
+manufacturer: Phaetus
+model: Conch
+aliases:
+  - Phaetus Conch
+tags:
+  - hotend
+  - bambu
+  - ultralight
+  - compact
+  - phaetus
+verification: datasheet
+specs:
+  max_temp_c: 320.0
+  max_flow_mm3_per_s: 35.0
+  overall_length_mm: 47.5
+  mount_pattern: Bambu X1/P1 2-Bolt Front Flange
+  mass_g: 20.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Ultralight 20 g hotend reusing Bambu ceramic heater plate (Conch Plus is 25 g)
+sources:
+  - type: datasheet
+    title: Phaetus Conch Official Specification (3DJake / Phaetus)
+    url: https://www.phaetus.com/
+    accessed: "2026-11-26"
+    notes: 20.0 g (25.0 g Conch Plus), 47.5x20.0x15.6 mm, 320 C max temp, 35 mm^3/s rated max flow, Bambu X1/P1 drop-in flange.
+notes: Lightweight all-metal aftermarket drop-in hotend for Bambu Lab X1/P1 and Bambu-mount Voron/Dragon Burner toolheads.
+updated: "2026-11-26"

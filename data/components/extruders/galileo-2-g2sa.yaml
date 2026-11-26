@@ -1,0 +1,39 @@
+id: components/extruders/galileo-2-g2sa
+schema_version: 1
+record_type: component
+category: extruders
+name: Galileo 2 Standalone Extruder (G2SA)
+manufacturer: JaredC01 / LDO Motors
+model: Galileo 2 G2SA
+aliases:
+  - G2SA
+  - Galileo 2 Standalone
+tags:
+  - extruder
+  - planetary
+  - direct-drive
+  - open-source
+verification: community_reported
+field_provenance:
+  drive_type: datasheet
+  gear_ratio: datasheet
+  default_motor_id: datasheet
+  mass_with_motor_g: community_reported
+specs:
+  drive_type: planetary
+  gear_ratio: "9:1"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 145.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: variant_of
+    target_id: components/extruders/galileo-2-g2e
+    notes: Standalone housing using Sherpa Mini / Orbiter 2 mounting pattern (~137-155 g)
+sources:
+  - type: github
+    title: JaredC01 Galileo 2 Official GitHub Repository
+    url: https://github.com/JaredC01/Galileo2
+    accessed: "2026-11-26"
+    notes: 9:1 planetary drive with 16 mm single filament gear and LDO-36STH20-1004AHG-9T motor; community weighed ~137-155 g.
+notes: Standalone packaging of Galileo 2 planetary internals compatible with Sherpa Mini and Orbiter 2 toolhead mounts.
+updated: "2026-11-26"

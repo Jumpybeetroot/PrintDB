@@ -26,7 +26,18 @@ specs:
   phase_inductance_mh: 0.6
   rotor_inertia_g_cm2: 84.5
   max_temp_c: 180.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 24.0
+  detent_torque_nm: 0.025
   mass_g: 350.0
+curves:
+  torque_speed:
+    path: data/curves/motors/ldo-42sth48-2804ah__torque_speed.csv
+    description: Official 17-point pull-out torque vs RPM curve sub-pixel digitized from LDO HT-LDO-42STH48-2804AH-RevA.pdf (24 V, 2.8 A, full-step, 400-4400 PPS / 120-1320 RPM)
+    conditions:
+      voltage_v: 24.0
+      current_a: 2.8
+      step_mode: full_step
 relations:
   - rel: governed_by
     target_id: references/electromechanical/stepper-torque-bemf
@@ -36,9 +47,10 @@ relations:
     notes: High-RPM CoreXY and AWD A/B motor
 sources:
   - type: datasheet
-    title: LDO-42STH48-2804AH Official Technical Datasheet
-    url: https://ldomotion.com/p/42sth48-2804ah
+    title: LDO-42STH48-2804AH Official Technical Datasheet (Rev A)
+    url: https://raw.githubusercontent.com/ApexInvent/Datasheets/main/HT-LDO-42STH48-2804AH-RevA.pdf
+    sha256: 8d5fd957711f14f5b60c9ffa09543c35119eca6f132a270938c57971f848fa61
     accessed: "2026-11-26"
-    notes: Holding torque 420 mN*m (4.2 kgf*cm = 0.42 N*m), R = 0.7 ohm (+/-20%), L = 0.6 mH (+/-20%), J_rotor = 84.5 g*cm^2, Class H 180 C insulation with 200 C FEP leads, approx 0.35 kg.
+    notes: Holding torque 420 mN*m (4.2 kgf*cm = 0.42 N*m), detent 25 mN*m, R = 0.7 ohm (+/-20%), L = 0.6 mH (+/-20%), J_rotor = 84.5 g*cm^2, Class H 180 C insulation with 200 C FEP leads, 5x24 mm shaft, 0.35 kg; 17-point 24V full-step torque curve digitized directly from embedded 3241x4398 CCITT chart.
 notes: Ultra-low-inductance high-temperature NEMA17 motor built for extreme travel speeds and 24V/48V TMC5160 drives.
 updated: "2026-11-26"

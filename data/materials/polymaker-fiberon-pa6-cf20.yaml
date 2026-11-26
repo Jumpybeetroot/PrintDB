@@ -1,0 +1,37 @@
+id: materials/polymaker-fiberon-pa6-cf20
+schema_version: 1
+record_type: material
+category: materials
+name: Polymaker Fiberon PA6-CF20
+manufacturer: Polymaker
+model: Fiberon PA6-CF20
+aliases:
+  - Polymaker PA6-CF20
+  - PolyMide PA6-CF
+tags:
+  - filament
+  - pa6-cf
+  - nylon
+  - carbon-fiber
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PA6-CF20 (Nylon 6 + 20% Carbon Fiber)
+  density_g_per_cm3: 1.17
+  tensile_modulus_mpa: 8636.0
+  flexural_modulus_mpa: 7688.0
+  yield_strength_mpa: 105.0
+  hd_temp_c: 173.0
+  glass_transition_c: 74.2
+  melt_temp_c: 218.5
+  print_temp_c: 290.0
+  bed_temp_c: 45.0
+sources:
+  - type: datasheet
+    title: Polymaker Fiberon PA6-CF20 Technical Data Sheet
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: "Dry/annealed TDS: ISO 1183 density 1.17 g/cm^3, ISO 527 X-Y tensile modulus 8636 MPa (Z 3759 MPa), X-Y tensile strength 105 MPa, ISO 178 flexural modulus 7037-8339 MPa (midpoint 7688 MPa), HDT 173 C @ 1.8 MPa (215 C @ 0.45 MPa), Tg 74.2 C, Tm 218.5 C. Print 280-300 C, bed 25-50 C."
+notes: High-stiffness dry PA6-CF20; modulus drops significantly after ambient moisture conditioning compared to PPA-CF or PPS-CF.
+updated: "2026-11-26"

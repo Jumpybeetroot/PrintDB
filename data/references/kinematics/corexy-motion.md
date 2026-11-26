@@ -49,7 +49,7 @@ sources:
     accessed: "2026-11-26"
   - type: github
     title: Klipper / Kalico CoreXY Kinematics Implementation (corexy.py)
-    url: https://github.com/KalicoCrew/kalico
+    url: https://raw.githubusercontent.com/KalicoCrew/kalico/main/klippy/kinematics/corexy.py
     accessed: "2026-11-26"
 updated: "2026-11-26"
 ---

@@ -1,0 +1,44 @@
+id: components/motors/stepperonline-17hm19-2004s
+schema_version: 1
+record_type: component
+category: motors
+name: STEPPERONLINE 17HM19-2004S
+manufacturer: STEPPERONLINE
+model: STEPPERONLINE 17HM19-2004S
+aliases:
+- 17HM19-2004S
+- StepperOnline 0.9deg 2A
+tags:
+- nema17
+- 0-9deg
+- budget
+- low-vfa
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 0.9
+  holding_torque_nm: 0.46
+  rated_current_a: 2.0
+  phase_resistance_ohm: 1.45
+  phase_inductance_mh: 4.0
+  rotor_inertia_g_cm2: 82.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  mass_g: 390.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (4.0 mH), resistance (1.45 ohm), and rotor inertia (82.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: STEPPERONLINE 17HM19-2004S Official Datasheet
+  url: https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-46ncm-65-1oz-in-2a-2-9v-42x42x48mm-4-wires-17hm19-2004s
+  accessed: '2026-11-26'
+  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: Budget 48 mm 0.9 deg (400 steps/rev) 2.0 A 0.46 N*m NEMA 17 stepper.
+updated: '2026-11-26'

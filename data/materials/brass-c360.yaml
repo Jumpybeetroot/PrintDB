@@ -1,0 +1,38 @@
+id: materials/brass-c360
+schema_version: 1
+record_type: material
+category: materials
+name: Free-Machining Brass C360 (Nozzles)
+manufacturer: Generic
+aliases:
+- C360 Brass
+- C36000
+tags:
+- metal
+- brass
+- nozzle
+- hotend
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: UNS C36000 Free-Cutting Brass
+  density_g_per_cm3: 8.5
+  tensile_modulus_mpa: 97000.0
+  poissons_ratio: 0.31
+  yield_strength_mpa: 200.0
+  damping_ratio: 0.011
+  thermal_conductivity_w_per_mk: 115.0
+  specific_heat_j_per_kgk: 380.0
+  cte_um_per_mk: 20.5
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+sources:
+- type: datasheet
+  title: ASM MatWeb — Copper Alloy C36000 Free-Cutting Brass
+  url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=mc3600
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (brass_c360).
+notes: Engineering properties for Free-Machining Brass C360 (Nozzles) (E = 97000.0 MPa, rho = 8.5 g/cm^3).
+updated: '2026-11-26'

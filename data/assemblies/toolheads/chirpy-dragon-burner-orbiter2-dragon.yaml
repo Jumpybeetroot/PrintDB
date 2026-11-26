@@ -1,0 +1,52 @@
+id: assemblies/toolheads/chirpy-dragon-burner-orbiter2-dragon
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Dragon Burner (Orbiter 2 + Phaetus Dragon HF)
+manufacturer: Chirpy2605
+aliases:
+- Dragon Burner
+- Rapid Burner
+tags:
+- toolhead
+- dragon-burner
+- lightweight
+- direct-drive
+verification: community_reported
+specs:
+  mount_interface: voron-mgn12h-carriage
+  printed_mass_g: 52.0
+  hardware_mass_g: 131.0
+  misc_mass_g: 62.0
+  dressed_mass_g: 245.0
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm:
+  - 0.0
+  - -14.0
+  - -16.0
+printed_parts:
+- name: Dragon Burner Cowl, Mount & Dual-4010 Shroud (ABS/ASA)
+  material_id: materials/generic-abs
+  walls: 4
+  infill_pct: 40.0
+  layer_height_mm: 0.2
+  mass_g: 52.0
+  verification: community_reported
+bom:
+- component_id: components/motors/ldo-36sth20-1004ahg
+  qty: 1
+- component_id: components/hotends/phaetus-dragon-hf
+  qty: 1
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/hiwin-mgn12h
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: github
+  title: Chirpy2605 Dragon Burner Repository & Community Weigh-Ins
+  url: https://github.com/chirpy2605/voron
+  accessed: '2026-11-26'
+  notes: Community scale-weighed ~245 g dressed with Orbiter 2 + Dragon HF; 50 mm nozzle drop.
+notes: Compact lightweight toolhead popular across Voron 0, Trident, and 2.4 (~245 g dressed).
+updated: '2026-11-26'

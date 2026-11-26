@@ -1,0 +1,36 @@
+id: materials/bambu-asa-cf
+schema_version: 1
+record_type: material
+category: materials
+name: Bambu Lab ASA-CF
+manufacturer: Bambu Lab
+model: ASA-CF
+aliases:
+  - Bambu ASA-CF
+tags:
+  - filament
+  - asa-cf
+  - carbon-fiber
+  - enclosed
+  - structural
+  - bambu
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ASA + Carbon Fiber
+  density_g_per_cm3: 1.02
+  tensile_modulus_mpa: 4200.0
+  flexural_modulus_mpa: 3740.0
+  yield_strength_mpa: 34.0
+  hd_temp_c: 102.0
+  melt_temp_c: 210.0
+  print_temp_c: 265.0
+  bed_temp_c: 90.0
+sources:
+  - type: datasheet
+    title: Bambu Lab ASA-CF Technical Data Sheet
+    url: https://bambulab.com/
+    accessed: "2026-11-26"
+    notes: Density 1.02 g/cm^3, XY tensile E 4200 MPa / UTS 34 MPa (Z E 2290 MPa / UTS 30 MPa), XY flex E 3740 MPa / strength 72 MPa, HDT 102 C @ 1.8 MPa (110 C @ 0.45 MPa), Vicat 108 C, Tm 210 C. Print 250-280 C, bed 80-100 C.
+notes: Ultralight (1.02 g/cm^3) stiff carbon-fiber ASA (~2x modulus of unfilled ABS) favored for lightweight toolhead shrouds and fan ducts.
+updated: "2026-11-26"

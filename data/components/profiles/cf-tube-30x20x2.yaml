@@ -1,0 +1,38 @@
+id: components/profiles/cf-tube-30x20x2
+schema_version: 1
+record_type: component
+category: profiles
+name: Carbon Fiber Wide-Y Tube 30x20x2.0mm
+manufacturer: Generic
+model: CF-TUBE-30X20X2
+aliases:
+- cf_tube_30x20x2
+- Carbon Fiber Wide-Y Tube 30x20x2.0mm
+tags:
+- profile
+- tube
+- structure
+verification: calculated
+specs:
+  profile_type: tube
+  outer_width_mm: 30.0
+  outer_height_mm: 20.0
+  area_mm2: 178.85
+  iy_mm4: 10659.25
+  iz_mm4: 20480.87
+  j_mm4: 22550.61
+  mass_g_per_m: 277.22
+  default_material_id: materials/carbon-fiber-ud-high-tg
+  wall_thickness_mm: 2.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: paper
+  title: Hollow Rectangular Tube Section Formula (30x20x2.0 mm)
+  url: https://www.toraycma.com/products/carbon-fiber/
+  accessed: '2026-11-26'
+  notes: Wide-Y 30x20x2.0 mm rectangular carbon fiber X-beam tube for elevated Y-bending stiffness.
+notes: Wide-Y 30x20x2.0 mm rectangular carbon fiber X-beam tube for elevated Y-bending stiffness.
+updated: '2026-11-26'

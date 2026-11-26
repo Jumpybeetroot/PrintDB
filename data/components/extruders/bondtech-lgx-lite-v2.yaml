@@ -1,0 +1,35 @@
+id: components/extruders/bondtech-lgx-lite-v2
+schema_version: 1
+record_type: component
+category: extruders
+name: Bondtech LGX Lite V2 Extruder
+manufacturer: Bondtech
+model: LGX Lite V2
+aliases:
+  - LGX Lite
+  - LGX Lite V2
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - bondtech
+verification: datasheet
+specs:
+  drive_type: dual_gear
+  gear_ratio: "44:10, 37:17"
+  filament_diameter_mm: 1.75
+  max_push_force_n: 34.3
+  mass_without_motor_g: 48.0
+  mass_with_motor_g: 147.0
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: Large-gear compound drive (~9.58:1) rated to 3.5 kg (34.3 N) push force @ 700 mA
+sources:
+  - type: datasheet
+    title: Bondtech LGX Lite V2 Official Product Specification
+    url: https://www.bondtech.se/product/lgx-lite-v2-large-gears-extruder/
+    accessed: "2026-11-26"
+    notes: 48 g without motor, 147 g with Bondtech NEMA14 20 mm pancake (10T pinion), 3.5 kg (34.3 N) push force @ 700 mA, Klipper 562 steps/mm @ 16 microsteps (44:10, 37:17).
+notes: Compact Bondtech Large Gears eXtruder with 3-position tension lever and high grip area for flexible and rigid filaments.
+updated: "2026-11-26"

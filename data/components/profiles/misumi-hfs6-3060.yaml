@@ -1,0 +1,37 @@
+id: components/profiles/misumi-hfs6-3060
+schema_version: 1
+record_type: component
+category: profiles
+name: 3060 Heavy T-Slot Extrusion (30x60mm)
+manufacturer: Misumi
+model: MISUMI-HFS6-3060
+aliases:
+- extrusion_3060
+- 3060 Heavy T-Slot Extrusion (30x60mm)
+tags:
+- profile
+- extrusion
+- structure
+verification: datasheet
+specs:
+  profile_type: extrusion
+  outer_width_mm: 30.0
+  outer_height_mm: 60.0
+  area_mm2: 680.0
+  iy_mm4: 212000.0
+  iz_mm4: 58000.0
+  j_mm4: 21000.0
+  mass_g_per_m: 1836.0
+  default_material_id: materials/aluminum-6063-t5
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: datasheet
+  title: Misumi HFS6-3060 Extrusion CAD Datasheet
+  url: https://us.misumi-ec.com/vona2/detail/110302683830/
+  accessed: '2026-11-26'
+  notes: 30x60 mm heavy structural T-slot extrusion.
+notes: 30x60 mm heavy structural T-slot extrusion.
+updated: '2026-11-26'

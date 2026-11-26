@@ -1,0 +1,45 @@
+id: components/fans/delta-asb03512hb-f00
+schema_version: 1
+record_type: component
+category: fans
+name: Delta ASB03512HB-F00 (3515 12V Axial)
+manufacturer: Delta Electronics
+model: ASB03512HB-F00
+aliases:
+  - Delta 3515 12V
+  - ASB03512HB-F00
+tags:
+  - fan
+  - axial
+  - "3515"
+  - 12v
+  - archetype
+  - delta
+verification: datasheet
+specs:
+  size_code: "3515"
+  fan_type: axial
+  dimensions_mm: [35.0, 35.0, 15.0]
+  voltage_v: 12.0
+  rated_current_a: 0.11
+  power_w: 1.32
+  max_rpm: 11000.0
+  max_airflow_cfm: 9.50
+  max_static_pressure_pa: 81.4
+  bearing_type: sleeve
+  pwm_control: false
+  tach_output: true
+  noise_dba: 37.0
+  mass_g: 14.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 35x35x15 mm high-airflow axial (9.50 CFM, 81.4 Pa) specified in AHI Archetype Atrocity BOM
+sources:
+  - type: datasheet
+    title: Delta Electronics ASB03512HB-F00 Official Datasheet (DigiKey / Mouser)
+    url: https://www.delta-fan.com/
+    accessed: "2026-11-26"
+    notes: 35x35x15 mm (15 mm thick, not 10 mm), 12 V (5.0-13.8 V), 0.11 A, 1.32 W, 11000 RPM, 9.50 CFM, 8.31 mmH2O (81.4 Pa), 3-wire tach (-F00), 37.0 dBA, 14.0 g.
+notes: High-output 3515 12V Delta axial fan specified in Armchair Heavy Industries Archetype Atrocity cooling assemblies.
+updated: "2026-11-26"

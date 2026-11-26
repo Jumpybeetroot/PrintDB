@@ -1,0 +1,37 @@
+id: components/z_drives/hiwin-sfu1605-fk12
+schema_version: 1
+record_type: component
+category: z_drives
+name: SFU1605 Heavy Ballscrew + FK12/BK12
+manufacturer: HIWIN / TBI
+model: SFU1605 + FK12
+aliases:
+- sfu1605_fk12
+- SFU1605 + FK12
+tags:
+- z-drive
+- ballscrew
+- motion
+verification: datasheet
+specs:
+  drive_kind: ballscrew
+  lead_mm: 5.0
+  diameter_mm: 16.0
+  root_area_mm2: 133.0
+  backlash_um: 5.0
+  mass_g_per_m: 1250.0
+  nut_stiffness_n_per_um: 145.0
+  thrust_stiffness_n_per_um: 240.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Z-drive axial stiffness acts in series with bed carrier and bed mounts during nozzle probing and Z-axis
+    dynamics.
+sources:
+- type: datasheet
+  title: HIWIN / TBI Rolled C7 SFU1605 Ballscrew & FK12/BK12 Catalog
+  url: https://www.hiwin.co.uk/products/ballscrews
+  accessed: '2026-11-26'
+  notes: Heavy-duty 16 mm C7 ballscrew with FK12/BK12 preloaded thrust bearings for large high-mass moving beds
+notes: Heavy-duty 16 mm C7 ballscrew with FK12/BK12 preloaded thrust bearings for large high-mass moving beds
+updated: '2026-11-26'

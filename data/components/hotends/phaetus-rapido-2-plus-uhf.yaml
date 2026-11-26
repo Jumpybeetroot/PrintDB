@@ -1,0 +1,47 @@
+id: components/hotends/phaetus-rapido-2-plus-uhf
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus Rapido 2 Plus UHF Hotend (115W PT1000)
+manufacturer: Phaetus
+model: Rapido 2 Plus UHF
+aliases:
+  - Rapido 2 Plus UHF
+  - Rapido V2 Plus UHF
+tags:
+  - hotend
+  - v6
+  - uhf
+  - pt1000
+  - ceramic-heater
+  - high-flow
+verification: datasheet
+specs:
+  max_temp_c: 350.0
+  max_flow_mm3_per_s: 75.0
+  heater_power_w: 115.0
+  heater_voltage_v: 24.0
+  thermistor_type: PT1000
+  nozzle_standard: V6 + UHF Extender
+  meltzone_length_mm: 34.0
+  overall_length_mm: 79.2
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  mass_g: 54.5
+relations:
+  - rel: variant_of
+    target_id: components/hotends/phaetus-rapido-2-uhf
+    notes: PT1000 350 C high-temp revision with updated 115 W (+/-8%) ceramic heater
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: 115 W planar ceramic heater and 34 mm UHF melt zone
+  - rel: governed_by
+    target_id: references/thermal/polymer-extrusion-rheology-graetz
+    notes: Rated to 75 mm^3/s volumetric flow with UHF extender
+sources:
+  - type: datasheet
+    title: Phaetus Rapido 2 Plus UHF Official Product Specification
+    url: https://www.phaetus.com/products/rapido-hotend-2
+    accessed: "2026-11-26"
+    notes: 22.3x22.3x79.2 mm, net mass 54.5 g, 115 W +/-8% 24 V ceramic heater, PT1000 sensor, 350 C max temp, 75 mm^3/s rated max flow.
+notes: High-temperature PT1000 version of the Phaetus Rapido 2 UHF hotend rated for engineering polymers up to 350 C.
+updated: "2026-11-26"

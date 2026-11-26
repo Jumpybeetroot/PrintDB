@@ -1,0 +1,38 @@
+id: materials/generic-pc
+schema_version: 1
+record_type: material
+category: materials
+name: Polycarbonate (Generic Unfilled PC)
+manufacturer: Generic
+aliases:
+  - Polycarbonate
+  - PC Filament
+  - Lexan Sheet
+tags:
+  - filament
+  - polymer
+  - pc
+  - polycarbonate
+  - high-temp
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: Polycarbonate (PC)
+  density_g_per_cm3: 1.20
+  tensile_modulus_mpa: 2350.0
+  flexural_modulus_mpa: 2350.0
+  poissons_ratio: 0.37
+  yield_strength_mpa: 60.0
+  hd_temp_c: 135.0
+  glass_transition_c: 147.0
+  thermal_conductivity_w_per_mk: 0.20
+  specific_heat_j_per_kgk: 1150.0
+  cte_um_per_mk: 67.5
+sources:
+  - type: datasheet
+    title: MatWeb / AZoM Bulk Polycarbonate Engineering Properties
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: "Representative bulk PC midpoints: density 1.20-1.22 g/cm^3, E 2300-2400 MPa, Poisson 0.37-0.38, yield 55-70 MPa, HDT 128-142 C @ 1.8 MPa, Tg 145-150 C, k 0.19-0.22 W/(m*K), Cp 1100-1200 J/(kg*K), CTE 65-70 um/(m*K)."
+notes: Tough amorphous thermoplastic used for enclosure glazing and high-temp printed mounts; note ~3x CTE of aluminum prevents structural shear panel use in heated chambers.
+updated: "2026-11-26"

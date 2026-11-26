@@ -1,0 +1,36 @@
+id: assemblies/gantries/ldo-monolith-cnc-6061-xy-joints-pair
+schema_version: 1
+record_type: assembly
+category: gantries
+name: LDO Monolith CNC 6061-T6 AWD XY-Joints (Pair, Live-Shaft Idlers)
+manufacturer: LDO Motors / Monolith
+aliases:
+- LDO CNC XY-Joints
+- Monolith CNC XY-Joints
+tags:
+- gantry
+- xy-joint
+- cnc
+- awd
+- monolith
+verification: measured
+specs:
+  mount_interface: mgn9h-or-mgn12h
+  printed_mass_g: 0.0
+  hardware_mass_g: 151.8
+  misc_mass_g: 0.0
+  dressed_mass_g: 151.8
+printed_parts: []
+bom: []
+relations:
+- rel: made_of
+  target_id: materials/aluminum-6061-t6
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: measurement
+  title: Monolith Discord XY-Joint Weigh-In (CloakedWayne, 0.1g Scale)
+  accessed: '2026-11-26'
+  notes: 75.9 g each / 151.8 g pair assembled with stock live-shaft idlers (excluding X-beam fasteners and Y-carriages).
+notes: Scale-measured LDO Monolith CNC 6061-T6 AWD XY-joint pair with live-shaft idlers (75.9 g each, 151.8 g/pair).
+updated: '2026-11-26'

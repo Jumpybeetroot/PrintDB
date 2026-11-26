@@ -1,0 +1,39 @@
+id: materials/stratasys-ultem-9085-pei
+schema_version: 1
+record_type: material
+category: materials
+name: PEI / Ultem 9085 (Polyetherimide)
+manufacturer: Stratasys / SABIC
+model: Ultem 9085
+aliases:
+  - Ultem 9085
+  - PEI 9085
+tags:
+  - polymer
+  - filament
+  - pei
+  - ultem
+  - ultra-high-temp
+  - aerospace
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: PEI (Polyetherimide / Ultem 9085 Blend)
+  density_g_per_cm3: 1.34
+  tensile_modulus_mpa: 2400.0
+  flexural_modulus_mpa: 2250.0
+  poissons_ratio: 0.37
+  yield_strength_mpa: 42.0
+  hd_temp_c: 153.0
+  glass_transition_c: 186.0
+  thermal_conductivity_w_per_mk: 0.21
+  specific_heat_j_per_kgk: 1100.0
+  cte_um_per_mk: 45.0
+sources:
+  - type: datasheet
+    title: Stratasys Ultem 9085 Resin Technical Data Sheet
+    url: https://www.stratasys.com/
+    accessed: "2026-11-26"
+    notes: Density 1.27-1.34 g/cm^3, FDM XY E 2200-2600 MPa (2400 nom), Flex E 2000-2500 MPa, Poisson 0.36-0.39, yield 38-45 MPa (UTS 59-77 MPa), HDT 153 C @ 1.8 MPa (177 C @ 0.45 MPa), Tg 180-186 C, amorphous, k 0.21 W/(m*K), Cp 1100 J/(kg*K), CTE 45 um/(m*K).
+notes: Flame-retardant FST aerospace polyetherimide thermoplastic with 186 C glass transition temperature.
+updated: "2026-11-26"

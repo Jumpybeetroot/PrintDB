@@ -1,0 +1,41 @@
+id: components/extruders/galileo-2-g2e
+schema_version: 1
+record_type: component
+category: extruders
+name: Galileo 2 Extruder (G2E StealthBurner)
+manufacturer: JaredC01 / LDO Motors
+model: Galileo 2 G2E
+aliases:
+  - G2E
+  - Galileo 2 StealthBurner
+tags:
+  - extruder
+  - planetary
+  - direct-drive
+  - voron
+  - stealthburner
+  - open-source
+verification: community_reported
+field_provenance:
+  drive_type: datasheet
+  gear_ratio: datasheet
+  default_motor_id: datasheet
+  mass_with_motor_g: community_reported
+specs:
+  drive_type: planetary
+  gear_ratio: "9:1"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 160.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 9:1 planetary stage driving a single 16 mm RNC-coated gear for minimal periodic extrusion artifacts
+sources:
+  - type: github
+    title: JaredC01 Galileo 2 Official GitHub Repository
+    url: https://github.com/JaredC01/Galileo2
+    accessed: "2026-11-26"
+    notes: 9:1 planetary gearset with custom 9T LDO-36STH20-1004AHG-9T motor and 16 mm drive gear; ~150-170 g extruder subassembly (~433 g complete StealthBurner).
+notes: Direct drop-in StealthBurner replacement for Clockwork 2 using a single large 16 mm drive gear to eliminate dual-gear woodgrain artifacts.
+updated: "2026-11-26"

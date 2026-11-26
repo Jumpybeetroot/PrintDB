@@ -1,0 +1,42 @@
+id: components/fans/delta-efb0424hhd
+schema_version: 1
+record_type: component
+category: fans
+name: Delta EFB0424HHD (4020 24V Dual Ball Axial)
+manufacturer: Delta Electronics
+model: EFB0424HHD
+aliases:
+  - Delta 4020 24V
+  - EFB0424HHD
+tags:
+  - fan
+  - axial
+  - "4020"
+  - 24v
+  - hotend-cooling
+  - delta
+verification: datasheet
+specs:
+  size_code: "4020"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 20.0]
+  voltage_v: 24.0
+  rated_current_a: 0.07
+  max_rpm: 8200.0
+  max_airflow_cfm: 9.43
+  max_static_pressure_pa: 88.2
+  bearing_type: dual_ball
+  noise_dba: 30.5
+  mass_g: 33.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 4020 axial fan with 88.2 Pa (8.99 mmH2O) static pressure
+sources:
+  - type: datasheet
+    title: Delta Electronics EFB0424HHD Official Datasheet
+    url: https://www.delta-fan.com/
+    accessed: "2026-11-26"
+    notes: 40x40x20 mm, 24 V, 0.07 A, 8200 RPM, 9.43 CFM, 8.99 mmH2O (88.2 Pa), 30.5 dBA, 33.0 g.
+notes: Deep-body 4020 24V axial heatsink cooling fan with lower noise than 4010 equivalents at matching static pressure.
+updated: "2026-11-26"

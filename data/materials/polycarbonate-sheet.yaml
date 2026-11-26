@@ -1,0 +1,45 @@
+id: materials/polycarbonate-sheet
+schema_version: 1
+record_type: material
+category: materials
+name: Polycarbonate Sheet (Lexan / PC)
+manufacturer: Generic
+aliases:
+- PC Sheet
+- Lexan
+tags:
+- polymer
+- panel
+- enclosure
+- voron
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: Polycarbonate (PC)
+  density_g_per_cm3: 1.2
+  tensile_modulus_mpa: 2350.0
+  poissons_ratio: 0.37
+  yield_strength_mpa: 62.0
+  damping_ratio: 0.045
+  thermal_conductivity_w_per_mk: 0.2
+  specific_heat_j_per_kgk: 1200.0
+  cte_um_per_mk: 68.0
+  shear_modulus_mpa: 860.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-enclosure-panels-mitc4
+  notes: Enclosure shear panel racking performance and heated-chamber suitability.
+sources:
+- type: datasheet
+  title: MatWeb Extruded Polycarbonate Sheet Properties
+  url: https://www.matweb.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (polycarbonate).
+notes: Engineering properties for Polycarbonate Sheet (Lexan / PC) (E = 2350.0 MPa, rho = 1.2 g/cm^3).
+updated: '2026-11-26'

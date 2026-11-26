@@ -1,0 +1,46 @@
+id: components/motors/ldo-42sth60-2004ah
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH60-2004AH
+manufacturer: LDO Motors
+model: LDO 42STH60-2004AH
+aliases:
+- LDO 60-2004AH
+- LDO 42STH60-2004AH
+tags:
+- nema17
+- 1-8deg
+- 60mm
+- high-torque
+- high-temp
+- class-h
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 60.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.83
+  rated_current_a: 2.0
+  phase_resistance_ohm: 2.0
+  phase_inductance_mh: 3.3
+  rotor_inertia_g_cm2: 102.0
+  max_temp_c: 180.0
+  shaft_diameter_mm: 5.0
+  mass_g: 500.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (3.3 mH), resistance (2.0 ohm), and rotor inertia (102.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: LDO-42STH60-2004AH Official Technical Datasheet
+  url: https://ldomotion.com/p/42sth60-2004ah
+  accessed: '2026-11-26'
+  notes: Class H insulation (180 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: 60 mm 0.83 N*m 2.0 A Class H (180 C) NEMA 17 stepper for enclosed heated-chamber printers.
+updated: '2026-11-26'

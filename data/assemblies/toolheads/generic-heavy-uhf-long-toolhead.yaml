@@ -1,0 +1,52 @@
+id: assemblies/toolheads/generic-heavy-uhf-long-toolhead
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Generic Heavy Long-Nozzle UHF Toolhead (Dual-5015 + Rapido 2 UHF)
+manufacturer: Generic
+aliases:
+- Heavy UHF Toolhead
+tags:
+- toolhead
+- uhf
+- heavy
+- benchmark
+verification: calculated
+specs:
+  mount_interface: voron-mgn12h-carriage
+  printed_mass_g: 165.0
+  hardware_mass_g: 191.0
+  misc_mass_g: 146.0
+  dressed_mass_g: 502.0
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm:
+  - 0.0
+  - -26.0
+  - -34.0
+printed_parts:
+- name: Heavy Multi-Blower UHF Shroud & Extruder Housing (ABS)
+  material_id: materials/generic-abs
+  walls: 4
+  infill_pct: 40.0
+  layer_height_mm: 0.2
+  mass_g: 165.0
+  verification: calculated
+bom:
+- component_id: components/motors/ldo-36sth20-1004ahg
+  qty: 1
+- component_id: components/hotends/phaetus-rapido-2-uhf
+  qty: 1
+- component_id: components/fans/gdstime-gdb5015-24v-dual-ball
+  qty: 2
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/hiwin-mgn12h
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: slicer
+  title: PrintSim Heavy UHF Toolhead Envelope Baseline
+  accessed: '2026-11-26'
+  notes: 440 g body + 62 g Rapido 2 UHF = 502 g dressed; 78 mm nozzle drop.
+notes: Upper-bound heavy multi-blower UHF direct-drive toolhead envelope for trade-study benchmarking.
+updated: '2026-11-26'

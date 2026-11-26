@@ -1,0 +1,38 @@
+id: components/profiles/cf-tube-25x25x2
+schema_version: 1
+record_type: component
+category: profiles
+name: Carbon Fiber Tube 25x25x2.0mm
+manufacturer: Generic
+model: CF-TUBE-25X25X2
+aliases:
+- cf_tube_25x25x2
+- Carbon Fiber Tube 25x25x2.0mm
+tags:
+- profile
+- tube
+- structure
+verification: calculated
+specs:
+  profile_type: tube
+  outer_width_mm: 25.0
+  outer_height_mm: 25.0
+  area_mm2: 178.85
+  iy_mm4: 15602.25
+  iz_mm4: 15602.25
+  j_mm4: 24852.29
+  mass_g_per_m: 277.22
+  default_material_id: materials/carbon-fiber-ud-high-tg
+  wall_thickness_mm: 2.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: paper
+  title: Hollow Square Tube Roark Section Formula (25x25x2.0 mm)
+  url: https://www.toraycma.com/products/carbon-fiber/
+  accessed: '2026-11-26'
+  notes: Oversized 25x25x2.0 mm carbon fiber square tube.
+notes: Oversized 25x25x2.0 mm carbon fiber square tube.
+updated: '2026-11-26'

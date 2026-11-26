@@ -1,0 +1,46 @@
+id: components/fans/sunon-mf50152vx-1l02c-a99
+schema_version: 1
+record_type: component
+category: fans
+name: Sunon MF50152VX-1L02C-A99 (5015 24V MagLev Blower)
+manufacturer: Sunon
+model: MF50152VX-1L02C-A99
+aliases:
+  - Sunon 5015 24V MagLev
+  - MF50152VX
+tags:
+  - fan
+  - blower
+  - "5015"
+  - 24v
+  - maglev
+  - part-cooling
+  - sunon
+verification: datasheet
+specs:
+  size_code: "5015"
+  fan_type: blower
+  dimensions_mm: [50.0, 50.0, 15.0]
+  voltage_v: 24.0
+  rated_current_a: 0.081
+  power_w: 1.95
+  max_rpm: 6000.0
+  max_airflow_cfm: 4.8
+  max_static_pressure_pa: 189.3
+  bearing_type: vapo_maglev
+  pwm_control: false
+  tach_output: false
+  noise_dba: 43.8
+  mass_g: 28.37
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 189.3 Pa (0.76 inH2O) static pressure and 4.8 CFM with quiet Vapo MagLev bearing
+sources:
+  - type: datasheet
+    title: Sunon MF50152VX-1L02C-A99 Official Specification
+    url: https://kb-3d.com/store/fans/1582-sunon-5015-blower-fan-24v-maglev-4582531093158.html
+    accessed: "2026-11-26"
+    notes: 50x50x15 mm, 24 V, 70-81 mA, 1.95 W, 6000 RPM, 4.8 CFM, 0.76 inH2O (189.3 Pa), Vapo MagLev bearing, 43.8 dBA, 28.37 g.
+notes: Popular quiet high-static-pressure 5015 24V MagLev centrifugal blower used on Voron StealthBurner and EVA toolheads.
+updated: "2026-11-26"

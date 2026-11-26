@@ -1,0 +1,41 @@
+id: components/motors/wantai-42byghw811
+schema_version: 1
+record_type: component
+category: motors
+name: Wantai 42BYGHW811 (1.8deg 2.5A NEMA17)
+manufacturer: Wantai Motor
+model: 42BYGHW811
+aliases:
+  - Wentai 42BYGHW811
+  - 42BYGHW811
+tags:
+  - nema17
+  - high-speed
+  - corexy
+  - vzbot
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.471
+  rated_current_a: 2.5
+  phase_resistance_ohm: 1.25
+  phase_inductance_mh: 1.8
+  rotor_inertia_g_cm2: 68.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 22.0
+  mass_g: 340.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Low-inductance (1.8 mH) 2.5 A NEMA17 recommended in early VzBoT high-speed builds
+sources:
+  - type: datasheet
+    title: Wantai 42BYGHW811 Official Datasheet (Wantai / Phidgets / ProtoSupplies)
+    url: https://www.wantmotor.com/
+    accessed: "2026-11-26"
+    notes: 48 mm body, 1.8 deg, 4800 g*cm (0.471 N*m, rounded 0.48 N*m), 2.5 A, 1.25 ohm, 1.8 mH, 68 g*cm^2, Class B 130 C, 5x22 mm shaft, 340 g (range 332-380 g).
+notes: Budget low-inductance 2.5 A NEMA17 stepper historically pinned in VzBoT #stepper-motors for high-speed CoreXY motion.
+updated: "2026-11-26"

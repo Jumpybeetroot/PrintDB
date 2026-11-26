@@ -1,0 +1,30 @@
+id: components/sensors/biqu-microprobe-v2
+schema_version: 1
+record_type: component
+category: sensors
+name: BIQU MicroProbe V2.0
+manufacturer: BIQU / BigTreeTech
+model: MicroProbe V2.0
+aliases:
+  - MicroProbe V2
+  - BIQU MicroProbe
+tags:
+  - probe
+  - contact-probe
+  - lightweight
+  - biqu
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: gpio
+  kalico_sensor_type: probe
+  max_temp_c: 60.0
+  mass_g: 6.0
+sources:
+  - type: datasheet
+    title: BIQU MicroProbe V2.0 Official Specification
+    url: https://biqu.equipment/
+    accessed: "2026-11-26"
+    notes: 6.0 g, 21.9x15.6x28.1 mm extended, 5 V (19 mA standby / 350 mA active), 60 C max ambient, repeatability <=0.001 mm @ 24 C, 5-pin 1.25 mm open-drain + PWM deploy interface.
+notes: Compact 6 g retractable pin contact bed probe offering lower weight and footprint than BLTouch.
+updated: "2026-11-26"

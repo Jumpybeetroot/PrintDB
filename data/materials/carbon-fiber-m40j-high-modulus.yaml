@@ -1,0 +1,46 @@
+id: materials/carbon-fiber-m40j-high-modulus
+schema_version: 1
+record_type: material
+category: materials
+name: Carbon Fiber Tube — Toray M40J High-Modulus +/-45/0 (Tg 140 C)
+manufacturer: Generic
+aliases:
+- M40J CF Tube
+- High-Modulus CF
+tags:
+- composite
+- carbon-fiber
+- m40j
+- high-modulus
+- gantry
+verification: datasheet
+specs:
+  material_class: composite
+  polymer_or_alloy: Toray M40J Pitch/PAN High-Modulus Carbon / High-Tg Epoxy
+  density_g_per_cm3: 1.6
+  tensile_modulus_mpa: 136000.0
+  poissons_ratio: 0.42
+  yield_strength_mpa: 580.0
+  damping_ratio: 0.018
+  thermal_conductivity_w_per_mk: 18.0
+  specific_heat_j_per_kgk: 980.0
+  cte_um_per_mk: -0.5
+  shear_modulus_mpa: 22600.0
+  glass_transition_c: 140.0
+  hd_temp_c: 135.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+sources:
+- type: datasheet
+  title: Torayca M40J High-Modulus Fiber Datasheet & CLT Layup Model
+  url: https://www.toraycma.com/products/carbon-fiber/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (carbon_fiber_m40j_hm).
+notes: Engineering properties for Carbon Fiber Tube — Toray M40J High-Modulus +/-45/0 (Tg 140 C) (E = 136000.0 MPa,
+  rho = 1.6 g/cm^3).
+updated: '2026-11-26'

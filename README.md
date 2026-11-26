@@ -10,7 +10,7 @@ It is built to serve as a shared source of truth for **printsim**, **Kalico**, r
 
 ## What Lives in PrintDB
 
-- **Hardware Components (`data/components/`)** — Stepper motors, fans, linear rails & carriages, belts, pulleys/idlers, hotends, extruders, probes/sensors, toolhead/MCU boards, heaters, and fasteners.
+- **Hardware Components (`data/components/`)** — Stepper motors, fans, linear rails & carriages, belts, pulleys/idlers, hotends, extruders, probes/sensors, toolhead/MCU boards, structural profiles (extrusions/CF tubes), Z-drives, bed mounts, and fasteners.
 - **Dressed & Printed Assemblies (`data/assemblies/`)** — Complete printed + dressed toolheads, gantries, and motion systems with composable BOM references, printed-part mass breakdowns, center-of-gravity estimates, and scale-measured vs. BOM-summed mass checks.
 - **Materials (`data/materials/`)** — Filaments (ABS, ASA, PETG, PLA, CF-PA, PC, etc.) and structural metals/composites (6061-T6 aluminum, carbon fiber tube, stainless steel) with density, stiffness, and thermal properties.
 - **Performance Curves (`data/curves/`)** — Tidy CSV sidecars for motor torque-speed curves, fan P–Q (airflow vs. static pressure) curves, and thermistor R–T tables ready for direct interpolation in `printsim`.
@@ -120,7 +120,7 @@ related = db.neighbors(motor.id, rel="governed_by", direction="out")  # Linked p
 - **Phase 0 (Complete):** Architecture review, format & backend decision record, and AI agent documentation (`ARCHITECTURE.md`, `AGENTS.md`, `docs/agent/*`).
 - **Phase 1 (Complete):** Pydantic v2 models (`src/printdb/models/`), 14 auto-exported Draft 2020-12 JSON Schemas (`schemas/`), canonical unit conversion registry (`src/printdb/units.py`), and verified seed dataset (`data/` — 14 hardware components, 6 materials, 1 composable toolhead assembly, 1 thermistor R–T curve CSV, and 9 physics/math references).
 - **Phase 2 (Complete):** Python `printdb` CLI, validator, linter (`printdb lint`), local SQLite + FTS5 + graph indexer (`build/printdb.sqlite`, `build/catalog.json`, `build/index.md`), `local/` overlay & `promote`, Python `.to_si()` API, optional local MCP server (`printdb mcp`), and `pytest` suite.
-- **Phase 3 (In Progress):** GitHub CI, automated release bundle workflow (`release.yml`), PR/issue templates, `CONTRIBUTING.md`, dual open licensing (`MIT` + `CC0-1.0`), and `printdb export kalico` (steppers, thermistors, MPC filaments) are live. Next up: direct `printsim` integration and expanded community toolhead & curve coverage.
+- **Phase 3 (Complete):** GitHub CI, automated release bundle workflow (`release.yml`), PR/issue templates, `CONTRIBUTING.md`, dual open licensing (`MIT` + `CC0-1.0`), `printdb export kalico` (steppers, thermistors, MPC filaments), and expanded `printsim` + community hardware/material/profile/assembly/physics catalog integration (**353 verified records**, 17 exported JSON Schemas, 9 digitized performance curves, 940 graph edges).
 
 ---
 

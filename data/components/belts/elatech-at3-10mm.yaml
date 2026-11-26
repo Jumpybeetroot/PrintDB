@@ -1,0 +1,46 @@
+id: components/belts/elatech-at3-10mm
+schema_version: 1
+record_type: component
+category: belts
+name: Breco / Elatech AT3 10mm Belt (Steel / TPU)
+manufacturer: Elatech
+model: AT3-10
+aliases:
+- AT3 10mm
+- Breco AT3 10mm
+tags:
+- at3
+- belt
+- 10mm
+- steel-core
+- tpu
+verification: datasheet
+specs:
+  profile: AT3
+  pitch_mm: 3.0
+  width_mm: 10.0
+  core_material: steel
+  body_material: tpu
+  mass_g_per_m: 22.0
+  tensile_stiffness_n_per_strain: 80000.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 95000.0
+  min_pulley_diameter_mm: 20.0
+  max_working_tension_n: 320.0
+relations:
+- rel: governed_by
+  target_id: references/dynamics/belt-stiffness-resonance
+  notes: Belt axial rigidity EA governs span spring stiffness k = EA / L and axis natural frequency.
+- rel: governed_by
+  target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+  notes: Includes tooth-flank shear stiffness, pulley wrap flexural compliance, and dynamic stiffening factor.
+sources:
+- type: datasheet
+  title: Elatech / Breco AT3 Steel-Cord Timing Belt C_spez Datasheet
+  url: https://www.elatech.com/en/products/timing-belts/at-series/
+  accessed: '2026-11-26'
+  notes: Theoretical (extrapolated from Breco/Elatech linear-actuator C_spez datasheets; unproven in high-reversal
+    CoreXY 3D printers).
+notes: Theoretical (extrapolated from Breco/Elatech linear-actuator C_spez datasheets; unproven in high-reversal
+  CoreXY 3D printers).
+updated: '2026-11-26'

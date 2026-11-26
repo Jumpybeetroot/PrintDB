@@ -1,0 +1,43 @@
+id: components/fans/delta-bfb0412hha
+schema_version: 1
+record_type: component
+category: fans
+name: Delta BFB0412HHA (4010 12V Dual Ball Blower)
+manufacturer: Delta Electronics
+model: BFB0412HHA
+aliases:
+  - Delta 4010 12V Blower
+  - BFB0412HHA
+tags:
+  - fan
+  - blower
+  - "4010"
+  - 12v
+  - part-cooling
+  - delta
+verification: datasheet
+specs:
+  size_code: "4010"
+  fan_type: blower
+  dimensions_mm: [40.0, 40.0, 10.0]
+  voltage_v: 12.0
+  max_rpm: 8500.0
+  max_airflow_cfm: 3.0
+  max_static_pressure_pa: 140.5
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 34.5
+  mass_g: 12.25
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High-pressure 140.5 Pa (0.564 inH2O) 12V 4010 blower
+sources:
+  - type: datasheet
+    title: Delta Electronics BFB0412HHA Official Datasheet (DigiKey)
+    url: https://www.digikey.com/
+    accessed: "2026-11-26"
+    notes: 40x40x10 mm, 12 V, 8500 RPM, 3.0 CFM, 0.564 inH2O (140.5 Pa), dual ball, 34.5 dBA, 12.25 g.
+notes: High-static-pressure 12V Delta 4010 centrifugal blower used on 12V or buck-regulated dual-4010 toolheads.
+updated: "2026-11-26"

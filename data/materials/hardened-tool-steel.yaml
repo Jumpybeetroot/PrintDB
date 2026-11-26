@@ -1,0 +1,39 @@
+id: materials/hardened-tool-steel
+schema_version: 1
+record_type: material
+category: materials
+name: Hardened Tool Steel (Abrasive Nozzles & Bearing Races)
+manufacturer: Generic
+aliases:
+- Hardened Steel
+- Bearing Steel
+tags:
+- metal
+- steel
+- nozzle
+- rail
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: Hardened Tool / Bearing Steel (52100 / A2)
+  density_g_per_cm3: 7.8
+  tensile_modulus_mpa: 210000.0
+  poissons_ratio: 0.29
+  yield_strength_mpa: 900.0
+  damping_ratio: 0.008
+  thermal_conductivity_w_per_mk: 24.0
+  specific_heat_j_per_kgk: 460.0
+  cte_um_per_mk: 11.5
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+sources:
+- type: datasheet
+  title: MatWeb Hardened Tool / Bearing Steel Reference
+  url: https://www.matweb.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (hardened_steel).
+notes: Engineering properties for Hardened Tool Steel (Abrasive Nozzles & Bearing Races) (E = 210000.0 MPa, rho
+  = 7.8 g/cm^3).
+updated: '2026-11-26'

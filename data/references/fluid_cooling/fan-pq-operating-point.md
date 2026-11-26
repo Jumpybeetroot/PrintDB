@@ -54,6 +54,11 @@ sources:
     title: Fluid Mechanics (Frank M. White) — Turbomachinery & Duct Loss Coefficients
     url: https://www.mheducation.com/
     accessed: "2026-11-26"
+  - type: paper
+    title: Turner (1996), All You Need to Know About Fans, Electronics Cooling
+    url: https://www.electronics-cooling.com/1996/05/all-you-need-to-know-about-fans/
+    accessed: "2026-11-26"
+    notes: Openly readable source added 2026-11-26 covering the fan-curve / system-resistance operating point, the fan laws for speed, diameter and density, and series and parallel fan combinations.
 updated: "2026-11-26"
 ---
 

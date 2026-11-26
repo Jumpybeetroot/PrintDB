@@ -1,0 +1,35 @@
+id: components/bed_mounts/generic-floating-4pt-tabs
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: 4-Point Floating / Slotted Tabs
+manufacturer: Generic
+model: Floating 4-Pt
+aliases:
+- floating_4pt
+- Floating 4-Pt
+tags:
+- bed-mount
+- semi-kinematic
+- bed
+verification: calculated
+specs:
+  mount_points_count: 4
+  kinematic_type: semi_kinematic
+  axial_stiffness_n_per_mm: 12000.0
+  lateral_stiffness_n_per_mm: 6000.0
+  thermal_restraint_n_per_mm: 2800.0
+  standoff_height_mm: 12.0
+  damping_delta_ratio: 0.002
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: paper
+  title: 4-Point Floating / Slotted Shoulder-Bolt Bed Tabs
+  url: https://github.com/VoronDesign/Voron-2
+  accessed: '2026-11-26'
+  notes: Slotted/shoulder-bolt tabs relieve radial thermal expansion with solid vertical support
+notes: Slotted/shoulder-bolt tabs relieve radial thermal expansion with solid vertical support
+updated: '2026-11-26'

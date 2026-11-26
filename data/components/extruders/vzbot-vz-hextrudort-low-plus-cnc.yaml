@@ -1,0 +1,41 @@
+id: components/extruders/vzbot-vz-hextrudort-low-plus-cnc
+schema_version: 1
+record_type: component
+category: extruders
+name: VzBoT Vz-HextrudORT Low Plus CNC Extruder
+manufacturer: Mellow / VzBoT
+model: Vz-HextrudORT Low Plus CNC
+aliases:
+  - Vz-HextrudORT
+  - Vz-HextrudORT Low Plus
+  - Mellow HextrudORT CNC
+tags:
+  - extruder
+  - dual-gear
+  - cnc
+  - vzbot
+  - high-temp
+  - direct-drive
+verification: datasheet
+field_provenance:
+  mass_without_motor_g: datasheet
+  mass_with_motor_g: community_reported
+specs:
+  drive_type: dual_gear
+  gear_ratio: "60:10"
+  filament_diameter_mm: 1.75
+  mass_without_motor_g: 58.1
+  mass_with_motor_g: 143.0
+  default_motor_id: components/motors/moons-cse14hra1l410a
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: CNC 6061-T6 housing with HRC55 hardened helical dual gears (standard Vz-HextrudORT uses 50:10/50:8 at ~47 g bare; Plus uses 60T 12 mm gear at 58.1 g bare)
+sources:
+  - type: datasheet
+    title: Mellow CNC Vz-Hextrudort-Low Plus Official Manual
+    url: https://www.fabreeko.com/
+    accessed: "2026-11-26"
+    notes: Official Mellow manual lists 58.1 g without motor (~11 g heavier than standard CNC model at ~47 g); 6061-T6 CNC body, HRC55 gears, ~130-150 g with MOONS' CSE14HRA1L410A or LDO NEMA14 motor.
+notes: All-metal CNC high-temperature dual-gear direct-drive extruder developed by MirageC / VzBoT and produced by Mellow.
+updated: "2026-11-26"

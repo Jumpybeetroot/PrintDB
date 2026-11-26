@@ -1,0 +1,52 @@
+id: components/fans/gdstime-gda2510-24v-16000rpm
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDA2510 24V High-Speed Dual Ball Axial (16000 RPM)
+manufacturer: GDSTIME
+model: GDA2510-24V-16000
+aliases:
+  - GDSTIME 2510 16000RPM
+  - Xol 2510 Fan
+  - A4T 2510 Fan
+tags:
+  - fan
+  - axial
+  - "2510"
+  - 24v
+  - high-speed
+  - hotend-cooling
+  - lightweight
+  - a4t
+  - xol
+verification: datasheet
+specs:
+  size_code: "2510"
+  fan_type: axial
+  dimensions_mm: [25.0, 25.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.06
+  power_w: 1.44
+  max_rpm: 16000.0
+  max_airflow_cfm: 3.24
+  max_static_pressure_pa: 107.1
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 32.0
+  mass_g: 6.0
+relations:
+  - rel: variant_of
+    target_id: components/fans/gdstime-gda2510-24v-12000rpm
+    notes: High-speed 16000-17000 RPM variant delivering 107.1 Pa static pressure to prevent heat creep in enclosed chambers
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 3.24 CFM / 107.1 Pa (0.43 inH2O) compact hotend cooling fan
+sources:
+  - type: product_page
+    title: GDSTIME GDA2510 24V 16000 RPM High-Speed Axial Specification (West3D)
+    url: https://west3d.com/products/gdstime-dc-24v-25x25x10-axial-fan-24v-gda2510-dual-ball-bearing-1600rpm-06a-xh254-2510
+    accessed: "2026-11-26"
+    notes: 25x25x10 mm, 24 V, 0.06 A, 1.44 W, 16000-17000 RPM, 3.24-3.30 CFM, 0.43 inH2O (107.1 Pa), dual ball bearing, 29-32 dBA, 6.0 g.
+notes: Standard high-static-pressure 2510 hotend fan specified for Xol, A4T, and Dragon Burner lightweight toolheads.
+updated: "2026-11-26"

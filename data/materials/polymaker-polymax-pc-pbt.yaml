@@ -1,0 +1,36 @@
+id: materials/polymaker-polymax-pc-pbt
+schema_version: 1
+record_type: material
+category: materials
+name: Polymaker PolyMax PC-PBT
+manufacturer: Polymaker
+model: PolyMax PC-PBT
+aliases:
+  - PolyMax PC-PBT
+  - Polymaker PC-PBT
+tags:
+  - filament
+  - pc-pbt
+  - high-temp
+  - tough
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PC-PBT (Polycarbonate / Polybutylene Terephthalate Blend)
+  density_g_per_cm3: 1.20
+  tensile_modulus_mpa: 1963.0
+  flexural_modulus_mpa: 1942.0
+  yield_strength_mpa: 46.1
+  hd_temp_c: 91.0
+  glass_transition_c: 140.0
+  melt_temp_c: 223.0
+  print_temp_c: 270.0
+  bed_temp_c: 107.5
+sources:
+  - type: datasheet
+    title: Polymaker PolyMax PC-PBT Technical Data Sheet
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: Density 1.20 g/cm^3, XY tensile E 1940-1986 MPa (Z 1743 MPa), XY flex E 1933-1950 MPa, XY tensile strength 41.8-50.4 MPa, HDT 91 C @ 1.8 MPa (107 C @ 0.45 MPa), Tg 140 C, Tm 223 C. Print 260-280 C, bed 100-115 C.
+notes: Chemical- and impact-resistant unfilled PC-PBT blend offering easier printability than pure PC.
+updated: "2026-11-26"

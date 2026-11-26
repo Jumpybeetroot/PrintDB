@@ -1,0 +1,35 @@
+id: materials/3dxtech-carbonx-abs-cf
+schema_version: 1
+record_type: material
+category: materials
+name: 3DXTech CarbonX ABS+CF
+manufacturer: 3DXTech
+model: CarbonX ABS+CF
+aliases:
+  - 3DXTech ABS+CF
+  - CarbonX ABS CF
+tags:
+  - filament
+  - abs-cf
+  - carbon-fiber
+  - voron-tap
+  - structural
+  - enclosed
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ABS + Carbon Fiber
+  density_g_per_cm3: 1.11
+  tensile_modulus_mpa: 5210.0
+  flexural_modulus_mpa: 5260.0
+  yield_strength_mpa: 46.0
+  hd_temp_c: 76.0
+  glass_transition_c: 105.0
+sources:
+  - type: datasheet
+    title: 3DXTech CarbonX ABS+CF Official Technical Data Sheet
+    url: https://www.3dxtech.com/pages/tech-data-sheets-safety-data-sheets
+    accessed: "2026-11-26"
+    notes: ISO 1183 density 1.11 g/cm^3, ISO 527 XY tensile modulus 5210 MPa / tensile break strength 46 MPa (2% elongation), ISO 178 flexural modulus 5260 MPa / flex strength 76 MPa, DSC Tg 105 C, ISO 75 HDT 76 C @ 0.45 MPa.
+notes: High-modulus (>2x unfilled ABS) carbon-fiber ABS recommended in VORONDesign #voron_tap pins for stiffer low-warp toolhead and Tap mounts.
+updated: "2026-11-26"

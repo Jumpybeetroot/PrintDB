@@ -1,0 +1,35 @@
+id: components/bed_mounts/whopping-pochard-leaf-kinematic
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: Whopping Pochard Leaf-Spring Kinematic
+manufacturer: Whopping Pochard
+model: Whopping Pochard
+aliases:
+- whopping_pochard_kinematic
+- Whopping Pochard
+tags:
+- bed-mount
+- kinematic
+- bed
+verification: cad_estimate
+specs:
+  mount_points_count: 3
+  kinematic_type: kinematic
+  axial_stiffness_n_per_mm: 24000.0
+  lateral_stiffness_n_per_mm: 16000.0
+  thermal_restraint_n_per_mm: 0.0
+  standoff_height_mm: 14.0
+  damping_delta_ratio: 0.002
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: cad
+  title: Whopping Pochard Leaf-Spring Kinematic Bed Mounts
+  url: https://github.com/tanaes/whopping_Voron_mods/tree/main/kinematic_bed_mounts
+  accessed: '2026-11-26'
+  notes: 'Preloaded spring-steel leaf kinematic mount: zero thermal taco bow and rated for Voron Tap probing loads'
+notes: 'Preloaded spring-steel leaf kinematic mount: zero thermal taco bow and rated for Voron Tap probing loads'
+updated: '2026-11-26'

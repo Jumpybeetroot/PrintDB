@@ -1,0 +1,37 @@
+id: components/bed_mounts/voron-trident-3pt-bakelite-ge5c
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: 3-Point Trident Bakelite Standoffs + GE5C
+manufacturer: Voron Design
+model: Trident 3-Pt Bakelite
+aliases:
+- trident_3pt_standoffs
+- Trident 3-Pt Bakelite
+tags:
+- bed-mount
+- semi-kinematic
+- bed
+verification: cad_estimate
+specs:
+  mount_points_count: 3
+  kinematic_type: semi_kinematic
+  axial_stiffness_n_per_mm: 18000.0
+  lateral_stiffness_n_per_mm: 9500.0
+  thermal_restraint_n_per_mm: 3800.0
+  standoff_height_mm: 10.0
+  damping_delta_ratio: 0.003
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: cad
+  title: Voron Trident 3-Point Bakelite Standoffs + GE5C Spherical Joints
+  url: https://github.com/VoronDesign/Voron-Trident
+  accessed: '2026-11-26'
+  notes: Stock Voron/Siboor Trident 3-point Bakelite thermal-isolation standoffs on 2020 T-subframe with GE5C spherical
+    Z-joints
+notes: Stock Voron/Siboor Trident 3-point Bakelite thermal-isolation standoffs on 2020 T-subframe with GE5C spherical
+  Z-joints
+updated: '2026-11-26'

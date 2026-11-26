@@ -1,0 +1,29 @@
+id: components/sensors/euclid-probe
+schema_version: 1
+record_type: component
+category: sensors
+name: Euclid Probe (Magnetic Dockable Switch Probe)
+manufacturer: Euclid Probe / Open Source
+model: Euclid Probe
+aliases:
+  - Euclid Probe
+  - Euclid Magnetic Probe
+tags:
+  - probe
+  - dockable
+  - magnetic
+  - switch
+  - voron
+  - open-source
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: gpio
+sources:
+  - type: github
+    title: Euclid Probe Official Documentation
+    url: https://euclidprobe.github.io/
+    accessed: "2026-11-26"
+    notes: Two-piece PCB coupling via 1/4 in x 1/8 in axially polarized neodymium magnets, NC momentary subminiature SPDT snap-action switch. Standalone bare-PCB mass omitted pending calibrated weigh-in.
+notes: Open-source magnetic dockable microswitch bed probe with self-aligning PCB electrical contacts.
+updated: "2026-11-26"

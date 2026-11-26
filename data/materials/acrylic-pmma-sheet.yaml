@@ -1,0 +1,46 @@
+id: materials/acrylic-pmma-sheet
+schema_version: 1
+record_type: material
+category: materials
+name: Cast Acrylic Sheet (PMMA)
+manufacturer: Generic
+aliases:
+- Acrylic
+- PMMA
+- Plexiglass
+tags:
+- polymer
+- panel
+- enclosure
+- voron
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: PMMA (Polymethyl Methacrylate)
+  density_g_per_cm3: 1.19
+  tensile_modulus_mpa: 3100.0
+  poissons_ratio: 0.37
+  yield_strength_mpa: 65.0
+  damping_ratio: 0.04
+  thermal_conductivity_w_per_mk: 0.19
+  specific_heat_j_per_kgk: 1470.0
+  cte_um_per_mk: 70.0
+  shear_modulus_mpa: 1130.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-enclosure-panels-mitc4
+  notes: Enclosure shear panel racking performance and heated-chamber suitability.
+sources:
+- type: datasheet
+  title: MatWeb Cast Acrylic (PMMA) Sheet Properties
+  url: https://www.matweb.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (acrylic_pmma).
+notes: Engineering properties for Cast Acrylic Sheet (PMMA) (E = 3100.0 MPa, rho = 1.19 g/cm^3).
+updated: '2026-11-26'

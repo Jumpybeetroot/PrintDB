@@ -1,0 +1,45 @@
+id: materials/carbon-fiber-3k-twill-tube
+schema_version: 1
+record_type: material
+category: materials
+name: Carbon Fiber Tube — 3K Woven 0/90 (Budget, Tg 78 C)
+manufacturer: Generic
+aliases:
+- 3K Woven CF Tube
+- Budget CF Tube
+tags:
+- composite
+- carbon-fiber
+- tube
+- gantry
+verification: datasheet
+specs:
+  material_class: composite
+  polymer_or_alloy: 3K Twill T300 Carbon / Standard Epoxy
+  density_g_per_cm3: 1.52
+  tensile_modulus_mpa: 64000.0
+  poissons_ratio: 0.05
+  yield_strength_mpa: 420.0
+  damping_ratio: 0.024
+  thermal_conductivity_w_per_mk: 5.5
+  specific_heat_j_per_kgk: 1050.0
+  cte_um_per_mk: 2.0
+  shear_modulus_mpa: 4600.0
+  glass_transition_c: 78.0
+  hd_temp_c: 72.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+sources:
+- type: datasheet
+  title: Torayca T300 3K Woven Laminate Reference
+  url: https://www.toraycma.com/products/carbon-fiber/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (carbon_fiber_3k_twill).
+notes: Engineering properties for Carbon Fiber Tube — 3K Woven 0/90 (Budget, Tg 78 C) (E = 64000.0 MPa, rho = 1.52
+  g/cm^3).
+updated: '2026-11-26'

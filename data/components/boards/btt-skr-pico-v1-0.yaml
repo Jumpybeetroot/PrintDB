@@ -1,0 +1,33 @@
+id: components/boards/btt-skr-pico-v1-0
+schema_version: 1
+record_type: component
+category: boards
+name: BigTreeTech SKR Pico v1.0
+manufacturer: BigTreeTech
+model: SKR Pico v1.0
+aliases:
+  - BTT SKR Pico
+  - SKR Pico v1.0
+tags:
+  - mcu
+  - mainboard
+  - rp2040
+  - tmc2209
+  - voron-v0
+  - btt
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: RP2040
+  bus: usb
+  onboard_driver: 4x TMC2209 (UART)
+  mount_pattern: RPi 58x49mm
+  mass_g: 51.0
+sources:
+  - type: github
+    title: BigTreeTech SKR Pico Official GitHub & Vendor Net Weight
+    url: https://github.com/bigtreetech/SKR-Pico
+    accessed: "2026-11-26"
+    notes: RP2040 MCU, 4 integrated TMC2209 UART drivers, 85x56 mm PCB matching Raspberry Pi 58x49 mm mounting holes, 51.0 g bare board net weight (Robu.in).
+notes: Compact Raspberry-Pi-footprint 4-axis mainboard standard on Voron V0.1/V0.2 builds.
+updated: "2026-11-26"

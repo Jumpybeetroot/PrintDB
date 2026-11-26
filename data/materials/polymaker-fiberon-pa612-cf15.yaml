@@ -1,0 +1,36 @@
+id: materials/polymaker-fiberon-pa612-cf15
+schema_version: 1
+record_type: material
+category: materials
+name: Polymaker Fiberon PA612-CF15
+manufacturer: Polymaker
+model: Fiberon PA612-CF15
+aliases:
+  - Polymaker PA612-CF15
+  - Fiberon PA612-CF
+tags:
+  - filament
+  - pa612-cf
+  - nylon
+  - carbon-fiber
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PA612 + 15% Carbon Fiber
+  density_g_per_cm3: 1.03
+  tensile_modulus_mpa: 5136.0
+  flexural_modulus_mpa: 4584.0
+  yield_strength_mpa: 91.9
+  hd_temp_c: 114.0
+  melt_temp_c: 210.0
+  print_temp_c: 280.0
+  bed_temp_c: 45.0
+sources:
+  - type: datasheet
+    title: Polymaker Fiberon PA612-CF15 Technical Data Sheet
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: "Dry XY: E 5136 MPa, UTS 91.9 MPa, Flex E 4584 MPa, Flex strength 138.0 MPa; Conditioned XY: E 3991 MPa, UTS 83.1 MPa, Flex E 3888 MPa, Flex strength 118.1 MPa; HDT 114 C @ 1.8 MPa (175 C @ 0.45 MPa), Vicat 206.2 C, Tm 210 C. Print 250-300 C, bed 40-50 C."
+notes: Balanced long-chain nylon 6/12 CF15 offering better moisture retention than PA6-CF with higher stiffness than PA12-CF.
+updated: "2026-11-26"

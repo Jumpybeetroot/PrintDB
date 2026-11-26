@@ -1,0 +1,40 @@
+id: components/hotends/slice-mosquito-magnum-plus
+schema_version: 1
+record_type: component
+category: hotends
+name: Slice Engineering Mosquito Magnum+ Hotend (Air-Cooled)
+manufacturer: Slice Engineering
+model: Mosquito Magnum+
+aliases:
+  - Slice Mosquito Magnum+
+  - Mosquito Magnum Plus
+tags:
+  - hotend
+  - v6
+  - uhf
+  - ultra-high-flow
+  - high-temp
+verification: datasheet
+specs:
+  max_temp_c: 500.0
+  max_flow_mm3_per_s: 90.0
+  heater_power_w: 100.0
+  nozzle_standard: V6
+  overall_length_mm: 60.0
+  mount_pattern: Slice Mosquito Magnum+ Flange
+  mass_g: 73.0
+relations:
+  - rel: variant_of
+    target_id: components/hotends/slice-mosquito-magnum
+    notes: Dual-heater ultra-high-flow 60 mm industrial Mosquito evolution
+  - rel: governed_by
+    target_id: references/thermal/polymer-extrusion-rheology-graetz
+    notes: Dual 6 mm heater sockets (up to 100 W total) supporting 88-91 mm^3/s test flow
+sources:
+  - type: datasheet
+    title: Slice Engineering Mosquito Magnum+ Official Product Datasheet
+    url: https://www.sliceengineering.com/products/mosquito-magnum-plus
+    accessed: "2026-11-26"
+    notes: 20x25x60 mm, 73.0 g air-cooled, 500 C max temp, 88-91 mm^3/s rated max flow, dual 6 mm heater sockets (up to 100 W), RepRap/V6 M6x1 nozzle.
+notes: Industrial dual-heater ultra-high-flow hotend designed for large-format high-speed printing up to 500 C.
+updated: "2026-11-26"

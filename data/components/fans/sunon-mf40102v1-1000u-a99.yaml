@@ -1,0 +1,49 @@
+id: components/fans/sunon-mf40102v1-1000u-a99
+schema_version: 1
+record_type: component
+category: fans
+name: Sunon MF40102V1-1000U-A99 (4010 24V MagLev Axial)
+manufacturer: Sunon
+model: MF40102V1-1000U-A99
+aliases:
+  - Sunon 4010 24V V1
+  - MF40102V1
+tags:
+  - fan
+  - axial
+  - "4010"
+  - 24v
+  - maglev
+  - hotend-cooling
+  - sunon
+verification: datasheet
+specs:
+  size_code: "4010"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.045
+  power_w: 1.08
+  max_rpm: 7000.0
+  max_airflow_cfm: 8.0
+  max_static_pressure_pa: 47.3
+  bearing_type: vapo_maglev
+  pwm_control: false
+  tach_output: false
+  noise_dba: 27.3
+  mass_g: 15.6
+relations:
+  - rel: variant_of
+    target_id: components/fans/sunon-mf40102vx-1000u-a99
+    notes: Lower-noise 7000 RPM V1 speed tier of the Sunon MF4010 24V MagLev series
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 8.0 CFM / 47.3 Pa operating envelope
+sources:
+  - type: datasheet
+    title: Sunon MF40102V1-1000U-A99 Official Datasheet
+    url: https://www.sunon.com/
+    accessed: "2026-11-26"
+    notes: 40x40x10 mm, 24 V, 45-51 mA, 1.08-1.20 W, 7000 RPM, 8.0 CFM, 0.19 inH2O (47.3 Pa), Vapo MagLev, 27.3 dBA, 15.6 g.
+notes: Balanced-noise 4010 24V MagLev hotend cooling fan widely used on StealthBurner and Afterburner toolheads.
+updated: "2026-11-26"

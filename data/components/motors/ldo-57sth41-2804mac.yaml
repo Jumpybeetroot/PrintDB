@@ -1,0 +1,46 @@
+id: components/motors/ldo-57sth41-2804mac
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 57STH41-2804MAC
+manufacturer: LDO Motors
+model: LDO 57STH41-2804MAC
+aliases:
+- LDO 57-2804MAC
+- HevORT NEMA 23 0.9deg
+tags:
+- nema23
+- 0-9deg
+- high-speed
+- hevort
+- corexy
+verification: datasheet
+specs:
+  frame_size: NEMA23
+  body_length_mm: 41.0
+  step_angle_deg: 0.9
+  holding_torque_nm: 0.6
+  rated_current_a: 2.8
+  phase_resistance_ohm: 0.7
+  phase_inductance_mh: 1.4
+  rotor_inertia_g_cm2: 120.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 6.35
+  mass_g: 420.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (1.4 mH), resistance (0.7 ohm), and rotor inertia (120.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: LDO-57STH41-2804MAC Official Technical Datasheet
+  url: https://ldomotion.com/p/57sth41-2804mac
+  accessed: '2026-11-26'
+  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: Short-body 41 mm 0.9 deg NEMA 23 (6.35 mm shaft) 2.8 A 1.4 mH stepper popularized on HevORT high-speed CoreXY
+  builds.
+updated: '2026-11-26'

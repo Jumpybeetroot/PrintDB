@@ -1,0 +1,39 @@
+id: components/pulleys/generic-2gt-20t-6mm-smooth-idler
+schema_version: 1
+record_type: component
+category: pulleys
+name: Generic 20T-Equivalent 2GT Smooth Idler Pulley (6mm Belt, 5mm Bore)
+manufacturer: Generic
+model: 2GT-Smooth-Idler-6mm-5mm
+aliases:
+  - 20T GT2 Smooth Idler 6mm
+tags:
+  - pulley
+  - idler
+  - smooth-idler
+  - 2gt
+  - 6mm
+  - corexy
+verification: datasheet
+field_provenance:
+  pitch_diameter_mm: datasheet
+  mass_g: community_reported
+specs:
+  pulley_type: smooth_idler
+  profile: 2GT
+  belt_width_mm: 6.0
+  bore_mm: 5.0
+  pitch_diameter_mm: 12.732
+  mass_g: 5.0
+relations:
+  - rel: compatible_with
+    target_id: components/belts/gates-2gt-6mm-ll
+    notes: Engages smooth back face of 6 mm 2GT belt with 12 mm nominal smooth outer diameter
+sources:
+  - type: product_page
+    title: Standard 2GT 6mm Smooth Idler Specification
+    url: https://www.misumi-ec.com/
+    accessed: "2026-11-26"
+    notes: 20T-equivalent pitch diameter ~12.732 mm (12.0 mm smooth body OD), 5 mm bore (dual MR625 bearings), 6 mm belt width; typical mass 4.0-6.0 g (nominal 5.0 g).
+notes: Flanged bearing-equipped smooth idler pulley for routing the smooth backside of 6 mm 2GT belts.
+updated: "2026-11-26"

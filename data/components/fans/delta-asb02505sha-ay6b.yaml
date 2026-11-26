@@ -1,0 +1,49 @@
+id: components/fans/delta-asb02505sha-ay6b
+schema_version: 1
+record_type: component
+category: fans
+name: Delta ASB02505SHA-AY6B (2510 5V High-Speed Axial)
+manufacturer: Delta Electronics
+model: ASB02505SHA-AY6B
+aliases:
+  - Delta 2510 5V
+  - ASB02505SHA-AY6B
+tags:
+  - fan
+  - axial
+  - "2510"
+  - 5v
+  - hotend-cooling
+  - xol
+  - archetype
+  - delta
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  size_code: "2510"
+  fan_type: axial
+  dimensions_mm: [25.0, 25.0, 10.0]
+  voltage_v: 5.0
+  rated_current_a: 0.12
+  power_w: 0.60
+  max_rpm: 15000.0
+  max_airflow_cfm: 4.31
+  max_static_pressure_pa: 79.7
+  bearing_type: sleeve
+  pwm_control: false
+  tach_output: true
+  noise_dba: 31.0
+  mass_g: 6.35
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High-output 2510 axial (4.31 CFM, 79.7 Pa) performing on par with 3010 fans on Xol and Archetype hotends
+sources:
+  - type: datasheet
+    title: Delta Electronics ASB02505SHA-AY6B Official Datasheet (DigiKey / Mouser)
+    url: https://www.delta-fan.com/
+    accessed: "2026-11-26"
+    notes: 25x25x10 mm, 5 V (4.0-5.5 V), 0.12 A, 0.60 W, 15000 RPM +/-15%, 4.31 CFM, 8.13 mmH2O (79.7 Pa), 3-wire tach, 31.0 dBA. DigiKey bare fan mass 6.35 g (Delta web table lists 14 g w/ packaging/leads).
+notes: Benchmark 5V 2510 hotend cooling fan recommended in Armchair Heavy Industries Xol and Archetype BOMs (requires 5V rail or step-down).
+updated: "2026-11-26"

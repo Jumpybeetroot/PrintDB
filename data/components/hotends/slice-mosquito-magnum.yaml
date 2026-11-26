@@ -1,0 +1,41 @@
+id: components/hotends/slice-mosquito-magnum
+schema_version: 1
+record_type: component
+category: hotends
+name: Slice Engineering Mosquito Magnum Hotend (Air-Cooled)
+manufacturer: Slice Engineering
+model: Mosquito Magnum
+aliases:
+  - Slice Mosquito Magnum
+  - Mosquito Magnum
+tags:
+  - hotend
+  - v6
+  - rigid-mount
+  - high-flow
+  - high-temp
+  - compact
+verification: datasheet
+specs:
+  max_temp_c: 500.0
+  max_flow_mm3_per_s: 40.0
+  heater_power_w: 50.0
+  nozzle_standard: V6
+  overall_length_mm: 41.0
+  mount_pattern: Slice Mosquito 4-Bolt Top Flange
+  mass_g: 41.0
+relations:
+  - rel: variant_of
+    target_id: components/hotends/slice-mosquito
+    notes: Extended thermal-insulator copper meltzone within identical 41 mm envelope
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Insulated extended melt zone increases volumetric flow to 40 mm^3/s at 41 g
+sources:
+  - type: datasheet
+    title: Slice Engineering Mosquito Magnum Official Product Datasheet
+    url: https://www.sliceengineering.com/products/mosquito-magnum-hotend
+    accessed: "2026-11-26"
+    notes: 27x18x41 mm, 41.0 g air-cooled, 500 C max temp, 40 mm^3/s rated max flow, RepRap/V6 M6x1 nozzle, supports up to 50 W heater cartridge.
+notes: High-flow insulated-meltzone Mosquito variant maintaining the exact 41 mm overall height of the standard Mosquito.
+updated: "2026-11-26"

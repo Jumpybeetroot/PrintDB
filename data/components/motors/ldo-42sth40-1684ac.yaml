@@ -1,0 +1,45 @@
+id: components/motors/ldo-42sth40-1684ac
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH40-1684AC
+manufacturer: LDO Motors
+model: LDO 42STH40-1684AC
+aliases:
+- LDO 40-1684AC
+- LDO 42STH40-1684AC
+tags:
+- nema17
+- 1-8deg
+- 40mm
+- compact
+- z-axis
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 40.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.45
+  rated_current_a: 1.68
+  phase_resistance_ohm: 1.65
+  phase_inductance_mh: 3.6
+  rotor_inertia_g_cm2: 53.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  mass_g: 280.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (3.6 mH), resistance (1.65 ohm), and rotor inertia (53.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: LDO-42STH40-1684AC Official Technical Datasheet
+  url: https://ldomotion.com/p/42sth40-1684ac
+  accessed: '2026-11-26'
+  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: Compact 40 mm 1.68 A 0.45 N*m NEMA 17 stepper commonly used on Z drives and compact printers.
+updated: '2026-11-26'

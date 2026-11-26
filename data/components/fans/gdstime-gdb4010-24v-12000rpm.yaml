@@ -1,0 +1,51 @@
+id: components/fans/gdstime-gdb4010-24v-12000rpm
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDB4010 24V High-Speed Dual Ball Blower (12000 RPM)
+manufacturer: GDSTIME
+model: GDB4010-24V-12000
+aliases:
+  - GDSTIME 4010 12000RPM Blower
+  - GDB4010 High Speed
+tags:
+  - fan
+  - blower
+  - "4010"
+  - 24v
+  - high-speed
+  - part-cooling
+  - gdstime
+  - a4t
+  - xol
+verification: datasheet
+specs:
+  size_code: "4010"
+  fan_type: blower
+  dimensions_mm: [40.0, 40.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.10
+  power_w: 2.40
+  max_rpm: 12000.0
+  max_airflow_cfm: 4.17
+  max_static_pressure_pa: 179.3
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 37.0
+  mass_g: 15.0
+relations:
+  - rel: variant_of
+    target_id: components/fans/gdstime-gdb4010-24v-9500rpm
+    notes: High-speed 12000 RPM version delivering >3x static pressure (179.3 Pa vs 57.3 Pa)
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 179.3 Pa (0.72 inH2O) high-pressure 4010 blower favored for A4T and Xol dual-4010 cooling ducts
+sources:
+  - type: product_page
+    title: GDSTIME 4010 High-Performance 12000 RPM Blower Specification (3DLabTech)
+    url: https://www.3dlabtech.ca/product/gdstime-4010-high-performance-blower-fan-24v-dc/
+    accessed: "2026-11-26"
+    notes: 40x40x10 mm, 24 V, 0.10 A, 2.4 W, 12000 RPM, 4.17 CFM, 0.72 inH2O (179.3 Pa), dual ball bearing, 37.0 dBA, 15.0 g.
+notes: High-static-pressure 12000 RPM 4010 24V blower widely recommended for Armchair Heavy Industries A4T and Xol toolheads.
+updated: "2026-11-26"

@@ -1,0 +1,49 @@
+id: components/fans/delta-bfb0405hha-a
+schema_version: 1
+record_type: component
+category: fans
+name: Delta BFB0405HHA-A (4010 5V Dual Ball Blower)
+manufacturer: Delta Electronics
+model: BFB0405HHA-A
+aliases:
+  - Delta 4010 5V Blower
+  - BFB0405HHA-A
+tags:
+  - fan
+  - blower
+  - "4010"
+  - 5v
+  - part-cooling
+  - archetype
+  - delta
+verification: datasheet
+specs:
+  size_code: "4010"
+  fan_type: blower
+  dimensions_mm: [40.0, 40.0, 10.0]
+  voltage_v: 5.0
+  rated_current_a: 0.16
+  power_w: 0.80
+  max_rpm: 8500.0
+  max_airflow_cfm: 3.00
+  max_static_pressure_pa: 140.5
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 34.5
+  mass_g: 12.0
+relations:
+  - rel: variant_of
+    target_id: components/fans/delta-bfb0412hha
+    notes: 5 V sibling of Delta BFB0412HHA with identical 3.0 CFM / 140.5 Pa aerodynamic curve
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 140.5 Pa (0.564 inH2O) 4010 blower specified for AHI Archetype Blackbird
+sources:
+  - type: datasheet
+    title: Delta Electronics BFB0405HHA-A Official Datasheet (Mouser / DigiKey)
+    url: https://www.delta-fan.com/
+    accessed: "2026-11-26"
+    notes: 40x40x10 mm, 5 V (4.0-5.5 V), 0.16 A, 0.80 W, 8500 RPM, 3.00 CFM, 14.33 mmH2O (140.5 Pa), ball bearing, 2-wire (-AF00 adds tach), 34.5 dBA, 12.0 g.
+notes: 5V high-static-pressure Delta 4010 centrifugal blower specified for Armchair Heavy Industries Archetype Blackbird.
+updated: "2026-11-26"

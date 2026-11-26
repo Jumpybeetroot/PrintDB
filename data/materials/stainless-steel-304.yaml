@@ -1,0 +1,41 @@
+id: materials/stainless-steel-304
+schema_version: 1
+record_type: material
+category: materials
+name: Stainless Steel 304 (Annealed)
+manufacturer: Generic
+aliases:
+  - AISI 304
+  - 304 Stainless
+  - 18-8 Stainless
+tags:
+  - metal
+  - steel
+  - stainless
+  - hardware
+  - rails
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: AISI 304 Stainless Steel
+  density_g_per_cm3: 8.00
+  tensile_modulus_mpa: 193000.0
+  shear_modulus_mpa: 77000.0
+  poissons_ratio: 0.29
+  yield_strength_mpa: 215.0
+  melt_temp_c: 1400.0
+  thermal_conductivity_w_per_mk: 16.2
+  specific_heat_j_per_kgk: 500.0
+  cte_um_per_mk: 17.3
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Reference stainless alloy for fasteners, leadscrews, backers, and laser-cut panels
+sources:
+  - type: datasheet
+    title: MatWeb / AZoM AISI 304 Annealed Stainless Steel Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Density 7.85-8.03 g/cm^3 (nominal 8.00), E 190-200 GPa (193 GPa nominal), G 74-86 GPa (77 GPa), yield 205-215 MPa, melt 1400-1450 C.
+notes: Austenitic stainless steel used in A2/18-8 fasteners, TR8 leadscrews, sheet-metal motor plates, and heatbreak tubes.
+updated: "2026-11-26"

@@ -1,0 +1,43 @@
+id: materials/carbon-fiber-3k-plate
+schema_version: 1
+record_type: material
+category: materials
+name: Carbon Fiber 3K Quasi-Isotropic Structural Sheet
+manufacturer: Generic
+aliases:
+- CF Sheet
+- Carbon Fiber Plate
+tags:
+- composite
+- carbon-fiber
+- plate
+- panel
+verification: datasheet
+specs:
+  material_class: composite
+  polymer_or_alloy: 3K Woven Carbon Fiber / Epoxy Plate
+  density_g_per_cm3: 1.55
+  tensile_modulus_mpa: 58000.0
+  poissons_ratio: 0.3
+  yield_strength_mpa: 520.0
+  damping_ratio: 0.025
+  thermal_conductivity_w_per_mk: 6.5
+  specific_heat_j_per_kgk: 1050.0
+  cte_um_per_mk: 2.0
+  shear_modulus_mpa: 22000.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-enclosure-panels-mitc4
+  notes: Enclosure shear panel racking performance and heated-chamber suitability.
+sources:
+- type: datasheet
+  title: Quasi-Isotropic 3K Carbon Fiber Structural Sheet Reference
+  url: https://www.toraycma.com/products/carbon-fiber/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (carbon_fiber_plate).
+notes: Engineering properties for Carbon Fiber 3K Quasi-Isotropic Structural Sheet (E = 58000.0 MPa, rho = 1.55
+  g/cm^3).
+updated: '2026-11-26'

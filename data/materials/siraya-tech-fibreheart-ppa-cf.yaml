@@ -1,0 +1,37 @@
+id: materials/siraya-tech-fibreheart-ppa-cf
+schema_version: 1
+record_type: material
+category: materials
+name: Siraya Tech Fibreheart PPA-CF (Annealed)
+manufacturer: Siraya Tech
+model: Fibreheart PPA-CF
+aliases:
+  - Siraya Tech PPA-CF
+  - Fibreheart PPA-CF 15pct
+tags:
+  - filament
+  - ppa-cf
+  - carbon-fiber
+  - annealed
+  - high-temp
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PPA-CF (15% Carbon Fiber)
+  density_g_per_cm3: 1.20
+  tensile_modulus_mpa: 8700.0
+  flexural_modulus_mpa: 7350.0
+  hd_temp_c: 119.0
+  glass_transition_c: 80.0
+  melt_temp_c: 232.0
+  print_temp_c: 300.0
+  bed_temp_c: 80.0
+sources:
+  - type: datasheet
+    title: Siraya Tech Fibreheart PPA-CF Technical Data Sheet
+    url: https://siraya.tech/
+    accessed: "2026-11-26"
+    notes: Annealed values (unannealed tensile modulus 7800 MPa, flexural modulus 6800 MPa). HDT 119 C @ 1.80 MPa (192 C @ 0.45 MPa annealed). Print 280-320 C, bed 70-90 C.
+notes: 15% carbon-fiber polyphthalamide structural filament; properties reflect annealed dry state.
+updated: "2026-11-26"

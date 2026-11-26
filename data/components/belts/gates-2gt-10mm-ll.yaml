@@ -1,0 +1,52 @@
+id: components/belts/gates-2gt-10mm-ll
+schema_version: 1
+record_type: component
+category: belts
+name: Gates PowerGrip 2GT 10mm Open Belt (LL-2GT-10)
+manufacturer: Gates
+model: LL-2GT-10
+aliases:
+  - Gates 2GT 10mm
+  - LL-2GT-10
+tags:
+  - belt
+  - 2gt
+  - 10mm
+  - fiberglass
+  - gates
+  - awd
+verification: calculated
+field_provenance:
+  pitch_mm: datasheet
+  width_mm: datasheet
+  core_material: datasheet
+  mass_g_per_m: calculated
+  tensile_stiffness_n_per_strain: calculated
+specs:
+  profile: 2GT
+  pitch_mm: 2.0
+  width_mm: 10.0
+  total_height_mm: 1.38
+  tooth_height_mm: 0.75
+  core_material: fiberglass
+  body_material: neoprene_nylon_facing
+  mass_g_per_m: 14.0
+  tensile_stiffness_n_per_strain: 28300.0
+  min_pulley_diameter_mm: 12.0
+  max_working_tension_n: 45.8
+  breaking_strength_n: 850.0
+relations:
+  - rel: variant_of
+    target_id: components/belts/gates-2gt-9mm-ll
+    notes: 10 mm width scaling of Gates LL-2GT open fiberglass belt
+  - rel: governed_by
+    target_id: references/dynamics/belt-stiffness-resonance
+    notes: 10 mm fiberglass 2GT baseline from Monolith Road-to-50k belt shootout (113.8 Hz ZV @ 283 Hz pluck / ~89 N)
+sources:
+  - type: datasheet
+    title: Gates PowerGrip 2GT (2MGT) Linear Belt Catalog & Width Scaling
+    url: https://www.gates.com/
+    accessed: "2026-11-26"
+    notes: Pitch 2.0 mm, tooth height 0.75 mm, total height 1.38 mm, unit mass 1.4 g/m/mm (14.0 g/m), breaking strength ~85 N/mm (850 N), working tension ~45.8 N, EA scaled linearly from 9 mm LL-2GT-9 (25500 N * 10/9 = 28300 N).
+notes: 10 mm Gates fiberglass-core 2GT open timing belt used on high-tension AWD CoreXY builds.
+updated: "2026-11-26"

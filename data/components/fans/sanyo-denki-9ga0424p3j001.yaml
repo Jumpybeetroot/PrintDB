@@ -1,0 +1,47 @@
+id: components/fans/sanyo-denki-9ga0424p3j001
+schema_version: 1
+record_type: component
+category: fans
+name: Sanyo Denki San Ace 40 9GA0424P3J001 (4028 24V PWM Axial)
+manufacturer: Sanyo Denki
+model: 9GA0424P3J001
+aliases:
+  - San Ace 40 4028 24V
+  - Sanyo Denki 9GA0424P3J001
+tags:
+  - fan
+  - axial
+  - "4028"
+  - 24v
+  - pwm
+  - high-pressure
+  - server-fan
+  - part-cooling
+verification: datasheet
+specs:
+  size_code: "4028"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 28.0]
+  voltage_v: 24.0
+  rated_current_a: 0.27
+  power_w: 6.48
+  max_rpm: 18000.0
+  max_airflow_cfm: 23.7
+  max_static_pressure_pa: 535.0
+  bearing_type: dual_ball
+  pwm_control: true
+  tach_output: true
+  noise_dba: 54.0
+  mass_g: 53.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Extreme 535 Pa static pressure and 23.7 CFM from a single 4028 4-wire PWM server fan
+sources:
+  - type: datasheet
+    title: Sanyo Denki San Ace 40 9GA0424P3J001 Official Datasheet (Mouser)
+    url: https://www.sanyodenki.com/
+    accessed: "2026-11-26"
+    notes: 40x40x28 mm, 24 V, 0.27 A, 6.48 W, 18000 RPM, 23.7 CFM, 535.0 Pa, dual ball, 4-wire PWM + tach, 54.0 dBA, 53.0 g.
+notes: Industrial 24V PWM 4028 server fan favored on high-flow toolheads (e.g. Mantis, Monolith, Rapid Burner) as an onboard high-pressure alternative to remote CPAP.
+updated: "2026-11-26"

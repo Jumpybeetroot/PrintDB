@@ -1,0 +1,42 @@
+id: components/hotends/trianglelab-tz-v6-2-0
+schema_version: 1
+record_type: component
+category: hotends
+name: Trianglelab TZ-V6 2.0 Hotend (48W 24V)
+manufacturer: Trianglelab
+model: TZ-V6 2.0
+aliases:
+  - TZ-V6 2.0
+  - TZ V6 2.0
+tags:
+  - hotend
+  - v6
+  - ceramic-heater
+  - lightweight
+  - budget
+verification: datasheet
+field_provenance:
+  meltzone_length_mm: community_reported
+specs:
+  max_temp_c: 300.0
+  max_flow_mm3_per_s: 33.0
+  heater_power_w: 48.0
+  heater_voltage_v: 24.0
+  thermistor_type: ATC Semitec 104NT-4
+  nozzle_standard: TZ-V6 M6
+  meltzone_length_mm: 17.0
+  overall_length_mm: 62.3
+  mount_pattern: J-Head Groove Mount (16mm) / Rigid Adapter
+  mass_g: 31.8
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: 48 W ceramic ring heater (80 W variant also sold) in lightweight 31.8 g V6-envelope package
+sources:
+  - type: datasheet
+    title: Trianglelab TZ-V6 2.0 Official Specification
+    url: https://www.trianglelab.net/
+    accessed: "2026-11-26"
+    notes: 31.8 g net weight, 62.3 mm OAL, 24 V 48 W ceramic heater, 300 C max, 33 mm^3/s rated flow, 104NT-4 or NTC 3950 thermistor, ~17 mm meltzone.
+notes: Lightweight, affordable Bambu-style ceramic-ring hotend packaged in a V6-compatible 62.3 mm envelope.
+updated: "2026-11-26"

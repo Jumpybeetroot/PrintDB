@@ -1,0 +1,41 @@
+id: components/extruders/annex-sherpa-micro
+schema_version: 1
+record_type: component
+category: extruders
+name: Annex Engineering Sherpa Micro Extruder
+manufacturer: Annex Engineering
+model: Sherpa Micro
+aliases:
+  - Sherpa Micro
+  - Annex Sherpa Micro
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - ultralight
+  - annex
+  - open-source
+verification: community_reported
+field_provenance:
+  drive_type: datasheet
+  gear_ratio: datasheet
+  default_motor_id: datasheet
+  mass_with_motor_g: community_reported
+specs:
+  drive_type: dual_gear
+  gear_ratio: "50:10"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 105.0
+  default_motor_id: components/motors/ldo-36sth17-1004ahg
+relations:
+  - rel: variant_of
+    target_id: components/extruders/annex-sherpa-mini
+    notes: Compact lower-profile Sherpa revision (~9 g printed plastics, ~100-110 g complete)
+sources:
+  - type: github
+    title: Annex Engineering Sherpa Micro Official GitHub Repository
+    url: https://github.com/Annex-Engineering/Sherpa_Micro-Extruder
+    accessed: "2026-11-26"
+    notes: Supports 50:10 (5:1) or 50:8 (6.25:1) gear ratios; ~9 g printed parts (~15% lighter housing than Mini), ~100-110 g total with NEMA14 pancake.
+notes: Smaller, lighter successor to the Sherpa Mini sharing the same BMG dual-drive gearset.
+updated: "2026-11-26"

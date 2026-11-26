@@ -1,0 +1,34 @@
+id: components/extruders/bondtech-bmg
+schema_version: 1
+record_type: component
+category: extruders
+name: Bondtech BMG Extruder
+manufacturer: Bondtech
+model: BMG
+aliases:
+  - Bondtech Mini Geared
+  - BMG Extruder
+tags:
+  - extruder
+  - dual-gear
+  - bowden
+  - direct-drive
+  - bondtech
+verification: datasheet
+specs:
+  drive_type: dual_gear
+  gear_ratio: "50:17"
+  filament_diameter_mm: 1.75
+  mass_without_motor_g: 75.0
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: Classic 50:17 (~2.94:1, marketed as 3:1) dual-drive geared extruder
+sources:
+  - type: datasheet
+    title: Bondtech BMG Official Product Specification & Klipper Reference
+    url: https://www.bondtech.se/product/bmg-extruder/
+    accessed: "2026-11-26"
+    notes: 75 g without motor (mounts to standard NEMA17), exact gear tooth ratio 50:17 (advertised 3:1), dual hardened steel drive gears.
+notes: Industry-standard dual-drive geared extruder whose internal gearset forms the basis for CW2, Sherpa Mini, and numerous open-source extruders.
+updated: "2026-11-26"

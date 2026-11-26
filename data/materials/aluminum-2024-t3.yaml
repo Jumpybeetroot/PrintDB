@@ -1,0 +1,36 @@
+id: materials/aluminum-2024-t3
+schema_version: 1
+record_type: material
+category: materials
+name: Aluminum 2024-T3
+manufacturer: Generic
+aliases:
+  - Al 2024-T3
+  - 2024-T3 Aerospace Aluminum
+tags:
+  - metal
+  - aluminum
+  - cnc
+  - structural
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: 2024-T3 Aluminum Alloy
+  density_g_per_cm3: 2.78
+  tensile_modulus_mpa: 73100.0
+  yield_strength_mpa: 345.0
+  thermal_conductivity_w_per_mk: 121.0
+  specific_heat_j_per_kgk: 875.0
+  cte_um_per_mk: 23.2
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: High-fatigue-strength CNC aluminum (E = 73.1 GPa, yield 345 MPa)
+sources:
+  - type: datasheet
+    title: MatWeb / Aerospace Specification Metals Aluminum 2024-T3 Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Density 2.78 g/cm^3, E 73.1 GPa, yield 345 MPa (UTS 483 MPa), k 121 W/(m*K), Cp 875 J/(kg*K), CTE 23.2 um/(m*K).
+notes: High-fatigue-resistance copper-bearing aerospace aluminum alloy used in CNC structural brackets and high-load gantry plates.
+updated: "2026-11-26"

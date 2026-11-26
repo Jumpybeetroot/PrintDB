@@ -78,9 +78,13 @@ The `printdb` Python library provides automatic, lossless `.to_si()` conversion 
 | Length / Dimension | `_mm` | millimeter (mm) | `_m` | `× 1e-3` |
 | Area | `_mm2` | mm² | `_m2` | `× 1e-6` |
 | Volumetric flow | `_mm3_per_s` | mm³/s | `_m3_per_s` | `× 1e-9` |
+| Second moment of area / torsion | `_mm4` | mm⁴ | `_m4` | `× 1e-12` |
+| Micro-length / backlash | `_um` | µm | `_m` | `× 1e-6` |
 | Force / Load | `_n` | Newton (N) | `_n` | `× 1` |
 | Torque | `_nm` | Newton-meter (N·m) | `_nm` | `× 1` |
 | Linear stiffness | `_n_per_mm` | N/mm | `_n_per_m` | `× 1e3` |
+| Micro-axial stiffness | `_n_per_um` | N/µm | `_n_per_m` | `× 1e6` |
+| Belt tooth stiffness per width | `_n_per_m_mm` | N/(m·mm) | `_n_per_m2` | `× 1e3` |
 | Specific belt stiffness | `_n_per_strain` | N (per unit strain, `EA`) | `_n` | `× 1` |
 | Elastic / Flexural modulus | `_mpa` | Megapascal (MPa) | `_pa` | `× 1e6` |
 | Rotational inertia | `_g_cm2` | g·cm² | `_kg_m2` | `× 1e-7` |
@@ -140,6 +144,9 @@ Every YAML record contains a consistent metadata header:
 8. **`sensors`** — Type (`probe`, `thermistor`, `accelerometer`, `loadcell`, `endstop`), interface (`usb`, `can`, `spi`, `i2c`, `analog`, `gpio`), Kalico/Klipper sensor type string, operating temp, mass (`_g`), R–T curve CSV (for thermistors).
 9. **`boards`** — Type (`mcu`, `toolhead_board`, `driver`), MCU chip, bus (`usb`, `can`), onboard TMC driver, onboard accelerometer, mounting pattern, mass (`_g`).
 10. **`fasteners`** — Standard (`DIN912`, `ISO7380`, `heatset_m3x5x4`), thread, length (`_mm`), material, mass (`_g`).
+11. **`profiles`** — Structural cross-sections (`extrusion`, `tube`, `cnc_beam`, `rail`, `rod`, `flat_bar`): outer width/height (`_mm`), wall thickness (`_mm`), area (`_mm2`), bending/torsion inertias (`iy_mm4`, `iz_mm4`, `j_mm4`), linear mass (`_g_per_m`), and `default_material_id` (`made_of` edge).
+12. **`z_drives`** — Leadscrews (`TR8x4`, `TR8x8`), ballscrews (`SFU1204`, `SFU1605`), and belted-Z reductions: lead (`_mm`), diameter (`_mm`), root area (`_mm2`), nut/thrust/drive stiffness (`_n_per_um`), backlash (`_um`), linear mass (`_g_per_m`).
+13. **`bed_mounts`** — Kinematic, semi-kinematic, rigid, and compliant bed mounts: mount point count, axial/lateral/thermal restraint stiffness (`_n_per_mm`), standoff height (`_mm`), and damping delta (`_ratio`).
 
 ### 5.3 Composable Assemblies (`data/assemblies/`)
 Designed especially for **printed and dressed toolheads** (and full gantries):
@@ -259,8 +266,8 @@ This enables instant bidirectional and multi-hop queries (e.g., *"which toolhead
 - [x] Implement optional local MCP server (`src/printdb/mcp_server.py`, `printdb mcp`, `[mcp]` extra; supports both `mcp` 2.x `MCPServer` and 1.x `FastMCP`).
 - [x] Write `pytest` suite covering models, schema export sync, unit conversions, overlay merging, FTS5 search, recursive graph traversal, BOM resolution, and MCP server instantiation.
 
-### Phase 3 — `printsim` & Kalico Integration + Community Readiness *(In Progress)*
+### Phase 3 — `printsim` & Kalico Integration + Community Readiness *(Complete)*
 - [x] Add GitHub Actions CI (`printdb validate --community-only`, `printdb lint --community-only`, schema-export drift check, `pytest`), PR/issue templates, `CONTRIBUTING.md`, and open dual license (`MIT` for code + `CC0-1.0` Public Domain for data/references).
 - [x] Add `printdb export kalico` helpers for stepper/TMC, thermistor, and Kalico MPC filament configs (CLI + MCP tool `printdb_export_kalico`).
 - [x] Add automated GitHub Release bundle workflow (`.github/workflows/release.yml` publishing `printdb.sqlite`, `catalog.json`, and `index.md` on `v*` tags).
-- [ ] Integrate `printdb` into `printsim` as editable/pinned dependency + configure local `printdb mcp` for cross-repo agent workflows.
+- [x] Integrate `printdb` into `printsim` as editable/pinned dependency + configure local `printdb mcp` + populate full `printsim` hardware, material, structural profile, Z-drive, bed-mount, assembly, and physics/benchmark catalogs (**184 records**).

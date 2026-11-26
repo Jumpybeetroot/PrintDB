@@ -1,0 +1,44 @@
+id: components/sensors/generic-pt100-cartridge
+schema_version: 1
+record_type: component
+category: sensors
+name: Generic PT100 3x15mm Platinum RTD Cartridge (500C)
+manufacturer: Generic
+model: PT100 3x15mm
+aliases:
+  - PT100 Cartridge
+  - PT100 500C
+tags:
+  - thermistor
+  - rtd
+  - pt100
+  - high-temp
+  - klipper
+  - kalico
+verification: datasheet
+specs:
+  sensor_type: thermistor
+  interface: spi
+  kalico_sensor_type: MAX31865
+  nominal_resistance_ohm: 100.0
+  min_temp_c: 0.0
+  max_temp_c: 500.0
+curves:
+  rt:
+    path: data/curves/sensors/generic-pt100-cartridge__rt.csv
+    description: Official IEC 60751 Callendar-Van Dusen resistance vs temperature table (0 C to 500 C in 25 C steps; R0=100 ohm, alpha=0.00385)
+    conditions:
+      r0_ohm: 100.0
+      alpha: 0.00385
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: IEC 60751 100-ohm platinum RTD requiring MAX31865 SPI amplifier or INA826 analog amplifier
+sources:
+  - type: datasheet
+    title: IEC 60751 PT100 & Klipper Config Reference
+    url: https://www.klipper3d.org/Config_Reference.html
+    accessed: "2026-11-26"
+    notes: 100.0 ohm @ 0 C, 3x15 mm stainless cartridge rated to 500 C, requires MAX31865 (SPI) or INA826 amplifier.
+notes: High-temperature platinum RTD hotend temperature sensor for industrial and PEEK/PEI printing up to 500 C.
+updated: "2026-11-26"

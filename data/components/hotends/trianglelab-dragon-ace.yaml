@@ -1,0 +1,45 @@
+id: components/hotends/trianglelab-dragon-ace
+schema_version: 1
+record_type: component
+category: hotends
+name: Trianglelab Dragon Ace Hotend (105W V6)
+manufacturer: Trianglelab
+model: Dragon Ace
+aliases:
+  - Dragon Ace
+  - Phaetus Dragon Ace
+tags:
+  - hotend
+  - v6
+  - dragon
+  - ceramic-heater
+  - compact
+  - lightweight
+verification: datasheet
+field_provenance:
+  max_flow_mm3_per_s: community_reported
+specs:
+  max_temp_c: 300.0
+  max_flow_mm3_per_s: 40.0
+  heater_power_w: 105.0
+  heater_voltage_v: 24.0
+  thermistor_type: ATC Semitec 104NT-4
+  nozzle_standard: V6
+  overall_length_mm: 51.0
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  mass_g: 42.0
+relations:
+  - rel: compatible_with
+    target_id: components/sensors/atc-semitec-104nt-4
+    notes: Ships with 3 mm cartridge ATC Semitec 104NT-4 thermistor (PT1000 variant also offered)
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: 105 W planar ceramic heater (5.5 +/- 0.5 ohm cold resistance)
+sources:
+  - type: datasheet
+    title: Trianglelab Dragon Ace Official Product Specification
+    url: https://www.trianglelab.net/
+    accessed: "2026-11-26"
+    notes: 42 g net mass, 51 mm OAL (60.6 mm Volcano variant; includes spacer for standard Dragon height), 24 V 105 W ceramic pad (early rev 82 W), 300 C w/ 104NT-4, V6 M6x1 7.5 mm nozzle, community flow 30-50+ mm^3/s.
+notes: Compact lightweight ceramic-heated evolution of the Dragon rigid-mount hotend architecture.
+updated: "2026-11-26"

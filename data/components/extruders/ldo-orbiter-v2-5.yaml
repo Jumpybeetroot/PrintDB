@@ -1,0 +1,39 @@
+id: components/extruders/ldo-orbiter-v2-5
+schema_version: 1
+record_type: component
+category: extruders
+name: LDO Orbiter v2.5 Extruder
+manufacturer: LDO Motors
+model: Orbiter v2.5
+aliases:
+  - Orbiter 2.5
+  - Orbiter v2.5
+tags:
+  - extruder
+  - planetary
+  - direct-drive
+  - lightweight
+  - ldo
+verification: datasheet
+specs:
+  drive_type: planetary
+  gear_ratio: "7.5:1"
+  filament_diameter_mm: 1.75
+  max_push_force_n: 92.0
+  mass_with_motor_g: 135.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: variant_of
+    target_id: components/extruders/ldo-orbiter-v2-0
+    notes: Upgraded spider shaft, RNC HRC60+ flat-bottom gears, and MF679ZZ bearings with identical mount and mass
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 7.5:1 planetary drive with ~92 N push force
+sources:
+  - type: datasheet
+    title: Orbiter Projects / LDO Orbiter v2.5 Specification
+    url: https://www.orbiterprojects.com/orbiter-v2-5/
+    accessed: "2026-11-26"
+    notes: Identical 7.5:1 gear ratio, 135-140 g mass, ~92 N push force, and LDO-36STH20-1004AHG motor as v2.0; adds knurled spider shaft and RNC HRC60+ flat-bottom gears.
+notes: Updated Orbiter 2.5 featuring improved gear runout and abrasive-filament durability while preserving v2.0 footprint and mass.
+updated: "2026-11-26"

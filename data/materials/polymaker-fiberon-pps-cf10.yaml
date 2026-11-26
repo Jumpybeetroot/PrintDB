@@ -1,0 +1,33 @@
+id: materials/polymaker-fiberon-pps-cf10
+schema_version: 1
+record_type: material
+category: materials
+name: Polymaker Fiberon PPS-CF10 (Annealed)
+manufacturer: Polymaker
+model: Fiberon PPS-CF10
+aliases:
+  - Polymaker PPS-CF10
+  - Fiberon PPS-CF
+tags:
+  - filament
+  - pps-cf
+  - carbon-fiber
+  - annealed
+  - high-temp
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PPS-CF10 (10% Carbon Fiber)
+  density_g_per_cm3: 1.29
+  yield_strength_mpa: 59.4
+  hd_temp_c: 133.0
+  print_temp_c: 330.0
+  bed_temp_c: 85.0
+sources:
+  - type: datasheet
+    title: Polymaker Fiberon PPS-CF10 Technical Data Sheet
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: Annealed at 125 C for 16 h. ISO 527 tensile strength 59.4 MPa, ISO 178 bending strength 94.3 MPa, HDT 133 C @ 1.8 MPa (252.5 C @ 0.45 MPa). Print 310-350 C, bed 80-90 C.
+notes: Semi-crystalline 10% CF polyphenylene sulfide designed for high-temperature structural printer parts.
+updated: "2026-11-26"

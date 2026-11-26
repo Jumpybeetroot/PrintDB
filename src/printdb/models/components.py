@@ -19,6 +19,9 @@ ComponentCategory = Literal[
     "sensors",
     "boards",
     "fasteners",
+    "profiles",
+    "z_drives",
+    "bed_mounts",
 ]
 
 
@@ -63,29 +66,51 @@ class FanSpecs(BaseModel):
 class LinearRailSpecs(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    profile: Literal["MGN7", "MGN9", "MGN12", "MGN15", "MGW7", "MGW9", "MGW12", "MGW15", "other"]
-    carriage_type: Literal["C", "H", "other"]
-    preload: Literal["Z0", "Z1", "ZF", "unknown"] = "unknown"
+    profile: Literal[
+        "MGN7",
+        "MGN9",
+        "MGN12",
+        "MGN15",
+        "MGW7",
+        "MGW9",
+        "MGW12",
+        "MGW15",
+        "HGH15",
+        "LM8UU",
+        "LM10UU",
+        "LM12UU",
+        "other",
+    ]
+    carriage_type: Literal["C", "H", "CA", "UU", "other"]
+    preload: Literal["Z0", "Z1", "ZF", "ZA", "ZB", "unknown"] = "unknown"
     rail_length_mm: float | None = Field(default=None, gt=0)
     rail_mass_g_per_m: float | None = Field(default=None, gt=0)
     carriage_mass_g: float = Field(gt=0)
     stack_height_mm: float | None = Field(default=None, gt=0)
     dynamic_load_n: float | None = Field(default=None, gt=0)
     static_load_n: float | None = Field(default=None, gt=0)
+    ball_diameter_mm: float | None = Field(default=None, gt=0)
+    roll_half_span_mm: float | None = Field(default=None, gt=0)
+    ball_rows_count: int | None = Field(default=None, gt=0)
+    effective_block_length_mm: float | None = Field(default=None, gt=0)
+    seal_drag_n: float | None = Field(default=None, ge=0)
     mass_g: float | None = Field(default=None, gt=0, description="Total kit mass if rail_length_mm is fixed")
 
 
 class BeltSpecs(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    profile: Literal["2GT", "3GT", "5GT", "MXL", "HTD3M", "other"]
+    profile: Literal["2GT", "2MGT", "3GT", "5GT", "MXL", "HTD3M", "AT3", "AT5", "other"]
     pitch_mm: float = Field(gt=0)
     width_mm: float = Field(gt=0)
     total_height_mm: float | None = Field(default=None, gt=0)
     tooth_height_mm: float | None = Field(default=None, gt=0)
     core_material: Literal["fiberglass", "steel", "aramid", "other"]
+    body_material: str | None = None
     mass_g_per_m: float = Field(gt=0)
     tensile_stiffness_n_per_strain: float | None = Field(default=None, gt=0)
+    dynamic_stiffening_ratio: float | None = Field(default=None, gt=0)
+    tooth_stiffness_n_per_m_mm: float | None = Field(default=None, gt=0)
     min_pulley_diameter_mm: float | None = Field(default=None, gt=0)
     max_working_tension_n: float | None = Field(default=None, gt=0)
     breaking_strength_n: float | None = Field(default=None, gt=0)
@@ -114,7 +139,10 @@ class HotendSpecs(BaseModel):
     thermistor_type: str | None = None
     nozzle_standard: str | None = None
     meltzone_length_mm: float | None = Field(default=None, gt=0)
+    overall_length_mm: float | None = Field(default=None, gt=0)
     mount_pattern: str | None = None
+    tip_stiffness_n_per_mm: float | None = Field(default=None, gt=0)
+    block_mass_g: float | None = Field(default=None, gt=0)
     mass_g: float = Field(gt=0)
 
 
@@ -165,6 +193,47 @@ class FastenerSpecs(BaseModel):
     mass_g: float = Field(gt=0)
 
 
+class ProfileSpecs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    profile_type: Literal["extrusion", "tube", "cnc_beam", "rail", "rod", "flat_bar", "other"]
+    outer_width_mm: float = Field(gt=0)
+    outer_height_mm: float = Field(gt=0)
+    wall_thickness_mm: float | None = Field(default=None, gt=0)
+    area_mm2: float = Field(gt=0)
+    iy_mm4: float = Field(gt=0)
+    iz_mm4: float = Field(gt=0)
+    j_mm4: float = Field(gt=0)
+    mass_g_per_m: float | None = Field(default=None, gt=0)
+    default_material_id: str | None = None
+
+
+class ZDriveSpecs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    drive_kind: Literal["leadscrew", "ballscrew", "belted_z", "other"]
+    lead_mm: float | None = Field(default=None, gt=0)
+    diameter_mm: float | None = Field(default=None, gt=0)
+    root_area_mm2: float | None = Field(default=None, gt=0)
+    nut_stiffness_n_per_um: float | None = Field(default=None, gt=0)
+    thrust_stiffness_n_per_um: float | None = Field(default=None, gt=0)
+    drive_stiffness_n_per_um: float | None = Field(default=None, gt=0)
+    backlash_um: float | None = Field(default=None, ge=0)
+    mass_g_per_m: float | None = Field(default=None, gt=0)
+
+
+class BedMountSpecs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    mount_points_count: int = Field(gt=0)
+    kinematic_type: Literal["kinematic", "semi_kinematic", "rigid", "compliant"]
+    axial_stiffness_n_per_mm: float = Field(gt=0)
+    lateral_stiffness_n_per_mm: float = Field(gt=0)
+    thermal_restraint_n_per_mm: float = Field(ge=0)
+    standoff_height_mm: float = Field(gt=0)
+    damping_delta_ratio: float | None = Field(default=None)
+
+
 CATEGORY_SPEC_MODELS: dict[str, type[BaseModel]] = {
     "motors": MotorSpecs,
     "fans": FanSpecs,
@@ -176,6 +245,9 @@ CATEGORY_SPEC_MODELS: dict[str, type[BaseModel]] = {
     "sensors": SensorSpecs,
     "boards": BoardSpecs,
     "fasteners": FastenerSpecs,
+    "profiles": ProfileSpecs,
+    "z_drives": ZDriveSpecs,
+    "bed_mounts": BedMountSpecs,
 }
 
 AnyComponentSpecs = (
@@ -189,6 +261,9 @@ AnyComponentSpecs = (
     | SensorSpecs
     | BoardSpecs
     | FastenerSpecs
+    | ProfileSpecs
+    | ZDriveSpecs
+    | BedMountSpecs
 )
 
 
@@ -227,4 +302,6 @@ class ComponentRecord(BaseRecord):
         edges = super().extract_edges()
         if isinstance(self.specs, ExtruderSpecs) and self.specs.default_motor_id:
             edges.append((self.id, "default_motor", self.specs.default_motor_id, {}))
+        if isinstance(self.specs, ProfileSpecs) and self.specs.default_material_id:
+            edges.append((self.id, "made_of", self.specs.default_material_id, {}))
         return edges

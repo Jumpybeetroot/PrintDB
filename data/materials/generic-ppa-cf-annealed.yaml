@@ -1,0 +1,49 @@
+id: materials/generic-ppa-cf-annealed
+schema_version: 1
+record_type: material
+category: materials
+name: PPA-CF Annealed (High-Stiffness AWD Structural Filament)
+manufacturer: Generic
+aliases:
+- PPA-CF
+- PPA-CF Core
+tags:
+- filament
+- ppa-cf
+- carbon-fiber
+- awd
+- high-temp
+- structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PPA (Polyphthalamide) + Carbon Fiber (Annealed)
+  density_g_per_cm3: 1.25
+  tensile_modulus_mpa: 10800.0
+  poissons_ratio: 0.35
+  yield_strength_mpa: 165.0
+  damping_ratio: 0.032
+  thermal_conductivity_w_per_mk: 0.42
+  specific_heat_j_per_kgk: 1450.0
+  cte_um_per_mk: 20.0
+  glass_transition_c: 130.0
+  hd_temp_c: 210.0
+  creep_limit_n: 120.0
+  print_temp_c: 300.0
+  bed_temp_c: 100.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+sources:
+- type: datasheet
+  title: Bambu Lab / Siraya Tech / MyTechFun Annealed PPA-CF TDS
+  url: https://bambulab.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (ppa_cf_printed).
+notes: Engineering properties for PPA-CF Annealed (High-Stiffness AWD Structural Filament) (E = 10800.0 MPa, rho
+  = 1.25 g/cm^3).
+updated: '2026-11-26'

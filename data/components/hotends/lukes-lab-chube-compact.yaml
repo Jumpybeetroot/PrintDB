@@ -1,0 +1,48 @@
+id: components/hotends/lukes-lab-chube-compact
+schema_version: 1
+record_type: component
+category: hotends
+name: Luke's Lab Chube Compact Hotend (80W Ti Shell)
+manufacturer: Luke's Laboratory
+model: Chube Compact
+aliases:
+- Chube Compact
+- Lukes Lab Chube Compact
+tags:
+- hotend
+- v6
+- high-flow
+- titanium-shell
+- cad-cms
+verification: datasheet
+specs:
+  max_temp_c: 500.0
+  heater_power_w: 80.0
+  heater_voltage_v: 24.0
+  nozzle_standard: V6
+  meltzone_length_mm: 33.0
+  overall_length_mm: 47.2
+  mount_pattern: 4x M3 16mm PCD Rigid Flange
+  tip_stiffness_n_per_mm: 2975.0
+  block_mass_g: 18.0
+  mass_g: 63.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 80.0 W heater block (18.0 g) and 33.0 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+- rel: governed_by
+  target_id: references/dynamics/craig-bampton-cms-superelements
+  notes: Lateral nozzle tip stiffness (2975.0 N/mm) condensed directly from OEM STEP Tet4 Craig-Bampton superelement.
+sources:
+- type: datasheet
+  title: Luke's Laboratory Chube_Compact_integration_assembly.STEP & chubehotends.com
+  url: https://chubehotends.com/models
+  accessed: '2026-11-26'
+  notes: 50 g bare / 63 g dressed (w/ 80W 6x16 heater, PT1000, V6 nozzle, silicone sock). 47.2 mm OAL, 33 mm melt
+    zone, OD 22.23x0.89 mm Ti-6Al-4V windowed tube; 49.3k-elem Tet4 CMS tip stiffness = 2,975 N/mm.
+notes: 50 g bare / 63 g dressed (w/ 80W 6x16 heater, PT1000, V6 nozzle, silicone sock). 47.2 mm OAL, 33 mm melt
+  zone, OD 22.23x0.89 mm Ti-6Al-4V windowed tube; 49.3k-elem Tet4 CMS tip stiffness = 2,975 N/mm.
+updated: '2026-11-26'

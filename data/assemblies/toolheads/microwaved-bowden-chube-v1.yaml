@@ -1,0 +1,52 @@
+id: assemblies/toolheads/microwaved-bowden-chube-v1
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Microwaved Bowden SLM Toolhead — Chube V1 (Chube Conduction + Beacon)
+manufacturer: micreathonn
+aliases:
+- Microwaved Bowden Chube V1
+- MBT Chube V1
+tags:
+- toolhead
+- slm-aluminum
+- cpap
+- bowden
+- chube
+- cad-cms
+- beacon
+verification: cad_estimate
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 0.0
+  hardware_mass_g: 142.5
+  misc_mass_g: 82.5
+  dressed_mass_g: 225.0
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm:
+  - 0.0
+  - -10.5
+  - -3.0
+printed_parts: []
+bom:
+- component_id: components/hotends/lukes-lab-chube-conduction
+  qty: 1
+- component_id: components/linear_rails/ldo-mgn12h
+  qty: 1
+- component_id: components/sensors/beacon-rev-h
+  qty: 1
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/ldo-mgn12h
+- rel: governed_by
+  target_id: references/dynamics/craig-bampton-cms-superelements
+  notes: '75,310-element Tet4 Craig-Bampton CMS on MBT_Chube_V1.STEP: 56.5 g bare Al body, 2,990 N/mm XY stiffness.'
+sources:
+- type: cad
+  title: MBT_Chube_V1.STEP Onshape Assembly Exact B-Rep & Tet4 CMS
+  url: https://github.com/micreathonn/Microwaved-Bowden-Toolhead
+  accessed: '2026-11-26'
+  notes: 56.5 g integrated 6-bolt 18mm PCD SLM Al body + 48.3 g MGN12H + ~16 g Monolith belt clamp + Beacon Rev
+    H + ECAS/hardware = 135 g excl. hotend + 90 g Chube Conduction = 225 g dressed; nozzle drop -38.5 mm.
+notes: Integrated conduction-cooled Chube V1 SLM aluminum CPAP Bowden toolhead (225 g dressed with Chube Conduction).
+updated: '2026-11-26'

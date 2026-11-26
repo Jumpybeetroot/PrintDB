@@ -1,0 +1,49 @@
+id: components/fans/delta-afb0424shb
+schema_version: 1
+record_type: component
+category: fans
+name: Delta AFB0424SHB (4015 24V High-Speed Dual Ball Axial)
+manufacturer: Delta Electronics
+model: AFB0424SHB
+aliases:
+  - Delta 4015 11000RPM 24V
+  - AFB0424SHB
+tags:
+  - fan
+  - axial
+  - "4015"
+  - 24v
+  - high-speed
+  - hotend-cooling
+  - delta
+verification: datasheet
+specs:
+  size_code: "4015"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 15.0]
+  voltage_v: 24.0
+  rated_current_a: 0.12
+  power_w: 2.88
+  max_rpm: 11000.0
+  max_airflow_cfm: 14.8
+  max_static_pressure_pa: 149.7
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 41.5
+  mass_g: 25.85
+relations:
+  - rel: variant_of
+    target_id: components/fans/delta-afb0424vhb
+    notes: Higher-speed 11000 RPM SHB tier delivering 14.8 CFM and 149.7 Pa static pressure
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 149.7 Pa (0.601 inH2O) extreme 4015 static pressure for high-temp chamber hotends
+sources:
+  - type: datasheet
+    title: Delta Electronics AFB0424SHB Official Datasheet (DigiKey / Mouser)
+    url: https://www.digikey.com/
+    accessed: "2026-11-26"
+    notes: 40x40x15 mm, 24 V, 0.12 A nominal (0.18 A max), 2.88 W, 11000 RPM, 14.83 CFM, 0.601 inH2O (149.7 Pa), dual ball, 41.5-45.0 dBA, 25.85 g (-F00 adds tach).
+notes: Ultra-high-pressure 4015 24V axial fan for preventing heat creep in 70-100 C heated chambers.
+updated: "2026-11-26"

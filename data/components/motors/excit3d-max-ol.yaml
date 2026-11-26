@@ -1,0 +1,47 @@
+id: components/motors/excit3d-max-ol
+schema_version: 1
+record_type: component
+category: motors
+name: Excit3D Max Motor (EX3D-MAX-OL)
+manufacturer: Excit3D
+model: Excit3D Max Motor
+aliases:
+- EX3D-MAX-OL
+- Excit3D Max 48mm
+tags:
+- nema17
+- 1-8deg
+- corexy
+- high-speed
+- 48v
+- awd
+- class-h
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.56
+  rated_current_a: 4.0
+  phase_resistance_ohm: 0.45
+  phase_inductance_mh: 0.6
+  rotor_inertia_g_cm2: 82.0
+  max_temp_c: 180.0
+  shaft_diameter_mm: 5.0
+  mass_g: 370.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (0.6 mH), resistance (0.45 ohm), and rotor inertia (82.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: Excit3D EX3D-MAX-OL Issue A Drawing & Motor-Sym Database
+  url: https://tools.excit3d.shop/motor-sym/motors.json
+  accessed: '2026-11-26'
+  notes: Class H insulation (180 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: Ultra-low-inductance (0.6 mH), 4.0 A Class H 180 C NEMA 17 built for 48 V AWD high-speed CoreXY printers.
+updated: '2026-11-26'

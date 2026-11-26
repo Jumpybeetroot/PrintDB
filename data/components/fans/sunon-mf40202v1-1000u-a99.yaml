@@ -1,0 +1,46 @@
+id: components/fans/sunon-mf40202v1-1000u-a99
+schema_version: 1
+record_type: component
+category: fans
+name: Sunon MF40202V1-1000U-A99 (4020 24V MagLev Axial)
+manufacturer: Sunon
+model: MF40202V1-1000U-A99
+aliases:
+  - Sunon 4020 24V MagLev
+  - MF40202V1
+tags:
+  - fan
+  - axial
+  - "4020"
+  - 24v
+  - maglev
+  - hotend-cooling
+  - sunon
+verification: datasheet
+specs:
+  size_code: "4020"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 20.0]
+  voltage_v: 24.0
+  rated_current_a: 0.032
+  power_w: 0.77
+  max_rpm: 7000.0
+  max_airflow_cfm: 8.9
+  max_static_pressure_pa: 55.0
+  bearing_type: vapo_maglev
+  pwm_control: false
+  tach_output: false
+  noise_dba: 25.5
+  mass_g: 29.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 8.9 CFM / 55.0 Pa (0.220 inH2O) at 25.5 dBA
+sources:
+  - type: datasheet
+    title: Sunon MF40202V1-1000U-A99 Official Datasheet (DigiKey)
+    url: https://www.sunon.com/
+    accessed: "2026-11-26"
+    notes: 40x40x20 mm, 24 V, 0.032 A, 0.77 W, 7000 RPM, 8.9 CFM, 0.220 inH2O (55.0 Pa), Vapo MagLev, 25.5 dBA, 29.0 g.
+notes: Quiet 24V MagLev 4020 axial fan with improved static pressure over 4010 equivalents.
+updated: "2026-11-26"

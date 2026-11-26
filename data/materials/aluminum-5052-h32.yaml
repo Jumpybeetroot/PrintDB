@@ -1,0 +1,40 @@
+id: materials/aluminum-5052-h32
+schema_version: 1
+record_type: material
+category: materials
+name: Aluminum 5052-H32
+manufacturer: Generic
+aliases:
+  - Al 5052-H32
+  - 5052-H32 Sheet
+tags:
+  - metal
+  - aluminum
+  - structural
+  - panels
+  - frame
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: 5052-H32 Aluminum Alloy
+  density_g_per_cm3: 2.68
+  tensile_modulus_mpa: 70300.0
+  shear_modulus_mpa: 25900.0
+  poissons_ratio: 0.33
+  yield_strength_mpa: 193.0
+  melt_temp_c: 607.0
+  thermal_conductivity_w_per_mk: 138.0
+  specific_heat_j_per_kgk: 880.0
+  cte_um_per_mk: 23.8
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Consensus 4-5 mm laser-cut structural shear panel alloy for Monolith/Trident frames (+16-19% IS gain)
+sources:
+  - type: datasheet
+    title: MatWeb / ASM Aluminum 5052-H32 Alloy Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Solidus 607 C (liquidus 649 C), Cp 880-963 J/(kg*K). Standard flat-sheet laser-cut structural enclosure panel alloy.
+notes: Corrosion-resistant, formable aluminum sheet alloy; 4-5 mm bolted directly to extrusions is the community standard for structural shear panels.
+updated: "2026-11-26"

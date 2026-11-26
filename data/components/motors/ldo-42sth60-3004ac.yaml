@@ -1,0 +1,47 @@
+id: components/motors/ldo-42sth60-3004ac
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH60-3004AC
+manufacturer: LDO Motors
+model: LDO 42STH60-3004AC
+aliases:
+- LDO 60-3004AC
+- LDO 42STH60-3004AC
+tags:
+- nema17
+- 1-8deg
+- 60mm
+- high-torque
+- awd
+- corexy
+- class-h
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 60.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.9
+  rated_current_a: 3.0
+  phase_resistance_ohm: 1.1
+  phase_inductance_mh: 2.3
+  rotor_inertia_g_cm2: 120.0
+  max_temp_c: 180.0
+  shaft_diameter_mm: 5.0
+  mass_g: 500.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (2.3 mH), resistance (1.1 ohm), and rotor inertia (120.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: LDO-42STH60-3004AC Official Technical Datasheet
+  url: https://ldomotion.com/p/42sth60-3004ac
+  accessed: '2026-11-26'
+  notes: Class H insulation (180 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: 60 mm 0.90 N*m 3.0 A high-torque 1.8 deg NEMA 17 stepper for heavy AWD and large-format CoreXY builds.
+updated: '2026-11-26'

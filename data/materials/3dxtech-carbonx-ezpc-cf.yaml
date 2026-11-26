@@ -1,0 +1,36 @@
+id: materials/3dxtech-carbonx-ezpc-cf
+schema_version: 1
+record_type: material
+category: materials
+name: 3DXTech CarbonX ezPC+CF
+manufacturer: 3DXTech
+model: CarbonX ezPC+CF
+aliases:
+  - 3DXTech EZ-PC+CF
+  - EZPCCF
+  - CarbonX EZ-PC CF
+tags:
+  - filament
+  - pc-cf
+  - polycarbonate
+  - carbon-fiber
+  - voron-tap
+  - structural
+  - high-temp
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ezPC Polycarbonate + Carbon Fiber
+  density_g_per_cm3: 1.36
+  tensile_modulus_mpa: 6980.0
+  flexural_modulus_mpa: 6540.0
+  hd_temp_c: 119.0
+  glass_transition_c: 127.0
+sources:
+  - type: datasheet
+    title: 3DXTech CarbonX ezPC+CF Official Technical Data Sheet
+    url: https://www.3dxtech.com/pages/tech-data-sheets-safety-data-sheets
+    accessed: "2026-11-26"
+    notes: ISO 1183 density 1.36 g/cm^3, ISO 527 tensile modulus 6980 MPa, ISO 178 flexural modulus 6540 MPa, ISO 75 HDT 119 C @ 0.45 MPa, DSC Tg 127 C.
+notes: Low-creep carbon-fiber polycarbonate explicitly recommended in VORONDesign #voron_tap and Monolith #polymers pins for heated-chamber gantry and Tap parts.
+updated: "2026-11-26"

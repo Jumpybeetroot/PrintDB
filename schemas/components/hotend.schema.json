@@ -75,6 +75,19 @@
     "HotendSpecs": {
       "additionalProperties": false,
       "properties": {
+        "block_mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Mass G"
+        },
         "heater_power_w": {
           "anyOf": [
             {
@@ -161,6 +174,19 @@
           "default": null,
           "title": "Nozzle Standard"
         },
+        "overall_length_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overall Length Mm"
+        },
         "thermistor_type": {
           "anyOf": [
             {
@@ -172,6 +198,19 @@
           ],
           "default": null,
           "title": "Thermistor Type"
+        },
+        "tip_stiffness_n_per_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tip Stiffness N Per Mm"
         }
       },
       "required": [

@@ -1,0 +1,53 @@
+id: assemblies/gantries/carbonara-300-cf-x-beam-kit
+schema_version: 1
+record_type: assembly
+category: gantries
+name: Carbonara 300mm CF X-Beam Complete Kit (380mm Tube + Clamped Inserts + Ti Bolts)
+manufacturer: Brazuka / Monolith
+aliases:
+- Carbonara 300 Kit
+- Carbonara 380mm BOM
+tags:
+- gantry
+- x-beam
+- carbon-fiber
+- carbonara
+- monolith
+verification: measured
+specs:
+  mount_interface: mgn12h-25mm-pitch
+  printed_mass_g: 18.0
+  hardware_mass_g: 74.5
+  misc_mass_g: 28.5
+  dressed_mass_g: 121.0
+printed_parts:
+- name: 14x 7mm Rail Inserts + 2x 31mm End Inserts (100% Annealed PC-CF / PET-CF)
+  material_id: materials/generic-pet-cf15-annealed
+  walls: 6
+  infill_pct: 100.0
+  layer_height_mm: 0.2
+  mass_g: 18.0
+  verification: measured
+  notes: Denald scale-weighed 16 g (Al standoff + Ti nut) to 20 g (brass standoff).
+bom:
+- component_id: components/profiles/carbonara-20x20-cf-xbeam
+  qty: 1
+  mass_override_g: 74.5
+  notes: 380 mm bare Carbonara tube (Eric Zimmerman 0.01 g scale = 74.5 g).
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/newmark-composite-beam-rail
+  notes: Two-wall clamped internal inserts eliminate CF face oil-canning and double Newmark shear-lag stiffness.
+- rel: governed_by
+  target_id: references/dynamics/empirical-printer-shaper-benchmarks
+  notes: HVFDesigns controlled swap 2020 -> Carbonara lifted Y w0 from 61.2 to 65.8 Hz (+7.5%) and damping zeta
+    +43%.
+sources:
+- type: measurement
+  title: Monolith Discord Carbonara Thread (Brazuka, Denald, Eric Zimmerman)
+  url: https://github.com/Brazuka-1/Carbonara_CF_tube
+  accessed: '2026-11-26'
+  notes: Complete 300 mm Carbonara BOM (380 mm tube 74.5 g + 14x rail inserts + 2x end inserts/M5 standoffs + M3x28
+    Grade 5 Ti bolts/washers/nuts) = 121 g.
+notes: Complete ready-to-bolt 300 mm Voron/Monolith Carbonara CF X-beam kit (121 g excl. linear rail).
+updated: '2026-11-26'

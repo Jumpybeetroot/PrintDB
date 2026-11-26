@@ -1,0 +1,46 @@
+id: components/fans/gdstime-gda2510-24v-12000rpm
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDA2510 24V Dual Ball Axial (12000 RPM)
+manufacturer: GDSTIME
+model: GDA2510-24V-12000
+aliases:
+  - GDSTIME 2510 24V
+  - GDA2510 12000RPM
+tags:
+  - fan
+  - axial
+  - "2510"
+  - 24v
+  - hotend-cooling
+  - lightweight
+  - gdstime
+verification: datasheet
+specs:
+  size_code: "2510"
+  fan_type: axial
+  dimensions_mm: [25.0, 25.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.06
+  power_w: 1.44
+  max_rpm: 12000.0
+  max_airflow_cfm: 2.45
+  max_static_pressure_pa: 59.8
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 27.46
+  mass_g: 6.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Ultralight 6 g 2510 axial fan (2.45 CFM, 59.8 Pa)
+sources:
+  - type: product_page
+    title: GDSTIME GDA2510 24V Dual Ball Specification (West3D)
+    url: https://west3d.com/products/gdstime-dc-24v-25x25x10-axial-fan-24v-gda2510-dual-ball-bearing-1600rpm-06a-xh254-2510
+    accessed: "2026-11-26"
+    notes: 25x25x10 mm, 24 V, 0.06 A, 1.44 W, 12000 RPM, 2.45 CFM, 0.24 inH2O (59.8 Pa), dual ball bearing, 27.46 dBA, 6.0 g.
+notes: Compact 6 g 2510 24V dual-ball hotend heatsink fan for lightweight toolheads.
+updated: "2026-11-26"

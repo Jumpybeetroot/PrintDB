@@ -1,0 +1,44 @@
+id: components/sensors/atc-semitec-104gt-2
+schema_version: 1
+record_type: component
+category: sensors
+name: ATC Semitec 104GT-2 Thermistor
+manufacturer: ATC Semitec
+model: 104GT-2
+aliases:
+  - Semitec 104GT-2
+  - 104GT-2
+tags:
+  - thermistor
+  - ntc
+  - hotend
+  - klipper
+  - kalico
+verification: datasheet
+specs:
+  sensor_type: thermistor
+  interface: analog
+  kalico_sensor_type: ATC Semitec 104GT-2
+  nominal_resistance_ohm: 100000.0
+  beta_k: 4267.0
+  min_temp_c: -50.0
+  max_temp_c: 300.0
+curves:
+  rt:
+    path: data/curves/sensors/atc-semitec-104gt-2__rt.csv
+    description: Official 32-point ATC Semitec 104GT-2 ITS-90 resistance vs temperature table (0 C to 300 C)
+    conditions:
+      r25_ohm: 100000.0
+      beta_25_85_k: 4267.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Glass-encapsulated 100k NTC thermistor (B25/85 = 4267 K) standard in E3D V6 hotends
+sources:
+  - type: datasheet
+    title: ATC Semitec 104GT-2 Datasheet & Klipper Config Reference
+    url: https://www.atcsemitec.co.uk/
+    accessed: "2026-11-26"
+    notes: R25 = 100 kOhm (+/-3%), B25/85 = 4267 K (+/-2%), operating range -50 C to +300 C.
+notes: Classic glass-bead 100k NTC hotend thermistor used in E3D V6 and legacy RepRap hotends.
+updated: "2026-11-26"

@@ -1,0 +1,48 @@
+id: components/hotends/lukes-lab-chube-air
+schema_version: 1
+record_type: component
+category: hotends
+name: Luke's Lab Chube Air Hotend (100W Ti Shell)
+manufacturer: Luke's Laboratory
+model: Chube Air
+aliases:
+- Chube Air
+- Chube Air Rev A
+tags:
+- hotend
+- v6
+- high-flow
+- titanium-shell
+- cad-cms
+verification: datasheet
+specs:
+  max_temp_c: 500.0
+  heater_power_w: 100.0
+  heater_voltage_v: 24.0
+  nozzle_standard: V6
+  meltzone_length_mm: 42.0
+  overall_length_mm: 66.0
+  mount_pattern: 6x M3 18mm PCD Monocoque Flange
+  tip_stiffness_n_per_mm: 560.0
+  block_mass_g: 26.0
+  mass_g: 79.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 100.0 W heater block (26.0 g) and 42.0 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+- rel: governed_by
+  target_id: references/dynamics/craig-bampton-cms-superelements
+  notes: Lateral nozzle tip stiffness (560.0 N/mm) condensed directly from OEM STEP Tet4 Craig-Bampton superelement.
+sources:
+- type: datasheet
+  title: Luke's Laboratory CHUBE_INTEGRATION_REVA.STEP & Chube_hotend_integration_specifications.pdf
+  url: https://chubehotends.com/models
+  accessed: '2026-11-26'
+  notes: 69 g bare (CoM 36.15 mm) / 79 g dressed. 66.0 mm OAL, 42 mm melt zone, OD 25.4x0.90 mm Ti-6Al-4V windowed
+    tube (6x 19 mm cutouts); 70.7k-elem Tet4 CMS tip stiffness = 560 N/mm.
+notes: 69 g bare (CoM 36.15 mm) / 79 g dressed. 66.0 mm OAL, 42 mm melt zone, OD 25.4x0.90 mm Ti-6Al-4V windowed
+  tube (6x 19 mm cutouts); 70.7k-elem Tet4 CMS tip stiffness = 560 N/mm.
+updated: '2026-11-26'

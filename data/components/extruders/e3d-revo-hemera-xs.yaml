@@ -1,0 +1,36 @@
+id: components/extruders/e3d-revo-hemera-xs
+schema_version: 1
+record_type: component
+category: extruders
+name: E3D Revo Hemera XS Direct Drive Extruder
+manufacturer: E3D
+model: Revo Hemera XS
+aliases:
+  - Hemera XS
+  - E3D Hemera XS
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - integrated
+  - revo
+  - e3d
+verification: datasheet
+specs:
+  drive_type: dual_gear
+  gear_ratio: "3.32:1"
+  filament_diameter_mm: 1.75
+  mass_without_motor_g: 96.25
+  mass_with_motor_g: 256.25
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 22T:73T (3.32:1) compact integrated dual-drive extruder + 40W Revo hotend (256.25 g total; 160 g motor, 14 g fan)
+sources:
+  - type: datasheet
+    title: E3D Revo Hemera XS Official Datasheet
+    url: https://e3d-online.com/
+    accessed: "2026-11-26"
+    notes: 256.25 g complete (160 g slim stepper motor, 14 g fan), 3.32:1 (22T:73T) spur reduction, 40 W 24 V Revo hotend (300 C), 11 mm shorter than original Hemera, T-slot side mount.
+notes: Compact lightweight evolution of the E3D Hemera combining dual-drive extrusion and a Revo hotend in a single rigid T-slot body.
+updated: "2026-11-26"

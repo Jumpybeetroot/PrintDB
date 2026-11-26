@@ -1,0 +1,47 @@
+id: components/belts/contitech-at3-gen3-16mm
+schema_version: 1
+record_type: component
+category: belts
+name: ContiTech Synchroflex AT3 Gen III 16mm Belt (HD Steel / TPU)
+manufacturer: ContiTech
+model: AT3 GEN III 16
+aliases:
+- AT3 Gen III 16mm
+- Synchroflex AT3 Gen 3
+tags:
+- at3
+- belt
+- 16mm
+- steel-core
+- tpu
+- gen3
+verification: datasheet
+specs:
+  profile: AT3
+  pitch_mm: 3.0
+  width_mm: 16.0
+  core_material: steel
+  body_material: tpu
+  mass_g_per_m: 42.0
+  tensile_stiffness_n_per_strain: 250000.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 115000.0
+  min_pulley_diameter_mm: 20.0
+  max_working_tension_n: 1002.0
+relations:
+- rel: governed_by
+  target_id: references/dynamics/belt-stiffness-resonance
+  notes: Belt axial rigidity EA governs span spring stiffness k = EA / L and axis natural frequency.
+- rel: governed_by
+  target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+  notes: Includes tooth-flank shear stiffness, pulley wrap flexural compliance, and dynamic stiffening factor.
+sources:
+- type: datasheet
+  title: ContiTech Synchroflex AT3 GEN III C_spez Technical Datasheet
+  url: https://www.continental-industry.com/en/solutions/power-transmission/polyurethane-timing-belts
+  accessed: '2026-11-26'
+  notes: Theoretical upper-bound model (extrapolated from ContiTech Synchroflex Gen III C_spez; never validated
+    in 3D printer CoreXY motion).
+notes: Theoretical upper-bound model (extrapolated from ContiTech Synchroflex Gen III C_spez; never validated in
+  3D printer CoreXY motion).
+updated: '2026-11-26'

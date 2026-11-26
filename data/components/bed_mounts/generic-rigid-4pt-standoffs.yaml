@@ -1,0 +1,37 @@
+id: components/bed_mounts/generic-rigid-4pt-standoffs
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: 4-Point Rigid Hard-Bolted Standoffs
+manufacturer: Generic
+model: Rigid 4-Pt
+aliases:
+- rigid_4pt
+- Rigid 4-Pt
+tags:
+- bed-mount
+- rigid
+- bed
+verification: calculated
+specs:
+  mount_points_count: 4
+  kinematic_type: rigid
+  axial_stiffness_n_per_mm: 65000.0
+  lateral_stiffness_n_per_mm: 40000.0
+  thermal_restraint_n_per_mm: 80000.0
+  standoff_height_mm: 12.0
+  damping_delta_ratio: -0.002
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: paper
+  title: 4-Point Rigid Hard-Bolted Metal Standoffs
+  url: https://www.matweb.com/
+  accessed: '2026-11-26'
+  notes: Highest mechanical rigidity (solid metal standoffs), but over-constrains thermal expansion (taco buckling
+    above 80 C)
+notes: Highest mechanical rigidity (solid metal standoffs), but over-constrains thermal expansion (taco buckling
+  above 80 C)
+updated: '2026-11-26'

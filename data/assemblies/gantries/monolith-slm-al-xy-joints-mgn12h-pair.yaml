@@ -1,0 +1,35 @@
+id: assemblies/gantries/monolith-slm-al-xy-joints-mgn12h-pair
+schema_version: 1
+record_type: assembly
+category: gantries
+name: Monolith SLM Aluminum XY-Joints + LDO MGN12H Carriages (Pair)
+manufacturer: Monolith Community
+aliases:
+- SLM Al XY-Joint + MGN12H
+tags:
+- gantry
+- xy-joint
+- slm-aluminum
+- mgn12h
+- monolith
+verification: measured
+specs:
+  mount_interface: mgn12h-y-rail
+  printed_mass_g: 0.0
+  hardware_mass_g: 96.6
+  misc_mass_g: 95.8
+  dressed_mass_g: 192.4
+printed_parts: []
+bom:
+- component_id: components/linear_rails/ldo-mgn12h
+  qty: 2
+relations:
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: measurement
+  title: Monolith Discord XY-Joint Weigh-In (CloakedWayne, 0.1g Scale)
+  accessed: '2026-11-26'
+  notes: 96.2 g each / 192.4 g pair with steel idler hardware and LDO MGN12H blocks (minus X-beam fasteners).
+notes: 3D-printed SLM aluminum XY-joints + MGN12H carriages saving 56 g/pair vs CNC 6061-T6 LDO joints.
+updated: '2026-11-26'

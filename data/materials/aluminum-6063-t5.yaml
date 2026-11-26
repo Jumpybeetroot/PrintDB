@@ -1,0 +1,38 @@
+id: materials/aluminum-6063-t5
+schema_version: 1
+record_type: material
+category: materials
+name: Aluminum 6063-T5 (Extrusion Alloy)
+manufacturer: Generic
+aliases:
+- 6063-T5
+- Al 6063-T5
+tags:
+- metal
+- aluminum
+- extrusion
+- frame
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: 6063-T5 Aluminum Alloy
+  density_g_per_cm3: 2.7
+  tensile_modulus_mpa: 68900.0
+  poissons_ratio: 0.33
+  yield_strength_mpa: 145.0
+  damping_ratio: 0.012
+  thermal_conductivity_w_per_mk: 200.0
+  specific_heat_j_per_kgk: 900.0
+  cte_um_per_mk: 23.4
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+sources:
+- type: datasheet
+  title: ASM Aerospace Specification Metals — Aluminum 6063-T5
+  url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma6063t5
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (aluminum_6063_t5).
+notes: Engineering properties for Aluminum 6063-T5 (Extrusion Alloy) (E = 68900.0 MPa, rho = 2.7 g/cm^3).
+updated: '2026-11-26'

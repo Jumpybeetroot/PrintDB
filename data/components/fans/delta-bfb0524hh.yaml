@@ -1,0 +1,45 @@
+id: components/fans/delta-bfb0524hh
+schema_version: 1
+record_type: component
+category: fans
+name: Delta BFB0524HH (5015 24V Dual Ball Blower)
+manufacturer: Delta Electronics
+model: BFB0524HH
+aliases:
+  - Delta 5015 24V
+  - BFB0524HH
+tags:
+  - fan
+  - blower
+  - "5015"
+  - 24v
+  - part-cooling
+  - delta
+verification: datasheet
+specs:
+  size_code: "5015"
+  fan_type: blower
+  dimensions_mm: [51.0, 51.3, 15.0]
+  voltage_v: 24.0
+  rated_current_a: 0.11
+  power_w: 2.64
+  max_rpm: 6500.0
+  max_airflow_cfm: 4.59
+  max_static_pressure_pa: 215.7
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 45.0
+  mass_g: 28.12
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High static pressure (215.7 Pa / 22.0 mmH2O) excels through restrictive StealthBurner/part-cooling ducts
+sources:
+  - type: datasheet
+    title: Delta Electronics BFB0524HH Official Datasheet (DigiKey)
+    url: https://www.digikey.com/en/products/detail/delta-electronics/BFB0524HH/101735
+    accessed: "2026-11-26"
+    notes: 51.0x51.3x15.0 mm, 24 V, 0.11 A nominal (0.16 A max), 2.64 W, 6500 RPM, 4.59 CFM, 22.00 mmH2O (215.7 Pa), dual ball bearing, 45.0 dBA, 28.12 g.
+notes: Gold-standard high-static-pressure 5015 24V centrifugal blower for restricted 3D-printed part-cooling ducts.
+updated: "2026-11-26"

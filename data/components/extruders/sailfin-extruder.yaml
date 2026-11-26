@@ -1,0 +1,35 @@
+id: components/extruders/sailfin-extruder
+schema_version: 1
+record_type: component
+category: extruders
+name: Sailfin Extruder
+manufacturer: CroXY3D / Open Source
+model: Sailfin
+aliases:
+  - Sailfin
+  - Sailfin Extruder
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - ultralight
+  - open-source
+verification: community_reported
+specs:
+  drive_type: dual_gear
+  gear_ratio: "50:10"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 107.0
+  default_motor_id: components/motors/ldo-36sth17-1004ahg
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 5:1 BMG dual-gear direct-drive extruder prioritizing ultra-low mass (~107 g w/ steel fasteners)
+sources:
+  - type: github
+    title: Sailfin Extruder Official GitHub Repository
+    url: https://github.com/CroXY3D/Sailfin-Extruder
+    accessed: "2026-11-26"
+    notes: ~107 g assembled with steel hardware and NEMA14 36 mm pancake motor, 5:1 BMG gearset.
+notes: Ultralight open-source BMG-gear direct-drive extruder popular on high-speed Annex, VzBoT, and lightweight Voron builds.
+updated: "2026-11-26"

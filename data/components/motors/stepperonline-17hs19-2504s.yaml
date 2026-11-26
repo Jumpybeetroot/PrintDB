@@ -1,0 +1,44 @@
+id: components/motors/stepperonline-17hs19-2504s
+schema_version: 1
+record_type: component
+category: motors
+name: STEPPERONLINE 17HS19-2504S
+manufacturer: STEPPERONLINE
+model: STEPPERONLINE 17HS19-2504S
+aliases:
+- 17HS19-2504S
+- StepperOnline 2.5A
+tags:
+- nema17
+- 1-8deg
+- corexy
+- budget
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.6
+  rated_current_a: 2.5
+  phase_resistance_ohm: 1.1
+  phase_inductance_mh: 1.75
+  rotor_inertia_g_cm2: 68.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  mass_g: 390.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (1.75 mH), resistance (1.1 ohm), and rotor inertia (68.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: STEPPERONLINE 17HS19-2504S Official Datasheet
+  url: https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17hs19-2004s1
+  accessed: '2026-11-26'
+  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: 48 mm 2.5 A 1.75 mH 0.60 N*m low-inductance NEMA 17 stepper.
+updated: '2026-11-26'

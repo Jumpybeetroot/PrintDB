@@ -1,0 +1,42 @@
+id: components/belts/generic-2gt-10mm-tpu-aramid
+schema_version: 1
+record_type: component
+category: belts
+name: 2GT 10mm TPU + Aramid (Kevlar) Core Belt
+manufacturer: Generic
+model: 2GT-10-Aramid-TPU
+aliases:
+- 2GT-10-Aramid-TPU
+tags:
+- 2gt
+- belt
+- 10mm
+- awd
+- monolith
+- aramid
+verification: community_reported
+specs:
+  profile: 2GT
+  pitch_mm: 2.0
+  width_mm: 10.0
+  core_material: aramid
+  body_material: tpu
+  mass_g_per_m: 14.2
+  tensile_stiffness_n_per_strain: 35400.0
+  dynamic_stiffening_ratio: 2.0
+  tooth_stiffness_n_per_m_mm: 55000.0
+  min_pulley_diameter_mm: 12.0
+  max_working_tension_n: 110.0
+relations:
+- rel: governed_by
+  target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+  notes: Benchmarked in CloakedWayne Road-to-50k matched-tension 10 mm core shootout.
+sources:
+- type: measurement
+  title: Monolith Discord Matched-Tension 10mm Belt Core Shootout (CloakedWayne)
+  accessed: '2026-11-26'
+  notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): TPU + Kevlar 2GT achieved
+    120.4 Hz ZV @ 277 Hz pluck at ambient, but loses tension at 60-70 C heated chamber temperatures.'
+notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): TPU + Kevlar 2GT achieved 120.4
+  Hz ZV @ 277 Hz pluck at ambient, but loses tension at 60-70 C heated chamber temperatures.'
+updated: '2026-11-26'

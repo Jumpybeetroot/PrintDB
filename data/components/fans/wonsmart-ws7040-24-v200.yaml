@@ -1,0 +1,55 @@
+id: components/fans/wonsmart-ws7040-24-v200
+schema_version: 1
+record_type: component
+category: fans
+name: Wonsmart WS7040-24-V200 Brushless CPAP Blower
+manufacturer: Wonsmart
+model: WS7040-24-V200
+aliases:
+  - WS7040 CPAP Blower
+  - WS7040-24-V200
+  - VzBoT CPAP Blower
+tags:
+  - fan
+  - blower
+  - cpap
+  - brushless
+  - 24v
+  - part-cooling
+  - vzbot
+  - archetype
+verification: datasheet
+specs:
+  size_code: "7040"
+  fan_type: blower
+  dimensions_mm: [70.0, 70.0, 40.0]
+  voltage_v: 24.0
+  rated_current_a: 2.7
+  power_w: 65.0
+  max_rpm: 45000.0
+  max_airflow_cfm: 15.0
+  max_static_pressure_pa: 6500.0
+  bearing_type: nmb_ball
+  pwm_control: true
+  tach_output: true
+  noise_dba: 65.0
+  mass_g: 85.0
+curves:
+  pq:
+    path: data/curves/fans/wonsmart-ws7040-24-v200__pq.csv
+    description: Official 3-point Wonsmart P-Q table (0 CFM @ 6.5 kPa / 45k RPM / 0.8 A; 7.652 CFM [13 m^3/h] @ 4.0 kPa / 40k RPM / 1.9 A; 15.009 CFM [25.5 m^3/h] @ 0 Pa / 37k RPM / 2.7 A)
+    conditions:
+      voltage_v: 24.0
+      pwm_pct: 100.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 6500 Pa (6.5 kPa) extreme static pressure drives high-velocity cooling air through flexible CPAP hose to lightweight toolhead nozzles
+sources:
+  - type: datasheet
+    title: Wonsmart WS7040-24-V200 Official Brushless Blower Datasheet
+    url: https://www.wonsmartmotor.com/brushless-dc-blower/blow-type/ws7040-24-v200.html
+    accessed: "2026-11-26"
+    notes: 70x70x40 mm (17 mm OD / 12 mm ID outlet), 24 V, 0.8-2.7 A (45-65 W), 37000-45000 RPM, ~15.0 CFM (25.5 m^3/h), 6.5 kPa (6500 Pa; some sheets 6.8 kPa), NMB ball bearings, PWM/0-5V + FG tach, 50-73 dBA (65 dBA nominal), 78-85 g.
+notes: Frame-mounted remote 24V brushless CPAP turbine blower standard on VzBoT and Armchair Heavy Industries Archetype high-speed builds.
+updated: "2026-11-26"

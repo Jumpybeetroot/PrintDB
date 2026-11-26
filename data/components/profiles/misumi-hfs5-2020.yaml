@@ -1,0 +1,41 @@
+id: components/profiles/misumi-hfs5-2020
+schema_version: 1
+record_type: component
+category: profiles
+name: 2020 T-Slot Extrusion (20x20mm)
+manufacturer: Misumi
+model: MISUMI-HFS5-2020
+aliases:
+- extrusion_2020
+- 2020 T-Slot Extrusion (20x20mm)
+tags:
+- profile
+- extrusion
+- structure
+verification: datasheet
+specs:
+  profile_type: extrusion
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  area_mm2: 183.0
+  iy_mm4: 7420.0
+  iz_mm4: 7420.0
+  j_mm4: 1100.0
+  mass_g_per_m: 494.1
+  default_material_id: materials/aluminum-6063-t5
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+- rel: governed_by
+  target_id: references/materials_mechanics/newmark-composite-beam-rail
+  notes: Calibrated via 268k-DOF 3D orthotropic Tet10 continuum FEA for bolted rail composite shear-lag and local
+    wall seat compliance.
+sources:
+- type: datasheet
+  title: Misumi HFS5-2020 Extrusion CAD Datasheet
+  url: https://us.misumi-ec.com/vona2/detail/110302683830/
+  accessed: '2026-11-26'
+  notes: Standard 20x20 mm T-slot aluminum frame and gantry extrusion (Voron 2.4 / Trident).
+notes: Standard 20x20 mm T-slot aluminum frame and gantry extrusion (Voron 2.4 / Trident).
+updated: '2026-11-26'

@@ -1,0 +1,37 @@
+id: components/profiles/profile-mgn9-rail
+schema_version: 1
+record_type: component
+category: profiles
+name: MGN9H Linear Rail (9x6.5mm)
+manufacturer: HIWIN
+model: PROFILE-MGN9-RAIL
+aliases:
+- mgn9_rail
+- MGN9H Linear Rail (9x6.5mm)
+tags:
+- profile
+- rail
+- structure
+verification: datasheet
+specs:
+  profile_type: rail
+  outer_width_mm: 9.0
+  outer_height_mm: 6.5
+  area_mm2: 48.407643
+  iy_mm4: 205.97
+  iz_mm4: 394.88
+  j_mm4: 457.51
+  mass_g_per_m: 380.0
+  default_material_id: materials/steel-4140
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: datasheet
+  title: HIWIN MGN9R Rail Section Geometry (9x6.5 mm)
+  url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+  accessed: '2026-11-26'
+  notes: Cross-section bending/torsion properties of bare MGN9R hardened steel rail.
+notes: Cross-section bending/torsion properties of bare MGN9R hardened steel rail.
+updated: '2026-11-26'

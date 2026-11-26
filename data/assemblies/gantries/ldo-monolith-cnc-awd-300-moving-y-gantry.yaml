@@ -1,0 +1,40 @@
+id: assemblies/gantries/ldo-monolith-cnc-awd-300-moving-y-gantry
+schema_version: 1
+record_type: assembly
+category: gantries
+name: LDO Monolith CNC AWD 300mm Complete Moving Y-Gantry
+manufacturer: LDO Motors / Monolith
+aliases:
+- Monolith 750g Gantry
+- LDO CNC AWD 300 Gantry
+tags:
+- gantry
+- awd
+- monolith
+- carbonara
+- 300mm
+verification: measured
+specs:
+  mount_interface: voron-300-awd-frame
+  printed_mass_g: 0.0
+  hardware_mass_g: 369.4
+  misc_mass_g: 380.6
+  dressed_mass_g: 750.0
+printed_parts: []
+bom:
+- component_id: assemblies/gantries/ldo-monolith-cnc-xy-joints-mgn12h-pair
+  qty: 1
+- component_id: assemblies/gantries/carbonara-300-cf-x-beam-kit
+  qty: 1
+relations:
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: measurement
+  title: Monolith Discord 'A 750g Comparison' (CloakedWayne)
+  accessed: '2026-11-26'
+  notes: Complete 300 mm AWD moving Y-gantry (LDO CNC XY-joints + Carbonara + 350 mm MGN12H rail + Monolith toolhead)
+    weighed ~750 g (~682 g with dderg XY-joints).
+notes: Real-world scale-weighed benchmark for a complete 300 mm CNC AWD + Carbonara CoreXY moving Y-axis assembly
+  (~750 g).
+updated: '2026-11-26'

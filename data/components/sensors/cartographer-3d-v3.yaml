@@ -1,0 +1,33 @@
+id: components/sensors/cartographer-3d-v3
+schema_version: 1
+record_type: component
+category: sensors
+name: Cartographer 3D v3 Eddy-Current Probe
+manufacturer: Cartographer 3D
+model: Cartographer v3
+aliases:
+  - Cartographer 3D
+  - Cartographer v3 Flat Pack
+  - Cartographer Low Profile
+tags:
+  - probe
+  - eddy-current
+  - usb
+  - can
+  - adxl345
+  - klipper
+  - kalico
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: usb
+  kalico_sensor_type: cartographer
+  max_temp_c: 85.0
+sources:
+  - type: datasheet
+    title: Cartographer 3D Official Documentation
+    url: https://docs.cartographer3d.com/
+    accessed: "2026-11-26"
+    notes: Firmware-selectable USB or CAN interface via 4-pin JST-PH 2.0, STM32F042F6P6 MCU, integrated ADXL345 accelerometer, max recommended operating environment 85 C. Standalone bare-PCB mass omitted pending calibrated scale measurement (est. 5-8 g).
+notes: High-speed eddy-current bed scanning probe with integrated ADXL345 accelerometer; supports both USB and CAN bus.
+updated: "2026-11-26"

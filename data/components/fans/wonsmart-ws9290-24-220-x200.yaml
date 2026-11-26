@@ -1,0 +1,53 @@
+id: components/fans/wonsmart-ws9290-24-220-x200
+schema_version: 1
+record_type: component
+category: fans
+name: Wonsmart WS9290-24-220-X200 Ultra-High-Pressure CPAP Blower
+manufacturer: Wonsmart
+model: WS9290-24-220-X200
+aliases:
+  - WS9290 CPAP Blower
+  - WS9290B-24-220-X200
+tags:
+  - fan
+  - blower
+  - cpap
+  - brushless
+  - 24v
+  - ultra-high-pressure
+  - part-cooling
+  - archetype
+verification: datasheet
+specs:
+  size_code: "9290"
+  fan_type: blower
+  dimensions_mm: [91.4, 90.6, 94.4]
+  voltage_v: 24.0
+  rated_current_a: 7.8
+  power_w: 187.2
+  max_rpm: 28500.0
+  max_airflow_cfm: 27.66
+  max_static_pressure_pa: 12500.0
+  bearing_type: nmb_ball
+  pwm_control: true
+  noise_dba: 83.0
+  mass_g: 490.0
+curves:
+  pq:
+    path: data/curves/fans/wonsmart-ws9290-24-220-x200__pq.csv
+    description: Official 3-point Wonsmart P-Q table (0 CFM @ 12.5 kPa / 28.5k RPM / 5.2 A; 14.714 CFM [25 m^3/h] @ 8.0 kPa / 25.5k RPM / 7.7 A; 27.663 CFM [47 m^3/h] @ 0 Pa / 22.5k RPM / 7.8 A)
+    conditions:
+      voltage_v: 24.0
+      pwm_pct: 100.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Extreme 12.5 kPa static pressure and 27.66 CFM (47 m^3/h) remote turbine for long 20 mm CPAP hose runs
+sources:
+  - type: datasheet
+    title: Wonsmart WS9290-24-220-X200 Official Brushless Blower Datasheet
+    url: https://www.wonsmartmotor.com/
+    accessed: "2026-11-26"
+    notes: 91.4x90.6x94.4 mm (inlet 22.5 mm, outlet 17.0 mm), 24 V, 5.2-7.8 A (124.8-187.2 W), 22500-28500 RPM, 47 m^3/h (27.66 CFM), 12.5 kPa (12500 Pa), NMB ball bearings, external 3-phase PWM/0-5V driver, 66-83 dBA, 490 g.
+notes: Industrial 12.5 kPa brushless CPAP blower recommended in Armchair Heavy Industries Archetype Breakneck high-speed builds.
+updated: "2026-11-26"

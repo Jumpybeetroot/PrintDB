@@ -1,0 +1,46 @@
+id: components/linear_rails/misumi-lm8uu-8mm-rod
+schema_version: 1
+record_type: component
+category: linear_rails
+name: Misumi LM8UU Linear Bushing on 8mm Hardened Rod
+manufacturer: Misumi
+model: LM8UU
+aliases:
+- LM8UU
+- Misumi LM8UU
+tags:
+- lm8uu
+- linear-rail
+- motion
+verification: datasheet
+specs:
+  profile: LM8UU
+  carriage_type: UU
+  preload: ZF
+  rail_mass_g_per_m: 395.0
+  carriage_mass_g: 16.0
+  stack_height_mm: 15.0
+  dynamic_load_n: 265.0
+  static_load_n: 380.0
+  ball_diameter_mm: 1.588
+  roll_half_span_mm: 4.0
+  ball_rows_count: 4
+  effective_block_length_mm: 17.0
+  seal_drag_n: 0.4
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/hertzian-linear-rail-contact
+  notes: Ball diameter, roll half-span, and preload govern Hertzian carriage radial/roll/pitch contact stiffness.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: Carriage block and rail linear mass contribute directly to moving X/Y inertia.
+sources:
+- type: datasheet
+  title: Misumi Linear Bushings LM Series Technical Catalog
+  accessed: '2026-11-26'
+  notes: 8 mm hardened steel shaft linear ball bushing (16 g LM8UU / 31 g LM8LUU, 395 g/m rod, C = 265 N) used on
+    Prusa MK4/MK3S and bedslingers.
+  url: https://us.misumi-ec.com/vona2/mech/M0100000000/M0104000000/
+notes: 8 mm hardened steel shaft linear ball bushing (16 g LM8UU / 31 g LM8LUU, 395 g/m rod, C = 265 N) used on
+  Prusa MK4/MK3S and bedslingers.
+updated: '2026-11-26'

@@ -1,0 +1,35 @@
+id: components/sensors/btt-eddy-duo
+schema_version: 1
+record_type: component
+category: sensors
+name: BigTreeTech Eddy Duo (USB / CAN) Eddy-Current Probe
+manufacturer: BigTreeTech
+model: Eddy Duo
+aliases:
+  - BTT Eddy Duo
+tags:
+  - probe
+  - eddy-current
+  - usb
+  - can
+  - rp2040
+  - btt
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: usb
+  kalico_sensor_type: ldc1612
+  max_temp_c: 60.0
+  mass_g: 6.0
+relations:
+  - rel: variant_of
+    target_id: components/sensors/btt-eddy-usb
+    notes: Dual-mode DIP-switch selectable USB or CAN bus eddy-current probe
+sources:
+  - type: github
+    title: BigTreeTech Eddy Official GitHub & Specification
+    url: https://github.com/bigtreetech/Eddy
+    accessed: "2026-11-26"
+    notes: 6.0 g, 5 V / 30 mA, RP2040 + LDC1612, DIP-switch selectable USB or CAN bus, 0.5 um standard error, max 60 C ambient.
+notes: Dual-interface USB/CAN eddy-current rapid bed mesh scanner.
+updated: "2026-11-26"

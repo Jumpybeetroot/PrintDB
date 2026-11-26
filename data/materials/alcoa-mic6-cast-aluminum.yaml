@@ -1,0 +1,41 @@
+id: materials/alcoa-mic6-cast-aluminum
+schema_version: 1
+record_type: material
+category: materials
+name: Alcoa MIC-6 Cast Aluminum Tooling Plate
+manufacturer: Generic
+aliases:
+- MIC-6
+- MIC6 Tooling Plate
+tags:
+- metal
+- aluminum
+- bed-plate
+- cast-plate
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: MIC-6 Cast Aluminum (7xxx Series)
+  density_g_per_cm3: 2.8
+  tensile_modulus_mpa: 71000.0
+  poissons_ratio: 0.33
+  yield_strength_mpa: 105.0
+  damping_ratio: 0.014
+  thermal_conductivity_w_per_mk: 142.0
+  specific_heat_j_per_kgk: 900.0
+  cte_um_per_mk: 24.3
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Cast tooling plate properties govern heated bed thermal bow and post-buckling taco.
+sources:
+- type: datasheet
+  title: Arconic / Alcoa MIC-6 Cast Aluminum Plate Technical Datasheet
+  url: https://www.arconic.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (mic6_aluminum).
+notes: Engineering properties for Alcoa MIC-6 Cast Aluminum Tooling Plate (E = 71000.0 MPa, rho = 2.8 g/cm^3).
+updated: '2026-11-26'

@@ -17,6 +17,7 @@ from printdb.models.common import (
 )
 from printdb.models.components import (
     CATEGORY_SPEC_MODELS,
+    BedMountSpecs,
     BeltSpecs,
     BoardSpecs,
     ComponentCategory,
@@ -27,8 +28,10 @@ from printdb.models.components import (
     HotendSpecs,
     LinearRailSpecs,
     MotorSpecs,
+    ProfileSpecs,
     PulleySpecs,
     SensorSpecs,
+    ZDriveSpecs,
 )
 from printdb.models.materials import MaterialRecord, MaterialSpecs
 from printdb.models.references import ReferenceDomain, ReferenceRecord, VariableDef
@@ -55,6 +58,7 @@ __all__ = [
     "AssemblyRecord",
     "AssemblySpecs",
     "BaseRecord",
+    "BedMountSpecs",
     "BeltSpecs",
     "BoardSpecs",
     "BomItem",
@@ -72,6 +76,7 @@ __all__ = [
     "MaterialSpecs",
     "MotorSpecs",
     "PrintedPart",
+    "ProfileSpecs",
     "PulleySpecs",
     "ReferenceDomain",
     "ReferenceRecord",
@@ -82,5 +87,6 @@ __all__ = [
     "VERIFICATION_RANK",
     "VariableDef",
     "VerificationTier",
+    "ZDriveSpecs",
     "parse_record",
 ]

@@ -1,0 +1,35 @@
+id: components/extruders/biqu-h2-v2s
+schema_version: 1
+record_type: component
+category: extruders
+name: BIQU H2 V2S Extruder
+manufacturer: BIQU / BigTreeTech
+model: H2 V2S
+aliases:
+  - BIQU H2 V2S
+  - BTT H2 V2S
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - integrated
+  - biqu
+verification: datasheet
+specs:
+  drive_type: dual_gear
+  gear_ratio: "7:1"
+  filament_diameter_mm: 1.75
+  max_push_force_n: 73.5
+  mass_with_motor_g: 195.0
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 7:1 geared dual-drive rated to 7.5 kg (73.5 N) extrusion force
+sources:
+  - type: datasheet
+    title: BIQU H2 V2S Official Product Specification
+    url: https://biqu.equipment/
+    accessed: "2026-11-26"
+    notes: 195 g complete integrated direct-drive extruder + all-metal hotend + custom stepper (H2 V2S Lite is 175 g), 7:1 ratio, 7.5 kg (73.5 N) max push force.
+notes: Compact integrated aluminum-body direct-drive extruder and hotend unit (195 g total including integrated motor and hotend).
+updated: "2026-11-26"

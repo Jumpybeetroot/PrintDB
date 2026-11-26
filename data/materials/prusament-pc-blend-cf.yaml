@@ -1,0 +1,35 @@
+id: materials/prusament-pc-blend-cf
+schema_version: 1
+record_type: material
+category: materials
+name: Prusament PC Blend Carbon Fiber
+manufacturer: Prusa Research
+model: PC Blend Carbon Fiber
+aliases:
+  - Prusament PCCF
+  - Prusament PC-CF
+tags:
+  - filament
+  - pc-cf
+  - polycarbonate
+  - carbon-fiber
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PC Blend + Carbon Fiber
+  density_g_per_cm3: 1.22
+  tensile_modulus_mpa: 2600.0
+  flexural_modulus_mpa: 3500.0
+  yield_strength_mpa: 64.0
+  hd_temp_c: 106.0
+  print_temp_c: 280.0
+  bed_temp_c: 112.5
+sources:
+  - type: datasheet
+    title: Prusament PC Blend Carbon Fiber Technical Data Sheet
+    url: https://prusament.com/
+    accessed: "2026-11-26"
+    notes: Density 1.22 g/cm^3, X-Y tensile modulus 2600 +/- 100 MPa (XZ 3200 MPa), X-Y flexural modulus 3500 +/- 200 MPa (XZ 4200 MPa), X-Y tensile strength 64 +/- 3 MPa (XZ 70 MPa), HDT 106 C @ 1.80 MPa (114 C @ 0.45 MPa; ~130 C annealed). Print 275-285 C, bed 110-115 C.
+notes: Dimensionally stable CF-reinforced polycarbonate blend widely used for toolheads and Carbonara rail inserts.
+updated: "2026-11-26"

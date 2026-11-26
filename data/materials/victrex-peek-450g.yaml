@@ -1,0 +1,44 @@
+id: materials/victrex-peek-450g
+schema_version: 1
+record_type: material
+category: materials
+name: PEEK (Unreinforced Bulk / Victrex 450G)
+manufacturer: Victrex / Generic
+model: PEEK 450G
+aliases:
+  - PEEK
+  - Polyetheretherketone
+tags:
+  - polymer
+  - filament
+  - peek
+  - ultra-high-temp
+  - aerospace
+verification: datasheet
+specs:
+  material_class: polymer
+  polymer_or_alloy: PEEK (Polyetheretherketone, Unreinforced)
+  density_g_per_cm3: 1.30
+  tensile_modulus_mpa: 3600.0
+  flexural_modulus_mpa: 3900.0
+  shear_modulus_mpa: 1300.0
+  poissons_ratio: 0.40
+  yield_strength_mpa: 98.0
+  hd_temp_c: 152.0
+  glass_transition_c: 143.0
+  melt_temp_c: 343.0
+  thermal_conductivity_w_per_mk: 0.25
+  specific_heat_j_per_kgk: 2200.0
+  cte_um_per_mk: 50.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Semi-crystalline 343 C melt point requires 380-420 C all-metal hotend and >120 C heated chamber
+sources:
+  - type: datasheet
+    title: Victrex PEEK 450G / MatWeb Bulk Engineering Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Density 1.30-1.32 g/cm^3, E 3500-4000 MPa (3600 nom), Flex E 3800-4100 MPa, G 1300 MPa, Poisson 0.40, tensile yield 97-100 MPa, HDT 152 C @ 1.8 MPa, Tg 143 C, Tm 343 C, k 0.25-0.29 W/(m*K), CTE 45-55 um/(m*K) below Tg.
+notes: Flagship ultra-high-temperature semi-crystalline thermoplastic for high-chamber industrial printing and thermal insulators.
+updated: "2026-11-26"

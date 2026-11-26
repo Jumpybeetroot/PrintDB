@@ -1,0 +1,39 @@
+id: materials/generic-tpu-95a
+schema_version: 1
+record_type: material
+category: materials
+name: TPU 95A (Flexible Elastomer Filament)
+manufacturer: Generic
+aliases:
+- TPU 95A
+- Thermoplastic Polyurethane 95A
+tags:
+- filament
+- tpu
+- flexible
+- elastomer
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: TPU 95A
+  density_g_per_cm3: 1.21
+  tensile_modulus_mpa: 26.0
+  glass_transition_c: -35.0
+  melt_temp_c: 165.0
+  print_temp_c: 230.0
+  bed_temp_c: 50.0
+  power_law_index_ratio: 0.48
+  thermal_conductivity_w_per_mk: 0.19
+  specific_heat_j_per_kgk: 1950.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Low modulus and high melt viscosity limit volumetric flow and require short direct-drive paths.
+sources:
+- type: datasheet
+  title: Generic 95A Shore Hardness TPU Filament Thermal & Rheology Reference
+  url: https://www.matweb.com/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim FILAMENT_CATALOG (tpu_95a).
+notes: Flexible 95A thermoplastic polyurethane filament for vibration-damping feet, gaskets, and flexible parts.
+updated: '2026-11-26'

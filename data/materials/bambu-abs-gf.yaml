@@ -1,0 +1,37 @@
+id: materials/bambu-abs-gf
+schema_version: 1
+record_type: material
+category: materials
+name: Bambu Lab ABS-GF
+manufacturer: Bambu Lab
+model: ABS-GF
+aliases:
+  - Bambu ABS-GF
+  - Glass-Filled ABS
+tags:
+  - filament
+  - abs-gf
+  - glass-fiber
+  - enclosed
+  - structural
+  - bambu
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ABS + Glass Fiber
+  density_g_per_cm3: 1.08
+  tensile_modulus_mpa: 3160.0
+  flexural_modulus_mpa: 2860.0
+  yield_strength_mpa: 36.0
+  hd_temp_c: 88.0
+  melt_temp_c: 202.0
+  print_temp_c: 260.0
+  bed_temp_c: 90.0
+sources:
+  - type: datasheet
+    title: Bambu Lab ABS-GF Technical Data Sheet
+    url: https://bambulab.com/
+    accessed: "2026-11-26"
+    notes: Density 1.08 g/cm^3, XY tensile E 3160 MPa / UTS 36 MPa (Z E 2250 MPa / UTS 29 MPa), XY flex E 2860 MPa / strength 68 MPa, HDT 88 C @ 1.8 MPa (99 C @ 0.45 MPa), Vicat 103 C, Tm 202 C. Print 240-280 C, bed 80-100 C.
+notes: Low-warp glass-fiber-reinforced ABS popular for stiffer Voron toolheads and structural brackets with improved dimensional stability over unfilled ABS.
+updated: "2026-11-26"

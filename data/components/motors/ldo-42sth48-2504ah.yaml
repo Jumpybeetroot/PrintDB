@@ -1,0 +1,48 @@
+id: components/motors/ldo-42sth48-2504ah
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH48-2504AH
+manufacturer: LDO Motors
+model: LDO 42STH48-2504AH
+aliases:
+- LDO 2504AH
+- LDO 42STH48-2504AH(S45R)
+tags:
+- nema17
+- 1-8deg
+- corexy
+- high-temp
+- class-h
+- monolith
+- voron
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.55
+  rated_current_a: 2.5
+  phase_resistance_ohm: 1.2
+  phase_inductance_mh: 1.5
+  rotor_inertia_g_cm2: 84.5
+  max_temp_c: 180.0
+  shaft_diameter_mm: 5.0
+  mass_g: 360.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (1.5 mH), resistance (1.2 ohm), and rotor inertia (84.5 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: LDO-42STH48-2504AH Official Technical Datasheet
+  url: https://ldomotion.com/p/42sth48-2504ah
+  accessed: '2026-11-26'
+  notes: Class H insulation (180 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: High-temperature Class H (180 C) variant of the 2504AC; widely paired with 48 V TMC5160 AWD Monolith gantries
+  (S45R 45 mm shaft variant available).
+updated: '2026-11-26'

@@ -1,0 +1,38 @@
+id: components/motors/ldo-42sth60-2004mac-rc
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH60-2004MAC(RC)
+manufacturer: LDO Motors
+model: 42STH60-2004MAC(RC)
+aliases:
+  - LDO 60mm 0.9deg Max Power
+  - LDO 2004MAC
+tags:
+  - nema17
+  - high-torque
+  - corexy
+  - 60mm
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 60.0
+  step_angle_deg: 0.9
+  holding_torque_nm: 0.60
+  rated_current_a: 2.0
+  phase_resistance_ohm: 1.4
+  phase_inductance_mh: 3.0
+  rotor_inertia_g_cm2: 120.0
+  mass_g: 500.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 0.9 deg 60 mm body provides 0.60 N*m holding torque at 120 g*cm^2 rotor inertia
+sources:
+  - type: datasheet
+    title: LDO 42mm Hybrid Stepper Series Datasheet
+    url: https://ldomotors.com/products/42mm-hybrid-stepper-series
+    accessed: "2026-11-26"
+    notes: 60 mm body, 0.9 deg, 6.0 kg*cm (0.60 N*m), 2.0 A, 1.4 ohm, 3.0 mH, 120 g*cm^2, 500 g.
+notes: Long-body 0.9 deg NEMA17 stepper motor for high-resolution, high-torque motion axes.
+updated: "2026-11-26"

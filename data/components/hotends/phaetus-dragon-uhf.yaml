@@ -1,0 +1,44 @@
+id: components/hotends/phaetus-dragon-uhf
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus Dragon UHF Hotend
+manufacturer: Phaetus
+model: Dragon UHF
+aliases:
+- Dragon UHF
+- Phaetus Dragon Ultra High Flow
+tags:
+- hotend
+- v6
+- uhf
+- dragon
+- high-flow
+verification: datasheet
+specs:
+  max_temp_c: 350.0
+  heater_power_w: 70.0
+  heater_voltage_v: 24.0
+  nozzle_standard: V6 + UHF Extender
+  meltzone_length_mm: 30.0
+  overall_length_mm: 81.6
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  tip_stiffness_n_per_mm: 340.0
+  block_mass_g: 18.0
+  mass_g: 56.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 70.0 W heater block (18.0 g) and 30.0 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+sources:
+- type: datasheet
+  title: Phaetus Dragon UHF Official Specification
+  url: https://www.phaetus.com/products/dragon-hotend-uhf
+  accessed: '2026-11-26'
+  notes: Extended-meltzone UHF variant of the Dragon (81.6 mm OAL, 30 mm melt zone, 56 g dressed, ~340 N/mm tip
+    stiffness).
+notes: Extended-meltzone UHF variant of the Dragon (81.6 mm OAL, 30 mm melt zone, 56 g dressed, ~340 N/mm tip stiffness).
+updated: '2026-11-26'

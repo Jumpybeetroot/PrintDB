@@ -1,0 +1,53 @@
+id: components/fans/wonsmart-ws9250-24-240-x200
+schema_version: 1
+record_type: component
+category: fans
+name: Wonsmart WS9250-24-240-X200 High-Flow CPAP Blower
+manufacturer: Wonsmart
+model: WS9250-24-240-X200
+aliases:
+  - WS9250 CPAP Blower
+  - WS9250-24-240
+tags:
+  - fan
+  - blower
+  - cpap
+  - brushless
+  - 24v
+  - high-flow
+  - part-cooling
+verification: datasheet
+specs:
+  size_code: "9250"
+  fan_type: blower
+  dimensions_mm: [91.4, 90.6, 57.5]
+  voltage_v: 24.0
+  rated_current_a: 7.2
+  power_w: 172.8
+  max_rpm: 31000.0
+  max_airflow_cfm: 33.5
+  max_static_pressure_pa: 8500.0
+  bearing_type: nmb_ball
+  pwm_control: true
+  tach_output: true
+  noise_dba: 84.0
+  mass_g: 420.0
+curves:
+  pq:
+    path: data/curves/fans/wonsmart-ws9250-24-240-x200__pq.csv
+    description: Official 3-point Wonsmart P-Q table (0 CFM @ 8.5 kPa / 31k RPM / 3.5 A; 17.657 CFM [30 m^3/h] @ 6.0 kPa / 27k RPM / 5.8 A; 33.549 CFM [57 m^3/h] @ 0 Pa / 24k RPM / 7.2 A)
+    conditions:
+      voltage_v: 24.0
+      pwm_pct: 100.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High-output remote blower delivering 33.5 CFM (57 m^3/h) and 8.5 kPa static pressure for extreme speedboat part cooling
+sources:
+  - type: datasheet
+    title: Wonsmart WS9250-24-240-X200 Official Brushless Blower Datasheet
+    url: https://www.wonsmartmotor.com/brushless-dc-blower/blow-type/ws9250-24-240-x200.html
+    accessed: "2026-11-26"
+    notes: 91.4x90.6x57.5 mm (17 mm outlet, 22.5 mm inlet), 24 V, 3.5-7.2 A (84-172.8 W), 24000-31000 RPM, 57 m^3/h (33.5 CFM), 8.5 kPa (8500 Pa), NMB ball bearings, external PWM/0-5V driver + FG tach, 59-84 dBA, 420 g.
+notes: Heavy-duty frame-mounted 24V brushless turbine blower delivering more than double the airflow of the WS7040 for ultra-fast PLA printing.
+updated: "2026-11-26"

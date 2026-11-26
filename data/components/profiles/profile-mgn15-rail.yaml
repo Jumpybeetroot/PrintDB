@@ -1,0 +1,37 @@
+id: components/profiles/profile-mgn15-rail
+schema_version: 1
+record_type: component
+category: profiles
+name: MGN15H Linear Rail (15x10mm)
+manufacturer: HIWIN
+model: PROFILE-MGN15-RAIL
+aliases:
+- mgn15_rail
+- MGN15H Linear Rail (15x10mm)
+tags:
+- profile
+- rail
+- structure
+verification: datasheet
+specs:
+  profile_type: rail
+  outer_width_mm: 15.0
+  outer_height_mm: 10.0
+  area_mm2: 135.031847
+  iy_mm4: 1250.0
+  iz_mm4: 2812.5
+  j_mm4: 2934.57
+  mass_g_per_m: 1060.0
+  default_material_id: materials/steel-4140
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: datasheet
+  title: HIWIN MGN15R Rail Section Geometry (15x10.0 mm)
+  url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+  accessed: '2026-11-26'
+  notes: Cross-section bending/torsion properties of bare MGN15R hardened steel rail.
+notes: Cross-section bending/torsion properties of bare MGN15R hardened steel rail.
+updated: '2026-11-26'

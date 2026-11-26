@@ -1,0 +1,43 @@
+id: components/hotends/phaetus-rapido-2-uhf
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus Rapido 2 UHF Hotend (85W)
+manufacturer: Phaetus
+model: Rapido 2 UHF
+aliases:
+- Rapido 2 UHF
+- Rapido V2 UHF
+tags:
+- hotend
+- v6
+- uhf
+- ceramic-heater
+- high-flow
+verification: datasheet
+specs:
+  max_temp_c: 350.0
+  heater_power_w: 85.0
+  heater_voltage_v: 24.0
+  nozzle_standard: V6 + UHF Extender
+  meltzone_length_mm: 34.0
+  overall_length_mm: 79.2
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  tip_stiffness_n_per_mm: 320.0
+  block_mass_g: 17.0
+  mass_g: 62.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 85.0 W heater block (17.0 g) and 34.0 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+sources:
+- type: datasheet
+  title: Phaetus Rapido 2 UHF Official Specification
+  url: https://www.phaetus.com/products/rapido-hotend-2
+  accessed: '2026-11-26'
+  notes: UHF extended-meltzone ceramic hotend (79.2 mm OAL, 34 mm melt zone, 62 g dressed, ~320 N/mm tip stiffness).
+notes: UHF extended-meltzone ceramic hotend (79.2 mm OAL, 34 mm melt zone, 62 g dressed, ~320 N/mm tip stiffness).
+updated: '2026-11-26'

@@ -1,0 +1,34 @@
+id: components/sensors/btt-adxl345-v2-usb
+schema_version: 1
+record_type: component
+category: sensors
+name: BigTreeTech ADXL345 V2.0 (USB-C / RP2040)
+manufacturer: BigTreeTech
+model: ADXL345 V2.0
+aliases:
+  - BTT ADXL345 V2
+  - BTT USB ADXL345
+tags:
+  - accelerometer
+  - adxl345
+  - usb
+  - rp2040
+  - input-shaper
+  - btt
+verification: datasheet
+specs:
+  sensor_type: accelerometer
+  interface: usb
+  kalico_sensor_type: adxl345
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/input-shaping-zv-mzv-ei
+    notes: Plug-and-play RP2040 USB-C accelerometer for Klipper/Kalico SHAPER_CALIBRATE
+sources:
+  - type: datasheet
+    title: BigTreeTech ADXL345 V2.0 Official Wiki
+    url: https://bttwiki.com/
+    accessed: "2026-11-26"
+    notes: 33.25x15.5 mm PCB, RP2040 USB-C MCU bridging internal 4-line SPI to ADXL345. Bare PCB mass omitted pending scale measurement (~3-5 g).
+notes: Standalone USB-C RP2040 ADXL345 accelerometer requiring no direct GPIO wiring to the printer host.
+updated: "2026-11-26"

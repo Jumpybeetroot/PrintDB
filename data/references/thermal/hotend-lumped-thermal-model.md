@@ -42,6 +42,8 @@ variables:
 constants:
   celsius_to_kelvin_offset: 273.15
 related_ids:
+  - references/thermal/heater-control-pid-autotune-mpc
+  - references/thermal/thermal-properties-vs-temperature-pvt
   - components/hotends/e3d-revo-voron
   - components/sensors/atc-semitec-104nt-4
   - materials/generic-abs
@@ -56,6 +58,16 @@ sources:
     title: Kalico Model Predictive Control (MPC) Thermal Model Documentation
     url: https://docs.kalico.gg/MPC.html
     accessed: "2026-11-26"
+  - type: github
+    title: Kalico klippy/extras/control_mpc.py (main) — fan breakpoint interpolation and filament loss terms
+    url: https://raw.githubusercontent.com/KalicoCrew/kalico/main/klippy/extras/control_mpc.py
+    accessed: "2026-11-26"
+    notes: "ambient_transfer = below*(1-frac) + frac*above over the fan_ambient_transfer list; expected_filament_transfer uses block-ambient delta, loss_filament uses block minus filament_temp()."
+  - type: paper
+    title: Li, Sun, Bellehumeur & Gu (2002), Investigation of Bond Formation in FDM Process, Solid Freeform Fabrication Symposium
+    url: https://utw10945.utweb.utexas.edu/Manuscripts/2002/2002-45-Li.pdf
+    accessed: "2026-11-26"
+    notes: ABS P400 specific heat 1400 to 2400 J/(kg K) and conductivity 0.15 to 0.19 W/(m K) over 50 to 250 C.
 updated: "2026-11-26"
 ---
 
@@ -70,10 +82,13 @@ $$
 C_{\text{th}}\frac{dT}{dt} = P_{\text{heater}}(t) - h_{\text{amb}}(u_{\text{fan}})\,(T - T_{\text{amb}}) - \dot{m}_f\,c_{p,f}\,(T - T_{\text{in}})
 $$
 
-where mass flow rate is $\dot{m}_f = \rho_f\,\dot{V}_f$, and $h_{\text{amb}} = 1 / R_{\text{th}}$ increases linearly (to first order) with part-cooling fan duty $u_{\text{fan}} \in [0, 1]$:
+where mass flow rate is $\dot{m}_f = \rho_f\,\dot{V}_f$ and $h_{\text{amb}} = 1 / R_{\text{th}}$ rises with part-cooling fan duty $u_{\text{fan}} \in [0, 1]$. Kalico does not assume a linear law: `fan_ambient_transfer` is a list of $N$ conductances $h_0 \dots h_{N-1}$ (W/K) at evenly spaced fan speeds from 0 to 1, and `control_mpc.py` interpolates linearly between the two neighbouring breakpoints:
 $$
-h_{\text{amb}}(u_{\text{fan}}) = h_0 + \Delta h_{\text{fan}}\,u_{\text{fan}}
+h_{\text{amb}}(u_{\text{fan}}) = (1 - f)\,h_k + f\,h_{k+1}, \qquad k = \lfloor u_{\text{fan}}(N-1) \rfloor, \quad f = u_{\text{fan}}(N-1) - k
 $$
+`MPC_CALIBRATE` measures three breakpoints by default. A single slope $h_0 + \Delta h_{\text{fan}}\,u_{\text{fan}}$ is the two-breakpoint special case; without a configured cooling fan the constant `ambient_transfer` is used.
+
+In Kalico's implementation the filament term differs between the two steps of the controller: the model-prediction step uses $(T_{\text{block}} - T_{\text{amb}})$ for the filament loss, while the power-output step uses $(T_{\text{block}} - T_{\text{fil}})$, where $T_{\text{fil}}$ is the ambient estimate, a sensor reading, or a fixed value according to `filament_temperature_source`.
 
 ### 2. Filament Melt Power Requirement
 Ignoring latent heat of fusion (amorphous polymers like ABS/PETG have negligible crystallinity; semi-crystalline polymers like PLA/PA/PP add $\dot{m}_f \Delta H_m$):
@@ -93,7 +108,7 @@ $$
 \frac{1}{T} = \frac{1}{T_0} + \frac{1}{\beta}\ln\!\left(\frac{R(T)}{R_{25}}\right)
 $$
 
-**Steinhart–Hart equation** (3-point calibration used by Klipper/Kalico from `__rt.csv`):
+**Steinhart–Hart equation** (Klipper/Kalico solve the three coefficients from three configured temperature/resistance points, which PrintDB's `__rt.csv` curves can supply):
 $$
 \frac{1}{T} = c_1 + c_2 \ln R + c_3 (\ln R)^3
 $$
@@ -101,6 +116,7 @@ $$
 ## Assumptions & Valid Domain
 
 - Single-node lumped model captures heater-block bulk temperature dynamics accurately; sensor thermal lag ($\tau_{\text{sensor}} \approx 0.5\text{–}2\ \text{s}$) can be added as a first-order lag filter in `printsim` for PID/MPC tuning validation.
+- $c_{p,f}$ is treated as constant. Polymer specific heat rises with temperature: Li et al. (2002) report 1400–2400 J/(kg·K) for ABS P400 over 50–250 °C, so a room-temperature $c_{p,f}$ underestimates $P_{\text{melt}}$. See `references/thermal/thermal-properties-vs-temperature-pvt`.
 - Ceramic PTC heaters (such as the E3D Revo HeaterCore) exhibit higher cold-start power that tapers near operating temperature compared to constant-resistance nichrome cartridges.
 
 ## Simulation Notes (`printsim` / `kalico`)
@@ -112,4 +128,4 @@ $$
 
 Printing `materials/generic-abs` ($\rho_f = 1040\ \text{kg/m}^3$, $c_{p,f} = 1400\ \text{J/(kg}\cdot\text{K)}$) at $\dot{V}_f = 20\ \text{mm}^3/\text{s} = 2.0 \times 10^{-8}\ \text{m}^3/\text{s}$ from $T_{\text{in}} = 45^\circ\text{C}$ to $T_{\text{print}} = 245^\circ\text{C}$ ($\Delta T = 200\ \text{K}$):
 - $\dot{m}_f = 1040 \times 2.0 \times 10^{-8} = 2.08 \times 10^{-5}\ \text{kg/s}$ ($0.0208\ \text{g/s}$).
-- $P_{\text{melt}} = 2.08 \times 10^{-5} \times 1400 \times 200 \approx 5.82\ \text{W}$ of steady heater power consumed purely by heating the plastic, leaving $\sim 34\ \text{W}$ margin on a 40 W `components/hotends/e3d-revo-voron` minus ambient losses.
+- $P_{\text{melt}} = 2.08 \times 10^{-5} \times 1400 \times 200 \approx 5.82\ \text{W}$ of steady heater power consumed purely by heating the plastic, leaving $\sim 34\ \text{W}$ margin on a 40 W `components/hotends/e3d-revo-voron` minus ambient losses. This uses the room-temperature $c_{p,f}$; with the 1900 J/(kg·K) mid-range value from Li et al. the same flow needs $2.08 \times 10^{-5} \times 1900 \times 200 \approx 7.9\ \text{W}$.

@@ -1,0 +1,33 @@
+id: components/linear_rails/hiwin-mgn12c
+schema_version: 1
+record_type: component
+category: linear_rails
+name: HIWIN MGN12C Linear Guideway
+manufacturer: HIWIN
+model: MGN12C
+aliases:
+  - MGN12C
+  - HIWIN MGN12C Z0
+tags:
+  - linear-rail
+  - mgn12
+  - mgn12c
+  - hiwin
+verification: datasheet
+specs:
+  profile: MGN12
+  carriage_type: C
+  preload: Z0
+  rail_mass_g_per_m: 650.0
+  carriage_mass_g: 34.0
+  stack_height_mm: 13.0
+  dynamic_load_n: 2840.0
+  static_load_n: 3920.0
+sources:
+  - type: datasheet
+    title: HIWIN MGN/MGW Miniature Linear Guideway Catalog
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: "2026-11-26"
+    notes: Block W=27 mm, L=34.7 mm, H=13.0 mm, H1=8.0 mm, M3x8 rail screws, C=2.84 kN, C0=3.92 kN, carriage 34 g, rail 0.65 kg/m.
+notes: Standard-length 12 mm miniature linear guideway (lighter and shorter than MGN12H with lower pitch/yaw moment rating).
+updated: "2026-11-26"

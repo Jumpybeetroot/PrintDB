@@ -1,0 +1,59 @@
+id: assemblies/toolheads/voron-stealthburner-cw2-dragon-hf
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Voron StealthBurner (CW2 + Phaetus Dragon HF)
+manufacturer: Voron Design
+aliases:
+- StealthBurner CW2 Dragon HF
+- SB CW2 Dragon
+tags:
+- toolhead
+- voron
+- direct-drive
+- '5015'
+verification: community_reported
+specs:
+  mount_interface: voron-mgn12h-carriage
+  printed_mass_g: 130.0
+  hardware_mass_g: 158.0
+  misc_mass_g: 127.0
+  dressed_mass_g: 415.0
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm:
+  - 0.0
+  - -22.0
+  - -28.0
+printed_parts:
+- name: StealthBurner Body + Faceplate + CW2 (ABS 4 walls, 40% infill)
+  material_id: materials/generic-abs
+  walls: 4
+  infill_pct: 40.0
+  layer_height_mm: 0.2
+  mass_g: 130.0
+  verification: community_reported
+bom:
+- component_id: components/motors/ldo-36sth20-1004ahg
+  qty: 1
+- component_id: components/hotends/phaetus-dragon-hf
+  qty: 1
+- component_id: components/fans/gdstime-gdb5015-24v-dual-ball
+  qty: 1
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/hiwin-mgn12h
+  notes: Voron MGN12H X-carriage
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+- rel: governed_by
+  target_id: references/dynamics/empirical-printer-shaper-benchmarks
+  notes: Reference toolhead for Stock Voron Trident 300 (52.5/46.0 Hz) and Voron 2.4 300 (58.4/48.2 Hz) baselines.
+sources:
+- type: github
+  title: Voron Design StealthBurner Official Repository & Community Scale Weigh-Ins
+  url: https://github.com/VoronDesign/Voron-Stealthburner
+  accessed: '2026-11-26'
+  notes: 415 g dressed with CW2, 5015/4010 fans, LEDs, BMG gearset, fasteners, and Dragon HF.
+notes: Standard Voron Design enclosed direct-drive toolhead (~365 g body + 46 g Dragon HF ~= 415 g dressed; nozzle
+  drop 66 mm).
+updated: '2026-11-26'

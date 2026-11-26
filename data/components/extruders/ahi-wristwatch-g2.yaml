@@ -1,0 +1,41 @@
+id: components/extruders/ahi-wristwatch-g2
+schema_version: 1
+record_type: component
+category: extruders
+name: Armchair Heavy Industries Wristwatch G2 (WWG2)
+manufacturer: Armchair Heavy Industries
+model: Wristwatch G2
+aliases:
+  - WWG2
+  - WristWatch G2
+tags:
+  - extruder
+  - planetary
+  - direct-drive
+  - ahi
+  - a4t
+  - open-source
+verification: community_reported
+field_provenance:
+  drive_type: datasheet
+  gear_ratio: datasheet
+  default_motor_id: datasheet
+  mass_with_motor_g: community_reported
+specs:
+  drive_type: planetary
+  gear_ratio: "9:1"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 150.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: variant_of
+    target_id: components/extruders/galileo-2-g2sa
+    notes: Compact repackaging of Galileo 2 planetary kit designed by tetsu97 for A4T/Xol toolheads
+sources:
+  - type: github
+    title: tetsu97 WristWatch-G2-Extruder Official Repository
+    url: https://github.com/tetsu97/WristWatch-G2-Extruder
+    accessed: "2026-11-26"
+    notes: Uses LDO Galileo 2 9:1 planetary hardware kit (9T motor + 16 mm gear); community mass ~140-160 g.
+notes: Compact lightweight Galileo-2-based planetary extruder widely paired with the Armchair Heavy Industries A4T and Xol toolheads.
+updated: "2026-11-26"

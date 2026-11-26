@@ -1,0 +1,44 @@
+id: components/linear_rails/misumi-lm10uu-10mm-rod
+schema_version: 1
+record_type: component
+category: linear_rails
+name: Misumi LM10UU Linear Bushing on 10mm Hardened Rod
+manufacturer: Misumi
+model: LM10UU
+aliases:
+- LM10UU
+- Misumi LM10UU
+tags:
+- lm10uu
+- linear-rail
+- motion
+verification: datasheet
+specs:
+  profile: LM10UU
+  carriage_type: UU
+  preload: ZF
+  rail_mass_g_per_m: 617.0
+  carriage_mass_g: 31.0
+  stack_height_mm: 19.0
+  dynamic_load_n: 372.0
+  static_load_n: 549.0
+  ball_diameter_mm: 1.984
+  roll_half_span_mm: 5.0
+  ball_rows_count: 4
+  effective_block_length_mm: 20.0
+  seal_drag_n: 0.45
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/hertzian-linear-rail-contact
+  notes: Ball diameter, roll half-span, and preload govern Hertzian carriage radial/roll/pitch contact stiffness.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: Carriage block and rail linear mass contribute directly to moving X/Y inertia.
+sources:
+- type: datasheet
+  title: Misumi Linear Bushings LM Series Technical Catalog
+  accessed: '2026-11-26'
+  notes: 10 mm hardened steel shaft linear ball bushing (31 g LM10UU / 56 g LM10LUU, 617 g/m rod, C = 372 N).
+  url: https://us.misumi-ec.com/vona2/mech/M0100000000/M0104000000/
+notes: 10 mm hardened steel shaft linear ball bushing (31 g LM10UU / 56 g LM10LUU, 617 g/m rod, C = 372 N).
+updated: '2026-11-26'

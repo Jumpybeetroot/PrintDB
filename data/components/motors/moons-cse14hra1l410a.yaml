@@ -1,0 +1,42 @@
+id: components/motors/moons-cse14hra1l410a
+schema_version: 1
+record_type: component
+category: motors
+name: MOONS' CSE14HRA1L410A
+manufacturer: MOONS'
+model: CSE14HRA1L410A
+aliases:
+  - MOONS CSE14RA1L410A
+  - MOONS NEMA14 Pancake
+tags:
+  - nema14
+  - pancake
+  - extruder
+  - moons
+  - sherpa
+verification: datasheet
+specs:
+  frame_size: NEMA14
+  body_length_mm: 17.4
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.10
+  rated_current_a: 1.0
+  phase_resistance_ohm: 1.9
+  phase_inductance_mh: 1.41
+  rotor_inertia_g_cm2: 9.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 2.5
+  shaft_length_mm: 6.0
+  mass_g: 85.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Low-resistance (1.9 ohm) and low-inductance (1.41 mH) NEMA14 pancake for cool-running high-speed extrusion
+sources:
+  - type: datasheet
+    title: MOONS' CSE14HR Encapsulated Hybrid Stepper Motor Datasheet
+    url: https://www.moonsindustries.com/p/cse14hr-encapsulated-hybrid-stepper-motors/cse14hra1l4100-000004611110062038
+    accessed: "2026-11-26"
+    notes: 17.4 mm body, 1.8 deg, 100 mN*m (0.10 N*m), 1.0 A, 1.9 ohm +/-10%, 1.41 mH typical, 9.0 g*cm^2 inertia, Class B 130 C, 2.5 mm x 6.0 mm shaft (-01/-02 ship with 10T/8T pinions), 85 g.
+notes: Cool-running low-resistance NEMA14 round pancake extruder motor favored on Vz-HextrudORT, Sherpa Mini, and CW2 toolheads.
+updated: "2026-11-26"

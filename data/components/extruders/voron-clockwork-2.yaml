@@ -1,0 +1,41 @@
+id: components/extruders/voron-clockwork-2
+schema_version: 1
+record_type: component
+category: extruders
+name: Voron Clockwork 2 (CW2) Extruder
+manufacturer: Voron Design
+model: Clockwork 2
+aliases:
+  - CW2
+  - Voron CW2
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - voron
+  - stealthburner
+  - open-source
+verification: community_reported
+field_provenance:
+  drive_type: datasheet
+  gear_ratio: datasheet
+  default_motor_id: datasheet
+  mass_with_motor_g: community_reported
+specs:
+  drive_type: dual_gear
+  gear_ratio: "50:10"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 115.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: 50:10 (5:1) BMG dual-gear reduction (Klipper rotation_distance 22.6789511)
+sources:
+  - type: github
+    title: Voron Design StealthBurner / Clockwork 2 Official Repository
+    url: https://github.com/VoronDesign/Voron-Stealthburner
+    accessed: "2026-11-26"
+    notes: 50:10 ratio with Bondtech 5 mm dual-drive gears and LDO-36STH20-1004AHG 10T pancake motor; ~110-117 g subassembly (~160 g with StealthBurner rear carrier).
+notes: Standard open-source printed direct-drive extruder integrated into the Voron StealthBurner toolhead.
+updated: "2026-11-26"

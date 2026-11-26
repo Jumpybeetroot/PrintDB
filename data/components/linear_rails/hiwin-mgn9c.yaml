@@ -1,0 +1,34 @@
+id: components/linear_rails/hiwin-mgn9c
+schema_version: 1
+record_type: component
+category: linear_rails
+name: HIWIN MGN9C Linear Guideway
+manufacturer: HIWIN
+model: MGN9C
+aliases:
+  - MGN9C
+  - HIWIN MGN9C Z0
+tags:
+  - linear-rail
+  - mgn9
+  - mgn9c
+  - hiwin
+  - voron
+verification: datasheet
+specs:
+  profile: MGN9
+  carriage_type: C
+  preload: Z0
+  rail_mass_g_per_m: 380.0
+  carriage_mass_g: 16.0
+  stack_height_mm: 10.0
+  dynamic_load_n: 1860.0
+  static_load_n: 2550.0
+sources:
+  - type: datasheet
+    title: HIWIN MGN/MGW Miniature Linear Guideway Catalog
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: "2026-11-26"
+    notes: Block W=20 mm, L=28.9 mm, H=10.0 mm, H1=6.5 mm, M3x8 rail screws, C=1.86 kN, C0=2.55 kN, carriage 16 g, rail 0.38 kg/m.
+notes: Standard-length 9 mm miniature linear guideway used on Voron 2.4/Trident Z and lightweight Y axes.
+updated: "2026-11-26"

@@ -1,0 +1,37 @@
+id: components/extruders/nhchiu-protoxtruder
+schema_version: 1
+record_type: component
+category: extruders
+name: ProtoXtruder (HGX-Lite Large-Gear Direct Drive)
+manufacturer: nhchiu / Open Source
+model: ProtoXtruder
+aliases:
+  - ProtoXtruder
+  - ProtoXtruder 2.0
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - lightweight
+  - hgx-lite
+  - open-source
+verification: community_reported
+specs:
+  drive_type: dual_gear
+  gear_ratio: "44:10, 37:17"
+  filament_diameter_mm: 1.75
+  mass_without_motor_g: 40.0
+  mass_with_motor_g: 128.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: Uses large-diameter HGX-Lite dual gears (44:10, 37:17 compound reduction) in an ultralight printed shell
+sources:
+  - type: github
+    title: nhchiu ProtoXtruder Official GitHub Repository
+    url: https://github.com/nhchiu/ProtoXtruder
+    accessed: "2026-11-26"
+    notes: 25-40 g printed body + HGX-Lite gearset, 120-135 g assembled with NEMA14 36 mm pancake motor, compound 44:10 x 37:17 gear ratio.
+notes: Open-source large-gear direct-drive extruder using affordable HGX-Lite hardened dual gears on a Sherpa Mini mounting footprint.
+updated: "2026-11-26"

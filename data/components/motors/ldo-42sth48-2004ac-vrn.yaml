@@ -1,0 +1,44 @@
+id: components/motors/ldo-42sth48-2004ac-vrn
+schema_version: 1
+record_type: component
+category: motors
+name: LDO 42STH48-2004AC(VRN)
+manufacturer: LDO Motors
+model: 42STH48-2004AC(VRN)
+aliases:
+  - LDO 2004AC
+  - LDO Voron Z Motor
+tags:
+  - nema17
+  - voron
+  - z-axis
+  - stepper
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.59
+  rated_current_a: 2.0
+  rated_voltage_v: 3.2
+  phase_resistance_ohm: 1.6
+  phase_inductance_mh: 3.0
+  rotor_inertia_g_cm2: 85.0
+  detent_torque_nm: 0.02
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 24.0
+  mass_g: 350.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 2.0 A / 3.0 mH bipolar stepper optimized for high holding torque on Voron Z axes
+sources:
+  - type: datasheet
+    title: LDO-42STH48-2004AC(VRN) Official Technical Datasheet (Rev B)
+    url: https://raw.githubusercontent.com/ApexInvent/Datasheets/main/LDO-42STH48-2004AC-VRN-RevB.pdf
+    sha256: 589965a03d01c845b7c8a06ce587aefaa8bef1c93b18e272ffbd78437fff84af
+    accessed: "2026-11-26"
+    notes: "Rev B drawing verified in local/inbox: Holding torque 5.9 kgf*cm (0.59 N*m), detent 20 mN*m, 3.2 V / 2.0 A, 1.6 ohm +/-20%, 3.0 mH +/-20%, rotor inertia 85 g*cm^2, Class B 130 C, Rev B shaft increased to 24+/-0.5 mm, 350 g."
+notes: Standard Voron 2.4 Z-axis high-torque 1.8 deg NEMA17 stepper motor.
+updated: "2026-11-26"

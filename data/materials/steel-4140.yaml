@@ -1,0 +1,38 @@
+id: materials/steel-4140
+schema_version: 1
+record_type: material
+category: materials
+name: Alloy Steel 4140 (Rails, Rods & Frame)
+manufacturer: Generic
+aliases:
+- 4140 Steel
+- AISI 4140
+tags:
+- metal
+- steel
+- rail
+- backer
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: AISI 4140 Chromoly Steel
+  density_g_per_cm3: 7.85
+  tensile_modulus_mpa: 205000.0
+  poissons_ratio: 0.29
+  yield_strength_mpa: 655.0
+  damping_ratio: 0.008
+  thermal_conductivity_w_per_mk: 42.6
+  specific_heat_j_per_kgk: 473.0
+  cte_um_per_mk: 12.2
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+sources:
+- type: datasheet
+  title: ASM MatWeb — AISI 4140 Alloy Steel
+  url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=m4140a
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (steel_4140).
+notes: Engineering properties for Alloy Steel 4140 (Rails, Rods & Frame) (E = 205000.0 MPa, rho = 7.85 g/cm^3).
+updated: '2026-11-26'

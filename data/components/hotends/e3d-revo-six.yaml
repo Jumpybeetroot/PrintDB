@@ -1,0 +1,41 @@
+id: components/hotends/e3d-revo-six
+schema_version: 1
+record_type: component
+category: hotends
+name: E3D Revo Six (40W 24V Groove Mount)
+manufacturer: E3D
+model: Revo Six
+aliases:
+  - Revo Six
+  - E3D Revo Six
+tags:
+  - hotend
+  - revo
+  - groove-mount
+  - 24v
+  - v6-drop-in
+verification: datasheet
+specs:
+  max_temp_c: 300.0
+  heater_power_w: 40.0
+  heater_voltage_v: 24.0
+  thermistor_type: ATC Semitec 104NT-4-R025H42G
+  nozzle_standard: Revo
+  overall_length_mm: 62.4
+  mount_pattern: J-Head Groove Mount (16mm)
+  mass_g: 53.0
+relations:
+  - rel: compatible_with
+    target_id: components/sensors/atc-semitec-104nt-4
+    notes: Revo HeaterCore integrates an ATC Semitec 104NT-4 thermistor
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Drop-in V6-height Revo hotend with 40 W ceramic HeaterCore
+sources:
+  - type: datasheet
+    title: E3D Revo Six Official Datasheet
+    url: https://e3d-online.com/
+    accessed: "2026-11-26"
+    notes: 53.0 g (with fan/clip), 62.4 mm OAL x 16.2 mm dia, J-Head 16 mm groove mount, 40 W 12V/24V HeaterCore, 300 C max temp.
+notes: Direct physical drop-in upgrade for classic E3D V6 groove-mount toolheads supporting cold hand-swap Revo nozzles.
+updated: "2026-11-26"

@@ -1,0 +1,37 @@
+id: materials/aluminum-1060-o
+schema_version: 1
+record_type: material
+category: materials
+name: Aluminum 1060-O (Commercially Pure Heater Block Alloy)
+manufacturer: Generic
+aliases:
+  - Al 1060
+  - 1060-O Aluminum
+tags:
+  - metal
+  - aluminum
+  - thermal
+  - heater-block
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: 1060-O Commercially Pure Aluminum (99.6% Al)
+  density_g_per_cm3: 2.705
+  tensile_modulus_mpa: 68900.0
+  yield_strength_mpa: 18.0
+  melt_temp_c: 646.0
+  thermal_conductivity_w_per_mk: 234.0
+  specific_heat_j_per_kgk: 900.0
+  cte_um_per_mk: 23.6
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: High thermal conductivity (234 W/(m*K) vs 167 W/(m*K) for 6061-T6); low yield strength limits safe operating temp to ~260 C
+sources:
+  - type: datasheet
+    title: MatWeb / AZoM Aluminum 1060-O Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Density 2.705 g/cm^3, E 68.9 GPa, yield 15-21 MPa (18 MPa nom), solidus 646 C (liquidus 657 C), k 230-234 W/(m*K), Cp 900 J/(kg*K), CTE 23.6 um/(m*K).
+notes: Commercially pure aluminum alloy with very high thermal conductivity used for standard sub-260 C hotend heater blocks and heatsink fins.
+updated: "2026-11-26"

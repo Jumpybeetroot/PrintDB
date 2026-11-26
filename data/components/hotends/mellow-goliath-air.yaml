@@ -1,0 +1,44 @@
+id: components/hotends/mellow-goliath-air
+schema_version: 1
+record_type: component
+category: hotends
+name: Mellow Goliath Air Hotend (100W)
+manufacturer: Mellow
+model: Goliath Air
+aliases:
+- Goliath Air
+- VzBot Goliath Air
+tags:
+- hotend
+- uhf
+- ultra-high-flow
+- vzbot
+verification: datasheet
+specs:
+  max_temp_c: 400.0
+  heater_power_w: 100.0
+  heater_voltage_v: 24.0
+  nozzle_standard: Goliath / M6
+  meltzone_length_mm: 50.0
+  overall_length_mm: 69.2
+  mount_pattern: 4x M2.5 Rigid Flange + Dual Ti Posts
+  tip_stiffness_n_per_mm: 750.0
+  block_mass_g: 26.0
+  mass_g: 96.0
+relations:
+- rel: governed_by
+  target_id: references/thermal/hotend-lumped-thermal-model
+  notes: 100.0 W heater block (26.0 g) and 50.0 mm melt zone.
+- rel: governed_by
+  target_id: references/thermal/polymer-extrusion-rheology-graetz
+  notes: Melt-zone length governs Graetz thermal conduction ceiling and pressure-limited volumetric flow.
+sources:
+- type: datasheet
+  title: Mellow / VzBot Goliath Air Official Product Specification
+  url: https://www.aliexpress.com/
+  accessed: '2026-11-26'
+  notes: Ultra-high-flow 50 mm copper melt-core hotend (69.2 mm OAL, 100 W heater, 400 C max, 96 g dressed, ~750
+    N/mm tip stiffness).
+notes: Ultra-high-flow 50 mm copper melt-core hotend (69.2 mm OAL, 100 W heater, 400 C max, 96 g dressed, ~750 N/mm
+  tip stiffness).
+updated: '2026-11-26'

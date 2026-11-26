@@ -1,0 +1,35 @@
+id: components/extruders/kevinakasam-papilio-lite
+schema_version: 1
+record_type: component
+category: extruders
+name: Papilio Lite Belt-Driven Extruder
+manufacturer: kevinakasam / Open Source
+model: Papilio Lite
+aliases:
+  - Papilio Lite
+tags:
+  - extruder
+  - dual-gear
+  - direct-drive
+  - belt-driven
+  - hgx-lite
+  - open-source
+verification: community_reported
+specs:
+  drive_type: dual_gear
+  gear_ratio: "44:10, 37:17"
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 130.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: Belt-driven primary reduction driving HGX-Lite large filament gears to suppress spur-gear extrusion artifacts
+sources:
+  - type: github
+    title: kevinakasam Papilio Lite Official Documentation & Repository
+    url: https://github.com/kevinakasam
+    accessed: "2026-11-26"
+    notes: ~130 g assembled with NEMA14 pancake motor, belt-driven reduction into HGX-Lite gears (44:10 x 37:17 or 44:8 x 37:17).
+notes: Belt-driven large-gear direct-drive extruder designed to eliminate gear-mesh woodgrain artifacts while maintaining high extrusion force.
+updated: "2026-11-26"

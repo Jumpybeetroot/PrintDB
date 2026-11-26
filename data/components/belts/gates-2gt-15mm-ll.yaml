@@ -1,0 +1,46 @@
+id: components/belts/gates-2gt-15mm-ll
+schema_version: 1
+record_type: component
+category: belts
+name: Gates PowerGrip 2GT 15mm Open Belt (LL-2GT-15)
+manufacturer: Gates
+model: LL-2GT-15
+aliases:
+- Gates GT2 15mm
+- 2GT 15mm
+tags:
+- 2gt
+- gt2
+- belt
+- 15mm
+- experimental
+verification: calculated
+specs:
+  profile: 2GT
+  pitch_mm: 2.0
+  width_mm: 15.0
+  core_material: fiberglass
+  body_material: epdm
+  mass_g_per_m: 20.75
+  tensile_stiffness_n_per_strain: 47250.0
+  dynamic_stiffening_ratio: 2.0
+  tooth_stiffness_n_per_m_mm: 55000.0
+  min_pulley_diameter_mm: 12.0
+  max_working_tension_n: 162.0
+relations:
+- rel: governed_by
+  target_id: references/dynamics/belt-stiffness-resonance
+  notes: Belt axial rigidity EA governs span spring stiffness k = EA / L and axis natural frequency.
+- rel: governed_by
+  target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+  notes: Includes tooth-flank shear stiffness, pulley wrap flexural compliance, and dynamic stiffening factor.
+sources:
+- type: product_page
+  title: Gates PowerGrip 2GT Width-Scaled Engineering Data
+  url: https://www.gates.com/us/en/power-transmission/synchronous-belts.html
+  accessed: '2026-11-26'
+  notes: 'Experimental (extrapolated from Gates 2GT per-mm stiffness): rarely built on 3D printers due to custom
+    wide-belt hardware.'
+notes: 'Experimental (extrapolated from Gates 2GT per-mm stiffness): rarely built on 3D printers due to custom wide-belt
+  hardware.'
+updated: '2026-11-26'

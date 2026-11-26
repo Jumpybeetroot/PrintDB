@@ -1,0 +1,37 @@
+id: materials/siraya-tech-fibreheart-pet-cf
+schema_version: 1
+record_type: material
+category: materials
+name: Siraya Tech Fibreheart PET-CF (Annealed)
+manufacturer: Siraya Tech
+model: Fibreheart PET-CF
+aliases:
+  - Siraya Tech PET-CF
+tags:
+  - filament
+  - pet-cf
+  - carbon-fiber
+  - annealed
+  - low-creep
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PET + Carbon Fiber (10-15%)
+  density_g_per_cm3: 1.30
+  tensile_modulus_mpa: 6700.0
+  flexural_modulus_mpa: 5900.0
+  yield_strength_mpa: 73.0
+  hd_temp_c: 118.0
+  glass_transition_c: 80.0
+  melt_temp_c: 250.0
+  print_temp_c: 300.0
+  bed_temp_c: 70.0
+sources:
+  - type: datasheet
+    title: Siraya Tech Fibreheart PET-CF Technical Data Sheet
+    url: https://siraya.tech/
+    accessed: "2026-11-26"
+    notes: Annealed values (E 6700 MPa, UTS 73 MPa, Flex E 5900 MPa, HDT 118 C @ 1.8 MPa / 176 C @ 0.45 MPa); unannealed E 5950 MPa, UTS 74 MPa, Flex E 5600 MPa, HDT 76.6 C @ 1.8 MPa. Print 280-320 C, bed 60-80 C.
+notes: High-stiffness annealed PET-CF with low moisture absorption and strong creep resistance for gantry brackets and Carbonara rail inserts.
+updated: "2026-11-26"

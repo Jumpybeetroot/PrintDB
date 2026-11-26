@@ -1,0 +1,34 @@
+id: components/sensors/btt-s2dw-v1-usb
+schema_version: 1
+record_type: component
+category: sensors
+name: BigTreeTech S2DW V1.0 (LIS2DW12TR USB-C / RP2040)
+manufacturer: BigTreeTech
+model: S2DW V1.0
+aliases:
+  - BTT S2DW
+  - BTT LIS2DW USB
+tags:
+  - accelerometer
+  - lis2dw
+  - usb
+  - rp2040
+  - input-shaper
+  - btt
+verification: datasheet
+specs:
+  sensor_type: accelerometer
+  interface: usb
+  kalico_sensor_type: lis2dw
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/input-shaping-zv-mzv-ei
+    notes: Low-noise STMicroelectronics LIS2DW12TR accelerometer over RP2040 USB-C for Shake&Tune / Klipper input shaping
+sources:
+  - type: datasheet
+    title: BigTreeTech S2DW V1.0 Official Wiki
+    url: https://bttwiki.com/
+    accessed: "2026-11-26"
+    notes: 33.25x15.5 mm PCB, RP2040 USB-C MCU bridging internal 4-line SPI to LIS2DW12TR. Bare PCB mass omitted pending scale measurement (~3-5 g).
+notes: Lower-noise USB-C LIS2DW12TR alternative to ADXL345 for cleaner resonance PSD spectrograms.
+updated: "2026-11-26"

@@ -1,0 +1,46 @@
+id: components/fans/noctua-nf-a4x10-24v-pwm
+schema_version: 1
+record_type: component
+category: fans
+name: Noctua NF-A4x10 24V PWM (4010 Axial)
+manufacturer: Noctua
+model: NF-A4x10 24V PWM
+aliases:
+  - Noctua 4010 24V PWM
+  - NF-A4x10 24V
+tags:
+  - fan
+  - axial
+  - "4010"
+  - 24v
+  - pwm
+  - quiet
+  - noctua
+verification: datasheet
+specs:
+  size_code: "4010"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.045
+  power_w: 1.08
+  max_rpm: 5000.0
+  max_airflow_cfm: 5.24
+  max_static_pressure_pa: 19.1
+  bearing_type: sso2
+  pwm_control: true
+  tach_output: true
+  noise_dba: 19.6
+  mass_g: 15.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Ultra-quiet (19.6 dBA) but low static pressure (19.1 Pa / 1.95 mmH2O); monitor hotend heat creep in hot chambers
+sources:
+  - type: datasheet
+    title: Noctua NF-A4x10 24V PWM Official Technical Specification
+    url: https://noctua.at/en/nf-a4x10-24v-pwm
+    accessed: "2026-11-26"
+    notes: 40x40x10 mm, 24 V native, 0.045 A, 1.08 W, 5000 RPM (4100 w/ LNA), 8.9 m^3/h (5.24 CFM), 1.95 mmH2O (19.1 Pa), SSO2 bearing, 4-pin PWM+tach, 19.6 dBA, 15.0 g bare.
+notes: Native 24V ultra-quiet 4-pin PWM 4010 axial fan; well-suited for electronics cooling or open-air low-temp hotends.
+updated: "2026-11-26"

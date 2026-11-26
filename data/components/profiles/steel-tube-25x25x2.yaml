@@ -1,0 +1,38 @@
+id: components/profiles/steel-tube-25x25x2
+schema_version: 1
+record_type: component
+category: profiles
+name: Steel Square Tube 25x25x2.0mm
+manufacturer: Generic
+model: STEEL-TUBE-25X25X2
+aliases:
+- steel_tube_25x25x2
+- Steel Square Tube 25x25x2.0mm
+tags:
+- profile
+- tube
+- structure
+verification: calculated
+specs:
+  profile_type: tube
+  outer_width_mm: 25.0
+  outer_height_mm: 25.0
+  area_mm2: 184.0
+  iy_mm4: 16345.33
+  iz_mm4: 16345.33
+  j_mm4: 24334.0
+  mass_g_per_m: 1444.4
+  default_material_id: materials/steel-4140
+  wall_thickness_mm: 2.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: paper
+  title: Hollow Square Tube Section Formula (25x25x2.0 mm Steel)
+  url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=m4140a
+  accessed: '2026-11-26'
+  notes: Welded/structural 25x25x2.0 mm steel square frame tube.
+notes: Welded/structural 25x25x2.0 mm steel square frame tube.
+updated: '2026-11-26'

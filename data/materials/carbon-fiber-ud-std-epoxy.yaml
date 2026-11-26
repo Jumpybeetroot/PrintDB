@@ -1,0 +1,45 @@
+id: materials/carbon-fiber-ud-std-epoxy
+schema_version: 1
+record_type: material
+category: materials
+name: Carbon Fiber Tube — UD-Rich 0/90 (Std Epoxy, Tg 80 C)
+manufacturer: Generic
+aliases:
+- UD CF Tube
+- Standard Epoxy CF Tube
+tags:
+- composite
+- carbon-fiber
+- tube
+- gantry
+verification: datasheet
+specs:
+  material_class: composite
+  polymer_or_alloy: UD-Rich T300/T700 Carbon / Std Epoxy
+  density_g_per_cm3: 1.55
+  tensile_modulus_mpa: 115000.0
+  poissons_ratio: 0.28
+  yield_strength_mpa: 480.0
+  damping_ratio: 0.022
+  thermal_conductivity_w_per_mk: 8.0
+  specific_heat_j_per_kgk: 1050.0
+  cte_um_per_mk: 0.6
+  shear_modulus_mpa: 5000.0
+  glass_transition_c: 80.0
+  hd_temp_c: 75.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+- rel: governed_by
+  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+sources:
+- type: datasheet
+  title: Torayca T300/T700S UD Roll-Wrapped Tube CLT Estimate
+  url: https://www.toraycma.com/products/carbon-fiber/
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (carbon_fiber_tube).
+notes: Engineering properties for Carbon Fiber Tube — UD-Rich 0/90 (Std Epoxy, Tg 80 C) (E = 115000.0 MPa, rho =
+  1.55 g/cm^3).
+updated: '2026-11-26'

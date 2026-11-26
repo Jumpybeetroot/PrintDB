@@ -1,0 +1,45 @@
+id: components/fans/gdstime-gda4010-24v-dual-ball
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDA4010 24V Dual Ball Axial (7500 RPM)
+manufacturer: GDSTIME
+model: GDA4010-24V-DBB
+aliases:
+  - GDSTIME 4010 Axial 24V
+  - GDA4010 24V
+tags:
+  - fan
+  - axial
+  - "4010"
+  - 24v
+  - hotend-cooling
+  - gdstime
+verification: datasheet
+specs:
+  size_code: "4010"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.04
+  power_w: 0.90
+  max_rpm: 7500.0
+  max_airflow_cfm: 8.29
+  max_static_pressure_pa: 29.9
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 29.8
+  mass_g: 15.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: 8.29 CFM / 29.9 Pa (0.12 inH2O) 4010 axial fan
+sources:
+  - type: product_page
+    title: GDSTIME GDA4010 24V Dual Ball 7500 RPM Specification (West3D / 3DLabTech)
+    url: https://west3d.com/products/gdstime-dc-24v-40x40x10-axial-fan-gda4010-7-blades-dual-ball-bearing-7500rpm-9w-04a-xh254-4010
+    accessed: "2026-11-26"
+    notes: 40x40x10 mm, 24 V, 0.04 A, 0.9 W, 7500 RPM, 8.29 CFM, 0.12 inH2O (29.9 Pa), dual ball bearing, <29.8 dBA, 15.0 g.
+notes: Standard budget dual-ball-bearing 4010 24V axial hotend cooling fan used in Voron kits.
+updated: "2026-11-26"

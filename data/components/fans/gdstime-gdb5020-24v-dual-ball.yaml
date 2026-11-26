@@ -1,0 +1,43 @@
+id: components/fans/gdstime-gdb5020-24v-dual-ball
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDB5020 24V Dual Ball Blower (5000 RPM)
+manufacturer: GDSTIME
+model: GDB5020-24V-DBB
+aliases:
+  - GDSTIME 5020 Blower 24V
+  - GDB5020 24V
+tags:
+  - fan
+  - blower
+  - "5020"
+  - 24v
+  - part-cooling
+  - gdstime
+verification: datasheet
+specs:
+  size_code: "5020"
+  fan_type: blower
+  dimensions_mm: [50.0, 50.0, 20.0]
+  voltage_v: 24.0
+  rated_current_a: 0.08
+  max_rpm: 5000.0
+  max_airflow_cfm: 4.6
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 38.7
+  mass_g: 29.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Deep-impeller 5020 centrifugal blower for lower tonal pitch than 5015 blowers
+sources:
+  - type: product_page
+    title: GDSTIME GDB5020 24V Dual Ball Specification (HTA3D)
+    url: https://hta3d.com/
+    accessed: "2026-11-26"
+    notes: 50x50x20 mm, 24 V, 0.08-0.10 A, 5000 RPM, 4.6 CFM, static pressure varies 39-131 Pa by sub-revision (omitted), dual ball, 38.7 dBA, 29.0 g.
+notes: 20 mm thick 5020 24V dual-ball centrifugal blower used on higher-clearance part-cooling shrouds.
+updated: "2026-11-26"

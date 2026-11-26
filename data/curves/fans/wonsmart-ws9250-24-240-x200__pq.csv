@@ -1,0 +1,4 @@
+airflow_cfm,static_pressure_pa,voltage_v
+0.0,8500.0,24.0
+17.657,6000.0,24.0
+33.549,0.0,24.0

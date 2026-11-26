@@ -1,0 +1,38 @@
+id: components/profiles/al-tube-20x20x2
+schema_version: 1
+record_type: component
+category: profiles
+name: Aluminum Square Tube 20x20x2.0mm
+manufacturer: Generic
+model: AL-TUBE-20X20X2
+aliases:
+- al_tube_20x20x2
+- Aluminum Square Tube 20x20x2.0mm
+tags:
+- profile
+- tube
+- structure
+verification: calculated
+specs:
+  profile_type: tube
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  area_mm2: 144.0
+  iy_mm4: 7872.0
+  iz_mm4: 7872.0
+  j_mm4: 11664.0
+  mass_g_per_m: 388.8
+  default_material_id: materials/aluminum-6061-t6
+  wall_thickness_mm: 2.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+- type: paper
+  title: Hollow Square Tube Section Formula (20x20x2.0 mm Al 6061-T6)
+  url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma6061t6
+  accessed: '2026-11-26'
+  notes: 20x20x2.0 mm seamless aluminum square tube (higher closed-cell J than open T-slot 2020).
+notes: 20x20x2.0 mm seamless aluminum square tube (higher closed-cell J than open T-slot 2020).
+updated: '2026-11-26'

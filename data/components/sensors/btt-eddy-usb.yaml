@@ -1,0 +1,33 @@
+id: components/sensors/btt-eddy-usb
+schema_version: 1
+record_type: component
+category: sensors
+name: BigTreeTech Eddy (USB) Eddy-Current Probe
+manufacturer: BigTreeTech
+model: Eddy USB
+aliases:
+  - BTT Eddy USB
+  - BigTreeTech Eddy
+tags:
+  - probe
+  - eddy-current
+  - usb
+  - rp2040
+  - btt
+  - klipper
+  - kalico
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: usb
+  kalico_sensor_type: ldc1612
+  max_temp_c: 60.0
+  mass_g: 6.0
+sources:
+  - type: github
+    title: BigTreeTech Eddy Official GitHub & Specification
+    url: https://github.com/bigtreetech/Eddy
+    accessed: "2026-11-26"
+    notes: 6.0 g, 5 V / 30 mA, RP2040 USB MCU + LDC1612 eddy-current IC, 0.5 um standard error, max 60 C ambient.
+notes: High-speed USB eddy-current rapid bed mesh scanner based on TI LDC1612 and RP2040.
+updated: "2026-11-26"

@@ -1,0 +1,42 @@
+id: components/belts/generic-2gt-10mm-rubber-aramid
+schema_version: 1
+record_type: component
+category: belts
+name: 2GT 10mm Rubber + Aramid (Kevlar) Core Belt
+manufacturer: Generic
+model: 2GT-10-Aramid-EPDM
+aliases:
+- 2GT-10-Aramid-EPDM
+tags:
+- 2gt
+- belt
+- 10mm
+- awd
+- monolith
+- aramid
+verification: community_reported
+specs:
+  profile: 2GT
+  pitch_mm: 2.0
+  width_mm: 10.0
+  core_material: aramid
+  body_material: epdm
+  mass_g_per_m: 13.2
+  tensile_stiffness_n_per_strain: 34700.0
+  dynamic_stiffening_ratio: 2.0
+  tooth_stiffness_n_per_m_mm: 55000.0
+  min_pulley_diameter_mm: 12.0
+  max_working_tension_n: 110.0
+relations:
+- rel: governed_by
+  target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+  notes: Benchmarked in CloakedWayne Road-to-50k matched-tension 10 mm core shootout.
+sources:
+- type: measurement
+  title: Monolith Discord Matched-Tension 10mm Belt Core Shootout (CloakedWayne)
+  accessed: '2026-11-26'
+  notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): Rubber + Aramid (Kevlar) 2GT
+    achieved 119.4 Hz ZV @ 266 Hz pluck (~+5% higher resonance than fiberglass at matched tension).'
+notes: 'Monolith Discord matched-tension 10 mm belt core shootout (~20 lbf / 89 N): Rubber + Aramid (Kevlar) 2GT
+  achieved 119.4 Hz ZV @ 266 Hz pluck (~+5% higher resonance than fiberglass at matched tension).'
+updated: '2026-11-26'

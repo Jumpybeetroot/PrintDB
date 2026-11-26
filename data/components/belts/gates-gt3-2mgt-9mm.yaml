@@ -1,0 +1,52 @@
+id: components/belts/gates-gt3-2mgt-9mm
+schema_version: 1
+record_type: component
+category: belts
+name: Gates PowerGrip GT3 2MGT 9mm Belt
+manufacturer: Gates
+model: PowerGrip GT3 2MGT-9
+aliases:
+  - Gates GT3 9mm
+  - 2MGT-9
+tags:
+  - belt
+  - 2mgt
+  - gt3
+  - 9mm
+  - fiberglass
+  - gates
+  - awd
+verification: calculated
+field_provenance:
+  profile: datasheet
+  pitch_mm: datasheet
+  width_mm: datasheet
+  core_material: datasheet
+  mass_g_per_m: calculated
+specs:
+  profile: 2MGT
+  pitch_mm: 2.0
+  width_mm: 9.0
+  total_height_mm: 1.52
+  tooth_height_mm: 0.75
+  core_material: fiberglass
+  body_material: neoprene_nylon_facing
+  mass_g_per_m: 12.6
+  min_pulley_diameter_mm: 12.0
+  max_working_tension_n: 41.2
+  breaking_strength_n: 765.0
+relations:
+  - rel: variant_of
+    target_id: components/belts/gates-gt3-2mgt-10mm
+    notes: 9 mm width version of Gates PowerGrip GT3 2MGT fiberglass-cord timing belt
+  - rel: governed_by
+    target_id: references/dynamics/belt-stiffness-resonance
+    notes: GT3 2MGT fiberglass belt profile (1.52 mm height) for 9 mm CoreXY/AWD gantries
+sources:
+  - type: datasheet
+    title: Gates PowerGrip GT3 2MGT Technical Catalog
+    url: https://www.gates.com/
+    accessed: "2026-11-26"
+    notes: 2.0 mm pitch, 0.75 mm tooth height, 1.52 mm total height, unit mass 1.4 g/m/mm (12.6 g/m), breaking strength ~765-774 N (85-86 N/mm), working tension 41.2 N (1.5x 6 mm 27.5 N).
+notes: 9 mm Gates PowerGrip GT3 2MGT timing belt offering improved tooth shear resistance on high-acceleration CoreXY drives.
+updated: "2026-11-26"

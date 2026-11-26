@@ -1,0 +1,39 @@
+id: materials/aluminum-7075-t6
+schema_version: 1
+record_type: material
+category: materials
+name: Aluminum 7075-T6
+manufacturer: Generic
+aliases:
+  - Al 7075-T6
+  - 7075-T6 Billet
+tags:
+  - metal
+  - aluminum
+  - cnc
+  - structural
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: 7075-T6 Aluminum Alloy
+  density_g_per_cm3: 2.81
+  tensile_modulus_mpa: 71700.0
+  shear_modulus_mpa: 26900.0
+  poissons_ratio: 0.33
+  yield_strength_mpa: 503.0
+  melt_temp_c: 477.0
+  thermal_conductivity_w_per_mk: 130.0
+  specific_heat_j_per_kgk: 960.0
+  cte_um_per_mk: 23.6
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: High-strength CNC gantry bracket and lightweight X-beam alloy
+sources:
+  - type: datasheet
+    title: MatWeb / ASM Aluminum 7075-T6 Alloy Reference
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Solidus 477 C (liquidus 635 C). Yield strength 503 MPa vs 276 MPa for 6061-T6 with nearly identical elastic modulus (~71.7 GPa).
+notes: Aerospace-grade high-yield aluminum used for thin-walled CNC XY-joints, motor mounts, and pocketed beams.
+updated: "2026-11-26"

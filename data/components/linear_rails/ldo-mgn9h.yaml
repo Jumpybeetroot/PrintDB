@@ -1,0 +1,43 @@
+id: components/linear_rails/ldo-mgn9h
+schema_version: 1
+record_type: component
+category: linear_rails
+name: LDO Motors MGN9H Linear Guideway (Scale-Weighed)
+manufacturer: LDO Motors
+model: MGN9H
+aliases:
+- MGN9H
+- LDO Motors MGN9H
+tags:
+- mgn9
+- linear-rail
+- motion
+verification: measured
+specs:
+  profile: MGN9
+  carriage_type: H
+  preload: Z1
+  rail_mass_g_per_m: 380.0
+  carriage_mass_g: 25.2
+  stack_height_mm: 10.0
+  dynamic_load_n: 2550.0
+  static_load_n: 4020.0
+  ball_diameter_mm: 1.588
+  roll_half_span_mm: 4.5
+  ball_rows_count: 2
+  effective_block_length_mm: 28.9
+  seal_drag_n: 0.35
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/hertzian-linear-rail-contact
+  notes: Ball diameter, roll half-span, and preload govern Hertzian carriage radial/roll/pitch contact stiffness.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: Carriage block and rail linear mass contribute directly to moving X/Y inertia.
+sources:
+- type: measurement
+  title: Monolith Discord 0.1g Scale Weigh-In (CloakedWayne)
+  accessed: '2026-11-26'
+  notes: Bare LDO MGN9H carriage block scale-weighed at 25.2 g each (50.4 g/pair without fasteners) on 0.1 g scale.
+notes: Bare LDO MGN9H carriage block scale-weighed at 25.2 g each (50.4 g/pair without fasteners) on 0.1 g scale.
+updated: '2026-11-26'

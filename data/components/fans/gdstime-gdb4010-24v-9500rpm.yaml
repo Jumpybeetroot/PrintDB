@@ -1,0 +1,47 @@
+id: components/fans/gdstime-gdb4010-24v-9500rpm
+schema_version: 1
+record_type: component
+category: fans
+name: GDSTIME GDB4010 24V Dual Ball Blower (9500 RPM)
+manufacturer: GDSTIME
+model: GDB4010-24V-9500
+aliases:
+  - GDSTIME 4010 Blower 24V
+  - GDB4010 9500RPM
+tags:
+  - fan
+  - blower
+  - "4010"
+  - 24v
+  - part-cooling
+  - gdstime
+  - a4t
+  - xol
+verification: datasheet
+specs:
+  size_code: "4010"
+  fan_type: blower
+  dimensions_mm: [40.0, 40.0, 10.0]
+  voltage_v: 24.0
+  rated_current_a: 0.08
+  power_w: 1.92
+  max_rpm: 9500.0
+  max_airflow_cfm: 3.62
+  max_static_pressure_pa: 57.3
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 35.0
+  mass_g: 12.0
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: Lightweight 12 g 4010 blower (3.62 CFM, 57.3 Pa) used in dual-4010 toolheads (A4T, Xol, Dragon Burner)
+sources:
+  - type: product_page
+    title: GDSTIME GDB4010 24V Dual Ball 9500 RPM Specification (West3D)
+    url: https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh254
+    accessed: "2026-11-26"
+    notes: 40x40x10 mm, 24 V, 0.08 A, 1.92 W, 9500 RPM, 3.62 CFM, 0.23 inH2O (57.3 Pa), dual ball bearing, 35.0 dBA, 12.0 g.
+notes: Standard 9500 RPM dual-ball 4010 24V blower commonly mounted in pairs on lightweight CoreXY toolheads.
+updated: "2026-11-26"

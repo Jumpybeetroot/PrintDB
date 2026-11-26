@@ -1,0 +1,28 @@
+id: components/sensors/generic-pl-08n2
+schema_version: 1
+record_type: component
+category: sensors
+name: Generic PL-08N2 Inductive Proximity Probe (8mm)
+manufacturer: Generic
+model: PL-08N2
+aliases:
+  - PL-08N2
+  - Heschen PL-08N2
+tags:
+  - probe
+  - inductive
+  - voron
+verification: datasheet
+specs:
+  sensor_type: probe
+  interface: gpio
+  kalico_sensor_type: probe
+  mass_g: 50.0
+sources:
+  - type: datasheet
+    title: Heschen / Generic PL-08N2 Inductive Proximity Sensor Specification
+    url: https://www.heschen.com/
+    accessed: "2026-11-26"
+    notes: NPN NC 6-36 VDC (10-30 VDC), 8.0 mm +/-10% sensing distance (18x18x1 mm iron), 17x17x35 mm housing, 200-300 mA load, ~50 g with ~2 m cable.
+notes: Common 8 mm-range inductive bed probe frequently used in Voron kits as an alternative to the Omron TL-Q5MC2-Z.
+updated: "2026-11-26"

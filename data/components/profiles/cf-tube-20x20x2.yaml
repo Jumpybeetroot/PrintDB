@@ -1,0 +1,42 @@
+id: components/profiles/cf-tube-20x20x2
+schema_version: 1
+record_type: component
+category: profiles
+name: Carbon Fiber Tube 20x20x2.0mm
+manufacturer: Generic
+model: CF-TUBE-20X20X2
+aliases:
+- cf_tube_20x20x2
+- Carbon Fiber Tube 20x20x2.0mm
+tags:
+- profile
+- tube
+- structure
+verification: calculated
+specs:
+  profile_type: tube
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  area_mm2: 138.85
+  iy_mm4: 7405.92
+  iz_mm4: 7405.92
+  j_mm4: 11952.87
+  mass_g_per_m: 215.22
+  default_material_id: materials/carbon-fiber-ud-high-tg
+  wall_thickness_mm: 2.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+- rel: governed_by
+  target_id: references/materials_mechanics/newmark-composite-beam-rail
+  notes: Calibrated via 268k-DOF 3D orthotropic Tet10 continuum FEA for bolted rail composite shear-lag and local
+    wall seat compliance.
+sources:
+- type: paper
+  title: Hollow Square Tube Roark Section Formula (20x20x2.0 mm)
+  url: https://www.toraycma.com/products/carbon-fiber/
+  accessed: '2026-11-26'
+  notes: 20x20x2.0 mm thick-wall square carbon fiber X-beam tube.
+notes: 20x20x2.0 mm thick-wall square carbon fiber X-beam tube.
+updated: '2026-11-26'

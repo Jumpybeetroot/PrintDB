@@ -1,0 +1,38 @@
+id: components/hotends/phaetus-rapido-1-hf
+schema_version: 1
+record_type: component
+category: hotends
+name: Phaetus Rapido 1 HF Hotend (115W 24V)
+manufacturer: Phaetus
+model: Rapido 1 HF
+aliases:
+  - Rapido V1 HF
+  - Phaetus Rapido HF
+tags:
+  - hotend
+  - v6
+  - ceramic-heater
+  - high-flow
+  - phaetus
+verification: datasheet
+specs:
+  max_temp_c: 290.0
+  heater_power_w: 115.0
+  heater_voltage_v: 24.0
+  thermistor_type: ATC Semitec 104NT-4
+  nozzle_standard: V6
+  overall_length_mm: 75.0
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  mass_g: 50.5
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Cylindrical 115 W (+/-8%) ceramic ring heater with fast heat-up
+sources:
+  - type: datasheet
+    title: Phaetus Rapido 1 HF Official Manual & Datasheet
+    url: https://www.phaetus.com/
+    accessed: "2026-11-26"
+    notes: 50.5 g net mass, 75.0 mm OAL x 24.0 mm dia, 115 W (+/-8%) 24 V cylindrical ceramic heater, 4x M2.5 Dragon flange + groove adapter, V6 nozzle.
+notes: First-generation Phaetus Rapido HF cylindrical ceramic hotend (distinct from Rapido 2's replaceable planar ceramic heater).
+updated: "2026-11-26"

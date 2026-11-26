@@ -1,0 +1,45 @@
+id: materials/bambu-ppa-cf
+schema_version: 1
+record_type: material
+category: materials
+name: Bambu Lab PPA-CF
+manufacturer: Bambu Lab
+model: PPA-CF
+aliases:
+  - Bambu PPA-CF
+  - Polyphthalamide Carbon Fiber
+tags:
+  - filament
+  - ppa-cf
+  - carbon-fiber
+  - high-temp
+  - structural
+  - awd
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: PPA-CF (Polyphthalamide + Carbon Fiber)
+  density_g_per_cm3: 1.25
+  tensile_modulus_mpa: 11800.0
+  flexural_modulus_mpa: 9860.0
+  yield_strength_mpa: 168.0
+  creep_limit_n: 120.0
+  hd_temp_c: 196.0
+  glass_transition_c: 85.0
+  melt_temp_c: 258.0
+  print_temp_c: 295.0
+  bed_temp_c: 110.0
+field_provenance:
+  creep_limit_n: community_reported
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: High-temp extrusion at 280-310 C requires all-metal hotend
+sources:
+  - type: datasheet
+    title: Bambu Lab PPA-CF Technical Data Sheet
+    url: https://bambulab.com/
+    accessed: "2026-11-26"
+    notes: ISO 1183 density 1.25 g/cm^3, ISO 527 X-Y tensile modulus 11800 +/- 670 MPa, tensile strength 168 +/- 4 MPa (Z 57 MPa), ISO 178 flexural modulus 9860 +/- 480 MPa, ISO 75 HDT 196 C @ 1.8 MPa (227 C @ 0.45 MPa), Tg 85 C, Tm 258 C.
+notes: High-stiffness structural carbon-fiber polyphthalamide widely used for AWD motor mounts, XY-joints, and high-chamber-temp gantry parts.
+updated: "2026-11-26"

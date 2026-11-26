@@ -1,0 +1,36 @@
+id: components/sensors/voron-tap-printed
+schema_version: 1
+record_type: component
+category: sensors
+name: Voron Tap Printed Carriage (ABS/ASA Sliding Rail Probe)
+manufacturer: Voron Design
+model: Voron Tap R8
+aliases:
+- Printed Tap
+- Voron Tap
+tags:
+- probe
+- z-probe
+- tap
+- optical
+- voron
+- printed
+verification: community_reported
+specs:
+  sensor_type: probe
+  interface: gpio
+  mass_g: 78.0
+relations:
+- rel: mounts_to
+  target_id: components/linear_rails/hiwin-mgn12h
+  notes: Mounts between X-axis MGN12H carriage and toolhead body.
+sources:
+- type: github
+  title: Voron Design Official Voron-Tap Repository
+  url: https://github.com/VoronDesign/Voron-Tap
+  accessed: '2026-11-26'
+  notes: 3D-printed ABS/ASA MGN9 sliding-rail nozzle-probing carriage (+78 g added mass, -8.5 mm forward CoG shift,
+    ~0.34x effective carriage stiffness factor; ~18-30 Hz shaper drop vs static eddy probe).
+notes: 3D-printed ABS/ASA MGN9 sliding-rail nozzle-probing carriage (+78 g added mass, -8.5 mm forward CoG shift,
+  ~0.34x effective carriage stiffness factor; ~18-30 Hz shaper drop vs static eddy probe).
+updated: '2026-11-26'

@@ -1,0 +1,44 @@
+id: components/hotends/e3d-revo-voron-hf-60w
+schema_version: 1
+record_type: component
+category: hotends
+name: E3D Revo Voron High Flow (60W 24V)
+manufacturer: E3D
+model: Revo Voron HF 60W
+aliases:
+  - Revo Voron HF
+  - E3D Revo 60W HF
+tags:
+  - hotend
+  - revo
+  - high-flow
+  - 24v
+  - voron
+verification: datasheet
+specs:
+  max_temp_c: 300.0
+  max_flow_mm3_per_s: 27.0
+  heater_power_w: 60.0
+  heater_voltage_v: 24.0
+  thermistor_type: ATC Semitec 104NT-4-R025H42G
+  nozzle_standard: Revo High Flow
+  mount_pattern: Voron Rigid Mount
+  mass_g: 25.0
+relations:
+  - rel: variant_of
+    target_id: components/hotends/e3d-revo-voron
+    notes: 60 W High Flow HeaterCore + Revo HF internal-channel nozzle upgrade
+  - rel: compatible_with
+    target_id: components/sensors/atc-semitec-104nt-4
+    notes: Integrated ATC Semitec 104NT-4 thermistor in Revo HeaterCore
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: 60 W PTC-style ceramic HeaterCore thermal capacitance
+sources:
+  - type: datasheet
+    title: E3D Revo High Flow 60W Official Datasheet
+    url: https://e3d-online.com/products/revo-high-flow-nozzles
+    accessed: "2026-11-26"
+    notes: 25 g Revo Voron assembly, 60 W 24 V HeaterCore, 300 C max, 0.4 mm HF nozzle rated 16 mm^3/s PLA / 26 mm^3/s ASA / 27 mm^3/s PETG (0.6 mm up to 31 mm^3/s; 1.2-1.4 mm up to 52 mm^3/s).
+notes: High-flow 60W configuration of the rigid-mount E3D Revo Voron using split-channel Revo HF nozzles.
+updated: "2026-11-26"

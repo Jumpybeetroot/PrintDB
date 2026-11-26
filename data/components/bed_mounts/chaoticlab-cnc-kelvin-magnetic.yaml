@@ -1,0 +1,37 @@
+id: components/bed_mounts/chaoticlab-cnc-kelvin-magnetic
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: CNC N48SH Magnetic Kelvin Kinematic (MRW / ChaoticLab)
+manufacturer: MRW / ChaoticLab
+model: CNC Kelvin Mag
+aliases:
+- cnc_kelvin_magnetic
+- CNC Kelvin Mag
+tags:
+- bed-mount
+- kinematic
+- bed
+verification: calculated
+specs:
+  mount_points_count: 3
+  kinematic_type: kinematic
+  axial_stiffness_n_per_mm: 42000.0
+  lateral_stiffness_n_per_mm: 30000.0
+  thermal_restraint_n_per_mm: 0.0
+  standoff_height_mm: 15.0
+  damping_delta_ratio: 0.001
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: paper
+  title: CNC N48SH Magnetic Kelvin Kinematic Bed Mount (Cone-Groove-Flat)
+  url: https://github.com/VoronDesign/Voron-Trident
+  accessed: '2026-11-26'
+  notes: '3-point CNC aluminum Kelvin coupling (cone + V-groove + flat) with hardened steel balls and 150C N48SH
+    magnetic preload: zero thermal taco and very high Hertzian Z stiffness'
+notes: '3-point CNC aluminum Kelvin coupling (cone + V-groove + flat) with hardened steel balls and 150C N48SH magnetic
+  preload: zero thermal taco and very high Hertzian Z stiffness'
+updated: '2026-11-26'

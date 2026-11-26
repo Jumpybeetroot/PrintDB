@@ -1,0 +1,37 @@
+id: assemblies/gantries/ldo-monolith-cnc-xy-joints-mgn9h-pair
+schema_version: 1
+record_type: assembly
+category: gantries
+name: LDO Monolith CNC XY-Joints + LDO MGN9H Carriages (Pair)
+manufacturer: LDO Motors / Monolith
+aliases:
+- LDO CNC XY-Joint + MGN9H
+tags:
+- gantry
+- xy-joint
+- cnc
+- mgn9h
+- monolith
+verification: measured
+specs:
+  mount_interface: mgn9h-y-rail
+  printed_mass_g: 0.0
+  hardware_mass_g: 202.2
+  misc_mass_g: 0.0
+  dressed_mass_g: 202.2
+printed_parts: []
+bom:
+- component_id: assemblies/gantries/ldo-monolith-cnc-6061-xy-joints-pair
+  qty: 1
+- component_id: components/linear_rails/ldo-mgn9h
+  qty: 2
+relations:
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: measurement
+  title: Monolith Discord XY-Joint Weigh-In (CloakedWayne, 0.1g Scale)
+  accessed: '2026-11-26'
+  notes: 101.1 g each / 202.2 g pair (add ~8 g X-beam fasteners -> ~210 g).
+notes: Dressed LDO CNC XY-joints mounted on LDO MGN9H carriages (202.2 g pair; ~210 g with X-beam fasteners).
+updated: '2026-11-26'

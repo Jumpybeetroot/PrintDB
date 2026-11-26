@@ -1,0 +1,45 @@
+id: components/fans/delta-afb0424vhb
+schema_version: 1
+record_type: component
+category: fans
+name: Delta AFB0424VHB (4015 24V Dual Ball Axial)
+manufacturer: Delta Electronics
+model: AFB0424VHB
+aliases:
+  - Delta 4015 24V
+  - AFB0424VHB
+tags:
+  - fan
+  - axial
+  - "4015"
+  - 24v
+  - hotend-cooling
+  - delta
+verification: datasheet
+specs:
+  size_code: "4015"
+  fan_type: axial
+  dimensions_mm: [40.0, 40.0, 15.0]
+  voltage_v: 24.0
+  rated_current_a: 0.10
+  power_w: 2.40
+  max_rpm: 9500.0
+  max_airflow_cfm: 13.0
+  max_static_pressure_pa: 114.3
+  bearing_type: dual_ball
+  pwm_control: false
+  tach_output: false
+  noise_dba: 36.5
+  mass_g: 25.85
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High-pressure 4015 axial (13.0 CFM, 114.3 Pa) for high-temp enclosed hotend heatsink cooling
+sources:
+  - type: datasheet
+    title: Delta Electronics AFB0424VHB Official Datasheet (DigiKey)
+    url: https://www.digikey.com/en/products/detail/delta-electronics/AFB0424VHB/2560370
+    accessed: "2026-11-26"
+    notes: 40x40x15 mm, 24 V, 0.10 A, 2.40 W, 9500 RPM, 13.0 CFM, 0.459 inH2O (114.3 Pa), dual ball bearing, 36.5 dBA, 25.85 g.
+notes: High-static-pressure 4015 24V axial fan suited for hotend heatsinks in heated chambers.
+updated: "2026-11-26"

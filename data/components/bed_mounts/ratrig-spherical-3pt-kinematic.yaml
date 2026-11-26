@@ -1,0 +1,37 @@
+id: components/bed_mounts/ratrig-spherical-3pt-kinematic
+schema_version: 1
+record_type: component
+category: bed_mounts
+name: RatRig V-Core 3/4 3-Pt Spherical Pivot Kinematic
+manufacturer: RatRig
+model: RatRig Spherical 3-Pt
+aliases:
+- spherical_3pt_ratrig
+- RatRig Spherical 3-Pt
+tags:
+- bed-mount
+- semi-kinematic
+- bed
+verification: cad_estimate
+specs:
+  mount_points_count: 3
+  kinematic_type: semi_kinematic
+  axial_stiffness_n_per_mm: 30000.0
+  lateral_stiffness_n_per_mm: 20000.0
+  thermal_restraint_n_per_mm: 1500.0
+  standoff_height_mm: 15.0
+  damping_delta_ratio: 0.002
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+  notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+- type: cad
+  title: RatRig V-Core 3 / 4 3-Point Spherical Pivot Kinematic Bed Mount
+  url: https://github.com/Rat-Rig/V-core-3
+  accessed: '2026-11-26'
+  notes: '3-point spherical ball-socket Z-arm pivots with radial thermal glide slot: eliminates tramming bind on
+    large 300-500mm beds with high vertical Tap stiffness'
+notes: '3-point spherical ball-socket Z-arm pivots with radial thermal glide slot: eliminates tramming bind on large
+  300-500mm beds with high vertical Tap stiffness'
+updated: '2026-11-26'

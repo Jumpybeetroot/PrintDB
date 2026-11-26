@@ -1,0 +1,33 @@
+id: materials/polymaker-polylite-abs
+schema_version: 1
+record_type: material
+category: materials
+name: Polymaker PolyLite ABS
+manufacturer: Polymaker
+model: PolyLite ABS
+aliases:
+  - PolyLite ABS
+  - Polymaker ABS
+tags:
+  - filament
+  - abs
+  - voron
+  - enclosed
+  - structural
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ABS (Acrylonitrile Butadiene Styrene)
+  density_g_per_cm3: 1.12
+  tensile_modulus_mpa: 2246.6
+  flexural_modulus_mpa: 2127.2
+  hd_temp_c: 98.0
+  glass_transition_c: 101.0
+sources:
+  - type: datasheet
+    title: Polymaker PolyLite ABS Official Technical Data Sheet
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: Density 1.12 g/cm^3 @ 23 C, ISO 527 XY Young's modulus 2246.6 +/- 58.2 MPa (Z 2080.9 +/- 92.7 MPa), ISO 178 XY bending modulus 2127.2 +/- 29.9 MPa, DSC Tg 101 C, ISO 75 HDT 98 C @ 1.8 MPa (100 C @ 0.45 MPa), Vicat 104 C.
+notes: Community benchmark pure ABS filament recommended in VORONDesign #voron_tap pins for reliable ~60 C chamber performance (unlike modified ABS+ blends that creep above ~45 C).
+updated: "2026-11-26"

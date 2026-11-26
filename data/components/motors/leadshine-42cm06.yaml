@@ -1,0 +1,44 @@
+id: components/motors/leadshine-42cm06
+schema_version: 1
+record_type: component
+category: motors
+name: Leadshine 42CM06
+manufacturer: Leadshine
+model: Leadshine 42CM06
+aliases:
+- 42CM06
+- Leadshine NEMA17 0.6Nm
+tags:
+- nema17
+- 1-8deg
+- corexy
+- low-resistance
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 47.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.6
+  rated_current_a: 2.5
+  phase_resistance_ohm: 0.9
+  phase_inductance_mh: 1.6
+  rotor_inertia_g_cm2: 72.0
+  max_temp_c: 130.0
+  shaft_diameter_mm: 5.0
+  mass_g: 350.0
+relations:
+- rel: governed_by
+  target_id: references/electromechanical/stepper-torque-bemf
+  notes: Phase inductance (1.6 mH), resistance (0.9 ohm), and rotor inertia (72.0 g*cm^2) govern high-RPM torque
+    roll-off and thermal equilibrium.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+  notes: CoreXY A/B or AWD drive actuator.
+sources:
+- type: datasheet
+  title: Leadshine 42CM06 Official Technical Datasheet
+  url: https://www.leadshine.com/product-detail/42CM06.html
+  accessed: '2026-11-26'
+  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
+notes: 47 mm 1.8 deg low-resistance (0.9 ohm), 1.6 mH NEMA 17 rated at 0.60 N*m holding torque.
+updated: '2026-11-26'

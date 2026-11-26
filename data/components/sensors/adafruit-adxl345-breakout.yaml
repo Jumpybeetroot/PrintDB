@@ -1,0 +1,35 @@
+id: components/sensors/adafruit-adxl345-breakout
+schema_version: 1
+record_type: component
+category: sensors
+name: Adafruit ADXL345 3-Axis Accelerometer Breakout
+manufacturer: Adafruit
+model: ADXL345 Breakout
+aliases:
+  - ADXL345 Breakout
+  - Adafruit ADXL345
+tags:
+  - accelerometer
+  - adxl345
+  - input-shaper
+  - spi
+  - klipper
+  - kalico
+verification: datasheet
+specs:
+  sensor_type: accelerometer
+  interface: spi
+  kalico_sensor_type: adxl345
+  mass_g: 1.27
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/input-shaping-zv-mzv-ei
+    notes: 3200 Hz SPI accelerometer used for Klipper/Kalico SHAPER_CALIBRATE resonance sweeps
+sources:
+  - type: datasheet
+    title: Adafruit ADXL345 Breakout Official Specification
+    url: https://www.adafruit.com/
+    accessed: "2026-11-26"
+    notes: Bare PCB without headers 1.27 g, 25x19x3.14 mm, Analog Devices ADXL345 over SPI (or I2C).
+notes: Lightweight 1.27 g bare ADXL345 breakout board minimizing parasitic sensor mass during input-shaper calibration.
+updated: "2026-11-26"

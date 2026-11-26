@@ -1,0 +1,40 @@
+id: materials/titanium-grade5-ti6al4v
+schema_version: 1
+record_type: material
+category: materials
+name: Titanium Grade 5 (Ti-6Al-4V)
+manufacturer: Generic
+aliases:
+- Ti-6Al-4V
+- Grade 5 Titanium
+- Ti64
+tags:
+- metal
+- titanium
+- heatbreak
+- backer
+- gantry
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: Ti-6Al-4V (Grade 5 Titanium)
+  density_g_per_cm3: 4.43
+  tensile_modulus_mpa: 113800.0
+  poissons_ratio: 0.34
+  yield_strength_mpa: 880.0
+  damping_ratio: 0.01
+  thermal_conductivity_w_per_mk: 6.7
+  specific_heat_j_per_kgk: 526.0
+  cte_um_per_mk: 8.6
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/gantry-beam-deflection
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+sources:
+- type: datasheet
+  title: ASM MatWeb — Titanium Ti-6Al-4V (Grade 5) Annealed
+  url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=mtp641
+  accessed: '2026-11-26'
+  notes: Synced from PrintSim MATERIAL_CATALOG (titanium_grade5).
+notes: Engineering properties for Titanium Grade 5 (Ti-6Al-4V) (E = 113800.0 MPa, rho = 4.43 g/cm^3).
+updated: '2026-11-26'
