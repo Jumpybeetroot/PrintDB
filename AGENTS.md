@@ -30,9 +30,9 @@ Read this file first before modifying or querying PrintDB.
    - Extract structured specs into YAML and curve data into CSV (`data/curves/`), and record the datasheet `url`, optional `archive_url`, `sha256` hash, and `accessed` date in `sources`.
 4. **Search before adding to prevent duplicates.**
    - Check aliases, alternate part numbers, and both `data/` and `local/` before creating a new file.
-5. **Respect `data/` vs. `local/` separation.**
-   - `data/` is Git-tracked community truth — every file must pass `printdb validate` and cite sources.
-   - `local/` is gitignored for personal measurements, prototypes, and `local/inbox/` raw files. Never commit `local/` or `build/`.
+5. **Respect `data/` vs. `local/` separation (Default to `data/` for verified findings).**
+   - `data/` is Git-tracked community truth — every file must pass `printdb validate --community-only`, pass `printdb lint` (including `related_ids` on references), and cite sources. Use `printdb_add_record(..., target="data")` by default for all verified datasheets, weigh-ins, curves, materials, and physics references (or promote with `printdb_promote(all_local=True)` before finishing).
+   - `local/` is gitignored strictly for private/unreleased prototypes and `local/inbox/` raw files. Never commit `local/` or `build/`.
 6. **Keep Pydantic models, exported schemas, index, and docs synchronized.**
    - **Pydantic v2 models (`src/printdb/models/`) are the schema source of truth.** Never hand-edit generated files in `schemas/` — edit the Python models and run `printdb export-schemas`.
    - Whenever you add a category, relation type, field convention, or CLI/MCP tool, update `ARCHITECTURE.md` and the relevant `docs/agent/*.md` playbook in the same task.

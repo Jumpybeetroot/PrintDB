@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 from typing import Any, Literal
 
@@ -10,6 +11,7 @@ import yaml
 
 from printdb.db import build_index, open_db
 from printdb.exporters import TmcDriver, export_kalico_snippet
+from printdb.loader import discover_record_files, parse_markdown_frontmatter
 from printdb.models import parse_record
 from printdb.paths import resolve_paths
 from printdb.validator import lint_repo, validate_repo
@@ -88,26 +90,93 @@ def create_mcp_server(root: Path | str | None = None) -> Any:
             return json.dumps(db.load_curve(record_id, curve_name), indent=2)
 
     @mcp.tool()
-    def printdb_add_local(record_yaml: str) -> str:
-        """Validate and write a YAML record into the gitignored `local/` overlay and rebuild index."""
-        data = yaml.safe_load(record_yaml)
-        if not isinstance(data, dict):
-            raise ValueError("record_yaml must be a YAML mapping")
-        record = parse_record(data)
-        if record.record_type == "reference":
-            raise ValueError("Use Markdown files under local/references/ for reference records")
-        target = paths.local_dir / f"{record.id}.yaml"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(record_yaml.rstrip() + "\n", encoding="utf-8")
+    def printdb_add_record(
+        record_content: str,
+        target: Literal["data", "local"] = "data",
+    ) -> str:
+        """Validate and write a YAML record or Markdown+frontmatter reference into `data/` (default) or `local/`, rebuild the index, and return lint feedback."""
+        stripped = record_content.lstrip()
+        is_markdown = stripped.startswith("---")
+        if is_markdown:
+            data, body = parse_markdown_frontmatter(stripped)
+            data["body"] = body
+            record = parse_record(data)
+            ext = ".md"
+        else:
+            data = yaml.safe_load(record_content)
+            if not isinstance(data, dict):
+                raise ValueError("record_content must be a YAML mapping or Markdown with '---' frontmatter")
+            record = parse_record(data)
+            if record.record_type == "reference":
+                raise ValueError("Reference records must be Markdown with '---' YAML frontmatter")
+            ext = ".yaml"
+
+        base_dir = paths.data_dir if target == "data" else paths.local_dir
+        dest = base_dir / f"{record.id}{ext}"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(record_content.rstrip() + "\n", encoding="utf-8")
         stats = build_index(paths, include_local=True)
+        lint_report = lint_repo(paths, include_local=(target == "local"))
+        record_issues = [i.to_dict() for i in lint_report.issues if i.record_id == record.id]
         return json.dumps(
             {
-                "written": str(target),
+                "written": str(dest),
+                "target": target,
                 "id": record.id,
                 "records_indexed": stats.records_indexed,
+                "record_lint_issues": record_issues,
             },
             indent=2,
         )
+
+    @mcp.tool()
+    def printdb_promote(
+        record_id: str | None = None,
+        all_local: bool = False,
+    ) -> str:
+        """Promote one local overlay record (or all non-inbox local records) from `local/` to tracked `data/` and rebuild the index."""
+        if not record_id and not all_local:
+            raise ValueError("Provide either `record_id` or `all_local=True`")
+        promoted: list[str] = []
+        if all_local:
+            for src in discover_record_files(paths.local_dir):
+                rel = src.relative_to(paths.local_dir)
+                dst = paths.data_dir / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(src), str(dst))
+                promoted.append(rel.with_suffix("").as_posix())
+        else:
+            assert record_id is not None
+            candidates = [
+                paths.local_dir / f"{record_id}.yaml",
+                paths.local_dir / f"{record_id}.md",
+            ]
+            src = next((p for p in candidates if p.is_file()), None)
+            if src is None:
+                raise FileNotFoundError(f"No local overlay record found for id {record_id!r}")
+            rel = src.relative_to(paths.local_dir)
+            dst = paths.data_dir / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(src), str(dst))
+            promoted.append(record_id)
+
+        stats = build_index(paths, include_local=True)
+        report = lint_repo(paths, include_local=False)
+        return json.dumps(
+            {
+                "promoted": promoted,
+                "records_indexed": stats.records_indexed,
+                "community_validation_ok": report.ok,
+                "error_count": report.error_count,
+                "warning_count": report.warning_count,
+            },
+            indent=2,
+        )
+
+    @mcp.tool()
+    def printdb_add_local(record_yaml: str) -> str:
+        """Validate and write a YAML record into the gitignored `local/` overlay and rebuild index. Prefer `printdb_add_record(target='data')` for verified community findings."""
+        return printdb_add_record(record_yaml, target="local")
 
     @mcp.tool()
     def printdb_export_kalico(

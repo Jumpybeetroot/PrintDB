@@ -1,0 +1,40 @@
+id: materials/structural-sheet-steel-a36
+schema_version: 1
+record_type: material
+category: materials
+name: Laser-Cut Structural Sheet Steel Plate (ASTM A36 / 1018)
+manufacturer: Generic
+aliases:
+- ASTM A36 Steel Plate
+- Sheet Metal Steel
+- Mild Steel Sheet
+tags:
+- metal
+- steel
+- sheet-metal
+- frame
+- monolith
+verification: datasheet
+specs:
+  material_class: metal
+  polymer_or_alloy: ASTM A36 / Mild Carbon Structural Steel
+  density_g_per_cm3: 7.85
+  tensile_modulus_mpa: 200000.0
+  poissons_ratio: 0.29
+  yield_strength_mpa: 250.0
+  damping_ratio: 0.008
+  thermal_conductivity_w_per_mk: 45.0
+  specific_heat_j_per_kgk: 490.0
+  cte_um_per_mk: 12.0
+relations:
+- rel: governed_by
+  target_id: references/materials_mechanics/bolted-enclosure-panels-mitc4
+  notes: Used for laser-cut and bent 3-5 mm folded sheet-metal printer frames and structural panels (e.g., Monolith v1.5 Sheet Metal).
+sources:
+- type: datasheet
+  title: ASM MatWeb — ASTM A36 Structural Carbon Steel
+  url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=ms0001
+  accessed: '2026-11-27'
+  notes: Standard ASTM A36 mild structural steel plate (E = 200 GPa, yield = 250 MPa, rho = 7.85 g/cm^3, CTE = 12.0 um/mK).
+notes: Engineering properties for laser-cut 3-5 mm structural mild steel sheet/plate used in folded sheet-metal printer frames.
+updated: '2026-11-27'
