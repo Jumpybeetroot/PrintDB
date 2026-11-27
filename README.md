@@ -1,20 +1,45 @@
-# PrintDB
+# PrintDB — Open 3D Printer Engineering Database
 
-[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20work-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/jumpybeetroot)
+[![Launch PrintSim 3D Studio](https://img.shields.io/badge/Launch%20PrintSim%203D%20Studio-0a78bd?style=for-the-badge&logo=githubpages&logoColor=white)](https://jumpybeetroot.github.io/PrintSim/)
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on%20Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/jumpybeetroot)
+[![Data License: CC0 1.0](https://img.shields.io/badge/Data-CC0%201.0%20Public%20Domain-1e7e34?style=for-the-badge)](DATA_LICENSE)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-374151?style=for-the-badge)](LICENSE)
 
-**PrintDB** is an open, version-controlled, machine- and agent-friendly engineering database for 3D printing hardware, assemblies, materials, and simulation physics/math references.
+**PrintDB** is an open, version-controlled, machine- and agent-friendly engineering database for 3D printing hardware, dressed assemblies, materials, performance curves, and simulation physics/math references. It serves as the shared source of truth powering **[PrintSim](https://github.com/Jumpybeetroot/PrintSim)** ([live 3D Web Studio](https://jumpybeetroot.github.io/PrintSim/)), **Kalico / Klipper**, AI engineering agents, and the broader 3D printing community — with **580+ verified records**, **22 exported JSON Schemas**, **33 digitized performance curves**, and **1,600+ knowledge-graph links**.
 
-It is built to serve as a shared source of truth for **printsim**, **Kalico**, related 3D printer projects, AI engineering agents, and the broader 3D printing community on GitHub.
+### How You Can Use & Contribute Right Now
+
+- **Submit Real Hardware, Scale Weights & Datasheets**: Have a weighed toolhead, motor datasheet, fan P–Q curve, or belt spec? Drop it in 30 seconds via our **[Hardware & Data Submission Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=hardware_request.yml)** (no Git or YAML required).
+- **Share Real Klipper ADXL345 Resonance Logs**: Contribute real `resonances_x.csv` / `resonances_y.csv` logs and build specs via our **[ADXL Calibration Issue Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=adxl_calibration.yml)** to expand community benchmarks and tighten **PrintSim** calibration.
+- **Export Ready-to-Paste Kalico / Klipper Configs**: Generate verified stepper, thermistor, and MPC filament config snippets directly from datasheet records with `printdb export kalico`.
+- **Query Offline via CLI, Python `.to_si()`, or Local MCP**: Sub-millisecond SQLite + FTS5 full-text search, numeric filtering, BOM mass reconciliation, and graph traversal — plus a zero-setup local stdio **MCP server** (`printdb mcp`) for Claude Desktop, Cursor, Antigravity, and Gemini CLI.
+- **Dual-Licensed Open Data (`CC0 1.0` + `MIT`)**: Every record under `data/` is **CC0 1.0 Public Domain** so simulators, slicers, firmware projects, and CAD tools can ingest it freely with zero licensing friction.
+
+> [!NOTE]
+> **Work in Progress & Strict Data Provenance** — Every numeric field in PrintDB carries an explicit canonical unit suffix (`_g`, `_mm`, `_nm`, `_mh`, `_pa`, `_cfm`, `_c`), a verification tier (`measured`, `datasheet`, `cad_estimate`, `calculated`, `community_reported`, or `unverified`), and cited sources — we never fabricate or guess missing measurements. Spot a wrong spec, unit typo, or missing part? Report it with our **[Bug / Data Correction Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=bug_report.yml)**, propose a physics model via the **[Physics / Math Reference Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=reference_request.yml)**, or drop your real Klipper ADXL CSVs via the **[ADXL Calibration Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=adxl_calibration.yml)**!
+
+## Project Status & Milestones
+
+<details>
+<summary><strong>Expand full milestone history (Phases 0–4: 580+ records, 22 JSON Schemas, 33 curves, 1,600+ graph edges…)</strong></summary>
+
+- **Phase 0 (Complete):** Architecture review, format & backend decision record, and AI agent documentation (`ARCHITECTURE.md`, `AGENTS.md`, `docs/agent/*`).
+- **Phase 1 (Complete):** Pydantic v2 models (`src/printdb/models/`), 14 auto-exported Draft 2020-12 JSON Schemas (`schemas/`), canonical unit conversion registry (`src/printdb/units.py`), and verified seed dataset (`data/` — 14 hardware components, 6 materials, 1 composable toolhead assembly, 1 thermistor R–T curve CSV, and 9 physics/math references).
+- **Phase 2 (Complete):** Python `printdb` CLI, validator, linter (`printdb lint`), local SQLite + FTS5 + graph indexer (`build/printdb.sqlite`, `build/catalog.json`, `build/index.md`), `local/` overlay & `promote`, Python `.to_si()` API, optional local MCP server (`printdb mcp`), and `pytest` suite.
+- **Phase 3 (Complete):** GitHub CI, automated release bundle workflow (`release.yml`), PR/issue templates, `CONTRIBUTING.md`, dual open licensing (`MIT` + `CC0-1.0`), `printdb export kalico` (steppers, thermistors, MPC filaments), and expanded `printsim` + community hardware/material/profile/assembly/physics catalog integration (**354 verified records**, 17 exported JSON Schemas, 9 digitized performance curves, 941 graph edges).
+- **Phase 4 (Complete):** Coverage expansion to **570+ community records** (now **580+** and growing), 22 exported JSON Schemas, 33 curves, and 1,614+ graph edges: new component categories (`drivers`, `bearings`, `nozzles`, `heaters`, `power_supplies`), the `beds` assembly category, `numerical_methods` and `metrology` reference domains with 25 new references, new material fields (strength, emissivity, water absorption, resistivity, `cross_wlf` and `tait_pvt` coefficient blocks), five new curve types, and 24 curves digitized from manufacturer datasheets.
+
+</details>
 
 ---
 
 ## What Lives in PrintDB
 
-- **Hardware Components (`data/components/`)** — Stepper motors, fans, linear rails & carriages, belts, pulleys/idlers, hotends, extruders, probes/sensors, toolhead/MCU boards, structural profiles (extrusions/CF tubes), Z-drives, bed mounts, and fasteners.
-- **Dressed & Printed Assemblies (`data/assemblies/`)** — Complete printed + dressed toolheads, gantries, and motion systems with composable BOM references, printed-part mass breakdowns, center-of-gravity estimates, and scale-measured vs. BOM-summed mass checks.
-- **Materials (`data/materials/`)** — Filaments (ABS, ASA, PETG, PLA, CF-PA, PC, etc.) and structural metals/composites (6061-T6 aluminum, carbon fiber tube, stainless steel) with density, stiffness, and thermal properties.
-- **Performance Curves (`data/curves/`)** — Tidy CSV sidecars for motor torque-speed curves, fan P–Q (airflow vs. static pressure) curves, and thermistor R–T tables ready for direct interpolation in `printsim`.
-- **Physics & Math References (`data/references/`)** — Curated Markdown references with structured YAML frontmatter covering kinematics (CoreXY, Cartesian, Delta), dynamics (belt stiffness, resonance, input shaping), electromechanics (stepper BEMF, TMC drivers), thermal models, and cooling airflow — complete with equations, units, assumptions, and citations.
+- **Hardware Components (`data/components/`)** — Stepper motors, TMC drivers, fans & CPAP blowers, linear rails & carriages, bearings, belts, pulleys/idlers, hotends, nozzles, heaters, extruders, probes/sensors, toolhead/MCU boards, power supplies, structural profiles (extrusions/CF tubes), Z-drives, bed mounts, and fasteners.
+- **Dressed & Printed Assemblies (`data/assemblies/`)** — Complete printed + dressed toolheads, gantries, beds, and full printer builds with composable BOM references, printed-part mass breakdowns, center-of-gravity estimates, and scale-measured vs. BOM-summed mass checks.
+- **Materials (`data/materials/`)** — Filaments (ABS, ASA, PETG, PLA, CF-PA, PC, PC-PBT-GF, TPU, etc.) and structural metals/composites (6061-T6 aluminum, carbon fiber tube, stainless steel, SLM/LPBF alloys) with density, stiffness, rheology (`cross_wlf`, `tait_pvt`), and thermal properties.
+- **Performance Curves (`data/curves/`)** — Tidy CSV sidecars for motor torque-speed curves, fan P–Q (airflow vs. static pressure) curves, thermistor R–T tables, modulus-temperature, and viscosity curves ready for direct interpolation in `printsim`.
+- **Physics & Math References (`data/references/`)** — Curated Markdown references with structured YAML frontmatter covering kinematics (CoreXY, Cartesian, Delta), dynamics (belt stiffness, resonance, input shaping), electromechanics (stepper BEMF, TMC drivers), thermal models, cooling airflow, materials mechanics, numerical methods, and metrology — complete with equations, units, assumptions, and citations.
 
 ---
 
@@ -29,49 +54,9 @@ It is built to serve as a shared source of truth for **printsim**, **Kalico**, r
 
 ---
 
-## Repository Structure
+## Quickstart
 
-```text
-PrintDB/
-├── README.md                 # You are here
-├── ARCHITECTURE.md           # Format & backend decisions, graph/index design, roadmap
-├── AGENTS.md                 # Entry-point guide for AI agents
-├── docs/agent/
-│   ├── CREATING.md           # Bootstrapping, Pydantic models -> schemas, categories, indexing
-│   ├── ADDING.md             # Adding/updating entries, local/inbox ingestion, linting
-│   └── SEARCHING.md          # Fast local & cross-repo search (MCP, CLI, SQLite/graph, Python)
-├── schemas/                  # Auto-generated JSON Schema (Draft 2020-12) from Pydantic v2 models
-├── data/                     # Canonical community database (Git-tracked)
-│   ├── components/
-│   ├── materials/
-│   ├── assemblies/
-│   ├── curves/
-│   └── references/
-├── local/                    # Gitignored personal/WIP overlay + raw staging inbox
-│   ├── inbox/                # Drop vendor PDFs/notes here for agent extraction (never committed)
-│   └── (mirrors data/)
-├── build/                    # Gitignored local index artifacts (rebuilt via `printdb build`)
-│   ├── printdb.sqlite        # SQLite + FTS5 + lightweight property graph (`edges`)
-│   ├── catalog.json          # Compact machine-readable summary manifest
-│   ├── index.md              # Auto-generated 1-file LLM-wiki style catalog map
-│   └── manifest.json         # File fingerprints for auto-rebuild staleness checks
-├── src/printdb/              # Python library, Pydantic v2 models, CLI & optional FastMCP server
-└── tests/                    # Model, schema, unit, graph, query, and lint tests
-```
-
----
-
-## Quick Links
-
-- **Architecture & Decision Record:** [ARCHITECTURE.md](ARCHITECTURE.md)
-- **For AI Agents:** Start with [AGENTS.md](AGENTS.md), then use:
-  - [docs/agent/CREATING.md](docs/agent/CREATING.md) — Create models, schemas, categories, and local builds
-  - [docs/agent/ADDING.md](docs/agent/ADDING.md) — Add/ingest entries, curves, references, and run lint checks
-  - [docs/agent/SEARCHING.md](docs/agent/SEARCHING.md) — Search and consume PrintDB via MCP, CLI, SQLite/graph, or Python
-
----
-
-## Usage
+### 1. Install & Query via CLI
 
 ```bash
 # Install editable locally (with optional MCP server extra) using uv or pip
@@ -97,12 +82,11 @@ printdb graph components/motors/ldo-36sth20-1004ahg --direction in --json
 printdb export kalico components/motors/ldo-42sth48-2504ac --section stepper_x --driver tmc2209
 printdb export kalico materials/generic-pla
 
-# Run local stdio MCP server for cross-repo AI agents (printsim, kalico, etc.)
-printdb mcp
-
 # Promote a tested local/ entry into data/ for a community PR
 printdb promote assemblies/toolheads/my-custom-toolhead
 ```
+
+### 2. Python SDK (`.to_si()` & Graph Traversal)
 
 ```python
 import printdb
@@ -113,40 +97,64 @@ si = motor.to_si()   # mass_kg=0.35, holding_torque_nm=0.55, phase_inductance_h=
 related = db.neighbors(motor.id, rel="governed_by", direction="out")  # Linked physics/math references
 ```
 
----
+### 3. AI Agent & MCP Plug-and-Play Setup
 
-## Project Status
+Add PrintDB to `~/.gemini/config/mcp_config.json` (or your Claude Desktop / Cursor / Windsurf MCP config) so cross-repo sessions (`printsim`, `kalico`, etc.) can query PrintDB natively:
 
-- **Phase 0 (Complete):** Architecture review, format & backend decision record, and AI agent documentation (`ARCHITECTURE.md`, `AGENTS.md`, `docs/agent/*`).
-- **Phase 1 (Complete):** Pydantic v2 models (`src/printdb/models/`), 14 auto-exported Draft 2020-12 JSON Schemas (`schemas/`), canonical unit conversion registry (`src/printdb/units.py`), and verified seed dataset (`data/` — 14 hardware components, 6 materials, 1 composable toolhead assembly, 1 thermistor R–T curve CSV, and 9 physics/math references).
-- **Phase 2 (Complete):** Python `printdb` CLI, validator, linter (`printdb lint`), local SQLite + FTS5 + graph indexer (`build/printdb.sqlite`, `build/catalog.json`, `build/index.md`), `local/` overlay & `promote`, Python `.to_si()` API, optional local MCP server (`printdb mcp`), and `pytest` suite.
-- **Phase 3 (Complete):** GitHub CI, automated release bundle workflow (`release.yml`), PR/issue templates, `CONTRIBUTING.md`, dual open licensing (`MIT` + `CC0-1.0`), `printdb export kalico` (steppers, thermistors, MPC filaments), and expanded `printsim` + community hardware/material/profile/assembly/physics catalog integration (**354 verified records**, 17 exported JSON Schemas, 9 digitized performance curves, 941 graph edges).
-- **Phase 4 (Complete):** Coverage expansion to **570 community records**, 22 exported JSON Schemas, 33 curves and 1614 graph edges: new component categories (`drivers`, `bearings`, `nozzles`, `heaters`, `power_supplies`), the `beds` assembly category, `numerical_methods` and `metrology` reference domains with 25 new references, new material fields (strength, emissivity, water absorption, resistivity, `cross_wlf` and `tait_pvt` coefficient blocks), five new curve types, and 24 curves digitized from manufacturer datasheets.
-
----
-
-## Support
-
-If PrintDB or any of my other 3D printing tools have helped you out, consider [supporting my work on Ko-fi](https://ko-fi.com/jumpybeetroot).
-
----
-
-## Contributing, Support & License
-
-- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
-- **MCP Setup (Antigravity / MCP Clients):** Add PrintDB to `~/.gemini/config/mcp_config.json` (or your MCP client config) so cross-repo sessions (`printsim`, `kalico`, etc.) can query PrintDB natively:
-  ```json
-  {
-    "mcpServers": {
-      "printdb": {
-        "command": "/path/to/PrintDB/.venv/bin/printdb",
-        "args": ["mcp"],
-        "env": {
-          "PRINTDB_ROOT": "/path/to/PrintDB"
-        }
+```json
+{
+  "mcpServers": {
+    "printdb": {
+      "command": "/path/to/PrintDB/.venv/bin/printdb",
+      "args": ["mcp"],
+      "env": {
+        "PRINTDB_ROOT": "/path/to/PrintDB"
       }
     }
   }
-  ```
-- **Support the Project:** If PrintDB helps your 3D printing or simulation builds, you can support the author on [Ko-fi](https://ko-fi.com/jumpybeetroot).
+}
+```
+
+---
+
+## Repository Structure
+
+```text
+PrintDB/
+├── README.md                 # You are here
+├── ARCHITECTURE.md           # Format & backend decisions, graph/index design, roadmap
+├── AGENTS.md                 # Entry-point guide for AI agents
+├── CONTRIBUTING.md           # Community submission & PR guide
+├── docs/agent/
+│   ├── CREATING.md           # Bootstrapping, Pydantic models -> schemas, categories, indexing
+│   ├── ADDING.md             # Adding/updating entries, local/inbox ingestion, linting
+│   └── SEARCHING.md          # Fast local & cross-repo search (MCP, CLI, SQLite/graph, Python)
+├── schemas/                  # Auto-generated JSON Schema (Draft 2020-12) from Pydantic v2 models
+├── data/                     # Canonical community database (Git-tracked, CC0 1.0)
+│   ├── components/
+│   ├── materials/
+│   ├── assemblies/
+│   ├── curves/
+│   └── references/
+├── local/                    # Gitignored personal/WIP overlay + raw staging inbox
+│   ├── inbox/                # Drop vendor PDFs/notes here for agent extraction (never committed)
+│   └── (mirrors data/)
+├── build/                    # Gitignored local index artifacts (rebuilt via `printdb build`)
+│   ├── printdb.sqlite        # SQLite + FTS5 + lightweight property graph (`edges`)
+│   ├── catalog.json          # Compact machine-readable summary manifest
+│   ├── index.md              # Auto-generated 1-file LLM-wiki style catalog map
+│   └── manifest.json         # File fingerprints for auto-rebuild staleness checks
+├── src/printdb/              # Python library, Pydantic v2 models, CLI & optional FastMCP server
+└── tests/                    # Model, schema, unit, graph, query, and lint tests
+```
+
+---
+
+## Quick Links, Contributing & License
+
+- **Companion 3D Simulator:** **[PrintSim on GitHub](https://github.com/Jumpybeetroot/PrintSim)** · **[Launch 3D Web Studio](https://jumpybeetroot.github.io/PrintSim/)**
+- **Submit Data or Report an Issue:** **[Hardware / Data Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=hardware_request.yml)** · **[ADXL Calibration Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=adxl_calibration.yml)** · **[Physics Reference Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=reference_request.yml)** · **[Bug / Correction Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=bug_report.yml)**
+- **Architecture & AI Agent Playbooks:** [ARCHITECTURE.md](ARCHITECTURE.md), [AGENTS.md](AGENTS.md), [CREATING.md](docs/agent/CREATING.md), [ADDING.md](docs/agent/ADDING.md), [SEARCHING.md](docs/agent/SEARCHING.md)
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Support the Project:** If PrintDB or PrintSim helps your 3D printing or simulation builds, consider [supporting my work on Ko-fi](https://ko-fi.com/jumpybeetroot).
 - **License:** Dual-licensed to be as open as possible — **MIT** for code/tooling ([LICENSE](LICENSE)) and **CC0 1.0 Public Domain Dedication** for all data & references under `data/` ([DATA_LICENSE](DATA_LICENSE)).

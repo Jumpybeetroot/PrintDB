@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Launch PrintSim 3D Web Studio (Zero Install)
+    url: https://jumpybeetroot.github.io/PrintSim/
+    about: Run live 3D FEA, modal vibration, ADXL CSV overlay, and build comparisons powered by PrintDB data.
+  - name: PrintDB Architecture & Canonical Units
+    url: https://github.com/Jumpybeetroot/PrintDB/blob/main/ARCHITECTURE.md
+    about: Check canonical unit suffixes, verification tiers, schema layout, and graph relations.
+  - name: PrintSim Repository & Model Confidence Ledger
+    url: https://github.com/Jumpybeetroot/PrintSim/blob/main/docs/MODEL_CONFIDENCE_AND_REFERENCES.md
+    about: Inspect the 0–100% physics confidence ratings and citations consuming PrintDB records.

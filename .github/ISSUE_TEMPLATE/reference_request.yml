@@ -1,0 +1,46 @@
+name: Physics / Math Reference Request
+description: Propose or update a simulation physics, metrology, or numerical-methods reference for PrintSim / Kalico.
+title: "[Reference] "
+labels: ["reference"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Reference Domain
+      options:
+        - kinematics
+        - dynamics
+        - electromechanical
+        - thermal
+        - fluid_cooling
+        - materials_mechanics
+        - numerical_methods
+        - metrology
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Reference Title & Target Consumers
+      placeholder: "e.g., CoreXY Belt Tension Coupling Model (printsim, kalico)"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, Key Equations & Assumptions
+      description: Outline the governing equations, canonical SI units, boundary conditions, and validity limits.
+      placeholder: |
+        - Governing equations: ...
+        - Key variables & units: ...
+        - Assumptions / limitations: ...
+    validations:
+      required: true
+  - type: textarea
+    id: citations
+    attributes:
+      label: Citations & Sources
+      description: Textbooks, peer-reviewed papers, official firmware docs, or vendor application notes.
+      placeholder: "Author (Year), Title, URL / DOI..."
+    validations:
+      required: true

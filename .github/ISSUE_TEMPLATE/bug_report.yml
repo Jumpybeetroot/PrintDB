@@ -1,0 +1,40 @@
+name: Bug Report / Data Correction
+description: Report an incorrect spec, unit conversion mistake, broken cross-reference, or bug in the PrintDB CLI, SDK, or MCP server.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the issue?
+      options:
+        - Hardware / Material / Assembly Data Error (wrong spec, mass, or unit)
+        - Digitized Curve CSV Error (torque-speed, fan P–Q, thermistor R–T)
+        - Physics / Math Reference Error
+        - Python CLI / Validator / Linter (`printdb ...`)
+        - MCP Server (`printdb mcp`) or Python SDK
+        - JSON Schema / Kalico Export (`printdb export kalico`)
+    validations:
+      required: true
+  - type: input
+    id: record_id
+    attributes:
+      label: Affected Record ID(s) or Command
+      description: Paste the PrintDB record ID (e.g., `components/motors/ldo-42sth48-2504ac`) or the CLI command you ran.
+      placeholder: "e.g., components/motors/ldo-42sth48-2504ac"
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected vs. Actual Value / Behavior
+      description: Explain what is wrong and what the corrected value or behavior should be.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source, Datasheet Link, or Traceback (Optional)
+      description: Link to the authoritative datasheet/measurement or paste terminal errors/screenshots.
+    validations:
+      required: false

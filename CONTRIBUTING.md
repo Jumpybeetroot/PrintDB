@@ -1,10 +1,21 @@
 # Contributing to PrintDB
 
-Thank you for helping build an open, verifiable 3D printing engineering database for **printsim**, **Kalico**, AI agents, and the wider community!
+Thank you for helping build an open, verifiable 3D printing engineering database for **PrintSim**, **Kalico / Klipper**, AI agents, and the wider community!
 
 ---
 
-## Quick Setup
+## No-Code Community Submissions (GitHub Forms)
+
+Don't want to edit YAML or open a pull request? Drop your measurements, datasheets, or Klipper logs directly using our structured issue forms:
+
+- **[Hardware, Toolhead & Data Submission](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=hardware_request.yml)** — Scale-weighed toolheads, motor/fan/belt/rail datasheets, materials, or performance curves.
+- **[ADXL Calibration Data](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=adxl_calibration.yml)** — Drag-and-drop Klipper `resonances_x.csv` / `resonances_y.csv` logs + build specs for PrintDB & PrintSim calibration.
+- **[Physics / Math Reference Request](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=reference_request.yml)** — Propose or update a simulation physics, metrology, or numerical-methods reference.
+- **[Bug Report / Data Correction](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=bug_report.yml)** — Report an incorrect spec, unit error, or CLI/MCP bug.
+
+---
+
+## Quick Setup (Pull Requests)
 
 ```bash
 uv venv --python 3.11

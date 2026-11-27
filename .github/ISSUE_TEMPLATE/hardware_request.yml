@@ -1,0 +1,65 @@
+name: Hardware, Toolhead & Data Submission
+description: Submit or request specs, scale-weighed toolheads, materials, datasheets, or performance curves for PrintDB.
+title: "[Data] <Manufacturer / Model>"
+labels: ["data", "hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping grow **PrintDB**! All community data under `data/` is released under **CC0 1.0 Public Domain** so PrintSim, Kalico/Klipper, and any 3D printing tool can use it freely. Please do not upload copyrighted vendor PDFs directly — paste links and extracted values instead.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Record Category
+      options:
+        - Dressed Toolhead / Printer / Gantry / Bed Assembly
+        - Stepper Motor / TMC Driver
+        - Cooling Fan / CPAP Blower
+        - Linear Rail / Bearing / Belt / Pulley
+        - Hotend / Nozzle / Heater / Extruder
+        - Sensor / Probe / Toolhead or MCU Board / PSU
+        - Structural Profile / Z-Drive / Bed Mount / Fastener
+        - Filament / Structural Material
+        - Performance Curve (Torque-Speed, Fan P–Q, Thermistor R–T, Viscosity)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: item_name
+    attributes:
+      label: Manufacturer, Model & Common Aliases
+      placeholder: "e.g., LDO 42STH48-2804AH, Voron StealthBurner + CW2 + Revo, Gates 9mm 2GT"
+    validations:
+      required: true
+  - type: dropdown
+    id: verification
+    attributes:
+      label: Provenance / Verification Tier
+      description: How were these numbers obtained?
+      options:
+        - measured (bench scale / caliper / multimeter / dyno)
+        - datasheet (official manufacturer datasheet or spec sheet)
+        - cad_estimate (measured from official STEP/CAD assembly)
+        - community_reported (Discord, forum, store listing)
+        - unverified (requesting lookup / verification)
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: Specs, Measurements or BOM Breakdown
+      description: Share known datasheet values, scale weigh-ins (note scale accuracy if measured), or curve tables.
+      placeholder: |
+        - Dressed mass: ... g (include what's installed: fans, bolts, umbilical, etc.)
+        - Key dimensions / electrical / thermal specs: ...
+        - Curve data available? (torque-speed, fan P–Q, thermistor R–T): ...
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official Datasheet, CAD, or Product Links
+      description: Link to the manufacturer datasheet, GitHub repo, public Onshape/STEP release, or Archive.org mirror.
+      placeholder: "https://..."
+    validations:
+      required: true
