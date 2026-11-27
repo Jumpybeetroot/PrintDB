@@ -28,6 +28,14 @@ variables:
 constants:
   mic6_cte_per_k: 2.43e-05
   atp5_cte_per_k: 2.38e-05
+  bed_warp_kinematic_3pt_um: 24.6
+  bed_warp_ratrig_spherical_um: 41.5
+  bed_warp_vzbot_clamped_silicone_um: 45.1
+  bed_warp_v24_floating_4pt_um: 54.4
+  bed_warp_trident_bakelite_um: 72.5
+  bed_warp_rigid_4pt_taco_um: 260.1
+  m3_bolt_slip_cap_n: 185.0
+  m4_bolt_slip_cap_n: 420.0
 related_ids:
   - materials/alcoa-mic6-cast-aluminum
   - materials/vista-atp5-cast-aluminum
@@ -63,12 +71,14 @@ sources:
     url: https://en.wikipedia.org/wiki/Buckling
     accessed: "2026-11-26"
     notes: "Added 2026-11-26. Simply supported plate under uniaxial compression: N_x,cr = k_cr pi^2 E t^3 / [12 (1 - nu^2) b^2] with k_cr = (m b / a + a / (m b))^2 — supports N_cr proportional to D / L^2 in section 2."
-updated: "2026-11-26"
+updated: "2026-11-27"
 ---
 
 ## Overview
 
 Cast aluminum tooling plates (`MIC-6`, `ATP-5`) heated to $100\text{–}115\ ^\circ\text{C}$ expand radially by $\Delta L = \alpha L \Delta T \approx 0.58\text{–}0.81\ \text{mm}$ across a 300–350 mm span (with $\alpha = 24.3 \times 10^{-6}\ \text{K}^{-1}$ and a 20 °C ambient: $0.30\ \text{m} \times 80\ \text{K}$ to $0.35\ \text{m} \times 95\ \text{K}$; corrected 2026-11-26 from "0.65–0.85 mm", which these inputs do not reproduce). Restricting that expansion with rigid 4-point standoffs induces large compressive membrane stresses and **thermal taco buckling**.
+
+In 2026-11-27 MITC4 bed-plate calibration (Volkersen/Timoshenko bimetallic magnetic-PEI stack + eccentric bottom-face thermal-restraint bending with M3/M4 bolt-preload slip caps of `185–420 N`), 300 mm 8 mm MIC-6 beds heated from 25 °C to 110 °C in a 55 °C chamber produce plane-removed thermal flatness bands matching Klipper `BED_MESH_OUTPUT` measurements: kinematic 3-pt (`24.6 µm`), RatRig spherical 3-pt (`41.5 µm`), VzBot clamped silicone (`45.1 µm`), Voron 2.4 floating 4-pt (`54.4 µm`), Trident Bakelite (`72.5 µm`), and rigid 4-pt taco (`260.1 µm`).
 
 ## Governing Equations
 

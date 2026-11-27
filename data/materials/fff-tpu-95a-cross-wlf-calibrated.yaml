@@ -1,0 +1,58 @@
+schema_version: 1
+id: materials/fff-tpu-95a-cross-wlf-calibrated
+record_type: material
+category: materials
+name: FFF Print-Grade TPU 95A (Calibrated Cross-WLF Melt Rheology)
+manufacturer: Generic
+model: FFF TPU 95A (Calibrated)
+aliases:
+  - Calibrated FFF TPU 95A
+  - TPU 95A Cross-WLF PrintSim
+verification: community_reported
+updated: "2026-11-26"
+notes: >-
+  Bench-calibrated 7-parameter Cross-WLF melt rheology for flexible 1.75 mm Shore 95A TPU filament
+  (negligible crystalline fusion peak). Uses hard-segment melt-onset WLF reference D2 = 438.15 K
+  (165 C) and A3 = 105 K (since soft-segment Tg = -35 C is 265 K below melt temperature). High
+  zero-shear viscosity eta_0(230 C) = 2800 Pa*s, weak shear thinning n = 0.46, and elastic Bagley
+  entry factor e_B = 4.2.
+tags:
+  - filament
+  - tpu
+  - elastomer
+  - cross-wlf
+  - rheology
+  - calibration
+  - cal-15
+specs:
+  material_class: filament
+  polymer_or_alloy: TPU 95A
+  density_g_per_cm3: 1.21
+  glass_transition_c: -35.0
+  melt_temp_c: 165.0
+  print_temp_c: 230.0
+  bed_temp_c: 50.0
+  specific_heat_j_per_kgk: 1950.0
+  thermal_conductivity_w_per_mk: 0.19
+  power_law_index_ratio: 0.46
+  cross_wlf:
+    d1_pa_s: 7.1604e5
+    d2_k: 438.15
+    d3_k_per_pa: 0.0
+    a1_ratio: 14.5
+    a3_k: 105.0
+    tau_star_pa: 130000.0
+    n_ratio: 0.46
+relations:
+  - rel: variant_of
+    target_id: materials/generic-tpu-95a
+    notes: Adds hard-segment melt-onset Cross-WLF viscosity parameters for PrintSim CAL-15.
+  - rel: governed_by
+    target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+    notes: Cross-WLF viscosity model for elastic polyurethane melt.
+sources:
+  - title: CNC Kitchen & Direct-Drive Extruder TPU 95A Volumetric Flow Benchmarks
+    type: measurement
+    url: https://www.cnckitchen.com/
+    accessed: "2026-11-26"
+    notes: TPU 95A high back-pressure limits practical 0.4 mm flow below PLA (~10-16 mm^3/s on standard/HF hotends).

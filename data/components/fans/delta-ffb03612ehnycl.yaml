@@ -1,0 +1,52 @@
+id: components/fans/delta-ffb03612ehnycl
+schema_version: 1
+record_type: component
+category: fans
+name: Delta FFB03612EHNYCL 3628 12V PWM Axial Fan
+manufacturer: Delta Electronics
+model: FFB03612EHNYCL
+aliases:
+  - Delta 3628
+  - FFB03612EHNYCL
+  - Delta FFB03612EHNYCL
+tags:
+  - fan
+  - axial
+  - "3628"
+  - 12v
+  - pwm
+  - high-static-pressure
+  - part-cooling
+  - trinity
+verification: datasheet
+field_provenance:
+  mass_g: measured
+specs:
+  size_code: "3628"
+  fan_type: axial
+  dimensions_mm: [36.0, 36.0, 28.0]
+  voltage_v: 12.0
+  max_rpm: 19000.0
+  max_airflow_cfm: 21.0
+  max_static_pressure_pa: 423.5
+  bearing_type: dual_ball
+  pwm_control: true
+  tach_output: true
+  mass_g: 32.21
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: High-static-pressure 19,000 RPM 3628 server axial fan (21.0 CFM, 423.5 Pa / 1.70 inH2O); requires 25 kHz hardware PWM control pin (power-PWM reduces thrust from 45 g to 34.5 g @ Z=2mm and can short the 12V rail).
+sources:
+  - type: datasheet
+    title: Delta Electronics FFB03612EHNYCL DigiKey / Manufacturer Specification
+    url: https://www.digikey.com/en/products/detail/delta-electronics/FFB03612EHNYCL/6580720
+    accessed: "2026-11-26"
+    notes: 36x36x28 mm, 12 VDC, 21.0 CFM (0.588 m^3/min), 1.700 inH2O (423.5 Pa / 42.94 mmH2O), 19,000 RPM, ball bearing, 4-wire PWM + tach, 32.21 g (0.071 lb).
+  - type: measurement
+    title: Monolith Discord Trinity toolhead thread (Vex PWM thrust & scale weight tests)
+    url: https://discord.com/channels/1227971059764953230/1362738687833804840
+    accessed: "2026-11-26"
+    notes: Scale-weighed 32-33.18 g; Z=2 mm thrust test 45 g on true 25 kHz PWM vs 34.5 g on power-PWM (vs SanAce 3628 38 g, Delta 3515 3 g).
+notes: High-static-pressure 12V 36x36x28 mm 4-wire PWM axial server fan used in pairs (2x) on high-chamber-temp toolheads such as WV-Design Trinity 1.6, Takeoff, Calamity, and IROB.
+updated: "2026-11-26"

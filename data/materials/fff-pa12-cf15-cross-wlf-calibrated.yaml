@@ -1,0 +1,66 @@
+schema_version: 1
+id: materials/fff-pa12-cf15-cross-wlf-calibrated
+record_type: material
+category: materials
+name: FFF Print-Grade PA12-CF15 (Calibrated Cross-WLF & Fiber-Loaded Rheology)
+manufacturer: Generic
+model: FFF PA12-CF15 (Calibrated)
+aliases:
+  - Calibrated FFF PA12-CF15
+  - PA12-CF Cross-WLF PrintSim
+verification: community_reported
+updated: "2026-11-26"
+notes: >-
+  Bench-calibrated 7-parameter Cross-WLF melt rheology for semi-crystalline 1.75 mm PA12 + 15 wt%
+  chopped carbon-fiber filament. Uses melt-onset WLF reference D2 = Tm = 451.15 K (178 C) and
+  A3 = 110 K (analogous to Di Lorenzo et al. 2025 semi-crystalline PLLA fit) with elevated
+  tau* = 125 kPa and Bagley fiber-entry factor e_B = 5.2 capturing chopped-fiber alignment drag.
+  Calibrated against Voron / Bambu / OrcaSlicer PA12-CF volumetric flow limits (10-12 mm^3/s V6,
+  14-18 Dragon HF, 19-24 Rapido 2 HF, 34-46 Goliath/Chube 0.4-0.6 mm).
+  Gives eta_0(285 C) = 1900 Pa*s, eta(1000 s^-1, 285 C) = 307 Pa*s, K_eff(285 C) = 25,450 Pa*s^0.38.
+tags:
+  - filament
+  - pa12-cf
+  - carbon-fiber
+  - cross-wlf
+  - rheology
+  - calibration
+  - cal-15
+specs:
+  material_class: filament
+  polymer_or_alloy: PA12 + 15% Chopped Carbon Fiber
+  density_g_per_cm3: 1.18
+  glass_transition_c: 56.0
+  melt_temp_c: 178.0
+  print_temp_c: 285.0
+  bed_temp_c: 100.0
+  specific_heat_j_per_kgk: 2100.0
+  latent_heat_j_per_kg: 55000.0
+  thermal_conductivity_w_per_mk: 0.35
+  power_law_index_ratio: 0.38
+  cross_wlf:
+    d1_pa_s: 6.4886e6
+    d2_k: 451.15
+    d3_k_per_pa: 0.0
+    a1_ratio: 16.5
+    a3_k: 110.0
+    tau_star_pa: 125000.0
+    n_ratio: 0.38
+relations:
+  - rel: variant_of
+    target_id: materials/generic-pa12-cf15
+    notes: Adds semi-crystalline melt-onset Cross-WLF rheology calibrated to PA12-CF flow benchmarks.
+  - rel: governed_by
+    target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+    notes: Cross-WLF melt viscosity model with elevated tau* for 15 wt% chopped carbon fiber suspension.
+sources:
+  - title: Polymaker Fiberon PA12-CF15 Technical Data Sheet & Print Guidelines
+    type: datasheet
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: Print temperature 270-300 C, Tm = 178 C, density 1.18 g/cm^3, recommended >=0.4-0.6 mm hardened nozzle.
+  - title: OrcaSlicer / Bambu Studio / Voron Community PA12-CF Max Volumetric Flow Benchmarks
+    type: measurement
+    url: https://github.com/SoftFever/OrcaSlicer
+    accessed: "2026-11-26"
+    notes: Empirical PA12-CF max volumetric flow limits (10-12 mm^3/s standard V6, 14-18 Dragon HF/X1C, 20-24+ Rapido HF/UHF).

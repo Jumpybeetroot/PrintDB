@@ -1,0 +1,73 @@
+schema_version: 1
+id: materials/fff-pla-cross-wlf-calibrated
+record_type: material
+category: materials
+name: FFF Print-Grade PLA (Calibrated Cross-WLF & Push-Force Rheology)
+manufacturer: Generic
+model: FFF PLA (Calibrated)
+aliases:
+  - Calibrated FFF PLA
+  - PLA Cross-WLF PrintSim
+verification: community_reported
+updated: "2026-11-26"
+notes: >-
+  Bench-calibrated 7-parameter Cross-WLF melt rheology for commercial 1.75 mm FFF PLA filament,
+  bridging NatureWorks Ingeo 4032D rotational rheometry (Di Lorenzo et al. 2025), Prusa PLA
+  Carreau-Yasuda rheometry (Bakrani Balani et al. 2023; Schuller et al. 2023), Colon Quintana
+  (2021, Ea=80.6 kJ/mol), Serdeczny et al. (2019/2020) E3D V6 0.4 mm feeding-force curves
+  (5-15 N stable 2-12 mm^3/s, steep knee 15-17 mm^3/s), and CNC Kitchen / Bondtech CHT volumetric
+  flow benchmarks across E3D V6, Revo, Dragon HF, Rapido 2 HF/UHF, Goliath, and Chube (0.4-0.8 mm).
+  Gives eta_0(215 C) = 850 Pa*s, eta(1000 s^-1, 215 C) = 158 Pa*s, K_eff(215 C) = 16,196 Pa*s^0.36.
+tags:
+  - filament
+  - pla
+  - cross-wlf
+  - rheology
+  - calibration
+  - cal-15
+specs:
+  material_class: filament
+  polymer_or_alloy: PLA
+  density_g_per_cm3: 1.24
+  glass_transition_c: 58.0
+  melt_temp_c: 165.0
+  print_temp_c: 215.0
+  bed_temp_c: 60.0
+  specific_heat_j_per_kgk: 1950.0
+  latent_heat_j_per_kg: 45000.0
+  thermal_conductivity_w_per_mk: 0.13
+  power_law_index_ratio: 0.36
+  cross_wlf:
+    d1_pa_s: 2.4498e13
+    d2_k: 331.15
+    d3_k_per_pa: 0.0
+    a1_ratio: 32.0
+    a3_k: 51.6
+    tau_star_pa: 85000.0
+    n_ratio: 0.36
+relations:
+  - rel: variant_of
+    target_id: materials/generic-pla
+    notes: Adds bench-calibrated Cross-WLF melt viscosity and melt-averaged DSC specific heat for PrintSim CAL-15.
+  - rel: governed_by
+    target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+    notes: Cross-WLF constitutive viscosity law with zero-shear Newtonian plateau and high-shear power-law asymptote.
+  - rel: governed_by
+    target_id: references/thermal/polymer-extrusion-rheology-graetz
+    notes: Coupled Graetz thermal penetration and Weissenberg-Rabinowitsch capillary nozzle flow.
+sources:
+  - title: Di Lorenzo, Liparoti, Cavallo, Hashemi & Pantani (2025), Fused Filament Fabrication of PLLA, Int. J. Polym. Sci. 9525001
+    type: paper
+    url: https://onlinelibrary.wiley.com/doi/full/10.1155/ijps/9525001
+    accessed: "2026-11-26"
+    notes: Published Cross-WLF fit for extruded Ingeo 4032D filament (eta = 141 Pa*s @ 1000 s^-1, 210 C).
+  - title: Serdeczny, Comminal, Pedersen & Spangenberg (2020), Experimental and analytical study of the polymer melt flow through the hot-end in material extrusion AM, Additive Manufacturing 32
+    type: paper
+    url: https://orbit.dtu.dk/
+    accessed: "2026-11-26"
+    notes: Load-cell feeding force measurements for 1.75 mm PLA through 0.4 mm E3D V6 (5-15 N stable regime, steep rise above ~14-16 mm^3/s).
+  - title: CNC Kitchen (Stefan Hermann) & Bondtech CHT Extrusion System Benchmarks
+    type: measurement
+    url: https://www.cnckitchen.com/
+    accessed: "2026-11-26"
+    notes: Standardized volumetric flow benchmarks (E3D V6 14-16 mm^3/s, +40-60% with CHT, Dragon HF 22-26, Rapido HF 30-35, UHF/Chube/Goliath 45-80+ mm^3/s).

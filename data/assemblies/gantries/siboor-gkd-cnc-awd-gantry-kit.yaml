@@ -1,0 +1,41 @@
+schema_version: 1
+record_type: assembly
+id: assemblies/gantries/siboor-gkd-cnc-awd-gantry-kit
+category: gantries
+name: Siboor / GKD Voron Trident CNC AWD Gantry Kit (6061-T6)
+manufacturer: Siboor / GKD-Team
+model: Voron Trident June CNC AWD 9mm
+verification: cad_estimate
+updated: "2026-11-26"
+aliases:
+  - siboor_cnc_awd
+  - GKD Voron Trident CNC AWD
+bom: []
+printed_parts: []
+specs:
+  dressed_mass_g: 1331.7
+  hardware_mass_g: 1331.7
+  printed_mass_g: 0.0
+  misc_mass_g: 0.0
+  mount_interface: voron-trident-2020-awd-9mm
+notes: >-
+  6061-T6 CNC AWD double-shear gantry kit extracted from GKD-Team/Voron-Trident-CNC-Gantry v1.stp
+  (used in Siboor Voron Trident June CNC AWD & Siboor Voron 2.4r2 CNC kits). Tet4 Craig-Bampton CMS
+  bare CAD masses & port stiffnesses: rear L/R 462.2/462.4 g (80.4/22.4 kN/mm), front L/R 102.5/102.4 g
+  (40.5/21.3 kN/mm), XY-joints L/R 117.5/84.9 g (20.8/10.0 kN/mm); 2WD front idlers 48.9/47.9 g.
+sources:
+  - title: GKD-Team Voron Trident CNC Gantry STEP Assembly
+    type: cad
+    url: https://github.com/GKD-Team/Voron-Trident-CNC-Gantry
+    accessed: "2026-11-26"
+  - title: Siboor Voron Trident June AWD Official Documentation & BOM
+    type: github
+    url: https://github.com/Lzhikai/SIBOOR-Voron-Trident
+    accessed: "2026-11-26"
+tags:
+  - gantry
+  - cnc
+  - awd
+  - siboor
+  - voron-trident
+  - cad-cms

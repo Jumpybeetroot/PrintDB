@@ -1,0 +1,66 @@
+id: components/belts/generic-2gt-6mm-wang2018
+record_type: component
+schema_version: 1
+category: belts
+name: GT-2 Rubber-Fiberglass Timing Belt (Wang et al. 2018 Test Specimen)
+manufacturer: Generic
+model: GT-2-RF-Wang2018
+aliases:
+  - Wang2018 GT-2
+  - GT2 RF 6mm Wang 2018
+verification: measured
+updated: "2026-11-27"
+notes: >-
+  Experimental tensile specimen from Wang et al. (2018), Robotics 7(4):75 (DOI:
+  10.3390/robotics7040075). Six specimens (400 mm R1-R3, 760 mm R1-R3) tested at
+  0.8 mm/s to glass-fiber rupture (~590-660 N, ~49-55 MPa, implying effective
+  reference area A_ref = 12.0 mm^2 from Fig. 4a/4b). Polynomial Eq. (2):
+  sigma_belt [MPa] = A*eps^3 + B*eps^2 + C*eps + D. Full-dataset cubic fit
+  (R^2=0.9672): A=-2.00e6, B=98091, C=937.22, D=-0.1758 MPa; quadratic: B=-19340,
+  C=2408.9, D=-3.3656 (R^2=0.9552); linear: C=1821.1, D=-0.6140 (R^2=0.9431);
+  low-strain linear (eps<=0.02): C=2013.8, D=-2.3275 (R^2=0.9573). Individual
+  cubic fits (R^2=0.9993-0.9997): 760mm R1 (-2e6, 94969, 958.80, -0.5658), R2
+  (-3e6, 144204, 445.86, -0.1163), R3 (-2e6, 95693, 1281.60, -0.0723); 400mm R1
+  (-2e6, 81219, 849.99, 0.2296), R2 (-2e6, 95332, 935.37, 0.2840), R3 (-922283,
+  50993, 810.95, 0.4965). With F=12.0*sigma [N] and tangent EA(T)=12.0*(3*A*eps^2
+  + 2*B*eps + C), full-cubic EA rises over 0-100 N: 11,677 N (0 N) -> 13,482 N
+  (10 N) -> 14,998 N (20 N) -> 17,488 N (40 N) -> 19,495 N (60 N) -> 21,847 N
+  (89 N) -> 22,610 N (100 N); 6-replicate mean rises 10,934 +/- 2,855 N (0 N) to
+  21,576 +/- 2,731 N (100 N).
+specs:
+  profile: 2GT
+  pitch_mm: 2.0
+  width_mm: 6.0
+  total_height_mm: 1.38
+  tooth_height_mm: 0.63
+  core_material: fiberglass
+  body_material: neoprene
+  mass_g_per_m: 8.4
+  breaking_strength_n: 620.0
+  tensile_stiffness_n_per_strain: 17488.0
+field_provenance:
+  pitch_mm: datasheet
+  total_height_mm: datasheet
+  tooth_height_mm: datasheet
+  core_material: measured
+  body_material: measured
+  mass_g_per_m: unverified
+  breaking_strength_n: measured
+  tensile_stiffness_n_per_strain: calculated
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/belt-stiffness-resonance
+    notes: Full cubic F(epsilon) and tangent EA(T) over 0-100 N from Wang et al. (2018) Table 1.
+sources:
+  - title: "Wang, Si, Chadha, Allison & Patterson (2018), Nominal Stiffness of GT-2 Rubber-Fiberglass Timing Belts for Dynamic System Modeling and Design, Robotics 7(4):75"
+    type: paper
+    url: https://doi.org/10.3390/robotics7040075
+    accessed: "2026-11-27"
+    notes: "Full 8-page open-access PDF read directly; Eq. (2), Table 1, Fig. 1a, Fig. 4a/4b, Fig. 5."
+tags:
+  - belt
+  - 2gt
+  - gt2
+  - wang2018
+  - fiberglass
+  - nonlinear

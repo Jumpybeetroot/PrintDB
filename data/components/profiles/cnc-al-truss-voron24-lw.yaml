@@ -1,0 +1,43 @@
+schema_version: 1
+id: components/profiles/cnc-al-truss-voron24-lw
+record_type: component
+category: profiles
+name: Voron 2.4 Lightweight Milled 20x20 Al X-Beam (Emil Wallberg)
+manufacturer: Community (Emil Wallberg)
+model: VORON-XAXIS-LW-300
+aliases:
+  - cnc_al_truss_voron24_lw
+  - Voron 2.4 Lightweight Milled 20x20 Al X-Beam
+verification: cad_estimate
+updated: "2026-11-26"
+notes: >-
+  Community CNC-milled 4-face skeletonized truss 19.6x19.6x380mm aluminum X-beam for Voron 2.4 300mm
+  (GrabCAD Voron_XAxis_LW_300.STEP by Emil Wallberg). Exact CAD volume 23.982 cm^3 (64.75g @ 380mm in
+  Al 6061-T6, 170.4 g/m). Effective Iy, Iz, J extracted via 3D Tet4 continuum FEA (95,649 tets).
+specs:
+  profile_type: cnc_beam
+  outer_width_mm: 19.6
+  outer_height_mm: 19.6
+  wall_thickness_mm: null
+  area_mm2: 63.11
+  iy_mm4: 1790.0
+  iz_mm4: 1870.0
+  j_mm4: 1500.0
+  mass_g_per_m: 170.4
+  default_material_id: materials/aluminum-6061-t6
+tags:
+  - profile
+  - cnc-beam
+  - milled-x-beam
+  - voron
+  - structure
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Effective A, Iy, Iz, J extracted from 3D Tet4 cantilever bending/torsion FEA.
+sources:
+  - title: Voron 2.4 Lightweight X-Axis (GrabCAD, Emil Wallberg)
+    type: cad
+    url: https://grabcad.com/library/voron-2-4-lightweight-x-axis-1
+    accessed: "2026-11-26"
+    notes: 95,649-tet continuum FEA on Voron_XAxis_LW_300.STEP; 64.75g Al 6061-T6.

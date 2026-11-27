@@ -1,0 +1,67 @@
+schema_version: 1
+id: materials/fff-abs-cross-wlf-calibrated
+record_type: material
+category: materials
+name: FFF Print-Grade ABS (Calibrated Cross-WLF & Push-Force Rheology)
+manufacturer: Generic
+model: FFF ABS (Calibrated)
+aliases:
+  - Calibrated FFF ABS
+  - ABS Cross-WLF PrintSim
+verification: community_reported
+updated: "2026-11-26"
+notes: >-
+  Bench-calibrated 7-parameter Cross-WLF melt rheology for amorphous 1.75 mm FFF ABS filament
+  (zero crystalline fusion enthalpy), anchored to Colon Quintana (2021, Table 5.1 n = 0.285 and
+  WLF shift for ABS), Kazmer et al. (2021), CNC Kitchen / Voron ABS flow tests, and Monolith
+  50 mm HF / Chube / Goliath high-temp ABS benchmarks (60-85+ mm^3/s at 255-300 C).
+  Gives eta_0(255 C) = 1600 Pa*s, eta(1000 s^-1, 255 C) = 148 Pa*s, K_eff(255 C) = 20,760 Pa*s^0.30.
+tags:
+  - filament
+  - abs
+  - cross-wlf
+  - rheology
+  - calibration
+  - cal-15
+specs:
+  material_class: filament
+  polymer_or_alloy: ABS
+  density_g_per_cm3: 1.04
+  glass_transition_c: 105.0
+  melt_temp_c: 185.0
+  print_temp_c: 255.0
+  bed_temp_c: 105.0
+  specific_heat_j_per_kgk: 2050.0
+  thermal_conductivity_w_per_mk: 0.18
+  power_law_index_ratio: 0.30
+  cross_wlf:
+    d1_pa_s: 1.6647e13
+    d2_k: 378.15
+    d3_k_per_pa: 0.0
+    a1_ratio: 31.0
+    a3_k: 51.6
+    tau_star_pa: 62000.0
+    n_ratio: 0.30
+relations:
+  - rel: variant_of
+    target_id: materials/generic-abs
+    notes: Adds bench-calibrated Cross-WLF melt rheology complementing existing two-domain Tait pvT block.
+  - rel: governed_by
+    target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+    notes: Cross-WLF viscosity referenced at Tg = 105 C (378.15 K) with strong shear thinning (n = 0.30).
+sources:
+  - title: Colon Quintana (2021), Understanding Melting in Fused Filament Fabrication Process, PhD prelim report, UW-Madison
+    type: paper
+    url: https://additive-mfg.me.wisc.edu/wp-content/uploads/sites/950/2022/04/main.pdf
+    accessed: "2026-11-26"
+    notes: Table 5.1 ABS power-law index n = 0.2847 and WLF temperature shift formulation.
+  - title: Kazmer, Colon, Peterson & Kim (2021), Concurrent characterization of compressibility and viscosity in extrusion-based AM of ABS, Additive Manufacturing 46, 102106
+    type: paper
+    url: https://par.nsf.gov/servlets/purl/10274466
+    accessed: "2026-11-26"
+    notes: In-line ABS melt viscosity and compressibility characterization during filament extrusion.
+  - title: Luke's Laboratory Chube / VzBot Goliath / Monolith Discord High-Flow ABS Benchmarks
+    type: measurement
+    url: https://chubehotends.com/
+    accessed: "2026-11-26"
+    notes: High-flow ABS volumetric flow benchmarks (Dragon HF 24-28, Rapido 2 HF 30-35, Goliath/Chube 60-80+, Monolith 50mm HF 83 mm^3/s @ 300 C).

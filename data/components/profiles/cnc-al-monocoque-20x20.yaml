@@ -1,0 +1,43 @@
+schema_version: 1
+id: components/profiles/cnc-al-monocoque-20x20
+record_type: component
+category: profiles
+name: PrintSim CNC Monocoque Truss 20x20 Al X-Beam
+manufacturer: PrintSim
+model: CNC-AL-MONOCOQUE-20X20
+aliases:
+  - cnc_al_monocoque_20x20
+  - PrintSim CNC Monocoque Truss 20x20 Al X-Beam
+verification: cad_estimate
+updated: "2026-11-26"
+notes: >-
+  Parametric build123d 20x20x380mm semi-monocoque CNC-milled aluminum X-beam with solid 2.0mm MGN12H front
+  rail flange and 3-face Warren-truss triangular pockets (2.6mm corner longerons, 2.4mm diagonals, R1.4mm
+  endmill fillets, 24mm solid M5 end bosses). Mass 90.46g @ 380mm in Al 6061-T6 (238.0 g/m). Effective
+  bending and torsional stiffness extracted via 3D Tet4 continuum FEA (141,182 tets, capturing pocket shear lag).
+specs:
+  profile_type: cnc_beam
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  wall_thickness_mm: 2.0
+  area_mm2: 88.16
+  iy_mm4: 3440.0
+  iz_mm4: 4090.0
+  j_mm4: 1880.0
+  mass_g_per_m: 238.0
+  default_material_id: materials/aluminum-7075-t6
+tags:
+  - profile
+  - cnc-beam
+  - milled-x-beam
+  - structure
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Effective A, Iy, Iz, J extracted from 3D Tet4 cantilever bending/torsion FEA.
+sources:
+  - title: PrintSim Parametric CNC Monocoque Truss 20x20 X-Beam (3D Tet4 FEA)
+    type: cad
+    url: https://github.com/jumpybeetroot/printsim
+    accessed: "2026-11-26"
+    notes: 141,182-tet continuum FEA on 380mm build123d STEP; 90.46g Al 6061-T6.

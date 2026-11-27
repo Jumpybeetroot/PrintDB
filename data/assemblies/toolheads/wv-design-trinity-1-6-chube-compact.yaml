@@ -1,0 +1,76 @@
+id: assemblies/toolheads/wv-design-trinity-1-6-chube-compact
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: WV-Design Trinity 1.6 Toolhead — Chube Compact Variant (Sherpa Mini v3 + Dual 3628)
+manufacturer: WV-Design (Gerbz / Prooda / Martin)
+aliases:
+  - Trinity 1.6 Chube Compact
+  - Trinity Chube
+tags:
+  - toolhead
+  - trinity
+  - monolith
+  - unibody
+  - chube-compact
+  - dual-3628
+  - high-temp
+  - beacon
+  - direct-drive
+verification: cad_estimate
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 100.7
+  hardware_mass_g: 330.8
+  misc_mass_g: 24.6
+  dressed_mass_g: 456.1
+  cg_datum: X-beam 2020 centerline w/ front MGN12H rail (+X right, -Y front, -Z down)
+  cg_offset_mm: [0.0, -29.1, -5.9]
+printed_parts:
+  - name: Trinity 1.6 Chube Compact unibody (78.08 cm^3) & ducts (24.23 cm^3) — 102.31 cm^3 ABS-GF/PPA-CF
+    material_id: materials/generic-abs
+    walls: 5
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 100.7
+    verification: cad_estimate
+    notes: "Exact solid volumes from official WV-design/Trinity-toolhead 1.6-stable STEP (Trinity Chube 1.6 - 10mm belts.step): 102.31 cm^3 @ 1.20 g/cm^3 x 0.82 fill = 100.7 g in ABS-GF/PPA-CF. Unibody wraps upper 25.7 mm of Chube Compact Ø22.23 mm Ti monocoque shell down to Z=-59.7 mm."
+bom:
+  - component_id: components/extruders/annex-sherpa-mini
+    qty: 1
+    mass_override_g: 135.0
+    notes: FYSETC CNC Sherpa Mini v3 (~45 g) + Moons 36 mm pancake stepper (~80.4-90 g)
+  - component_id: components/hotends/lukes-lab-chube-compact
+    qty: 1
+    notes: Luke's Laboratory Chube Compact hotend (63.0 g dressed)
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: Standard HIWIN MGN12H carriage block (54.0 g; 48.3 g LDO)
+  - component_id: components/fans/delta-ffb03612ehnycl
+    qty: 2
+    notes: Dual 12V 25 kHz PWM Delta 3628 high-static-pressure part-cooling axial fans (2 x 32.21 g = 64.42 g)
+  - component_id: components/fans/delta-asb02505sha-ay6b
+    qty: 1
+    notes: Delta 5V 2510 axial heatsink fan (6.35 g)
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    mass_override_g: 8.0
+    notes: Beacon Rev H eddy probe mounted under X-beam
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: cad
+    title: WV-Design Trinity 1.6-stable Official STEP CAD (Chube Compact)
+    url: https://github.com/WV-design/Trinity-toolhead/tree/1.6-stable
+    accessed: "2026-11-26"
+    notes: "Official Trinity Chube 1.6 - 10mm belts.step: nozzle offset [0.0, -32.74, -81.18] mm from 2020 X-beam CL, CoG excl. hotend [0.0, -28.5, +1.8] mm, dressed CoG [0.0, -29.1, -5.9] mm, 393.6 g on-rail excl. hotend / 402.6 g off-rail dressed (excl. MGN12H) / 456.6 g total moving mass."
+  - type: measurement
+    title: Monolith Discord Trinity toolhead thread (jeremytodd1 ADXL & Rei flow tests)
+    url: https://discord.com/channels/1227971059764953230/1362738687833804840
+    accessed: "2026-11-26"
+    notes: "jeremytodd1 (350mm Voron Trident, 10mm belts, AWD CNC gantry, Crossbow cutter + Chube Compact): X MZV @ 127.6 Hz, Y MZV @ 86.0 Hz (22k accel). Rei: 40-45 mm^3/s ABS @ 270 C w/ 0.5 mm TC nozzle, no heat creep at 65 C chamber."
+notes: Community Chube Compact variant of the WV-Design Trinity 1.6 unibody toolhead (developed by Prooda and merged into 1.6-stable by -Martin-). Features wider ducts (102.3 mm vs 97.0 mm) and deep Ti-shell bracing for the Chube Compact hotend.
+updated: "2026-11-26"

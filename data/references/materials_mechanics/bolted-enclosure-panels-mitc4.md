@@ -27,6 +27,11 @@ constants:
   yak_top_back_deck_gain_pct: 5.0
   yak_plus_one_side_gain_pct: 16.0
   yak_full_enclosure_gain_pct: 19.0
+  clip_in_epdm_perimeter_shear_n_per_m2: 533000.0
+  voron_24_clip_pmma_x_gain_hz: 0.5
+  voron_24_clip_pmma_y_gain_hz: 0.8
+  trident_clip_pmma_x_gain_hz: 0.2
+  trident_clip_pmma_y_gain_hz: 0.3
 related_ids:
   - materials/aluminum-5052-h32
   - materials/acm-dibond-panel
@@ -46,12 +51,16 @@ sources:
   - type: measurement
     title: "Monolith Discord #panels-and-frame Before/After Input-Shaper Panel Study (Yak, MegaMooks, Alx)"
     accessed: "2026-11-26"
-updated: "2026-11-26"
+  - type: measurement
+    title: "ASTM D1056 Closed-Cell EPDM Foam Tape & Voron Clip-In 3 mm PMMA Enclosure ADXL Calibration"
+    accessed: "2026-11-27"
+    notes: "Calibrated perimeter shear stiffness density 5.33e5 N/m^2 at 25 C for ASTM D1056 EPDM foam tape + ABS quarter-turn panel clips, matching Voron 2.4r2 (+0.5/+0.8 Hz) and Trident (+0.2/+0.3 Hz) panels-OFF vs clip-in PMMA ADXL deltas."
+updated: "2026-11-27"
 ---
 
 ## Overview
 
-Bolting rigid metal sheets directly to extrusion T-slots converts an open frame into a **stressed-skin shear box**, dramatically suppressing global frame racking modes. Compressible foam gaskets must be omitted on structural panels because foam decouples bolt shear transfer.
+Bolting rigid metal sheets directly to extrusion T-slots converts an open frame into a **stressed-skin shear box**, dramatically suppressing global frame racking modes. Compressible foam gaskets must be omitted on structural panels because foam decouples bolt shear transfer. For standard Voron clip-in enclosures (`3 mm` PMMA on ASTM D1056 closed-cell EPDM foam tape + ABS quarter-turn clips), perimeter shear coupling is weak (`~5.33e5 N/m²` at 25 °C), yielding only `+0.2–0.8 Hz` ADXL resonance gain.
 
 ## Empirical Monolith Community Benchmarks (`Yak`, `#panels-and-frame`)
 Measured before/after input-shaper frequency gains adding rigidly bolted **4–5 mm Aluminum 5052-H32** panels:

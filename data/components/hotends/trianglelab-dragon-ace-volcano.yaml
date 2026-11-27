@@ -1,0 +1,62 @@
+id: components/hotends/trianglelab-dragon-ace-volcano
+schema_version: 1
+record_type: component
+category: hotends
+name: Trianglelab Dragon Ace Volcano Hotend (70W Cu/Ti)
+manufacturer: Trianglelab
+model: Dragon Ace Volcano
+aliases:
+  - Dragon Ace Volcano
+  - DAV
+  - Trianglelab DAV
+tags:
+  - hotend
+  - volcano
+  - v6-nozzle
+  - dragon
+  - high-flow
+  - cartridge-heater
+  - trinity
+verification: datasheet
+field_provenance:
+  overall_length_mm: cad_estimate
+  meltzone_length_mm: cad_estimate
+  max_flow_mm3_per_s: community_reported
+specs:
+  max_temp_c: 450.0
+  max_flow_mm3_per_s: 48.0
+  heater_power_w: 70.0
+  heater_voltage_v: 24.0
+  thermistor_type: PT1000 / ATC Semitec 104NT-4
+  nozzle_standard: V6
+  overall_length_mm: 59.4
+  meltzone_length_mm: 34.0
+  tip_stiffness_n_per_mm: 842.0
+  mount_pattern: 4x M2.5 Rigid Flange (Dragon Pattern)
+  mass_g: 45.0
+  block_mass_g: 22.0
+relations:
+  - rel: compatible_with
+    target_id: components/sensors/atc-semitec-104nt-4
+    notes: Available with 3 mm cartridge ATC Semitec 104NT-4 (300 C limit) or PT1000 (450 C+ limit; silicone sock burns >320 C).
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: Cylindrical 6x20 mm 24V 70W heater cartridge (community also installs 80W-120W 6x20 cartridges), nickel-plated copper Volcano block (18x22x20 mm) + copper MZE (15.4 mm) + V6 nozzle (M6x1 7.5 mm thread), thick-walled titanium alloy heatbreak (~0.45 mm wall, 1.9 mm ID) + 4x Ø2.3x7.5 mm Ti structural standoffs on 12x12 mm square (16.97 mm PCD).
+sources:
+  - type: datasheet
+    title: Trianglelab Dragon Ace Volcano Product Specification (Trianglelab / HTA3D / DREMC)
+    url: https://trianglelab.net/products/dragon-ace%E2%84%A2-hotend?VariantsId=12007
+    accessed: "2026-11-26"
+    notes: 42-45 g dressed w/ heater/sensor/sock, 60.6 mm nominal OAL (59.4 mm in Trinity 1.6 STEP CAD; 64.3 mm w/ 3 mm spacer), up to 40 mm extended meltzone via Volcano block + MZE while accepting standard V6 M6x1 nozzles, 24V 70W 6x20 mm cartridge heater, 300 C (104NT-4) / 450 C+ (PT1000).
+  - type: cad
+    title: WV-Design Trinity 1.6-stable Official STEP Assembly (Trinity DAV 1.6 - 10mm belts.STEP)
+    url: https://github.com/WV-design/Trinity-toolhead/tree/1.6-stable
+    accessed: "2026-11-26"
+    notes: "Exact CAD multi-solid measurement: top flange to V6 nozzle tip 59.40 mm, heatsink Ø22.3x23.0 mm, 4x Ø2.3x7.5 mm Ti spacers on 12x12 mm square, heatbreak ID 1.90 mm / wall 0.45 mm, Volcano block 18x22x20 mm + 15.4 mm MZE + 12.5 mm V6 nozzle = 33.9 mm heated meltzone."
+  - type: measurement
+    title: Monolith Discord Trinity toolhead thread (flow benchmarks)
+    url: https://discord.com/channels/1227971059764953230/1362738687833804840
+    accessed: "2026-11-26"
+    notes: Community flow 40-48 mm^3/s baseline, 55 mm^3/s w/ 120W cartridge & 0.5 mm TC nozzle (Spoderbinman), up to 100-104 mm^3/s @ 305 C on 1.0 mm nozzle HS-PLA (Scleroma).
+notes: Official default hotend of the WV-Design Trinity 1.6 toolhead. Extended Volcano-block + Melt-Zone Extender (MZE) high-flow hotend using standard V6 nozzles, 6x20 mm cylindrical heater cartridge, and thicker-walled titanium heatbreak with 4 titanium structural standoffs.
+updated: "2026-11-26"

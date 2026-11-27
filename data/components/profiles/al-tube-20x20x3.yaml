@@ -1,0 +1,38 @@
+schema_version: 1
+id: components/profiles/al-tube-20x20x3
+record_type: component
+category: profiles
+name: Aluminum Square Tube 20x20x3.0mm
+manufacturer: Generic
+model: AL-TUBE-20X20X3
+aliases:
+  - al_tube_20x20x3
+  - Aluminum Square Tube 20x20x3.0mm
+verification: calculated
+updated: "2026-11-26"
+tags:
+  - profile
+  - tube
+  - structure
+notes: "Thick-walled 20x20x3.0 mm seamless 6061-T6 aluminum square tube (+29% Iy/Iz, +26% J vs 2.0 mm wall; PrintSim wall-sweep sweet spot before diminishing stiffness-to-mass returns)."
+specs:
+  profile_type: tube
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  wall_thickness_mm: 3.0
+  area_mm2: 204.0
+  iy_mm4: 10132.0
+  iz_mm4: 10132.0
+  j_mm4: 14739.0
+  mass_g_per_m: 550.8
+  default_material_id: materials/aluminum-6061-t6
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+  - type: paper
+    title: "Hollow Square Tube Section Formula (20x20x3.0 mm Al 6061-T6)"
+    url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma6061t6
+    accessed: "2026-11-26"
+    notes: "Exact hollow square tube A, Iy, Iz and Bredt-Batho closed-cell torsion J for 20x20x3.0 mm 6061-T6."

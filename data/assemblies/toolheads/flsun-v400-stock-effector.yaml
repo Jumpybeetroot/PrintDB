@@ -1,0 +1,53 @@
+id: assemblies/toolheads/flsun-v400-stock-effector
+record_type: assembly
+category: toolheads
+name: FLSUN V400 Stock Direct-Drive Delta Effector
+manufacturer: FLSUN
+model: V400 Stock Effector
+verification: community_reported
+updated: "2026-11-26"
+schema_version: 1
+aliases:
+  - FLSUN V400 Effector
+  - V400 Stock Printhead
+notes: Complete stock FLSUN V400 delta direct-drive effector (~400 g assembled; retail/teardown listings 372-400 g) including compact pancake-stepper dual-gear direct-drive extruder, integrated Volcano-style high-flow hotend with bi-metal heatbreak, 4010 heatsink fan, 4510 part-cooling blower, adapter PCB, and shroud. Plate CAD geometry (EFECTOR v400_stock_oa_0) extracted from Onshape STEP f15d7638232ecc2755356a6e (20.42 cm^3, Z in [-3, +3] mm, 6x ball-stud pins at R ~ 55.8 mm, plate CoM [0.0, -3.34, -0.01] mm).
+tags:
+  - toolhead
+  - effector
+  - delta
+  - flsun
+  - v400
+  - direct-drive
+specs:
+  build_volume_mm: null
+  cg_datum: "Delta effector ball-stud plane center (+X right, +Y back, +Z up)"
+  cg_offset_mm:
+    - 0.0
+    - -3.3
+    - -18.0
+  dressed_mass_g: 400.0
+  hardware_mass_g: null
+  heater_power_w: null
+  heater_voltage_v: 24.0
+  inertia_g_cm2: null
+  kinematics: delta
+  misc_mass_g: 0.0
+  mount_interface: flsun-v400-delta-ball-studs
+  plate_dimensions_mm: null
+  printed_mass_g: null
+bom: []
+printed_parts: []
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/linear-delta-kinematics
+sources:
+  - title: "3DPrintBeginner & 3DShop FLSUN V400 Teardown / Stock Effector Spec"
+    type: product_page
+    url: "https://3dprintbeginner.com/flsun-v400-review/"
+    accessed: "2026-11-26"
+    notes: "Complete stock V400 effector mass ~400 g (retailer specs 372-400 g) with integrated direct-drive extruder, Volcano nozzle, and dual cooling fans."
+  - title: "FLSUN V400 Stock Effector Onshape CAD (f15d7638232ecc2755356a6e)"
+    type: cad
+    url: "https://cad.onshape.com/documents/f15d7638232ecc2755356a6e/w/3c36804b7fa5ad26b6b2e10e/e/29113b69bf4e9ec1a927c3c5"
+    accessed: "2026-11-26"
+    notes: "Stock effector plate EFECTOR v400_stock_oa_0 volume 20.42 cm^3, ball-stud span X +/-55.82 mm, Y [-48.0, +49.3] mm, Z [-3, +3] mm."

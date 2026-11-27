@@ -1,0 +1,80 @@
+id: assemblies/toolheads/eva3-orbiter2-rapido-hf
+record_type: assembly
+category: toolheads
+name: EVA 3 Toolhead (Orbiter 2.0 + Phaetus Rapido 2 HF + 5015 + MGN12C)
+manufacturer: EVA-3D
+model: EVA 3.0
+verification: cad_estimate
+updated: "2026-11-26"
+schema_version: 1
+aliases:
+  - EVA 3 Orbiter 2
+  - EVA3 Orbiter 2.0
+  - RatRig EVA 3
+notes: "Modular CoreXY toolhead with Orbiter 2.0 direct-drive extruder, Phaetus Rapido 2 HF, single 5015 blower, and HIWIN MGN12C carriage (370.0 g dressed / 336.0 g off-rail; 113.74 cm^3 / 95.5 g ASA printed; CoG [-0.1, -9.6, +17.5] mm from X-rail carriage center). Volumes and centroids extracted from public EVA 3 - Orbiter 2.0 Onshape assembly (5af1985e8b5d6fb20ee622b9) via FeatureScript: front_universal 20.39 + face_belt_grabber 0.57 + back_core_xy 23.23 + core_xy_belt_grabber 2.61 + drive_orbiter_2.0 14.28 + 5015_inlet 14.74 + bottom_horns 14.64 + hotend_rapido 15.73 + shroud_fan_cover 7.55 = 113.74 cm^3 (95.5 g @ 0.84 g/cm^3 ASA, matching 96 g Printables community weigh-in). Rear 5015 blower counterbalances front hotend/extruder, keeping Y CoG within -9.6 mm of carriage center."
+tags:
+  - toolhead
+  - eva3
+  - orbiter-2
+  - ratrig
+  - corexy
+  - direct-drive
+specs:
+  mount_interface: mgn12c-top-rail
+  build_volume_mm: null
+  cg_datum: "X-rail carriage center (+X right, -Y front, -Z down)"
+  cg_offset_mm:
+    - -0.1
+    - -9.6
+    - 17.5
+  dressed_mass_g: 370.0
+  hardware_mass_g: 246.0
+  heater_power_w: 85.0
+  heater_voltage_v: 24.0
+  inertia_g_cm2: null
+  kinematics: corexy
+  misc_mass_g: 28.5
+  plate_dimensions_mm: null
+  printed_mass_g: 95.5
+bom:
+  - component_id: components/extruders/ldo-orbiter-v2-0
+    qty: 1
+    mass_override_g: 135.0
+    notes: "LDO Orbiter v2.0 planetary direct-drive extruder (135.0 g)"
+  - component_id: components/hotends/phaetus-rapido-2-hf
+    qty: 1
+    mass_override_g: 50.0
+    notes: "Phaetus Rapido 2 HF hotend (50.0 g)"
+  - component_id: components/fans/gdstime-gdb5015-24v-dual-ball
+    qty: 1
+    mass_override_g: 27.0
+    notes: "Rear-mounted 5015 part-cooling blower (27.0 g)"
+  - component_id: components/linear_rails/hiwin-mgn12c
+    qty: 1
+    mass_override_g: 34.0
+    notes: "HIWIN MGN12C carriage block (34.0 g)"
+printed_parts:
+  - name: "EVA 3.0 Modular ASA Body, Horns, 5015 Inlet & Rapido Mount (113.74 cm^3)"
+    material_id: materials/generic-abs
+    mass_g: 95.5
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    walls: 4
+    verification: cad_estimate
+    notes: "113.74 cm^3 solid volume from Onshape 5af1985e8b5d6fb20ee622b9 @ 0.84 g/cm^3"
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12c
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - title: "EVA 3 - Orbiter 2.0 Public Onshape CAD (Eric Nystrom)"
+    type: cad
+    url: "https://cad.onshape.com/documents/5af1985e8b5d6fb20ee622b9/w/64ab471748be7627dcc5d993/e/154cc3182cd0a0ee76e3be5e"
+    accessed: "2026-11-26"
+    notes: "Exact part volumes and centroids via FeatureScript; 113.74 cm^3 -> 95.5 g ASA (40% infill)."
+  - title: "EVA-3D Official GitHub Organization & BOM"
+    type: github
+    url: "https://github.com/EVA-3D/eva-main"
+    accessed: "2026-11-26"
+    notes: "Modular EVA 3 platform architecture and MGN12C RatRig V-Core mounting."

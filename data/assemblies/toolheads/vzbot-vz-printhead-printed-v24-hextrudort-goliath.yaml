@@ -1,0 +1,73 @@
+id: assemblies/toolheads/vzbot-vz-printhead-printed-v24-hextrudort-goliath
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: VzBoT Vz-Printhead Printed v24 MGN9 (ABS/ASA, Vz-HextrudORT Low + Goliath Air + CPAP + Beacon)
+manufacturer: VzBoT
+aliases:
+  - Vz-Printhead printed
+  - Vz-Printhead v24
+tags:
+  - toolhead
+  - vzbot
+  - cpap
+  - direct-drive
+  - mgn9
+  - top-mounted-rail
+  - printed
+verification: cad_estimate
+specs:
+  mount_interface: mgn9h-top-mounted-carriage
+  printed_mass_g: 55.5
+  hardware_mass_g: 263.3
+  misc_mass_g: 25.2
+  dressed_mass_g: 344.0
+  cg_datum: X-beam (20x20 CF tube) axis (+X right, -Y front, +Z up)
+  cg_offset_mm: [1.9, -10.3, 13.4]
+printed_parts:
+  - name: Printed v24 MGN9 cage (top 10.26, back 8.69, bottom 8.22, front 3.25 cm^3) + universal hotend adapter (2.23 cm^3)
+    material_id: materials/generic-asa
+    walls: 4
+    infill_pct: 45.0
+    layer_height_mm: 0.2
+    mass_g: 27.4
+    verification: cad_estimate
+    notes: Exact solid volumes from the official Vz-330_v1.2 STEP at 0.84 g/cm^3 effective (VzBoT print settings 4 walls, 5 top/bottom, 40-50% infill).
+  - name: CPAP lower duct, 15 mm rear sliding CPAP mount, Goliath 2510 shroud, cable holder, belt clips & X endstop body
+    material_id: materials/generic-asa
+    walls: 4
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 28.1
+    verification: cad_estimate
+bom:
+  - component_id: components/hotends/mellow-goliath-air
+    qty: 1
+  - component_id: components/extruders/vzbot-vz-hextrudort-low-plus-cnc
+    qty: 1
+    mass_override_g: 47.0
+    notes: Standard Vz-HextrudORT Low CNC 50:8 (~47 g bare)
+  - component_id: components/motors/moons-cse14hra1l410a
+    qty: 1
+  - component_id: components/linear_rails/hiwin-mgn9h
+    qty: 1
+    mass_override_g: 26.0
+  - component_id: components/fans/gdstime-gda2510-24v-12000rpm
+    qty: 1
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+relations:
+  - rel: variant_of
+    target_id: assemblies/toolheads/vzbot-vz-printhead-cnc-hextrudort-goliath
+    notes: Same cage topology and datums; printed ABS/ASA plates instead of CNC 6061.
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn9h
+sources:
+  - type: cad
+    title: VzBoT3D/VzBoT-Vz330 Vz-330_v1.2 full-printer STEP (Vz-Printhead_Printed_MGN9-revised_v24)
+    url: https://github.com/VzBoT3D/VzBoT-Vz330/tree/master/CAD/Full%20Printer
+    accessed: "2026-11-26"
+notes: >-
+  Misc mass = 6.4 g 4x M3 30 mm aluminium standoffs + ~8 g heat-set inserts & screws + 4 g Beacon cable + 5 g CPAP
+  hose stub + 1 g endstop switch. 248 g on-rail excl. hotend with the real MGN9H (276 g in the PrintSim MGN12H convention).
+updated: "2026-11-26"

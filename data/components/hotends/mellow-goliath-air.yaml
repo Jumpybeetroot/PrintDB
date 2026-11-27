@@ -40,5 +40,5 @@ sources:
   notes: Ultra-high-flow 50 mm copper melt-core hotend (69.2 mm OAL, 100 W heater, 400 C max, 96 g dressed, ~750
     N/mm tip stiffness).
 notes: Ultra-high-flow 50 mm copper melt-core hotend (69.2 mm OAL, 100 W heater, 400 C max, 96 g dressed, ~750 N/mm
-  tip stiffness).
-updated: '2026-11-26'
+  analytical fallback tip stiffness; 2026-11-27 51.8k-tet multi-material Tet4 CAD CMS port stiffness 895/955 N/mm).
+updated: '2026-11-27'

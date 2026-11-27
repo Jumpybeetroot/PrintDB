@@ -2,7 +2,7 @@ id: assemblies/toolheads/vzbot-vz-printhead-cnc-hextrudort-goliath
 schema_version: 1
 record_type: assembly
 category: toolheads
-name: VzBoT Vz-Printhead CNC (Vz-HextrudORT Low + Goliath Air + CPAP + Beacon)
+name: VzBoT Vz-Printhead CNC 6061 (Vz-HextrudORT Low + Goliath Air + CPAP + Beacon)
 manufacturer: VzBoT / Mellow
 aliases:
   - Vz-Printhead
@@ -20,8 +20,8 @@ specs:
   mount_interface: mgn9h-top-mounted-carriage
   printed_mass_g: 28.1
   hardware_mass_g: 263.3
-  misc_mass_g: 51.0
-  dressed_mass_g: 342.4
+  misc_mass_g: 48.4
+  dressed_mass_g: 339.8
   cg_datum: X-beam (20x20 CF tube) axis (+X right, -Y front, +Z up)
   cg_offset_mm: [1.9, -10.3, 13.4]
 printed_parts:
@@ -70,7 +70,9 @@ sources:
     url: https://github.com/VzBoT3D/Vz-Printhead-CNC
     accessed: "2026-11-26"
 notes: >-
-  Misc mass = 27 g CNC 6061 Vz-Printhead plates + 14 g standoffs/fasteners + 4 g Beacon cable + 5 g CPAP hose stub
-  + 1 g endstop switch. 247 g on-rail excl. hotend with the real MGN9H (275 g in the PrintSim 54 g MGN12H-baseline
-  convention). The extruder stack rides above the top-mounted rail, putting the dressed CoG 13.4 mm above the tube axis.
+  Misc mass = 27.4 g fitted CNC 6061 cage (1.5 mm top/bottom + 2.5 mm side plates on the official v24 layout,
+  reproducing Mellow's 27 g full-alu and 22 g CF-hybrid figures) + 6 g CNC hotend adapter + ~5 g fasteners +
+  4 g Beacon cable + 5 g CPAP hose stub + 1 g endstop switch. 244 g on-rail excl. hotend with the real MGN9H
+  (272 g in the PrintSim 54 g MGN12H-baseline convention). The extruder stack rides above the top-mounted rail,
+  putting the dressed CoG 13.4 mm above the tube axis.
 updated: "2026-11-26"

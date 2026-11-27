@@ -1,0 +1,37 @@
+schema_version: 1
+record_type: assembly
+id: assemblies/gantries/ldo-monolith-cnc-awd-9mm-gantry-kit
+category: gantries
+name: LDO Monolith CNC AWD 9mm Gantry Kit (6061-T6)
+manufacturer: Monolith3D / LDO Motors
+model: Monolith-Gantry-M-VT-A-9-0-P-S-FT-FT-Y-N-300-300
+verification: cad_estimate
+updated: "2026-11-26"
+aliases:
+  - monolith_ldo_cnc_awd
+  - LDO Monolith CNC AWD 9mm
+bom: []
+printed_parts: []
+specs:
+  dressed_mass_g: 1587.3
+  hardware_mass_g: 1587.3
+  printed_mass_g: 0.0
+  misc_mass_g: 0.0
+  mount_interface: voron-monolith-2020-awd-9mm
+notes: >-
+  6061-T6 CNC AWD 9mm double-shear gantry kit extracted from Onshape Monolith AWD 300mm STEP
+  and official Monolith3D/LDO_Monolith_Gantry_Kits releases. Tet4 Craig-Bampton CMS CAD masses &
+  port stiffnesses: rear L/R 418.5/421.4 g (13.1/13.6 kN/mm), front L/R 325.7/326.1 g (11.1/12.2 kN/mm),
+  XY-joints L/R 47.6/48.0 g (26.3/15.6 kN/mm), milled V2.4 Z-joint 28.7 g; 2WD front idlers 57.5/57.3 g.
+sources:
+  - title: Monolith3D LDO Monolith Gantry Kits Official STEP CAD
+    type: cad
+    url: https://github.com/Monolith3D/LDO_Monolith_Gantry_Kits
+    accessed: "2026-11-26"
+tags:
+  - gantry
+  - cnc
+  - awd
+  - monolith
+  - ldo
+  - cad-cms

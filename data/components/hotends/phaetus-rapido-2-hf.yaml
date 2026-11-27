@@ -49,6 +49,7 @@ sources:
     and 'Replaceable 104NT sensor' (the Rapido 2 Plus listing instead states PT1000_B). The description text gives
     no max flow figure, heater wattage, melt-zone length or masses; the older rapido-hotend-2 URL in the first
     source now redirects to the store home page.
-notes: Cylindrical 85 W ceramic-heater high-flow hotend (71.0 mm OAL, 22 mm melt zone, 50 g dressed, ~500 N/mm tip
-  stiffness). Added 2026-11-26 - thermistor_type 104NT as stated on the Phaetus Rapido 2 product page.
-updated: '2026-11-26'
+notes: Cylindrical 85 W ceramic-heater high-flow hotend (71.0 mm OAL, 22 mm melt zone, 50 g dressed, ~500 N/mm analytical
+  fallback tip stiffness; 2026-11-27 43.9k-tet multi-material Tet4 CAD CMS port stiffness 1,277/1,271 N/mm). Added 2026-11-26
+  - thermistor_type 104NT as stated on the Phaetus Rapido 2 product page.
+updated: '2026-11-27'

@@ -1,0 +1,38 @@
+schema_version: 1
+id: components/profiles/ti-tube-20x20x2
+record_type: component
+category: profiles
+name: Titanium Square Tube 20x20x2.0mm
+manufacturer: Generic
+model: TI-TUBE-20X20X2
+aliases:
+  - ti_tube_20x20x2
+  - Titanium Square Tube 20x20x2.0mm
+verification: calculated
+updated: "2026-11-26"
+tags:
+  - profile
+  - tube
+  - structure
+notes: "Thick-walled 20x20x2.0 mm Grade 5 Titanium square tube (+47% Iy/Iz, +46% J vs 1.2 mm wall; near-matched CTE to steel linear rails; PrintSim wall-sweep sweet spot for high-span rigid gantries)."
+specs:
+  profile_type: tube
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  wall_thickness_mm: 2.0
+  area_mm2: 144.0
+  iy_mm4: 7872.0
+  iz_mm4: 7872.0
+  j_mm4: 11664.0
+  mass_g_per_m: 637.92
+  default_material_id: materials/titanium-grade5-ti6al4v
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+  - type: paper
+    title: "Hollow Square Tube Section Formula (20x20x2.0 mm Ti-6Al-4V)"
+    url: https://asm.matweb.com/search/specificmaterial.asp?bassnum=mtp641
+    accessed: "2026-11-26"
+    notes: "Exact hollow square tube A, Iy, Iz and Bredt-Batho closed-cell torsion J for 20x20x2.0 mm Ti-6Al-4V."

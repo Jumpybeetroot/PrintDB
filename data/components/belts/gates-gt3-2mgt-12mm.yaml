@@ -1,0 +1,62 @@
+id: components/belts/gates-gt3-2mgt-12mm
+record_type: component
+schema_version: 1
+category: belts
+name: Gates PowerGrip GT3 (2MGT) 12mm Belt
+manufacturer: Gates
+model: 2MGT-12
+aliases:
+  - Gates GT3 12mm
+  - 2MGT-12
+verification: community_reported
+updated: "2026-11-27"
+notes: >-
+  12 mm Gates PowerGrip GT3 (2MGT) fiberglass-cord belt benchmarked against 12 mm
+  Gates GT2 EPDM on the same 300 mm Monolith AWD testbed (CloakedWayne, 2024-12-23
+  & 2024-12-27, zenith archive). At matched 20 lbf (89.0 N) tension on Y-axis: GT3
+  achieved ZV 111.0 Hz (accel <= 48000 mm/s^2) / MZV 111.4 Hz (<= 36600) vs GT2
+  EPDM ZV 114.8 Hz (<= 51400) / MZV 117.4 Hz (<= 40600). Cranking GT3 12 mm from
+  20 lbf (89 N) to 45 lbf (200 N) raised Y resonance to ZV 115.4 Hz (<= 51900) /
+  MZV 117.8 Hz (<= 40900), matching EPDM @ 20 lbf but with higher rolling drag and
+  mechanical wear due to GT3's softer base elastomer. tensile_stiffness_n_per_strain
+  scaled 12/9 from Gates Table 6 LL2MGT09 (25350 N * 12/9 = 33800 N); mass_g_per_m
+  scaled 12/10 from Monolith3D scale-weighed 10 mm GT3 pair (14.99 g/m * 1.2 = 17.99 g/m).
+specs:
+  profile: 2MGT
+  pitch_mm: 2.0
+  width_mm: 12.0
+  total_height_mm: 1.52
+  tooth_height_mm: 0.75
+  core_material: fiberglass
+  body_material: epdm
+  mass_g_per_m: 17.99
+  tensile_stiffness_n_per_strain: 33800.0
+  dynamic_stiffening_ratio: 1.7945
+field_provenance:
+  pitch_mm: datasheet
+  width_mm: datasheet
+  total_height_mm: datasheet
+  tooth_height_mm: datasheet
+  core_material: datasheet
+  mass_g_per_m: calculated
+  tensile_stiffness_n_per_strain: calculated
+relations:
+  - rel: variant_of
+    target_id: components/belts/gates-gt3-2mgt-10mm
+    notes: 12 mm width variant of Gates GT3 2MGT tested in CloakedWayne's 12 mm AWD comparison.
+  - rel: governed_by
+    target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+    notes: Matched-tension 12 mm GT3 vs EPDM and 20->45 lbf tension step.
+sources:
+  - title: "Monolith Gantry Updates — GT3 vs GT2 EPDM - Belt Recommendation (CloakedWayne, 2024-12-23 / 2024-12-27)"
+    type: measurement
+    url: https://monolith-gantry-updates.zen3d.eu/gt3-vs-gt2-epdm-belt-recommendation/
+    accessed: "2026-11-27"
+    notes: "Klipper ADXL Y-axis shaper graphs: 12mm GT3 @ 20 lbf (ZV 111.0 / MZV 111.4 Hz) vs 12mm GT3 @ 45 lbf (ZV 115.4 / MZV 117.8 Hz) vs 12mm EPDM @ 20 lbf (ZV 114.8 / MZV 117.4 Hz)."
+tags:
+  - belt
+  - 2mgt
+  - gt3
+  - 12mm
+  - awd
+  - fiberglass

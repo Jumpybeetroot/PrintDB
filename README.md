@@ -5,7 +5,7 @@
 [![Data License: CC0 1.0](https://img.shields.io/badge/Data-CC0%201.0%20Public%20Domain-1e7e34?style=for-the-badge)](DATA_LICENSE)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-374151?style=for-the-badge)](LICENSE)
 
-**PrintDB** is an open, version-controlled, machine- and agent-friendly engineering database for 3D printing hardware, dressed assemblies, materials, performance curves, and simulation physics/math references. It serves as the shared source of truth powering **[PrintSim](https://github.com/Jumpybeetroot/PrintSim)** ([live 3D Web Studio](https://jumpybeetroot.github.io/PrintSim/)), **Kalico / Klipper**, AI engineering agents, and the broader 3D printing community — with **580+ verified records**, **22 exported JSON Schemas**, **33 digitized performance curves**, and **1,600+ knowledge-graph links**.
+**PrintDB** is an open, version-controlled, machine- and agent-friendly engineering database for 3D printing hardware, dressed assemblies, materials, performance curves, and simulation physics/math references. It serves as the shared source of truth powering **[PrintSim](https://github.com/Jumpybeetroot/PrintSim)** ([live 3D Web Studio](https://jumpybeetroot.github.io/PrintSim/)), **Kalico / Klipper**, AI engineering agents, and the broader 3D printing community — with **600+ verified records**, **22 exported JSON Schemas**, **33 digitized performance curves**, and **1,600+ knowledge-graph links**.
 
 ### How You Can Use & Contribute Right Now
 
@@ -21,7 +21,7 @@
 ## Project Status & Milestones
 
 <details>
-<summary><strong>Expand full milestone history (Phases 0–4: 580+ records, 22 JSON Schemas, 33 curves, 1,600+ graph edges…)</strong></summary>
+<summary><strong>Expand full milestone history (Phases 0–4: 600+ records, 22 JSON Schemas, 33 curves, 1,600+ graph edges…)</strong></summary>
 
 - **Phase 0 (Complete):** Architecture review, format & backend decision record, and AI agent documentation (`ARCHITECTURE.md`, `AGENTS.md`, `docs/agent/*`).
 - **Phase 1 (Complete):** Pydantic v2 models (`src/printdb/models/`), 14 auto-exported Draft 2020-12 JSON Schemas (`schemas/`), canonical unit conversion registry (`src/printdb/units.py`), and verified seed dataset (`data/` — 14 hardware components, 6 materials, 1 composable toolhead assembly, 1 thermistor R–T curve CSV, and 9 physics/math references).

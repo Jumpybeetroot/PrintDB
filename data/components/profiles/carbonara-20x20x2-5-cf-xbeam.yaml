@@ -1,0 +1,41 @@
+schema_version: 1
+id: components/profiles/carbonara-20x20x2-5-cf-xbeam
+record_type: component
+category: profiles
+name: Carbonara 20x20x2.5mm CF X-Beam (Theoretical, 264 g/m)
+manufacturer: Theoretical / PrintSim
+model: CARBONARA-20X20X2-5-CF-XBEAM
+aliases:
+  - cf_tube_20x20_carbonara_2_5
+  - Carbonara 20x20x2.5mm CF X-Beam (Theoretical, 264 g/m)
+verification: calculated
+updated: "2026-11-26"
+tags:
+  - profile
+  - tube
+  - structure
+notes: "Theoretical thick-walled 2.5 mm Carbonara-style 20x20 mm high-Tg +/-45/0 CF X-beam (R2.5 mm outer corner radius, 15.0 mm inner bore clearing two-wall clamped PET-CF inserts + M5 standoffs). PrintSim sweep optimum: +26% Iy/Iz, +23% J, +10 Hz Y structural mode, -12% deflection with ~0 Hz Y-shaper penalty vs stock 1.8 mm Carbonara."
+specs:
+  profile_type: tube
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  wall_thickness_mm: 2.5
+  area_mm2: 169.635
+  iy_mm4: 8635.15
+  iz_mm4: 8635.15
+  j_mm4: 13701.38
+  mass_g_per_m: 263.78
+  default_material_id: materials/carbon-fiber-torsional-45-high-tg
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Cross-sectional area A and moments Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+  - rel: governed_by
+    target_id: references/materials_mechanics/newmark-composite-beam-rail
+    notes: Uses the same two-wall clamped PET-CF internal insert architecture calibrated via 3D Tet10 continuum FEA.
+sources:
+  - type: paper
+    title: "PrintSim Wall-Thickness Optimization of Carbonara 20x20 mm CF X-Beam (R2.5 mm, 2.5 mm wall)"
+    url: https://github.com/Brazuka-1/Carbonara_CF_tube
+    accessed: "2026-11-26"
+    notes: "Theoretical 2.5 mm wall variant of the 1.8 mm Carbonara 20x20 mm CF X-beam keeping R2.5 mm outer corner radius and 15.0 mm inner bore."

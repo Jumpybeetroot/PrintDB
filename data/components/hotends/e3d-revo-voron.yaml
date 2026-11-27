@@ -35,5 +35,5 @@ sources:
     url: https://e3d-online.com/products/revo-voron
     accessed: "2026-11-26"
     notes: Official mass 25 g, 40 W standard HeaterCore (60 W high-flow variant also exists), max temperature 300 C, Semitec 104NT-4 thermistor.
-notes: Lightweight rigid-mount hotend with tool-free Revo nozzles and integrated HeaterCore.
-updated: "2026-11-26"
+notes: Lightweight rigid-mount hotend with tool-free Revo nozzles and integrated HeaterCore (2026-11-27 28.0k-tet multi-material Tet4 CAD CMS port stiffness 137/136 N/mm, 49.1 mm mount-to-tip).
+updated: "2026-11-27"

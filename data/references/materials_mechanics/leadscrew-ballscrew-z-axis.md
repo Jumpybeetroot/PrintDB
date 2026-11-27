@@ -58,6 +58,12 @@ constants:
   rbs_recommended_speed_and_load_derating_ratio: 0.8
   rbs_ball_screw_efficiency_ratio: 0.9
   rbs_standard_ball_screw_lead_error_in_per_ft: 0.007
+  trident_z_mount_cms_abs_n_per_mm: 3820.0
+  v24_z_drive_cms_abs_n_per_mm: 12670.0
+  trident_6n_tap_deflection_um: 3.05
+  v24_6n_tap_deflection_um: 9.78
+  sfu1204_6n_tap_deflection_um: 2.18
+  vzbot_tr8x8_brass_6n_tap_deflection_um: 4.08
   rbs_premium_ball_screw_lead_error_in_per_ft: 0.003
   igus_lead_screw_pitch_accuracy_mm_per_300mm: 0.1
   steel_bronze_oiled_thread_friction_min_ratio: 0.1

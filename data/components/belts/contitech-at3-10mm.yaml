@@ -1,0 +1,45 @@
+id: components/belts/contitech-at3-10mm
+record_type: component
+category: belts
+name: ContiTech Synchroflex AT3 10mm Belt (Steel / TPU)
+manufacturer: ContiTech
+model: AT3 10
+verification: datasheet
+updated: "2026-11-26"
+schema_version: 1
+aliases:
+  - Synchroflex AT3 10mm
+  - ContiTech AT3 10mm
+notes: Standard ContiTech Synchroflex AT3 10 mm steel-cord polyurethane timing belt (preferred widths 6, 10, 16, 25, 32 mm; 12 mm non-standard). Minimum pulley teeth z_min = 15 without counter-flexure and z_min = 20 with counter-flexure (19.1 mm pitch diameter at 3 mm pitch). Standard steel-cord C_spez = 80,000 N (80 kN) per Mulco/Roth-Ing catalog; not yet empirically benchmarked on CoreXY 3D printers.
+tags:
+  - at3
+  - belt
+  - 10mm
+  - steel-core
+  - tpu
+specs:
+  body_material: tpu
+  breaking_strength_n: null
+  core_material: steel
+  dynamic_stiffening_ratio: 1.0
+  mass_g_per_m: 22.0
+  max_working_tension_n: 320.0
+  min_pulley_diameter_mm: 19.1
+  pitch_mm: 3.0
+  profile: AT3
+  tensile_stiffness_n_per_strain: 80000.0
+  tooth_height_mm: null
+  tooth_stiffness_n_per_m_mm: 95000.0
+  total_height_mm: null
+  width_mm: 10.0
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/belt-stiffness-resonance
+  - rel: governed_by
+    target_id: references/dynamics/belt-tooth-wrap-and-2dof-coupling
+sources:
+  - title: "ContiTech Synchroflex AT3 & Roth-Ing / TransDev Engineering Catalog"
+    type: datasheet
+    url: "https://www.transdev.co.uk/"
+    accessed: "2026-11-26"
+    notes: "z_min = 15 (no counter-flexure), z_min = 20 (with counter-flexure -> 19.1 mm PD); preferred widths 6, 10, 16, 25, 32 mm; standard steel-cord C_spez = 80,000 N @ 10 mm."

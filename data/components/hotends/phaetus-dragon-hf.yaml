@@ -41,5 +41,5 @@ sources:
   notes: 4-titanium-standoff rigid-mount high-flow hotend (62.2 mm OAL, 17.5 mm melt zone, 46 g dressed, ~550 N/mm
     tip stiffness).
 notes: 4-titanium-standoff rigid-mount high-flow hotend (62.2 mm OAL, 17.5 mm melt zone, 46 g dressed, ~550 N/mm
-  tip stiffness).
-updated: '2026-11-26'
+  analytical fallback tip stiffness; 2026-11-27 46.9k-tet multi-material Tet4 CAD CMS port stiffness 1,558/1,563 N/mm).
+updated: '2026-11-27'

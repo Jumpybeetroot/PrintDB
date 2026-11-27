@@ -52,6 +52,7 @@ sources:
     url: https://docs.vzbot.org/general/belt-tensioning
     accessed: "2026-11-26"
 notes: >-
-  Frame outer 530x500x570 mm, build 330x330x400 mm (~320 mm usable Y in AWD), belts tensioned to 150-189 Hz over
+  Rail fasteners actually populated: MGN9 X rail 6x M3 into in-tube nuts every 4th 20 mm hole (80 mm, CAD), MGN12 Y
+  rails every other 25 mm hole (50 mm, manual). Frame outer 530x500x570 mm, build 330x330x400 mm (~320 mm usable Y in AWD), belts tensioned to 150-189 Hz over
   150 mm (~17-27 N). Dressed mass covers the BOM-listed AWD stepper set only (full machine mass not published).
 updated: "2026-11-26"

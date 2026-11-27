@@ -1,0 +1,76 @@
+id: assemblies/toolheads/voron-stealthburner-cw2-rapido-uhf-tap
+record_type: assembly
+category: toolheads
+name: Voron StealthBurner (CW2 + Rapido 2 UHF + CNC Tap V2)
+manufacturer: Voron Design
+model: StealthBurner UHF Tap
+verification: community_reported
+updated: "2026-11-26"
+schema_version: 1
+aliases:
+  - StealthBurner Rapido UHF Tap
+  - SB Rapido UHF CNC Tap
+notes: Empirical heavy-UHF Voron StealthBurner + Clockwork 2 + Phaetus Rapido 2 Plus UHF + ChaoticLab CNC Tap V2 configuration (~480-500 g total moving mass; 433 g SB+CW2 baseline + ~62 g CNC Tap V2 / MGN7H probe carriage). Complements generic-heavy-uhf-long-toolhead (502 g) with real community-reported mass bounds.
+tags:
+  - toolhead
+  - voron
+  - stealthburner
+  - uhf
+  - tap
+  - heavy
+specs:
+  build_volume_mm: null
+  cg_datum: "X-rail carriage center (+X right, -Y front, -Z down)"
+  cg_offset_mm:
+    - 0.0
+    - -32.5
+    - 10.0
+  dressed_mass_g: 495.0
+  hardware_mass_g: 317.5
+  heater_power_w: 115.0
+  heater_voltage_v: 24.0
+  inertia_g_cm2: null
+  kinematics: corexy
+  misc_mass_g: 57.5
+  mount_interface: voron-mgn12h-carriage
+  plate_dimensions_mm: null
+  printed_mass_g: 120.0
+bom:
+  - component_id: components/motors/ldo-36sth20-1004ahg
+    qty: 1
+    notes: "NEMA14 CW2 extruder pancake motor"
+  - component_id: components/hotends/phaetus-rapido-2-plus-uhf
+    qty: 1
+    notes: "Phaetus Rapido 2 Plus UHF hotend (54.5 g)"
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: "HIWIN MGN12H X-carriage block (54.0 g)"
+  - component_id: components/fans/gdstime-gdb5015-24v-dual-ball
+    qty: 1
+    notes: "5015 part-cooling blower (27.0 g)"
+  - component_id: components/fans/gdstime-gda4010-24v-dual-ball
+    qty: 1
+    notes: "4010 axial heatsink fan (15.0 g)"
+  - component_id: components/sensors/chaoticlab-cnc-tap-v2
+    qty: 1
+    mass_override_g: 62.0
+    notes: "ChaoticLab CNC Tap V2 (59.8 g bare / 62-65 g w/ internal MGN7H rail)"
+printed_parts:
+  - name: "StealthBurner UHF Shroud & CW2 Printed Housings (ABS)"
+    material_id: materials/generic-abs
+    mass_g: 120.0
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    walls: 4
+    verification: community_reported
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - title: "TeamFDM & VoronDesign StealthBurner + CW2 + Tap Mass Logs"
+    type: measurement
+    url: "https://github.com/VoronDesign/Voron-Tap"
+    accessed: "2026-11-26"
+    notes: "Standard StealthBurner+CW2 ~433 g + Tap (+50-85 g) + UHF hotend = 480-500+ g total moving mass."

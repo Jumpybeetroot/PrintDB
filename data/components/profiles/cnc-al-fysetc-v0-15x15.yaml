@@ -1,0 +1,43 @@
+schema_version: 1
+id: components/profiles/cnc-al-fysetc-v0-15x15
+record_type: component
+category: profiles
+name: FYSETC Hollow CNC 15x15 Al X-Beam (Voron 0)
+manufacturer: FYSETC
+model: FYSETC-V0-XBEAM-200
+aliases:
+  - cnc_al_fysetc_v0_15x15
+  - FYSETC Hollow CNC 15x15 Al X-Beam
+verification: cad_estimate
+updated: "2026-11-26"
+notes: >-
+  FYSETC CNC-milled Warren-truss hollow 15x15x200mm aluminum X-beam for Voron 0.1/0.2
+  (GrabCAD Fysetc X-Beam [Voron0 200mm].step by Nicotina52). Exact CAD volume 6.455 cm^3 (17.43g @ 200mm
+  in Al 6061-T6, 87.1 g/m). Effective Iy, Iz, J extracted via 3D Tet4 continuum FEA (93,440 tets).
+specs:
+  profile_type: cnc_beam
+  outer_width_mm: 15.0
+  outer_height_mm: 15.13
+  wall_thickness_mm: null
+  area_mm2: 32.28
+  iy_mm4: 720.0
+  iz_mm4: 730.0
+  j_mm4: 370.0
+  mass_g_per_m: 87.1
+  default_material_id: materials/aluminum-6061-t6
+tags:
+  - profile
+  - cnc-beam
+  - milled-x-beam
+  - voron-0
+  - structure
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Effective A, Iy, Iz, J extracted from 3D Tet4 cantilever bending/torsion FEA.
+sources:
+  - title: Fysetc X-Beam [Voron0 200mm] (GrabCAD, Nicotina52)
+    type: cad
+    url: https://grabcad.com/library/fysetc-x-beam-voron0-200mm-1
+    accessed: "2026-11-26"
+    notes: 93,440-tet continuum FEA on Fysetc X-Beam [Voron0 200mm].step; 17.43g Al 6061-T6.

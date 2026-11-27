@@ -1,0 +1,56 @@
+schema_version: 1
+id: materials/fff-asa-cross-wlf-calibrated
+record_type: material
+category: materials
+name: FFF Print-Grade ASA (Calibrated Cross-WLF & Push-Force Rheology)
+manufacturer: Generic
+model: FFF ASA (Calibrated)
+aliases:
+  - Calibrated FFF ASA
+  - ASA Cross-WLF PrintSim
+verification: community_reported
+updated: "2026-11-26"
+notes: >-
+  Bench-calibrated 7-parameter Cross-WLF melt rheology for amorphous 1.75 mm FFF ASA filament
+  (zero crystalline fusion enthalpy), closely tracking styrenic ABS with ~6% higher zero-shear
+  viscosity at 260 C and Tg = 100 C.
+  Gives eta_0(260 C) = 1700 Pa*s, eta(1000 s^-1, 260 C) = 160 Pa*s, K_eff(260 C) = 20,940 Pa*s^0.31.
+tags:
+  - filament
+  - asa
+  - cross-wlf
+  - rheology
+  - calibration
+  - cal-15
+specs:
+  material_class: filament
+  polymer_or_alloy: ASA
+  density_g_per_cm3: 1.07
+  glass_transition_c: 100.0
+  melt_temp_c: 185.0
+  print_temp_c: 260.0
+  bed_temp_c: 105.0
+  specific_heat_j_per_kgk: 2050.0
+  thermal_conductivity_w_per_mk: 0.18
+  power_law_index_ratio: 0.31
+  cross_wlf:
+    d1_pa_s: 2.5734e13
+    d2_k: 373.15
+    d3_k_per_pa: 0.0
+    a1_ratio: 31.0
+    a3_k: 51.6
+    tau_star_pa: 65000.0
+    n_ratio: 0.31
+relations:
+  - rel: variant_of
+    target_id: materials/generic-asa
+    notes: Adds bench-calibrated Cross-WLF melt rheology for PrintSim CAL-15.
+  - rel: governed_by
+    target_id: references/fluid_cooling/melt-viscosity-cross-wlf-carreau-yasuda
+    notes: Cross-WLF viscosity referenced at Tg = 100 C (373.15 K).
+sources:
+  - title: CNC Kitchen & Voron Community ASA / ABS Volumetric Flow Benchmarks
+    type: measurement
+    url: https://www.cnckitchen.com/
+    accessed: "2026-11-26"
+    notes: ASA prints at 255-265 C with volumetric flow ~3-5% below ABS across Dragon HF, Rapido 2, Goliath, and Chube.

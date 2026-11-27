@@ -1,0 +1,76 @@
+id: assemblies/toolheads/wv-design-trinity-1-6-dav
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: WV-Design Trinity 1.6 Toolhead (Sherpa Mini v3 + Dragon Ace Volcano + Dual 3628)
+manufacturer: WV-Design (Gerbz)
+aliases:
+  - Trinity 1.6
+  - Trinity 1.6 DAV
+  - Trinity Toolhead
+tags:
+  - toolhead
+  - trinity
+  - monolith
+  - unibody
+  - dual-3628
+  - high-temp
+  - beacon
+  - direct-drive
+verification: cad_estimate
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 88.9
+  hardware_mass_g: 312.8
+  misc_mass_g: 24.6
+  dressed_mass_g: 426.3
+  cg_datum: X-beam 2020 centerline w/ front MGN12H rail (+X right, -Y front, -Z down)
+  cg_offset_mm: [0.0, -28.7, -1.9]
+printed_parts:
+  - name: Trinity 1.6 DAV unibody (65.94 cm^3) & ducts_v3 (24.44 cm^3) — 90.38 cm^3 ABS-GF/PPA-CF
+    material_id: materials/generic-abs
+    walls: 5
+    infill_pct: 40.0
+    layer_height_mm: 0.2
+    mass_g: 88.9
+    verification: cad_estimate
+    notes: "Exact solid volumes from official WV-design/Trinity-toolhead 1.6-stable STEP (Trinity DAV 1.6 - 10mm belts.STEP): 90.38 cm^3 @ 1.20 g/cm^3 x 0.82 fill = 88.9 g in ABS-GF/PPA-CF (77.1 g in unfilled ABS @ 1.04 g/cm^3). Unibody wraps entire 23 mm DAV heatsink to brace hotend stiffness."
+bom:
+  - component_id: components/extruders/annex-sherpa-mini
+    qty: 1
+    mass_override_g: 135.0
+    notes: FYSETC CNC Sherpa Mini v3 (~45 g) + Moons 36 mm pancake stepper (CSE14HRA1L410A / CSE14HRA2L4100, ~80.4-90 g)
+  - component_id: components/hotends/trianglelab-dragon-ace-volcano
+    qty: 1
+    notes: Trianglelab Dragon Ace Volcano hotend (45.0 g dressed)
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: Standard HIWIN MGN12H carriage block (54.0 g; 48.3 g LDO)
+  - component_id: components/fans/delta-ffb03612ehnycl
+    qty: 2
+    notes: Dual 12V 25 kHz PWM Delta 3628 high-static-pressure part-cooling axial fans (2 x 32.21 g = 64.42 g)
+  - component_id: components/fans/delta-asb02505sha-ay6b
+    qty: 1
+    notes: Delta 5V 2510 axial heatsink fan (6.35 g)
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    mass_override_g: 8.0
+    notes: Beacon Rev H eddy probe mounted under X-beam (Y offset ~23.75 mm rear of nozzle)
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: cad
+    title: WV-Design Trinity 1.6-stable Official STEP CAD & BOM
+    url: https://github.com/WV-design/Trinity-toolhead/tree/1.6-stable
+    accessed: "2026-11-26"
+    notes: "Official Trinity DAV 1.6 - 10mm belts.STEP: nozzle offset [0.0, -32.74, -81.00] mm from 2020 X-beam CL, CoG excl. hotend [0.0, -28.2, +3.6] mm, dressed CoG [0.0, -28.7, -1.9] mm (between MGN12H rail ball raceways), 381.9 g on-rail excl. hotend / 372.9 g off-rail dressed (excl. MGN12H) / 426.9 g total moving mass."
+  - type: measurement
+    title: Monolith Discord Trinity toolhead thread (weights & ADXL shaper benchmarks)
+    url: https://discord.com/channels/1227971059764953230/1362738687833804840
+    accessed: "2026-11-26"
+    notes: "Gerbz target ~400 g off-rail; lembnau measured ~369 g (289 g + 80 g Moons stepper). Input shaper touchstones: Roed X MZV 111.0 Hz / Y EI 108.8 Hz (w0=84.1 Hz); jeremytodd1 350mm Trident 10mm AWD CNC + Chube Compact X MZV 127.6 Hz / Y MZV 86.0 Hz (22k accel)."
+notes: Single-piece unibody high-temp chamber toolhead with ultra-compact Y protrusion (25.7 mm in front of MGN12H carriage; hotend, 2510 HEF, and Beacon tucked beneath X-beam), dual 3628 12V PWM part-cooling fans, unibody heatsink brace, Monolith SLM belt clamp (6.6 g), and balanced CoG between rail ball raceways.
+updated: "2026-11-26"
