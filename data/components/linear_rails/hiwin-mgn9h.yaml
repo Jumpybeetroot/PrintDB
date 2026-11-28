@@ -1,5 +1,5 @@
-id: components/linear_rails/hiwin-mgn9h
 schema_version: 1
+id: components/linear_rails/hiwin-mgn9h
 record_type: component
 category: linear_rails
 name: HIWIN MGN9H Linear Guideway
@@ -8,31 +8,41 @@ model: MGN9H
 aliases:
   - MGN9H
   - HIWIN 9mm Long Block
+verification: datasheet
+updated: "2026-11-28"
+notes: Compact 9 mm miniature linear rail with long (H) carriage block used on Voron 0, Trident/2.4 Y-rails, and ultralight carbon X-beams.
 tags:
   - mgn9
   - linear-rail
   - lightweight
   - motion
   - voron
-verification: datasheet
 specs:
   profile: MGN9
   carriage_type: H
   preload: Z0
-  rail_mass_g_per_m: 380.0
-  carriage_mass_g: 26.0
   stack_height_mm: 10.0
+  carriage_mass_g: 26.0
+  rail_mass_g_per_m: 380.0
   dynamic_load_n: 2550.0
   static_load_n: 4020.0
+  ball_diameter_mm: 1.588
+  ball_rows_count: 2
+  effective_block_length_mm: 29.9
+  roll_half_span_mm: 4.88
+  seal_drag_n: 0.35
+sources:
+  - title: HIWIN Miniature Guideway MGN Series Technical Catalog (GW-11-5-EN-2207-K, MGN9H)
+    type: datasheet
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: "2026-11-28"
+    notes: >-
+      Block W=20 mm, L=39.9 mm, L1=29.9 mm, H=10 mm, carriage 26 g, rail 380 g/m,
+      C=2.55 kN, C0=4.02 kN, M0X=19.60 N*m (M0X/C0=4.88 mm). Table 3.77 radial rigidity: 56 (Z0) / 73 (Z1) N/um.
 relations:
   - rel: governed_by
     target_id: references/kinematics/corexy-motion
     notes: Lighter carriage (26 g vs 54 g MGN12H) and rail (380 g/m vs 650 g/m) reduce moving X/Y inertia on lightweight gantries
-sources:
-  - type: datasheet
-    title: HIWIN Miniature Guideway MGN Series Technical Catalog (MGN9H)
-    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
-    accessed: "2026-11-26"
-    notes: Carriage weight 0.026 kg (26 g), rail weight 0.38 kg/m (380 g/m), C = 2.55 kN, C0 = 4.02 kN, assembly height H = 10 mm.
-notes: Compact 9 mm miniature linear rail with long (H) carriage block used on Voron 0, Trident/2.4 Y-rails, and ultralight carbon X-beams.
-updated: "2026-11-26"
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: 2-row Gothic-arch Hertzian contact governs MGN9H radial/roll/pitch stiffness.

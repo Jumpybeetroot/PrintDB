@@ -1,5 +1,5 @@
-id: components/linear_rails/hiwin-mgn7h
 schema_version: 1
+id: components/linear_rails/hiwin-mgn7h
 record_type: component
 category: linear_rails
 name: HIWIN MGN7H Linear Guideway
@@ -8,27 +8,39 @@ model: MGN7H
 aliases:
   - MGN7H
   - HIWIN MGN7H Z0
+verification: datasheet
+updated: "2026-11-28"
+notes: Long-block 7 mm miniature linear guideway used on Voron V0 and CNC Tap assemblies.
 tags:
   - linear-rail
   - mgn7
   - mgn7h
   - hiwin
   - miniature
-verification: datasheet
 specs:
   profile: MGN7
   carriage_type: H
   preload: Z0
-  rail_mass_g_per_m: 220.0
-  carriage_mass_g: 15.0
   stack_height_mm: 8.0
+  carriage_mass_g: 15.0
+  rail_mass_g_per_m: 220.0
   dynamic_load_n: 1370.0
   static_load_n: 1960.0
+  ball_diameter_mm: 1.191
+  ball_rows_count: 2
+  effective_block_length_mm: 21.8
+  roll_half_span_mm: 3.8
+  seal_drag_n: 0.22
 sources:
-  - type: datasheet
-    title: HIWIN MGN/MGW Miniature Linear Guideway Catalog
+  - title: HIWIN MGN/MGW Miniature Linear Guideway Catalog (GW-11-5-EN-2207-K, Tables 3.76–3.77)
+    type: datasheet
     url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
-    accessed: "2026-11-26"
-    notes: Block W=17 mm, L=30.8 mm, H=8.0 mm, H1=4.8 mm, M2x6 rail screws, C=1.37 kN, C0=1.96 kN, carriage 15 g, rail 0.22 kg/m. Standard preload Z0 (ZF/Z1 also offered).
-notes: Long-block 7 mm miniature linear guideway used on Voron V0 and CNC Tap assemblies.
-updated: "2026-11-26"
+    accessed: "2026-11-28"
+    notes: >-
+      Block W=17 mm, L=30.8 mm, L1=21.8 mm, H=8.0 mm, H1=4.8 mm, M2x6 rail screws,
+      C=1.37 kN, C0=1.96 kN, M0X=7.64 N*m (M0X/C0=3.90 mm; MGN07C 3.78 mm),
+      carriage 15 g, rail 0.22 kg/m. Table 3.77 radial rigidity: 39 (Z0) / 51 (Z1) N/um.
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: 2-row Gothic-arch Hertzian contact governs MGN7H radial/roll/pitch stiffness.

@@ -1,5 +1,5 @@
-id: components/linear_rails/hiwin-mgn12h
 schema_version: 1
+id: components/linear_rails/hiwin-mgn12h
 record_type: component
 category: linear_rails
 name: HIWIN MGN12H Linear Guideway
@@ -8,30 +8,40 @@ model: MGN12H
 aliases:
   - MGN12H
   - HIWIN 12mm Long Block
+verification: datasheet
+updated: "2026-11-28"
+notes: Industry-standard 12 mm miniature linear rail with long (H) carriage block used for Voron X-axis and gantry rails.
 tags:
   - mgn12
   - linear-rail
   - motion
   - voron
-verification: datasheet
 specs:
   profile: MGN12
   carriage_type: H
   preload: Z0
-  rail_mass_g_per_m: 650.0
-  carriage_mass_g: 54.0
   stack_height_mm: 13.0
+  carriage_mass_g: 54.0
+  rail_mass_g_per_m: 650.0
   dynamic_load_n: 3720.0
   static_load_n: 5880.0
+  ball_diameter_mm: 2.381
+  ball_rows_count: 2
+  effective_block_length_mm: 32.4
+  roll_half_span_mm: 6.5
+  seal_drag_n: 0.5
+sources:
+  - title: HIWIN Miniature Guideway MGN Series Technical Catalog (GW-11-5-EN-2207-K, Tables 3.76–3.77)
+    type: datasheet
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: "2026-11-28"
+    notes: >-
+      Block W=27 mm, L=45.4 mm, L1=32.4 mm, H=13 mm, carriage 54 g, rail 650 g/m,
+      C=3.72 kN, C0=5.88 kN, M0X=38.22 N*m (M0X/C0=6.50 mm). Table 3.77 radial rigidity: 63 (Z0) / 81 (Z1) N/um.
 relations:
   - rel: governed_by
     target_id: references/kinematics/corexy-motion
     notes: Carriage mass (54 g) contributes to moving toolhead mass on X-axis; rail mass contributes to Y-moving gantry mass
-sources:
-  - type: datasheet
-    title: HIWIN Miniature Guideway MGN Series Technical Catalog
-    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
-    accessed: "2026-11-26"
-    notes: Carriage weight 0.054 kg (54 g), rail weight 0.65 kg/m (650 g/m), C = 3.72 kN, C0 = 5.88 kN, assembly height H = 13 mm.
-notes: Industry-standard 12 mm miniature linear rail with long (H) carriage block used for Voron X-axis and gantry rails.
-updated: "2026-11-26"
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: 2-row Gothic-arch Hertzian contact governs MGN12H radial/roll/pitch stiffness.

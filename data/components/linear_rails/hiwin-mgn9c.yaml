@@ -1,5 +1,5 @@
-id: components/linear_rails/hiwin-mgn9c
 schema_version: 1
+id: components/linear_rails/hiwin-mgn9c
 record_type: component
 category: linear_rails
 name: HIWIN MGN9C Linear Guideway
@@ -8,27 +8,39 @@ model: MGN9C
 aliases:
   - MGN9C
   - HIWIN MGN9C Z0
+verification: datasheet
+updated: "2026-11-28"
+notes: Standard-length 9 mm miniature linear guideway used on Voron 2.4/Trident Z and lightweight Y axes.
 tags:
   - linear-rail
   - mgn9
   - mgn9c
   - hiwin
   - voron
-verification: datasheet
 specs:
   profile: MGN9
   carriage_type: C
   preload: Z0
-  rail_mass_g_per_m: 380.0
-  carriage_mass_g: 16.0
   stack_height_mm: 10.0
+  carriage_mass_g: 16.0
+  rail_mass_g_per_m: 380.0
   dynamic_load_n: 1860.0
   static_load_n: 2550.0
+  ball_diameter_mm: 1.588
+  ball_rows_count: 2
+  effective_block_length_mm: 18.9
+  roll_half_span_mm: 4.61
+  seal_drag_n: 0.35
 sources:
-  - type: datasheet
-    title: HIWIN MGN/MGW Miniature Linear Guideway Catalog
+  - title: HIWIN MGN/MGW Miniature Linear Guideway Catalog (GW-11-5-EN-2207-K, Tables 3.76–3.77)
+    type: datasheet
     url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
-    accessed: "2026-11-26"
-    notes: Block W=20 mm, L=28.9 mm, H=10.0 mm, H1=6.5 mm, M3x8 rail screws, C=1.86 kN, C0=2.55 kN, carriage 16 g, rail 0.38 kg/m.
-notes: Standard-length 9 mm miniature linear guideway used on Voron 2.4/Trident Z and lightweight Y axes.
-updated: "2026-11-26"
+    accessed: "2026-11-28"
+    notes: >-
+      Block W=20 mm, L=28.9 mm, L1=18.9 mm, H=10.0 mm, H1=6.5 mm, M3x8 rail screws,
+      C=1.86 kN, C0=2.55 kN, M0X=11.76 N*m (M0X/C0=4.61 mm), carriage 16 g, rail 0.38 kg/m.
+      Table 3.77 radial rigidity: 37 (Z0) / 48 (Z1) N/um.
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: 2-row Gothic-arch Hertzian contact governs MGN9C radial/roll/pitch stiffness.

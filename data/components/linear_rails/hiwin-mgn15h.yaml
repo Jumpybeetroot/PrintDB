@@ -1,5 +1,5 @@
-id: components/linear_rails/hiwin-mgn15h
 schema_version: 1
+id: components/linear_rails/hiwin-mgn15h
 record_type: component
 category: linear_rails
 name: HIWIN MGN15H Linear Guideway
@@ -8,27 +8,39 @@ model: MGN15H
 aliases:
   - MGN15H
   - HIWIN MGN15H Z0
+verification: datasheet
+updated: "2026-11-28"
+notes: Heavy-duty 15 mm miniature linear guideway used on large-format 3030/4040 CoreXY gantries (e.g. RatRig V-Core).
 tags:
   - linear-rail
   - mgn15
   - mgn15h
   - hiwin
   - heavy-duty
-verification: datasheet
 specs:
   profile: MGN15
   carriage_type: H
   preload: Z0
-  rail_mass_g_per_m: 1060.0
-  carriage_mass_g: 92.0
   stack_height_mm: 16.0
+  carriage_mass_g: 92.0
+  rail_mass_g_per_m: 1060.0
   dynamic_load_n: 6370.0
   static_load_n: 9110.0
+  ball_diameter_mm: 3.175
+  ball_rows_count: 2
+  effective_block_length_mm: 43.4
+  roll_half_span_mm: 8.1
+  seal_drag_n: 0.75
 sources:
-  - type: datasheet
-    title: HIWIN MGN/MGW Miniature Linear Guideway Catalog
+  - title: HIWIN MGN/MGW Miniature Linear Guideway Catalog (GW-11-5-EN-2207-K, Tables 3.76–3.77)
+    type: datasheet
     url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
-    accessed: "2026-11-26"
-    notes: Block W=32 mm, L=58.8 mm, H=16.0 mm, H1=10.0 mm, M3x10 rail screws, C=6.37 kN, C0=9.11 kN, carriage 92 g, rail 1.06 kg/m.
-notes: Heavy-duty 15 mm miniature linear guideway used on large-format 3030/4040 CoreXY gantries (e.g. RatRig V-Core).
-updated: "2026-11-26"
+    accessed: "2026-11-28"
+    notes: >-
+      Block W=32 mm, L=58.8 mm, L1=43.4 mm, H=16.0 mm, H1=10.0 mm, M3x10 rail screws,
+      C=6.37 kN, C0=9.11 kN, M0X=73.50 N*m (M0X/C0=8.07 mm), carriage 92 g, rail 1.06 kg/m.
+      Table 3.77 radial rigidity: 87 (Z0) / 113 (Z1) N/um.
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: 2-row Gothic-arch Hertzian contact governs MGN15H radial/roll/pitch stiffness.
