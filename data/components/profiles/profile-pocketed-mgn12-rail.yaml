@@ -1,0 +1,54 @@
+id: components/profiles/profile-pocketed-mgn12-rail
+schema_version: 1
+record_type: component
+category: profiles
+name: Pocketed MGN12H Linear Rail (12x8mm, Periodic Underside Pockets)
+manufacturer: PrintSim / CNC Milled
+model: PROFILE-POCKETED-MGN12-RAIL
+aliases:
+  - mgn12_pocketed_rail
+  - Pocketed MGN12H Rail
+verification: cad_estimate
+updated: '2026-11-27'
+notes: >-
+  3D Tet10 (P2) FEA-calibrated periodic underside-pocketed MGN12H linear rail (16.0 x 6.6 x 5.5 mm
+  filleted pockets between 9.0 mm solid M3 bolt bridges at 25 mm pitch; 1.45 mm minimum raceway wall
+  thickness, 484.6 g/m at 7850 kg/m^3, -26.5% mass vs solid MGN12R). Delivers 2.26x bare torsional
+  rigidity (J = 294.2 vs 130.1 mm^4), 2.03x lateral shear stiffness (kappa_y = 0.329), and 4.5x stiffer
+  lateral raceway backing (k_back_yy = 3578 MN/m, eta_yy = 0.946, eta_rx = 0.975) than continuous hollow
+  C-channel MGN12 while retaining 96-97.5% bolted composite EI_y.
+tags:
+  - profile
+  - rail
+  - pocketed-rail
+  - mgn12
+  - lightweight
+specs:
+  profile_type: rail
+  default_material_id: materials/steel-4140
+  outer_width_mm: 12.0
+  outer_height_mm: 8.0
+  wall_thickness_mm: 1.45
+  area_mm2: 61.74
+  mass_g_per_m: 484.6
+  iy_mm4: 309.0
+  iz_mm4: 896.4
+  j_mm4: 294.2
+relations:
+  - target_id: components/profiles/profile-mgn12-rail
+    rel: variant_of
+    notes: Periodic underside-pocketed MGN12R rail cutting linear mass by 26.5% while preserving full 9 mm M3 bolt bridges.
+  - target_id: references/materials_mechanics/gantry-beam-deflection
+    rel: governed_by
+    notes: Homogenized pocketed rail cross-section A, Iy, Iz, J govern composite X-beam bending and torsional stiffness.
+sources:
+  - title: HIWIN MG Series Miniature Linear Guideway Catalog (MGN12R Envelope & Pitch)
+    type: datasheet
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: '2026-11-27'
+    notes: Base MGN12R outer envelope (12.0 x 8.0 mm, P = 25 mm, M3 counterbore 3.5 x 6.0 x 4.5 mm).
+  - title: PrintSim 3D Tet10 (P2) Continuum FEA Calibration — Milled & Pocketed Linear Rails
+    type: cad
+    url: https://github.com/jumpybeetroot/printsim/blob/main/scripts/calibrate_pocketed_rails_fea.py
+    accessed: '2026-11-27'
+    notes: 176k-DOF Gmsh + scikit-fem Tet10 calibration (A=61.74 mm^2, Iy=309.0 mm^4, Iz=896.4 mm^4, J=294.2 mm^4, eta_yy=0.946, eta_rx=0.975).

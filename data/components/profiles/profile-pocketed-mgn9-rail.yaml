@@ -1,0 +1,53 @@
+id: components/profiles/profile-pocketed-mgn9-rail
+schema_version: 1
+record_type: component
+category: profiles
+name: Pocketed MGN9H Linear Rail (9x6.5mm, Periodic Underside Pockets)
+manufacturer: PrintSim / CNC Milled
+model: PROFILE-POCKETED-MGN9-RAIL
+aliases:
+  - mgn9_pocketed_rail
+  - Pocketed MGN9H Rail
+verification: cad_estimate
+updated: '2026-11-27'
+notes: >-
+  3D Tet10 (P2) FEA-calibrated periodic underside-pocketed MGN9H linear rail (12.0 x 4.6 x 4.3 mm
+  filleted pockets between 8.0 mm solid M3 bolt bridges at 20 mm pitch; 1.35 mm minimum raceway wall
+  thickness, 299.0 g/m at 7850 kg/m^3, -22.9% mass vs solid MGN9R). Preserves full M3 bolt clamping
+  pads (bolt k_s = 1.00x) and retains 94.8% lateral / 98.1% vertical / 98.0% roll raceway stiffness
+  (kappa_y = 0.329, kappa_z = 0.850, k_back_yy = 3411 MN/m, k_back_zz = 9821 MN/m, k_back_rx = 183303 Nm/rad).
+tags:
+  - profile
+  - rail
+  - pocketed-rail
+  - mgn9
+  - lightweight
+specs:
+  profile_type: rail
+  default_material_id: materials/steel-4140
+  outer_width_mm: 9.0
+  outer_height_mm: 6.5
+  wall_thickness_mm: 1.35
+  area_mm2: 38.09
+  mass_g_per_m: 299.0
+  iy_mm4: 114.9
+  iz_mm4: 310.5
+  j_mm4: 123.9
+relations:
+  - target_id: components/profiles/profile-mgn9-rail
+    rel: variant_of
+    notes: Periodic underside-pocketed MGN9R rail reducing linear mass by 22.9% while preserving full M3 bolt bridges.
+  - target_id: references/materials_mechanics/gantry-beam-deflection
+    rel: governed_by
+    notes: Homogenized pocketed rail cross-section A, Iy, Iz, J govern gantry bending and torsional stiffness.
+sources:
+  - title: HIWIN MG Series Miniature Linear Guideway Catalog (MGN9R Envelope & Pitch)
+    type: datasheet
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: '2026-11-27'
+    notes: Base MGN9R outer envelope (9.0 x 6.5 mm, P = 20 mm, M3 counterbore 3.5 x 6.0 x 3.5 mm).
+  - title: PrintSim 3D Tet10 (P2) Continuum FEA Calibration — Milled & Pocketed Linear Rails
+    type: cad
+    url: https://github.com/jumpybeetroot/printsim/blob/main/scripts/calibrate_pocketed_rails_fea.py
+    accessed: '2026-11-27'
+    notes: 193k-DOF Gmsh + scikit-fem Tet10 calibration (A=38.09 mm^2, Iy=114.9 mm^4, Iz=310.5 mm^4, J=123.9 mm^4, eta_yy=0.948, eta_rx=0.980).
