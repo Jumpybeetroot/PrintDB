@@ -72,6 +72,7 @@ related_ids:
   - references/materials_mechanics/polymer-creep-findley-burgers-tts
   - references/materials_mechanics/thermal-expansion-mixed-material-frame
   - references/materials_mechanics/aluminium-extrusion-frame-stiffness
+  - references/materials_mechanics/rough-contact-stiffness-bolted-printed-joints
 sources:
   - type: paper
     title: Barrett (1990), Fastener Design Manual, NASA Reference Publication 1228
@@ -93,7 +94,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Bolted_joint
     accessed: "2026-11-26"
     notes: Bolt and clamped-part force split and separation load F_p / (1 - C); secondary source used as a cross-check.
-updated: "2026-11-26"
+updated: "2026-11-28"
 ---
 
 ## Overview
@@ -160,6 +161,7 @@ $P = \pi d_m F_s L / 3$ for engagement length $L$ in the weaker material of shea
 
 - Use $k_b k_m/(k_b+k_m)$ per fastener as the axial interface stiffness and $\mu F_p(t)$ as the available friction shear per fastener when checking slip of rails, motor plates and printed mounts under inertial load.
 - For printed clamps apply sections 5 and 6 in sequence over a heat-soak cycle: heating raises preload (polymer expands more than steel), relaxation at temperature removes it, and cooling then subtracts $\Delta F_{p,\text{th}}$ again. This ratchet is the usual cause of "loose after first heat soak" screws.
+- The member stiffness $k_m$ here is the bulk (cone) compliance only. The contact between the clamped faces is a further spring in series, set by the clamp load and the surface roughness: see `references/materials_mechanics/rough-contact-stiffness-bolted-printed-joints`, which `printsim` uses with the 30° cone to model each bolt of a printed toolhead explicitly.
 - Check the under-head bearing stress $F_p / A_\text{bearing}$ against the polymer's compressive yield before trusting any torque figure.
 
 ## Worked Example

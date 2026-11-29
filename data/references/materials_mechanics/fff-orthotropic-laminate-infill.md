@@ -69,6 +69,7 @@ related_ids:
   - assemblies/gantries/voron-stock-abs-xy-joints-pair
   - references/materials_mechanics/polymer-creep-findley-burgers-tts
   - references/materials_mechanics/heat-set-inserts-printed-plastic
+  - references/materials_mechanics/rough-contact-stiffness-bolted-printed-joints
 sources:
   - type: paper
     title: Casavola, Cazzato, Moramarco & Pappalettere (2016), Orthotropic mechanical properties of Fused Deposition Modelling parts described by Classical Laminate Theory, Materials & Design 90, 453-458 (author pre-print)
@@ -90,7 +91,7 @@ sources:
     url: https://www.spirol.com/assets/files/inserts-for-3d-printed-assemblies-us.pdf
     accessed: "2026-11-26"
     notes: Observation that fastener performance rises linearly with FDM infill density and with wall loop count.
-updated: "2026-11-26"
+updated: "2026-11-28"
 ---
 
 ## Overview
@@ -153,6 +154,7 @@ $$
 
 - For stiffness of slicer-default $\pm45^\circ$ alternating parts use the CLT $E_x$, $G_{xy}$ (nearly isotropic in-plane) and the filament's Z modulus ratio for the build direction.
 - For bending-dominated printed brackets the perimeters carry almost everything: adding walls is far more effective than adding infill (see example).
+- `printsim.fea.print_structure` applies sections 4-6 per finite element instead of as one factor per part: an element is solid skin when it lies within `walls x line width` of a side surface or `top/bottom layers x layer height` of an up- or down-facing one (an ellipse in the angle between), with the filament's transversely isotropic stiffness turned to the part's build direction; everything deeper is isotropic infill at $E^*/E_s = \bar\rho^{\,2}$ (coefficient 1, exponent 2, not adjusted). Used for the `dreadnaught_cpap` and `archetype_cpap` toolhead assets together with `references/materials_mechanics/rough-contact-stiffness-bolted-printed-joints`.
 - Use the Z elongation ratio, not the Z strength ratio, when judging crash and impact survivability of parts loaded across layers.
 
 ## Worked Example
