@@ -89,6 +89,16 @@ sources:
     url: https://doi.org/10.3390/robotics7040075
     accessed: "2026-11-29"
     notes: "Bench tensile tests of a 6 mm GT-2 rubber-fiberglass belt (not Gates-branded), 0.8 mm/s; the tangent-vs-tension curve is in components/belts/generic-2gt-6mm-wang2018 (11.7 kN at 0 N to 22.6 kN at 100 N). Used here only as a comparison and as a lower bound on the locked ceiling."
+  - type: paper
+    title: "Zhang, Zeng, Jin, Chou, Li & Dong (2023), Experimental Study of the Nonlinear Behaviour of Deep-Sea Mooring Polyester Fibre Ropes, Polish Maritime Research 30(3), 153-162 (doi 10.2478/pomr-2023-0048)"
+    url: https://reference-global.com/download/article/10.2478/pomr-2023-0048.pdf
+    accessed: "2026-11-29"
+    notes: "Analogue only (twisted polyester rope, not a glass-cord belt). Opened 2026-11-29. Section on stiffness definitions: slow loading gives 'static stiffness'; under periodic loading the amorphous phase cannot follow and 'the dynamic stiffness of a rope is approximately 2-3 times greater than its static stiffness' (a polymer viscoelastic mechanism that E-glass lacks). Cyclic tests at tension amplitudes of 10, 15 and 20 % MBS: dynamic stiffness falls as amplitude rises. Tests at three mean tensions: dynamic stiffness rises with mean tension, attributed to 'the twisting angle between the structures decreased with an increase in the mean load' (a construction mechanism a twisted glass cord shares). Empirical form K_rd = alpha + beta T_m + gamma T_A + delta lg(N); the paper reports that all published empirical formulas underestimated the measured dynamic stiffness."
+  - type: paper
+    title: "Cepon, Manin & Boltezar (2011), Validation of a Flexible Multibody Belt-Drive Model, Strojniski vestnik 57(7-8), 539-546 (doi 10.5545/sv-jme.2010.257)"
+    url: https://www.sv-jme.eu/?p=2883
+    accessed: "2026-11-29"
+    notes: "Opened 2026-11-29. Table 1: 5PK V-ribbed belt, axial stiffness EA 30400 N per rib, viscoelastic damping 4.1 N s per rib, bending stiffness 5.2e-3 N m^2 per rib, identified in Cepon, Manin & Boltezar (2009), J. Sound Vib. 324, 283-296 (not opened). V-ribbed, not a toothed belt; it gives no preload or amplitude dependence."
 updated: "2026-11-29"
 ---
 
@@ -137,6 +147,10 @@ Assumed, no published source: glass area per cord (2GT 0.0529 mm^2, about 137 te
 ## Comparison with a bench tensile test (not a fit)
 
 Wang et al. (2018) measured a 6 mm GT-2 belt (not Gates) at 0.8 mm/s. With the quasi-static elastomer, the model tangent is stiffer at every tension: 13.8 vs 11.7 kN at 0 N, 18.6 vs 13.5 kN at 10 N, 25.3 vs 17.5 kN at 40 N, 26.2 vs 21.8 kN at 89 N, and 26.2 vs 22.6 kN at 100 N. The model's toe ends at about 20 N, while the measured tangent keeps rising to 100 N and beyond. Fibre recruitment and cord waviness over the tooth pitch are toe mechanisms the helical-strand surrogate does not include.
+
+## Small-amplitude stiffness at low preload: what the literature says (2026-11-29)
+
+PrintSim's shaper benchmark under-predicts machines run below 15 N by about 10 % while machines at 50 N and above are unbiased. In the model that gap comes mostly from the straightening toe. The question is whether small vibrations about a preload go through the toe the way a slow first pull does. No source found measures this for a 2 mm or 3 mm pitch belt. A parallel 20-source survey on 2026-11-28 reached the same conclusion (one direct static-vs-dynamic comparison exists, Manin et al. 2003, on an 8 mm pitch glass-cord belt at about 309 N, where the two agree within 5 %; at that preload the toe is gone, so it does not discriminate). The closest evidence is from twisted fibre ropes (Zhang et al. 2023): cyclic stiffness rises with mean tension, attributed to the strand twist angle closing up, and falls with load amplitude. That points the same way as the hypothesis, qualitatively. Part of the rope effect is polymer viscoelasticity, which glass does not have, and the rope amplitudes (10-20 % of breaking strength) are far larger than a printer's. The question stays open.
 
 ## What would settle it
 
