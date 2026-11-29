@@ -41,6 +41,8 @@ constants:
   pmma_sheet_loss_factor_ratio: 0.03
   acm_sheet_loss_factor_ratio: 0.0057
   belt_elastomer_epdm_loss_factor_ratio: 0.07
+  glass_fibre_intrinsic_loss_factor_ratio: 0.0011
+  aramid_fibre_intrinsic_loss_factor_ratio: 0.015
   belt_elastomer_epdm_hot_loss_factor_ratio: 0.05
   sorbothane_50_duro_5hz_loss_factor_ratio: 0.57
   sorbothane_50_duro_50hz_loss_factor_ratio: 0.65
@@ -96,6 +98,16 @@ sources:
     url: https://doi.org/10.3390/ma16165596
     accessed: "2026-11-28"
     notes: "Tables 3-4, tensile DMA at 10 Hz: loss factor tan delta 0.06-0.08 at 20 C (unfilled 0.06-0.07), 0.03-0.07 at 50 C. A second EPDM compound (Sowinska et al., Polymers 12(6):1220, 2020, 5 Hz) gives 0.17-0.21 at 25 C: compound and filler change EPDM damping about threefold."
+  - type: paper
+    title: "F. Pelisson, M. Fily, P. Butaud, V. Placet, M. Ouisse, New insights into the damping behavior of inorganic, synthetic and plant single fibres using vibration method under vacuum conditions (Institut FEMTO-ST, 2025, author version)"
+    url: https://publiweb.femto-st.fr/tntnet/entries/21925/documents/author/data
+    accessed: "2026-11-29"
+    notes: "Cantilevered single fibre in a resin drop, first bending mode, free decay filmed at up to 1700 fps, vacuum 5e-3 mbar (air damping removed). Intrinsic loss factor: glass 0.11 %, basalt 0.15 %, carbon 0.18 %, flax 0.66 %, hemp 0.93 %, nettle 1.1 %, PA11 and regenerated cellulose 1.3 %, aramid (DuPont Kevlar 29) 1.5 % (Fig. 10, Sec. 3). At ambient pressure the apparent values are much higher."
+  - type: paper
+    title: "F. Pelisson, M. Ouisse, V. Placet, P. Butaud, Single fibre damping: insight, advances and challenges, Comptes Rendus Mecanique 353 (2025) 1405-1423"
+    url: https://doi.org/10.5802/crmeca.341
+    accessed: "2026-11-29"
+    notes: "Review, Table 1 and Sec. 4: Kevlar 1.2-1.8 % by torsional pendulum (1994); Stauff et al. glass fibre loss factor 14.8 % at ambient falling to ~0.8 % at 0.09 Pa; damping of one fibre type varies strongly with method."
   - type: datasheet
     title: "3A Composites, DIBOND product guide (EN), technical data - acoustical properties"
     url: https://www.display.3acomposites.com/files/downloads/products/en/aluminium-composite-sheets/EN_DIBOND_ProductGuide.pdf
@@ -111,7 +123,7 @@ sources:
     url: https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook128.pdf
     accessed: "2026-11-28"
     notes: "Damping factor ~0.1 or less for low-damping rubbers (~0.05 for natural rubber, neoprene, SBR); ~1.0 for high-damping rubbers."
-updated: "2026-11-28"
+updated: "2026-11-29"
 ---
 
 ## Overview
@@ -143,6 +155,8 @@ Springs in series carry one force, so their strain energies are in proportion to
 | Printed PETG-CF, proxy for PET-CF | 0.009 | Economides et al. 2024 (0.0082-0.0098) |
 | PMMA sheet | 0.03 | Cremer & Heckl via Irvine 2010 (2-4e-2) |
 | ACM / Dibond panel | 0.0048-0.0102 by thickness (0.0057 at 3 mm) | 3A Composites product guide |
+| Glass fibre, intrinsic (single fibre, vacuum) | 0.0011 | Pelisson et al. 2025 |
+| Aramid fibre (Kevlar 29), intrinsic | 0.015 | Pelisson et al. 2025 |
 | EPDM belt elastomer | 0.07 at 20 C, 0.05 at 50 C | Kruzelak et al. 2023 (10 Hz) |
 | Sorbothane 50 duro | 0.57-0.65 (5-50 Hz) | Sorbothane Data Sheet 101 |
 | Low-damping rubber (NR, neoprene, SBR) | ~0.05 | Snowdon, NBS Handbook 128 |
@@ -150,7 +164,7 @@ Springs in series carry one force, so their strain energies are in proportion to
 ## Assumptions & Valid Domain
 
 - Values are for low strain amplitude and roughly 1-100 Hz. Metal values are generic handbook numbers (one value per metal, not per alloy). Polymer DMA was run at 3 Hz (Struz) or 1-100 Hz (Economides); tan delta varies slowly with frequency in the glassy region.
-- **No openable source (PrintSim marks these "assumed" and keeps its previous value):** joint-element loss factor of bolted joints and panel fasteners (every value found - NASA SP-8050 zeta 3-10 % at launch amplitudes, Deaner et al. 0.16-1.2 % - is a whole-structure modal damping, and Deaner and NASA CR-1596 report little friction damping at low amplitude); linear profile-rail carriage contact; timing-belt cords (E-glass, aramid, steel) and any measured longitudinal damping of a timing-belt span; TPU / cast PU; polycarbonate sheet; polychloroprene at room temperature; PPA-CF, PPS-CF, PC/PBT-GF, titanium; every printed polymer at a 50-60 C chamber temperature (only the trend is known: PETG and PLA rise above ~45 C, PA12-CF peaks near 55 C, ABS/ASA stay near their room-temperature values to 60 C).
+- **No openable source (PrintSim marks these "assumed" and keeps its previous value):** joint-element loss factor of bolted joints and panel fasteners (every value found - NASA SP-8050 zeta 3-10 % at launch amplitudes, Deaner et al. 0.16-1.2 % - is a whole-structure modal damping, and Deaner and NASA CR-1596 report little friction damping at low amplitude); linear profile-rail carriage contact; a cord-level loss factor of twisted, RFL-bonded belt cords and any measured longitudinal damping of a timing-belt span (only intrinsic single-fibre values exist: glass 0.0011, aramid 0.015, Pelisson et al. 2025 - lower bounds for a cord, which adds filament friction and adhesive hysteresis); TPU / cast PU; polycarbonate sheet; polychloroprene at room temperature; PPA-CF, PPS-CF, PC/PBT-GF, titanium; every printed polymer at a 50-60 C chamber temperature (only the trend is known: PETG and PLA rise above ~45 C, PA12-CF peaks near 55 C, ABS/ASA stay near their room-temperature values to 60 C).
 - Where joint compliance is folded into beam end-fixity (frame corner joints) or into a condensed superelement (bolted printed assemblies), the joint's energy cannot be separated from the parts it joins, so its slip loss is not represented by a joint loss factor.
 
 ## Simulation Notes (`printsim`)
