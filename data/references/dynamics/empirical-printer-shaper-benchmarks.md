@@ -78,7 +78,12 @@ sources:
     url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/shaper_calibrate.py
     accessed: "2026-11-26"
     notes: Used 2026-11-26 to cross-check the listed max_accel limits (TARGET_SMOOTHING 0.12, scv 5 mm/s, damping ratio 0.1).
-updated: "2026-11-26"
+  - type: measurement
+    title: Monolith Discord thread "Nef's 250 Trident Monolith Rebuild" (zyglotop), Shake&Tune v5.2.1 X/Y graphs
+    url: https://discord.com/channels/1227971059764953230/1518536050530582659/1539016361949265930
+    accessed: "2026-11-29"
+    notes: "Read from the posted graph PNGs. 2026-08-17 post (belts 225 Hz): X MZV 129.4 / Y MZV 87.8. 2026-07-27 post (https://discord.com/channels/1227971059764953230/1518536050530582659/1531448303005335562, belts ~205 Hz, motors below full current): X MZV 127.0 / Y MZV 85.8. Belt width read as 9-10 mm and X rail as Airtac 12 mm from the gantry photo (message 1523754905209405691)."
+updated: "2026-11-29"
 ---
 
 ## Overview
@@ -116,6 +121,7 @@ The parenthesised acceleration limits are reproduced as recorded in the source a
 | **dderg (VT 300 AWD)** | 4040 Trident 300 | AWD, 12 mm, 48V 5160Plus | K3Z SLM milled gantry | `smooth_mzv` @ **186 Hz** (50,000) | `smooth_zv` @ **122 Hz** (50,000) |
 | **HVFDesigns (2020 -> Carbonara)** | Siboor CoreXY | 2WD/AWD | 2020 -> Carbonara X-beam | MZV **85.8 -> 89.4 Hz** (w0 84.2->88.8) | MZV **62.2 -> 65.0 Hz** (w0 61.2->65.8, zeta 0.044->0.063) |
 | **CloakedWayne (Monolith V2.4 Flying)** | V2.4 Flying Gantry | AWD, 9 mm 2GT | Monolith 9 mm AWD | MZV @ **140.8 Hz** (<=66,100) / ZV @ 169.3 Hz (<=97,500) | MZV @ **110.8 Hz** (<=36,100) / ZV @ 106.0 Hz (<=44,500) |
+| **Nef (`zyglotop`, Trident 250 AWD)** | 2020 Trident 250 | AWD, 9–10 mm (photo) @ 225 Hz pluck, Excit3d Max 48 V @ 3.0 A | Sheet-metal AWD XY-joints, 2020 X-beam + Airtac 12 mm rail, Sphinx + CHC XL + CNC Sherpa, ADXL on Beacon | MZV @ **129.4 Hz** (49,110, w0 127.2 Hz, `zeta=0.078`); earlier at ~205 Hz: MZV @ 127.0 Hz (w0 130.4 Hz) | MZV @ **87.8 Hz** (22,480, w0 85.3 Hz, `zeta=0.031`, 2nd peak 125.5 Hz); earlier: MZV @ 85.8 Hz (w0 83.7 Hz) |
 
 ## 3. Raw ADXL345 CSV Calibrated Sweeps & Extended Community Benchmarks (Nov 2026 Discord Harvest)
 
