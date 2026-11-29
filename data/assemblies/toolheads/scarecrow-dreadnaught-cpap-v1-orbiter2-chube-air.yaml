@@ -1,0 +1,91 @@
+id: assemblies/toolheads/scarecrow-dreadnaught-cpap-v1-orbiter2-chube-air
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Dreadnaught Multicore CPAP v1, printed PET-CF (Orbiter 2 + Chube Air + Beacon)
+manufacturer: Scarecrow (Thescarecow)
+model: Dreadnaught Multicore CPAP v1.02
+aliases:
+  - Dreadnaught CPAP
+  - Dreadnaught Toolhead
+  - DN CPAP
+tags:
+  - toolhead
+  - dreadnaught
+  - monolith
+  - cpap
+  - underslung-hotend
+  - printed
+  - beacon
+  - direct-drive
+verification: cad_estimate
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 79.2
+  hardware_mass_g: 277.65
+  misc_mass_g: 43.0
+  dressed_mass_g: 400.0
+  cg_datum: X-beam 2020 centerline w/ front MGN12H rail (+X right, -Y front, +Z up)
+  cg_offset_mm: [0.0, -21.5, 2.2]
+printed_parts:
+  - name: Dreadnaught Multimount Core V1 (32.19 cm^3)
+    material_id: materials/generic-pet-cf15-annealed
+    walls: 6
+    infill_pct: 40.0
+    mass_g: 34.0
+    verification: cad_estimate
+    notes: Single piece carrying the MGN12H bolt pattern, the belt-clamp pockets and the hotend seat.
+  - name: Dreadnaught CPAP Ducts, Chube lengths v5 (30.63 cm^3)
+    material_id: materials/generic-pet-cf15-annealed
+    walls: 6
+    infill_pct: 40.0
+    mass_g: 32.4
+    verification: cad_estimate
+    notes: Twin CPAP ducts around the hotend, 16 mm hose boss with a 13.8 mm bore; a Goliath-length duct (33.30 cm^3) ships as the alternative.
+  - name: Belt clamp nut holder, 2x 9 mm belt clamps, 2x Orb2 braces (12.07 cm^3)
+    material_id: materials/generic-pet-cf15-annealed
+    walls: 6
+    infill_pct: 40.0
+    mass_g: 12.8
+    verification: cad_estimate
+    notes: Nut holder 3.52 + clamps 2 x 2.40 + braces 2.41 and 1.35 cm^3.
+bom:
+  - component_id: components/extruders/ldo-orbiter-v2-0
+    qty: 1
+    notes: Orbiter v2.0 pattern (135 g with motor); Sherpa Mini is the other supported mount. The STEP holds no extruder CAD, so its CoM is an estimate above the core's top face.
+  - component_id: components/hotends/lukes-lab-chube-air
+    qty: 1
+    notes: Chube Air (79 g, 66 mm). Tricorn Long Air and Goliath Air (mounts tapped to M3, Goliath-length ducts) are also supported.
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: HIWIN MGN12H block (54.0 g); the core bolts to it with 4x M3x20 on the 20 x 20 mm pattern.
+  - component_id: components/fans/delta-asb02505sha-ay6b
+    qty: 1
+    notes: Delta 25 x 25 x 10 mm heatsink fan behind the hotend, under the X beam (6.35 g); the STEP labels it Delta2515.
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Beacon on two M3 inserts 28.4 mm behind the nozzle (3.3 g); revision not stated by the designer.
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+    notes: Hotend is underslung below the MGN12H carriage; its axis is 2.05 mm in front of the carriage bolt face and the seat 20.8 mm below the block centre. Monolith-style belt path, clamps for 6, 9, 10 and 12 mm belts.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: cad
+    title: Thescarecow Dreadnaught-Toolhead, Dreadnaught Toolhead CPAP v1.02.step (Chube/Tricore assembly)
+    url: https://github.com/Thescarecow/Dreadnaught-Toolhead
+    accessed: "2026-11-28"
+    notes: "Exact solid volumes read with nested assembly placements: printed 74.89 cm^3 -> 79.2 g at 1.29 g/cm^3 x 0.82 fill (6 walls, 40 % infill); 51 fasteners (M3 and M2.5 screws, square nuts, washers, inserts) 5.48 cm^3 -> 43.0 g as steel, carried in misc_mass_g. Carriage seat face Y = +2.482 mm, bolt-pattern centre Z = 90.8 mm, hotend seat Z = 70.0 mm, hotend axis on the 4x M3 bolt-pattern centre X = +0.02, Y = +0.44 mm (duct bore at 0, 0). Nozzle with a 66 mm hotend: [0, -25.05, -86.8] mm from a 2020 X-beam centreline, 2.3 mm under the duct lip. On-rail mass excluding hotend 321 g; CoG excluding hotend [0, -20.6, +15.1] mm, dressed CoG with Chube Air [0, -21.5, +2.2] mm, inside the carriage block. Print settings 6/6/6, 40 % infill, annealed PET-CF/GF or PPS-CF/GF. Licence CC BY-NC-SA 4.0; third-party hotend, extruder and probe CAD is not included."
+  - type: measurement
+    title: Monolith Discord, Dreadnaught Toolhead thread, designer's scale photo (printed CPAP + Chube Conduction + Orbiter)
+    url: https://discord.com/channels/1227971059764953230/1458382320552771701/1504143939001647314
+    accessed: "2026-11-28"
+    notes: "Scarecrow, 2026-05-13, answering 'do you know the mass with orb and tricorn?': scale photo reading 309 g (1 g resolution), comment 'thats ballpark'. Photo shows a red printed core and ducts, Chube Conduction with heater leads and an Orbiter-type extruder with motor; no rail carriage, probe or hotend fan is visible, and the attachment filename is dated 2026-02-17, so it is a pre-release print of unknown material. The same contents from this record's CAD rollup come to about 323-335 g (79 g printed, about 31 g of the fasteners, 135 g Orbiter, 78-90 g Chube Conduction), 5-8 % above the photo."
+  - type: measurement
+    title: Monolith Discord, Dreadnaught Toolhead thread, designer's centre-of-mass renders
+    url: https://discord.com/channels/1227971059764953230/1458382320552771701/1503719464426799135
+    accessed: "2026-11-28"
+    notes: "Scarecrow, 2026-05-12: side-view renders with the CoM marker inside the MGN12H carriage outline for Tricore/Orb2/Sherpa, and lower for Goliath/Sherpa. No coordinates given; the computed dressed CoG above lands in the same place."
+notes: Printed, centre-of-mass-focused CPAP toolhead for Monolith belt-path CoreXY gantries, hotend underslung below the X rail carriage. Masses are a CAD rollup with catalog component masses, not a weighing of the released v1.02; the only scale reading of a printed build is the pre-release photo cited above. Fully loaded metal-bodied builds weighed by the designer are separate records (350 g and 416 g).
+updated: "2026-11-28"

@@ -1,0 +1,65 @@
+id: assemblies/toolheads/scarecrow-dreadnaught-cpap-slm-sherpa-tricorn
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Dreadnaught CPAP, metal (SLM) body (Sherpa Mini v3 + Tricorn + Beacon)
+manufacturer: Scarecrow (Thescarecow)
+model: Dreadnaught CPAP SLM (unreleased)
+aliases:
+  - Dreadnaught SLM
+  - Dreadnaught CPAP SLM Tricorn
+tags:
+  - toolhead
+  - dreadnaught
+  - monolith
+  - cpap
+  - underslung-hotend
+  - slm-aluminum
+  - beacon
+  - direct-drive
+verification: community_reported
+field_provenance:
+  dressed_mass_g: measured
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  misc_mass_g: 115.7
+  dressed_mass_g: 350.0
+bom:
+  - component_id: components/extruders/annex-sherpa-mini
+    qty: 1
+    notes: Caption says 'Sherpa v3'; motor type not stated, catalog 115 g with motor used.
+  - component_id: components/hotends/tricorn-long
+    qty: 1
+    notes: Caption says 'Tricorn' only. Long variant assumed because it is the Tricorn the Dreadnaught README lists; the Short is about 12 g lighter.
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Caption says 'Beacon'; revision not stated.
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: Caption says 'mgn12h'; the companion photo taken minutes later shows an Airtac block. Catalog 54.0 g used.
+relations:
+  - rel: variant_of
+    target_id: assemblies/toolheads/scarecrow-dreadnaught-cpap-v1-orbiter2-chube-air
+    notes: Same CPAP layout with the body made in metal instead of printed PET-CF/PPS-CF.
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: measurement
+    title: Monolith Discord, Dreadnaught Toolhead thread, designer's scale photo (fully loaded, Tricorn + Sherpa v3)
+    url: https://discord.com/channels/1227971059764953230/1458382320552771701/1523613191425359922
+    accessed: "2026-11-28"
+    notes: "Scarecrow, 2026-07-06: 'Fully loaded moving toolhead mass for Tricorn/Sherpa v3/Beacon/mgn12h + mounting hardware', scale photo reading 350 g (1 g resolution). The body in the photo is bare grey metal. That it is an SLM part is inferred from the photo and from his 2026-07-10 post describing shaper runs on a 'dreadnaught CPAP SLM'; the caption itself does not say SLM."
+  - type: measurement
+    title: Monolith Discord, Dreadnaught Toolhead thread, shaper graphs for the SLM CPAP build
+    url: https://discord.com/channels/1227971059764953230/1458382320552771701/1525028915586924675
+    accessed: "2026-11-28"
+    notes: "Scarecrow, 2026-07-10, Shake&Tune v5.0.0, 'chube conduction/sherpa dreadnaught CPAP SLM with a 2020 Xbeam/Light weight X rail', belt tension not yet set: X w0 134.8 Hz, zeta 0.027, MZV 127.2 Hz (47,180 mm/s^2); Y w0 81.8 Hz, zeta 0.037, MZV 82.6 Hz (19,910 mm/s^2). 350 mm machine per his 2026-07-13 message. Different hotend from this record's weighed configuration."
+  - type: github
+    title: Thescarecow Dreadnaught-Toolhead repository
+    url: https://github.com/Thescarecow/Dreadnaught-Toolhead
+    accessed: "2026-11-28"
+    notes: Lists a topology-optimised SLM version and a CNC version as planned; no SLM CAD is published as of the last push (2026-06-27).
+notes: Fully loaded on-rail mass of the designer's metal-bodied Dreadnaught CPAP with the lightest hardware he weighed. misc_mass_g (115.7 g) is the remainder after catalog masses for the Sherpa Mini, Tricorn Long, Beacon and MGN12H, and stands for the metal core, ducts, belt clamps, hotend fan and fasteners. The same remainder from the 416 g Chube Conduction / Orbiter 2.5 photo is 133.7 g, so treat the body mass as roughly 115-135 g until the parts are weighed separately.
+updated: "2026-11-28"

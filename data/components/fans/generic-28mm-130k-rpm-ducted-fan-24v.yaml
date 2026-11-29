@@ -1,0 +1,51 @@
+id: components/fans/generic-28mm-130k-rpm-ducted-fan-24v
+schema_version: 1
+record_type: component
+category: fans
+name: Generic 28 mm 130k RPM Metal Ducted Fan (24 V, external driver)
+manufacturer: Unbranded (AliExpress)
+aliases:
+  - 130K RPM 28mm ducted fan
+  - 30mm ducted fan (Dreadnaught)
+  - Dreadnaught turbine fan
+tags:
+  - fan
+  - ducted-fan
+  - axial
+  - brushless
+  - 24v
+  - part-cooling
+  - toolhead-mounted
+  - dreadnaught
+verification: community_reported
+specs:
+  size_code: 28mm
+  fan_type: axial
+  voltage_v: 24.0
+  rated_current_a: 5.5
+  power_w: 130.0
+  max_rpm: 130000.0
+  pwm_control: true
+  mass_g: 52.5
+relations:
+  - rel: governed_by
+    target_id: references/fluid_cooling/fan-pq-operating-point
+    notes: No P-Q curve published; the designer only compares input power (more than a WS7040, a pair similar to a WS9290).
+sources:
+  - type: github
+    title: Thescarecow 130K-RPM-28mm-ducted-fan-Cad-COM (integration STEP + COM, README)
+    url: https://github.com/Thescarecow/130K-RPM-28mm-ducted-fan-Cad-COM
+    accessed: "2026-11-28"
+    notes: "README: 24 V, 130 W, 5.5 A at full RPM for this motor/driver combination; integration STEP gives the correct COM when the material is set to aluminium 6061, mass ~52.5 g (wire/plug keep-out zone not included). Driver board is separate from the motor and stays outside the chamber. PWM input 1-10 kHz replaces the supplied pot, usable range about 10-99 %. Open risk noted by the designer: aluminium disc pressed on a steel hub, unknown life above 80 C chamber. Licence CC BY-NC-SA 4.0."
+  - type: product_page
+    title: AliExpress listing the designer sourced the fans from
+    url: https://www.aliexpress.com/item/1005008501972890.html
+    accessed: "2026-11-28"
+    notes: Listing URL as given in the designer's README and in the Discord thread; the listing itself was not opened, so the 130k RPM figure is the designer's/seller's name for the part, not a checked datasheet value.
+  - type: measurement
+    title: Monolith Discord, Dreadnaught Toolhead thread (designer's posts)
+    url: https://discord.com/channels/1227971059764953230/1458382320552771701/1458384714988519496
+    accessed: "2026-11-28"
+    notes: "Scarecrow, 2026-01-07: each fan 130 W / 5.5 A / 24 V, about 50 g, used in pairs on the Dreadnaught Dual Ducted Fan toolhead (260 W, 11 A, needs a 24 V 12 A+ supply for the pair). Normal use stays below 30 % power per the repo's wiring guide."
+notes: Toolhead-mounted metal ducted fan used in pairs on the Dreadnaught Dual Ducted Fan v1. Mass is the designer's CAD value (52.5 g) and matches his 'about 50 g' statement; nobody in the thread posted a scale reading. No airflow or static-pressure data exists yet. Envelope dimensions should be taken from the integration STEP when it is imported.
+updated: "2026-11-28"
