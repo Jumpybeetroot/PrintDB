@@ -24,7 +24,6 @@ specs:
   body_material: epdm
   mass_g_per_m: 16.6
   tensile_stiffness_n_per_strain: 34000.0
-  dynamic_stiffening_ratio: 1.85
   tooth_stiffness_n_per_m_mm: 55000.0
   min_pulley_diameter_mm: 12.0
   max_working_tension_n: 127.6
@@ -42,4 +41,4 @@ sources:
   accessed: '2026-11-26'
   notes: "Gates Table 6 lists 2MGT long-length belting only up to 9 mm, so the 12 mm stiffness is calculated from the 2M unit-strain modulus (18,000 lb/in per inch of width = 80,068 N per inch): 12 / 25.4 x 80,068 x 0.90 narrow-belt factor (widths 1/4-1/2 in) = 34.0 kN."
 notes: "Gates PowerGrip 2GT 12 mm for high-tension AWD CoreXY builds. Corrected 2026-11-26: tensile_stiffness_n_per_strain 37800 -> 34000 N (the earlier value used the 2M modulus with no narrow-belt factor, inconsistent with the 6 / 9 / 10 mm records). Recalibrated 2026-11-26: with static EA corrected to the Gates long-length belting table, the small-amplitude dynamic/static ratio that holds the community-anchored 6 / 9 / 10 mm 2GT dynamic EA (37.8 / 56.7 / 63.0 kN) within 0.3 % was first refit to 2.23 and then set to 1.85 from controlled same-machine AWD / 2WD and stepper-current measurements on the Monolith 300 mm testbed (10 mm Gates EPDM at 89 N; supported range 1.6-2.0)."
-updated: '2026-11-26'
+updated: "2026-11-29"

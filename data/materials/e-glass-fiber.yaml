@@ -1,0 +1,35 @@
+id: materials/e-glass-fiber
+schema_version: 1
+record_type: material
+category: materials
+name: E-glass fibre (filament)
+manufacturer: Generic
+aliases:
+  - E-glass
+  - E glass fiber
+  - fiberglass filament
+tags:
+  - glass-fiber
+  - tensile-cord
+  - belt
+  - composite
+verification: datasheet
+specs:
+  material_class: composite
+  polymer_or_alloy: E-glass (alumino-borosilicate) continuous filament
+  density_g_per_cm3: 2.58
+  tensile_modulus_mpa: 76000.0
+  tensile_strength_mpa: 3445.0
+  cte_um_per_mk: 5.4
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/timing-belt-axial-stiffness-from-construction
+    notes: Fibre modulus and density for the tensile cords of fiberglass timing belts (locked-cord ceiling N_c E_f A_f cos^3 alpha)
+sources:
+  - type: paper
+    title: Glass fiber (Wikipedia), section "Selected properties"
+    url: https://en.wikipedia.org/wiki/Glass_fiber
+    accessed: "2026-11-29"
+    notes: "Opened 2026-11-29 (page last edited 2026-11-04). Selected properties table, E-glass row: tensile strength 3,445 MPa, Young's modulus 76.0 GPa, density 2.58 g/cm^3, CTE 5.4 um/(m K), softening point 846 C; the row cites Wallenberger & Bingham (2009), Fiberglass and Glass Technology: Energy-Friendly Compositions and Applications, Springer, p. 211 ff., and the modulus column header cites Hull & Clyne (1996), An Introduction to Composite Materials, 2nd ed., p. 15. The article gives no strain-at-break figure and nothing on modulus versus strain rate or frequency."
+notes: "Single-filament values; material_class is composite only because the schema has no glass/ceramic class (this is the reinforcing fibre, not a laminate). A twisted, RFL-impregnated belt cord is softer than the filament by the lay (cos^3 of the helix angle in the Costello locked-cord limit) and weaker by twist and handling damage. Other handbooks quote 72-73 GPa for E-glass, so a model built on this record carries about +/-3 % on cord stiffness from the modulus alone. Used by PrintSim's belt axial stiffness chain (printsim.fea.belt_micromechanics, E_GLASS_MODULUS_PA)."
+updated: "2026-11-29"

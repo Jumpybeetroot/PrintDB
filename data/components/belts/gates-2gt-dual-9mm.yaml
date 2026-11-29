@@ -23,7 +23,6 @@ specs:
   body_material: epdm
   mass_g_per_m: 24.9
   tensile_stiffness_n_per_strain: 51000.0
-  dynamic_stiffening_ratio: 1.85
   tooth_stiffness_n_per_m_mm: 55000.0
   min_pulley_diameter_mm: 12.0
   max_working_tension_n: 185.6
@@ -42,4 +41,4 @@ sources:
   notes: Experimental parallel-belt concept (ideal 2× 9 mm load sharing assumed; real tension mismatch reduces effective
     stiffness).
 notes: "Experimental parallel-belt concept (ideal 2 x 9 mm load sharing assumed; real tension mismatch reduces effective stiffness). Corrected 2026-11-26: tensile_stiffness_n_per_strain 56700 -> 51000 N (2 x the corrected 9 mm value of 25500 N). Recalibrated 2026-11-26: with static EA corrected to the Gates long-length belting table, the small-amplitude dynamic/static ratio that holds the community-anchored 6 / 9 / 10 mm 2GT dynamic EA (37.8 / 56.7 / 63.0 kN) within 0.3 % was first refit to 2.23 and then set to 1.85 from controlled same-machine AWD / 2WD and stepper-current measurements on the Monolith 300 mm testbed (10 mm Gates EPDM at 89 N; supported range 1.6-2.0)."
-updated: '2026-11-26'
+updated: "2026-11-29"

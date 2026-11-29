@@ -9,7 +9,7 @@ aliases:
   - Gates GT3 12mm
   - 2MGT-12
 verification: community_reported
-updated: "2026-11-27"
+updated: "2026-11-29"
 notes: >-
   12 mm Gates PowerGrip GT3 (2MGT) fiberglass-cord belt benchmarked against 12 mm
   Gates GT2 EPDM on the same 300 mm Monolith AWD testbed (CloakedWayne, 2024-12-23
@@ -31,7 +31,6 @@ specs:
   body_material: epdm
   mass_g_per_m: 17.99
   tensile_stiffness_n_per_strain: 33800.0
-  dynamic_stiffening_ratio: 1.7945
 field_provenance:
   pitch_mm: datasheet
   width_mm: datasheet

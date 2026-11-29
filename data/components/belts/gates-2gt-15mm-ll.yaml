@@ -23,7 +23,6 @@ specs:
   body_material: epdm
   mass_g_per_m: 20.75
   tensile_stiffness_n_per_strain: 47250.0
-  dynamic_stiffening_ratio: 1.85
   tooth_stiffness_n_per_m_mm: 55000.0
   min_pulley_diameter_mm: 12.0
   max_working_tension_n: 162.0
@@ -43,4 +42,4 @@ sources:
     wide-belt hardware.'
 notes: 'Experimental (extrapolated from Gates 2GT per-mm stiffness): rarely built on 3D printers due to custom wide-belt
   hardware.'
-updated: '2026-11-26'
+updated: "2026-11-29"
