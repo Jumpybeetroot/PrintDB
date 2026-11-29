@@ -1,0 +1,60 @@
+id: components/motors/nanotec-st4118l3004-a
+schema_version: 1
+record_type: component
+category: motors
+name: Nanotec ST4118L3004-A
+manufacturer: Nanotec
+model: ST4118L3004-A
+aliases:
+  - ST4118L3004
+  - Nanotec ST4118L3004
+tags:
+  - nema17
+  - 1-8deg
+  - 48mm
+  - low-inductance
+  - high-speed
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.5
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.50
+  rated_current_a: 3.0
+  phase_resistance_ohm: 0.63
+  phase_inductance_mh: 1.03
+  rotor_inertia_g_cm2: 82.0
+  mass_g: 340.0
+curves:
+  torque_speed:
+    path: data/curves/motors/nanotec-st4118l3004-a__torque_speed.csv
+    description: "Torque vs speed at 3 A per winding, two row groups by voltage_v: 24 V (75-4500 rpm, 12 points) and 48 V (75-6000 rpm, 14 points). Values are Nanotec's own tabulated data, copied unchanged from the window.curveData JSON that draws the product-page chart (not digitized). Nanotec does not state the drive, step mode or whether the current is RMS; low-speed torque (0.50-0.55 N.m) equals the 0.50 N.m holding torque, which fits a sine-commutated drive at rated current. Closest catalogued analogue to the LDO 42STH48-2804AH (0.63 vs 0.7 ohm, 1.03 vs 0.6 mH) with a published 48 V curve."
+    conditions:
+      current_a: 3.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 48 V curve reaches 6000 rpm (5 kHz electrical); used to check the phasor torque-speed model at printing speeds.
+  - rel: variant_of
+    target_id: components/motors/nanotec-st4118l1804-a
+    notes: Same 48.5 mm ST4118L body, 3 A low-inductance winding instead of 1.8 A.
+sources:
+  - type: datasheet
+    title: "Nanotec ST4118L3004-A product page (specifications and torque-speed data)"
+    url: https://www.nanotec.com/us/en/products/375-st4118l3004-a
+    sha256: 4b159fd98481e5b19984c3317731d51705bf5b09fce830a862201ed2c49c8d70
+    accessed: "2026-11-29"
+    notes: "Page lists 3 A per winding, 0.63 ohm, 1.03 mH, 82 g.cm^2, holding torque 50 N.cm. Torque-speed rows '3A 24V' and '3A 48V' read from the embedded window.curveData JSON (speed in rpm, torque in N.m). The hash is of the HTML as fetched and changes if Nanotec re-renders the page."
+  - type: datasheet
+    title: Nanotec ST4118L3004-A drawing (PDF)
+    url: https://www.nanotec.com/fileadmin/files/Datenblaetter/Schrittmotoren/ST4118/L/ST4118L3004-A.pdf
+    sha256: db6d0869e9dd2cdff012a0c47d2e5bdcea04221d02a266ebbe7bc89b55325337
+    accessed: "2026-11-29"
+  - type: datasheet
+    title: Nanotec ST4118 series data sheet (PDF, Chinese edition)
+    url: https://www.nanotec.com/fileadmin/files/Datenblaetter/Schrittmotoren/ST4118/ST4118_series.pdf
+    sha256: 01c47dab4959f810e3ab7587cf07a3c9e2f28222e74599d7b59ba0151a4b4869
+    accessed: "2026-11-29"
+    notes: "Series table row ST4118L3004: 3 A, 50 N.cm, 0.63 ohm, 1.03 mH, 82 g.cm^2, 0.34 kg, 48.5 mm. The PDF's curve pages label the speed axis in rpm."
+notes: 48.5 mm 1.8 deg 3 A low-inductance NEMA 17 with manufacturer torque-speed tables at 24 V and 48 V to 4500-6000 rpm.
+updated: "2026-11-29"

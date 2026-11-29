@@ -1,0 +1,50 @@
+id: components/motors/nanotec-st4118l1804-a
+schema_version: 1
+record_type: component
+category: motors
+name: Nanotec ST4118L1804-A
+manufacturer: Nanotec
+model: ST4118L1804-A
+aliases:
+  - ST4118L1804
+  - Nanotec ST4118L1804
+tags:
+  - nema17
+  - 1-8deg
+  - 48mm
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.5
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.50
+  rated_current_a: 1.8
+  phase_resistance_ohm: 1.75
+  phase_inductance_mh: 3.3
+  rotor_inertia_g_cm2: 82.0
+  mass_g: 340.0
+curves:
+  torque_speed:
+    path: data/curves/motors/nanotec-st4118l1804-a__torque_speed.csv
+    description: "Torque vs speed at 1.8 A per winding, two row groups by voltage_v: 24 V (37.5-3375 rpm, 15 points) and 48 V (37.5-3750 rpm, 16 points). Nanotec's own tabulated values, copied unchanged from the product page's window.curveData JSON (not digitized). Drive, step mode and RMS-vs-peak not stated. The PD2-C4118L1804-E-08 integrated-controller page carries the identical 24 V row."
+    conditions:
+      current_a: 1.8
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Open-loop body of the SC4118L1804 encoder motor; compare its curve with the encoder version's.
+sources:
+  - type: datasheet
+    title: "Nanotec ST4118L1804-A product page (specifications and torque-speed data)"
+    url: https://www.nanotec.com/us/en/products/372-st4118l1804-a
+    sha256: d35f0c7f519e53bd40b0eff9a8aedb42744efce0c5d74d9939b2f2d5383703ff
+    accessed: "2026-11-29"
+    notes: "Holding torque 50 N.cm and 1.8 A per winding from the page; rows '1.8A 24V' and '1.8A 48V' read from the embedded window.curveData JSON (rpm, N.m). Hash is of the HTML as fetched."
+  - type: datasheet
+    title: Nanotec ST4118 series data sheet (PDF, Chinese edition)
+    url: https://www.nanotec.com/fileadmin/files/Datenblaetter/Schrittmotoren/ST4118/ST4118_series.pdf
+    sha256: 01c47dab4959f810e3ab7587cf07a3c9e2f28222e74599d7b59ba0151a4b4869
+    accessed: "2026-11-29"
+    notes: "Series table row ST4118L1804: 1.8 A, 50 N.cm, 1.75 ohm, 3.3 mH, 82 g.cm^2, 0.34 kg, 48.5 mm."
+notes: 48.5 mm 1.8 deg 1.8 A NEMA 17; the open-loop (no encoder) version of the SC4118L1804-ENO05K winding.
+updated: "2026-11-29"
