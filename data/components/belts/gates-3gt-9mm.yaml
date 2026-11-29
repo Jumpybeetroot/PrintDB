@@ -15,6 +15,7 @@ tags:
 - theoretical
 verification: calculated
 field_provenance:
+  mass_g_per_m: datasheet
   tensile_stiffness_n_per_strain: datasheet
   max_working_tension_n: datasheet
   breaking_strength_n: datasheet
@@ -24,7 +25,7 @@ specs:
   width_mm: 9.0
   core_material: fiberglass
   body_material: epdm
-  mass_g_per_m: 18.0
+  mass_g_per_m: 20.6
   tensile_stiffness_n_per_strain: 39600.0
   dynamic_stiffening_ratio: 1.85
   tooth_stiffness_n_per_m_mm: 78000.0
@@ -51,9 +52,18 @@ sources:
   sha256: ef9f602173dbaec8483c81e17f4a9c90046ccd5f737c5cb10f1bf41c40912cdc
   accessed: '2026-11-26'
   notes: "Printed p. 59, Table 6, row 3MGT GT3 9 mm, code LL3MGT09, fiberglass cord: rated working tension Ta 76 lb at 16 pulley grooves (the smallest pulley rated for 3MGT; 89 lb at 45 grooves), minimum breaking strength 345 lb, tension for 0.1 % elongation 8.9 lb. Converted at 4.44822 N/lb. Distributor-hosted copy of the Gates manual."
+- type: datasheet
+  title: Gates Sonic Tension Meter belt mass constants (card 17898-B, 10/2015) and Sonic Tension Meter 550C Manual (EMEA)
+  url: https://www.gates.com/content/dam/documents-library/operating-manuals/sonic-tension-meter-manual-emea.pdf
+  accessed: '2026-11-28'
+  notes: "Manual p. 9 and card 17898-B (https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Seiffert_Industrial_508C_Belt_Mass_Constants.pdf): PowerGrip GT2/GT3 3M stock belts 2.8 g/m per mm width (25.2 g/m at 9 mm); Long Length PowerGrip GT 3MR glass-fibre belting 2.29 g/m per mm width (20.6 g/m at 9 mm). Nominal tension-meter constants, not weighings. Read 2026-11-28 by an automated research run with three independent re-reads."
 notes: Theoretical (datasheet-extrapolated from Gates 3GT tensile ratios; not empirically validated on CoreXY 3D
   printers).
   Corrected 2026-11-26 from Gates Table 6 (LL3MGT09), with tensile_stiffness_n_per_strain 47250 -> 39600 N (8.9 lb at 0.1 % elongation),
-  max_working_tension_n 180 -> 338.1 N (rated working tension at 16 grooves), breaking_strength_n 1534.6 N added. Mass, tooth
+  max_working_tension_n 180 -> 338.1 N (rated working tension at 16 grooves), breaking_strength_n 1534.6 N added. Tooth
   stiffness, dynamic stiffening ratio and minimum pulley diameter remain theoretical estimates.
-updated: '2026-11-26'
+  mass_g_per_m corrected 2026-11-29 from 18.0 to 20.6 g/m, the Gates sonic tension meter constant for long-length 3MR
+  glass-fibre belting (2.29 g/m per mm width x 9 mm), which is the open-ended form used on printers. The earlier value
+  was an unsourced estimate. Stock endless 3M GT belts are listed at 2.8 g/m per mm width (25.2 g/m at 9 mm). Both are
+  nominal tension-meter constants, not weighings. See references/dynamics/belt-dynamic-vs-static-stiffness-evidence.
+updated: '2026-11-29'

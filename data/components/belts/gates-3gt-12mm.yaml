@@ -20,7 +20,7 @@ specs:
   width_mm: 12.0
   core_material: fiberglass
   body_material: epdm
-  mass_g_per_m: 24.0
+  mass_g_per_m: 27.5
   tensile_stiffness_n_per_strain: 56500.0
   dynamic_stiffening_ratio: 1.85
   tooth_stiffness_n_per_m_mm: 78000.0
@@ -40,6 +40,11 @@ sources:
   accessed: '2026-11-26'
   notes: Theoretical (datasheet-extrapolated from Gates 3GT tensile ratios; not empirically validated on CoreXY
     3D printers).
+- type: datasheet
+  title: Gates Sonic Tension Meter belt mass constants (card 17898-B, 10/2015) and Sonic Tension Meter 550C Manual (EMEA)
+  url: https://www.gates.com/content/dam/documents-library/operating-manuals/sonic-tension-meter-manual-emea.pdf
+  accessed: '2026-11-28'
+  notes: "Manual p. 9 and card 17898-B (https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Seiffert_Industrial_508C_Belt_Mass_Constants.pdf): PowerGrip GT2/GT3 3M stock belts 2.8 g/m per mm width (33.6 g/m at 12 mm); Long Length PowerGrip GT 3MR glass-fibre belting 2.29 g/m per mm width (27.5 g/m at 12 mm). Nominal tension-meter constants, not weighings. Read 2026-11-28 by an automated research run with three independent re-reads."
 notes: Theoretical (datasheet-extrapolated from Gates 3GT tensile ratios; not empirically validated on CoreXY 3D
   printers).
   Gates Table 6 (Light Power & Precision manual, p. 59) lists 3MGT long-length belting only in 6, 9 and 15 mm widths, so this 12 mm
@@ -47,4 +52,8 @@ notes: Theoretical (datasheet-extrapolated from Gates 3GT tensile ratios; not em
   15 mm (73400 N) rows; the 3M unit-strain modulus (30,000 lb/in per inch) x 12 / 25.4 x 0.90 narrow-belt factor gives 56700 N.
   The working tension remains a width-scaled estimate on the older basis. dynamic_stiffening_ratio 2.0 -> 1.85 follows the 2GT
   ratio set from controlled measurements (same neoprene / fiberglass construction; not validated on a printer).
-updated: '2026-11-26'
+  mass_g_per_m corrected 2026-11-29 from 24.0 to 27.5 g/m, the Gates sonic tension meter constant for long-length 3MR
+  glass-fibre belting (2.29 g/m per mm width x 12 mm), which is the open-ended form used on printers. The earlier value
+  was an unsourced estimate. Stock endless 3M GT belts are listed at 2.8 g/m per mm width (33.6 g/m at 12 mm). Both are
+  nominal tension-meter constants, not weighings. See references/dynamics/belt-dynamic-vs-static-stiffness-evidence.
+updated: '2026-11-29'

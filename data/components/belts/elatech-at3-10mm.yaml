@@ -41,6 +41,17 @@ sources:
   accessed: '2026-11-26'
   notes: Theoretical (extrapolated from Breco/Elatech linear-actuator C_spez datasheets; unproven in high-reversal
     CoreXY 3D printers).
+- type: datasheet
+  title: BRECOclassic AT3 CLA timing belt data sheet (Roth Ingenieurbuero copy)
+  url: https://www.roth-ing.de/fileadmin/user_upload/Datenblaetter/ENG/timing_belts/AT3_Classic.pdf
+  archive_url: http://web.archive.org/web/20241106012639/https://www.roth-ing.de/fileadmin/user_upload/Datenblaetter/ENG/timing_belts/AT3_Classic.pdf
+  accessed: '2026-11-28'
+  notes: "Page 1, steel tension member in TPU, 10 mm width, open length: specific elasticity C_spez 10.0e4 N, belt weight 0.022 kg/m, admissible tensile force 400 N. Page 2: minimum 22 pulley teeth without contraflexure (21.0 mm pitch diameter), 30 with. No test condition, static / dynamic label or strand layout. The original URL now redirects to the site homepage; the archive copy is the readable one. Read 2026-11-28 by an automated research run with three independent re-reads."
 notes: Theoretical (extrapolated from Breco/Elatech linear-actuator C_spez datasheets; unproven in high-reversal
   CoreXY 3D printers).
-updated: '2026-11-26'
+  Breco check 2026-11-29, values not changed. The BRECOclassic AT3 CLA sheet prints C_spez 100000 N, 0.022 kg/m and an
+  admissible tensile force of 400 N at 10 mm width. The recorded tensile_stiffness_n_per_strain 80000 N and
+  max_working_tension_n 320 N are 20 % below that sheet, and no Elatech or ContiTech stiffness sheet was retrieved to
+  support them. The recorded 22 g/m matches. The sheet's 22-tooth minimum pulley is a 21.0 mm pitch diameter against the
+  recorded min_pulley_diameter_mm 20.0. See references/dynamics/belt-dynamic-vs-static-stiffness-evidence.
+updated: '2026-11-29'

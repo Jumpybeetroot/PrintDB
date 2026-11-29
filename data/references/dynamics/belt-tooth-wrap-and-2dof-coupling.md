@@ -48,6 +48,7 @@ constants:
   shootout_12mm_gt3_200n_zv_hz: 115.4
 related_ids:
   - references/dynamics/belt-stiffness-resonance
+  - references/dynamics/belt-dynamic-vs-static-stiffness-evidence
   - components/belts/gates-2gt-6mm-ll
   - components/belts/gates-2gt-9mm-ll
   - components/belts/gates-2gt-12mm-ll
@@ -100,7 +101,7 @@ sources:
     url: https://github.com/Jumpybeetroot/printsim/blob/main/data/touchstones/belt_pitch_cell_fea.json
     accessed: "2026-11-27"
     notes: "Conformal Gmsh Tet10 + scikit-fem single-pitch unit-cell FEA for 2GT, 3GT, and AT3 profiles (<1.6% mesh convergence, 1.4e-12% analytical bar EI match)."
-updated: "2026-11-27"
+updated: "2026-11-29"
 ---
 
 ## Overview
@@ -114,7 +115,7 @@ Beyond simple $k = EA / L$ linear-spring theory, real 3D printer belt resonance 
 
 ## Source Traceability (2026-11-27 update)
 
-- `gates_2gt_dynamic_factor_ratio: 1.85` is calibrated against controlled same-machine AWD/2WD + stepper-current sweep measurements (supported range `1.6–2.0×`).
+- `gates_2gt_dynamic_factor_ratio: 1.85` is calibrated against controlled same-machine AWD/2WD + stepper-current sweep measurements (supported range `1.6–2.0×`). No published measurement supports it: a 2026-11-28 literature survey found one direct dynamic-versus-static comparison (Manin et al. 2003, 8 mm pitch glass-cord belt, about 34 Hz), which gives a ratio of about 1.0, so the factor is a system calibration rather than a measured belt property (`references/dynamics/belt-dynamic-vs-static-stiffness-evidence`).
 - `gates_2gt_tooth_shear_n_per_m_mm: 32934.4`, `gates_3gt_tooth_shear_n_per_m_mm: 41378.2`, `elatech_at3_tooth_shear_n_per_m_mm: 108743.3`, and the corresponding `s0` seating floors and `EI` flexural rigidities come directly from PrintSim's conformal 3D Tet10 single-pitch continuum FEA (`belt_pitch_cell_fea.json`, replacing the earlier unsourced `55,000 N/(m·mm)` heuristic).
 - Matched-tension 10 mm and 12 mm belt shootout data (`89 N` and `200 N`) remain community-reported measurements (`CloakedWayne`).
 

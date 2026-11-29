@@ -41,6 +41,15 @@ sources:
   accessed: '2026-11-26'
   notes: Theoretical CNC upper-bound benchmark only (extrapolated from heavy industrial AT5 datasheets; completely
     impractical on standard CoreXY printers).
+- type: datasheet
+  title: BRECOclassic AT5 CLA timing belt data sheet (Roth Ingenieurbuero copy)
+  url: https://www.roth-ing.de/fileadmin/user_upload/Datenblaetter/ENG/timing_belts/AT5_Classic.pdf
+  archive_url: http://web.archive.org/web/20241106004457/https://www.roth-ing.de/fileadmin/user_upload/Datenblaetter/ENG/timing_belts/AT5_Classic.pdf
+  accessed: '2026-11-28'
+  notes: "Page 1, steel tension member in TPU, 16 mm width, open length: specific elasticity C_spez 0.28e6 N, belt weight 0.052 kg/m, admissible tensile force 1120 N. Page 2: minimum 18 pulley teeth without contraflexure, 25 with. No test condition, static / dynamic label or strand layout. The original URL now redirects to the site homepage; the archive copy is the readable one. Read 2026-11-28 by an automated research run with three independent re-reads."
 notes: Theoretical CNC upper-bound benchmark only (extrapolated from heavy industrial AT5 datasheets; completely
   impractical on standard CoreXY printers).
-updated: '2026-11-26'
+  Breco check 2026-11-29, values not changed. The BRECOclassic AT5 CLA sheet prints C_spez 280000 N and an admissible
+  tensile force of 1120 N at 16 mm width, matching the recorded stiffness and working tension. Its belt weight is 0.052 kg/m,
+  so the recorded mass_g_per_m 54.4 is 4.6 % above the sheet. See references/dynamics/belt-dynamic-vs-static-stiffness-evidence.
+updated: '2026-11-29'
