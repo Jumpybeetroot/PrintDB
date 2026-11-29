@@ -1,0 +1,49 @@
+id: components/motors/nanotec-sc4118l1804-eno05k
+schema_version: 1
+record_type: component
+category: motors
+name: Nanotec SC4118L1804-ENO05K
+manufacturer: Nanotec
+model: SC4118L1804-ENO05K
+aliases:
+  - SC4118L1804
+  - Nanotec SC4118 encoder stepper
+tags:
+  - nema17
+  - 1-8deg
+  - 48mm
+  - encoder
+  - closed-loop
+verification: datasheet
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.5
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.50
+  rated_current_a: 1.8
+  phase_resistance_ohm: 1.75
+  phase_inductance_mh: 3.3
+  rotor_inertia_g_cm2: 82.0
+  mass_g: 340.0
+curves:
+  torque_speed:
+    path: data/curves/motors/nanotec-sc4118l1804-eno05k__torque_speed.csv
+    description: "Torque vs speed at 1.8 A per winding, two row groups by voltage_v: 24 V (10-5000 rpm, 17 points) and 48 V (10-7000 rpm, 19 points). Nanotec's own tabulated values, copied unchanged from the product page's window.curveData JSON (not digitized); a 12 V row on the same page is not included. Nanotec does not say whether this encoder motor was measured in closed loop. Above about 1500 rpm it sits well above the open-loop ST4118L1804-A curve of the same winding and follows the ideal two-phase envelope with field weakening (no iron-loss term) within about 3% to 4000 rpm at 48 V."
+    conditions:
+      current_a: 1.8
+relations:
+  - rel: variant_of
+    target_id: components/motors/nanotec-st4118l1804-a
+    notes: Same ST4118L1804 winding (1.75 ohm, 3.3 mH, 50 N.cm) with a 4000 CPR optical encoder (ENO05K) on the rear shaft.
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 48 V curve to 7000 rpm (5.8 kHz electrical); bounds speed-dependent iron/eddy drag on a 48 mm NEMA 17.
+sources:
+  - type: datasheet
+    title: "Nanotec SC4118L1804-ENO05K product page (specifications and torque-speed data)"
+    url: https://www.nanotec.com/us/en/products/1333-sc4118l1804-eno05k
+    sha256: 128319fb66941b4ee8814721f936fd4f5cb65c98a991245101d58a2e4d2203ba
+    accessed: "2026-11-29"
+    notes: "Page lists 1.8 A per winding, 1.75 ohm, 3.3 mH, 82 g.cm^2, holding torque 50 N.cm, weight 0.34 (kg), 5 V encoder supply. Rows '1.8A 24V' and '1.8A 48V' read from the embedded window.curveData JSON (rpm, N.m). Hash is of the HTML as fetched."
+notes: Encoder version of the Nanotec ST4118L1804 48.5 mm NEMA 17; its published curve extends to 7000 rpm at 48 V.
+updated: "2026-11-29"
