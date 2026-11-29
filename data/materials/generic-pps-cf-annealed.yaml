@@ -20,6 +20,7 @@ specs:
   polymer_or_alloy: PPS (Polyphenylene Sulfide) + Carbon Fiber (Annealed)
   density_g_per_cm3: 1.31
   tensile_modulus_mpa: 9200.0
+  z_modulus_ratio: 0.35
   poissons_ratio: 0.35
   yield_strength_mpa: 98.0
   damping_ratio: 0.03
@@ -34,16 +35,29 @@ specs:
 relations:
 - rel: governed_by
   target_id: references/materials_mechanics/gantry-beam-deflection
-  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness,
+    and thermal bow.
 - rel: governed_by
   target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
-  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep
+    behavior.
+- rel: related_to
+  target_id: materials/bambu-pps-cf
+  notes: 'Source of z_modulus_ratio. Bambu PPS-CF TDS V1.0: Z/X-Y tensile modulus
+    2850 / 8230 = 0.35 (not annealed; X1E, 60 C chamber).'
 sources:
 - type: datasheet
   title: Bambu Lab / Siraya Tech / MyTechFun Annealed PPS-CF TDS
   url: https://bambulab.com/
   accessed: '2026-11-26'
   notes: Synced from PrintSim MATERIAL_CATALOG (pps_cf_printed).
-notes: Engineering properties for PPS-CF Annealed (252 C HDT Ultra-Low-Creep Filament) (E = 9200.0 MPa, rho = 1.31
-  g/cm^3).
-updated: '2026-11-26'
+- type: datasheet
+  title: Bambu Filament Technical Data Sheet V1.0 - PPS-CF
+  url: https://store.bblcdn.com/26f4f40359484040a8660c9150a90fc0.pdf
+  accessed: '2026-11-29'
+  notes: 'Source of z_modulus_ratio. Bambu PPS-CF TDS V1.0: Z/X-Y tensile modulus
+    2850 / 8230 = 0.35 (not annealed; X1E, 60 C chamber). Values as recorded on materials/bambu-pps-cf.'
+notes: Engineering properties for PPS-CF Annealed (252 C HDT Ultra-Low-Creep Filament)
+  (E = 9200.0 MPa, rho = 1.31 g/cm^3). z_modulus_ratio 0.35 is from the one PPS-CF
+  datasheet that publishes a Z modulus (Bambu PPS-CF, unannealed specimens).
+updated: '2026-11-29'

@@ -51,6 +51,8 @@ constants:
   al2024_t4_1p27mm_loss_factor_314p8hz_max_ratio: 0.000830
   al2024_t4_test_temperature_c: 21.0
   al_alloy_transverse_loss_factor_floor_ratio: 0.00003
+  al_alloy_longitudinal_torsional_loss_factor_min_ratio: 0.0001
+  al_alloy_longitudinal_torsional_loss_factor_max_ratio: 0.001
 variables:
   - symbol: "\\eta"
     unit: dimensionless

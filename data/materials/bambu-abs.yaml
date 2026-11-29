@@ -1,0 +1,43 @@
+id: materials/bambu-abs
+schema_version: 1
+record_type: material
+category: materials
+name: Bambu Lab ABS
+manufacturer: Bambu Lab
+model: ABS
+aliases:
+  - Bambu ABS
+tags:
+  - filament
+  - abs
+  - enclosed
+  - voron
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ABS
+  density_g_per_cm3: 1.05
+  tensile_modulus_mpa: 2200.0
+  z_tensile_modulus_mpa: 1960.0
+  flexural_modulus_mpa: 1880.0
+  tensile_strength_mpa: 33.0
+  z_tensile_strength_mpa: 28.0
+  hd_temp_c: 84.0
+  print_temp_c: 260.0
+  bed_temp_c: 80.0
+  water_absorption_pct: 0.65
+relations:
+  - rel: related_to
+    target_id: materials/generic-abs
+    notes: One of the two ABS datasheets behind generic-abs z_modulus_ratio (1960 / 2200 = 0.89).
+  - rel: governed_by
+    target_id: references/materials_mechanics/fff-orthotropic-laminate-infill
+    notes: X-Y and Z tensile moduli give the interlayer knock-down E3/E1 of a printed ABS part.
+sources:
+  - type: datasheet
+    title: Bambu Filament Technical Data Sheet V3.0 - ABS
+    url: https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf
+    accessed: "2026-11-29"
+    notes: "Printed specimens, ISO 527 / GB/T 1040: Young's modulus X-Y 2200 +/- 190 MPa, Z 1960 +/- 110 MPa; tensile strength X-Y 33 +/- 3 MPa, Z 28 +/- 2 MPa; elongation at break X-Y 10.5 %, Z 4.7 %. ISO 178 bending modulus X-Y 1880 +/- 110 MPa, Z 1590 +/- 100 MPa; bending strength X-Y 62 MPa, Z 39 MPa. ISO 1183 density 1.05 g/cm^3; HDT 84 C @ 1.8 MPa, 87 C @ 0.45 MPa; Vicat 94 C; saturated water absorption 0.65 % at 25 C, 55 % RH; DSC melting temperature 200 C, glass transition listed as N/A. Specimens printed at 260 C nozzle, 80 C bed, 200 mm/s, 100 % infill (printer and chamber temperature not stated), then annealed and dried at 80 C for 12 h before testing."
+notes: Bambu Lab's general-purpose ABS. Added 2026-11-29 from the TDS V3.0 for its X-Y and Z (interlayer) tensile moduli, measured on the same annealed specimen series. print_temp_c and bed_temp_c are the specimen print settings; the TDS recommends 240-270 C nozzle, 80-100 C bed and a 45-60 C chamber.
+updated: "2026-11-29"

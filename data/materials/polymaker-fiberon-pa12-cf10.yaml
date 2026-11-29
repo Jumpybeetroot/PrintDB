@@ -19,7 +19,7 @@ specs:
   material_class: filament
   polymer_or_alloy: PA12-CF10 (Nylon 12 + 10% Carbon Fiber)
   density_g_per_cm3: 1.06
-  tensile_modulus_mpa: 3311.0
+  tensile_modulus_mpa: 3311.2
   flexural_modulus_mpa: 2886.5
   yield_strength_mpa: 77.4
   creep_limit_n: 65.0
@@ -30,6 +30,7 @@ specs:
   bed_temp_c: 40.0
   tensile_strength_mpa: 77.4
   z_tensile_strength_mpa: 52.2
+  z_tensile_modulus_mpa: 1806.6
   water_absorption_pct: 1.5
 field_provenance:
   creep_limit_n: community_reported
@@ -38,11 +39,16 @@ sources:
     title: Polymaker Fiberon PA12-CF10 Technical Data Sheet
     url: https://polymaker.com/
     accessed: "2026-11-26"
-    notes: "Dry/annealed TDS: ISO 1183 density 1.06 g/cm^3, ISO 527 X-Y tensile modulus 3311 MPa (Z 1801 MPa), X-Y tensile strength 71.6 MPa, ISO 178 flexural modulus 2890-3535 MPa (midpoint 3212 MPa), HDT 105 C @ 1.8 MPa (131 C @ 0.45 MPa). Print 260-300 C, bed 25-50 C."
+    notes: "Dry/annealed TDS: ISO 1183 density 1.06 g/cm^3, ISO 527 X-Y tensile modulus 3311 MPa (Z 1801 MPa; TDS V1.0 and V1.1 both give Z 1806.6 MPa, see the V1.1 source below), X-Y tensile strength 71.6 MPa, ISO 178 flexural modulus 2890-3535 MPa (midpoint 3212 MPa), HDT 105 C @ 1.8 MPa (131 C @ 0.45 MPa). Print 260-300 C, bed 25-50 C."
   - type: datasheet
     title: Fiberon PA12-CF10 Technical Data Sheet V1.1 (EN)
     url: https://cdn.shopify.com/s/files/1/0548/7299/7945/files/TDS_FIBERON_PA12-CF10_V1.1_EN.pdf?v=1740427088
     accessed: "2026-11-26"
     notes: "Linked from wiki.polymaker.com technical-data-sheets/nylon/fiberon-tm-pa12-cf10. Source of tensile_strength_mpa, z_tensile_strength_mpa and water_absorption_pct. Dry status (annealed 100 C for 16 h), ISO 527 / GB/T 1040: tensile strength X-Y 77.4 +/- 1.1 MPa, Z 52.2 +/- 0.8 MPa; moisture absorption curve at 70 % RH, 23 C gives equilibrium water absorption 1.5 %. V1.1 also lists Young's modulus X-Y 3311.2 MPa, bending modulus X-Y 2886.5 MPa, Tg 55 C, Tm 171 C, HDT 105 C @ 1.8 MPa / 131 C @ 0.45 MPa, wet-status X-Y tensile strength 71.7 MPa. No CTE, thermal conductivity or specific heat listed."
-notes: Low-warp nylon-12 carbon-fiber filament; exhibits lower modulus and higher creep under sustained AWD belt tension than PPA-CF or PPS-CF once moisture-conditioned. Added 2026-11-26 from the Fiberon TDS V1.1 (dry, annealed printed specimens, ISO 527) - XY tensile strength 77.4 MPa, Z (interlayer) tensile strength 52.2 MPa, equilibrium water absorption 1.5 % at 70 % RH / 23 C. Corrected 2026-11-26 against TDS V1.1 (specimens annealed 100 C for 16 h, dry table) - glass transition 108 to 55 C and melting temperature 165 to 171 C (DSC, the old pair had no source), X-Y tensile strength 71.6 to 77.4 MPa (71.7 MPa is the water-conditioned figure) and X-Y bending modulus 3212 to 2886.5 MPa (3212 was a midpoint of two values, not a published figure).
-updated: "2026-11-26"
+  - type: datasheet
+    title: Fiberon PA12-CF10 Technical Data Sheet V1.1 (EN), fiberon.polymaker.com
+    url: https://fiberon.polymaker.com/wp-content/uploads/TDS_FIBERON-PA12-CF10_V1.1_EN.pdf
+    accessed: "2026-11-29"
+    notes: "Source of tensile_modulus_mpa and z_tensile_modulus_mpa. Mechanical properties - dry status (all specimens annealed at 100 C for 16 h), ISO 527 / GB/T 1040: Young's modulus X-Y 3311.2 +/- 134.9 MPa, Z 1806.6 +/- 145.7 MPa (Z / X-Y = 0.546). Wet status (annealed, then 48 h in 60 C water, 2.92 % moisture): X-Y 3131.7 +/- 124.2 MPa, Z 1622.0 +/- 71.7 MPa (0.518). Specimens printed at 300 C nozzle, 50 C bed, 3 top/bottom layers, 2 shells, 100 % infill, fan off. V1.0 at the same path with _V1.0_ gives the same moduli. The sheet calls the matrix a carbon-fibre reinforced long-chain copolyamide (written 'copolyimide'), with Tm 171 C."
+notes: Low-warp nylon-12 carbon-fiber filament; exhibits lower modulus and higher creep under sustained AWD belt tension than PPA-CF or PPS-CF once moisture-conditioned. Added 2026-11-26 from the Fiberon TDS V1.1 (dry, annealed printed specimens, ISO 527) - XY tensile strength 77.4 MPa, Z (interlayer) tensile strength 52.2 MPa, equilibrium water absorption 1.5 % at 70 % RH / 23 C. Corrected 2026-11-26 against TDS V1.1 (specimens annealed 100 C for 16 h, dry table) - glass transition 108 to 55 C and melting temperature 165 to 171 C (DSC, the old pair had no source), X-Y tensile strength 71.6 to 77.4 MPa (71.7 MPa is the water-conditioned figure) and X-Y bending modulus 3212 to 2886.5 MPa (3212 was a midpoint of two values, not a published figure). Added 2026-11-29 from TDS V1.1 - z_tensile_modulus_mpa 1806.6 MPa and tensile_modulus_mpa 3311.0 to 3311.2 MPa (the published figure); this pair is the source of the generic-pa12-cf15 modulus and layer ratio.
+updated: "2026-11-29"
