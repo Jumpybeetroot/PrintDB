@@ -109,6 +109,16 @@ sources:
     url: https://link.springer.com/article/10.1007/s10853-016-9895-6
     accessed: "2026-11-29"
     notes: "Abstract read on the publisher page 2026-11-29 (full text paywalled). Parallel multifilament yarns: strain-wave (sonic) and quasi-static moduli 'match each other very closely'. Twisted yarns: fibres are compressed against each other, fibre-to-fibre friction 'plays a significant role', and the pulse-method moduli are 'significantly greater' than the quasi-static ones. The parallel-yarn control ties the gap to the twisted structure rather than to fibre viscoelasticity. Ballistic polymer fibres, not glass; no numbers taken from it."
+  - type: paper
+    title: "Ono & Komatsu (1962), Study on dynamic viscoelastic properties of tire cords (I): behaviors in low amplitude, Sen'i Gakkaishi 18(1), 15-21 (doi 10.2115/fiber.18.15)"
+    url: https://www.jstage.jst.go.jp/article/fiber1944/18/1/18_1_15/_article/-char/en
+    accessed: "2026-11-29"
+    notes: "English abstract read on J-STAGE 2026-11-29 (PDF is a scan, not read). Rayon/synthetic tire cords at 0.30 % elongation amplitude and 1.21 Hz: changing filament oiling (inter-filament friction) had very minor effects on the dynamic viscoelastic properties, while twist count and twisting procedure, i.e. cord structure, governed them ('the properties of tire cords are governed exclusively by the cord structures'). Consistent with Raoof's result that the stick and slip stiffness bounds of a stranded construction do not depend on the friction coefficient's magnitude."
+  - type: datasheet
+    title: Gates Mectrol, Timing Belt Theory (white paper, steel-cord urethane belts)
+    url: https://www.gates.com/content/dam/documents-library/whitepapers/timing-belt-theory-white-paper.pdf
+    accessed: "2026-11-29"
+    notes: "Opened 2026-11-29. Belt pre-tension section: 'after the initial tensioning and straightening of the belt, there is practically no post-elongation (creep)'. Belt elongation section: 'Tensile tests show that in the tension range timing belts are used, stress is proportional to strain', with specific stiffness c_sp and span stiffness k = c_sp b / L. Tooth loading section: tooth stiffness increases with belt tension over the tooth. Steel-cord urethane only; supports treating those belts' C_spez as a linear in-service stiffness."
 updated: "2026-11-29"
 ---
 
@@ -165,6 +175,8 @@ PrintSim's shaper benchmark under-predicts machines run below 15 N by about 10 %
 - **Steel wire rope and spiral strand** (Raoof & Davies 2003, citing Raoof & Hobbs and measurements by Strzemiecki & Hobbs and Kraincanic & Hobbs). Small load changes about a mean load give a stiffer "no-slip" response, because friction makes the helical wires act as a solid rod. Large load ranges give the "full-slip" stiffness that manufacturers quote. The measured ratio is 1.05-1.24.
 - **Twisted versus parallel fibre yarns** (Miao 2016). Strain-wave moduli exceed quasi-static ones only in twisted yarns, and this is attributed to fibre-to-fibre friction. In parallel yarns the two agree.
 - **Twisted polyester rope** (Zhang et al. 2023). Cyclic stiffness rises with mean tension, attributed to the strand twist angle closing, and falls with load amplitude. Part of that is polymer viscoelasticity, which glass lacks.
+
+A fourth source, on tire cords (Ono & Komatsu 1962), shows that at low amplitude the cord's twist structure, not the inter-filament friction coefficient, governs its dynamic properties. That agrees with Raoof's statement that the two stiffness bounds do not depend on the friction coefficient's magnitude.
 
 So a twisted, RFL-bonded glass cord would be expected to be stiffer under small vibrations than its slow loading curve, and the gap would be largest where the slow curve is still in its toe. None of these sources gives the size of that effect for a 2-3 mm pitch belt at 5-20 N. The slip threshold also depends on the ratio of load amplitude to mean load, which is not small at printer belt tensions. The question stays open, but the direction now rests on measured analogues rather than on a guess.
 
