@@ -36,6 +36,9 @@ constants:
   cfrp_ud_loss_factor_ratio: 0.002
   cfrp_laminate_loss_factor_ratio: 0.0036
   abs_printed_loss_factor_ratio: 0.06
+  abs_printed_low_loss_factor_ratio: 0.0114
+  linear_guide_loss_factor_ratio: 0.031
+  linear_guide_low_loss_factor_ratio: 0.006
   pa_cf_printed_loss_factor_ratio: 0.0625
   pet_cf_printed_loss_factor_ratio: 0.009
   pmma_sheet_loss_factor_ratio: 0.03
@@ -55,6 +58,12 @@ related_ids:
   - references/materials_mechanics/bolted-joint-preload-stiffness
   - references/materials_mechanics/hertzian-linear-rail-contact
   - references/materials_mechanics/bolted-enclosure-panels-mitc4
+  - references/dynamics/linear-ball-guide-damping-ratio
+  - references/materials_mechanics/aluminium-thermoelastic-zener-damping
+  - references/materials_mechanics/fdm-polymer-dma-loss-factor
+  - references/materials_mechanics/cfrp-laminate-flexural-loss-factor
+  - references/dynamics/bolted-joint-microslip-damping
+  - references/dynamics/elastomer-loss-factor-frequency-temperature
   - materials/aluminum-6063-t5
   - materials/steel-4140
   - materials/generic-abs
@@ -150,9 +159,11 @@ Springs in series carry one force, so their strain energies are in proportion to
 | Brass | 1e-3 (upper bound "< 1e-3") | Cremer & Heckl via Irvine 2010 |
 | Carbon/epoxy, fibre-dominated tube | 2e-3 | Sol et al. 2020 (laminate modes eta 0.002-0.0036, lower end) |
 | Carbon/epoxy laminate, twill, +/-45 | 3.6e-3 | Sol et al. 2020 (upper end) |
-| Printed ABS | 0.06 | Struz et al. 2024 (0.055-0.065, 3 Hz) |
+| Printed ABS | 0.06 (low bound 0.0114) | Struz et al. 2024 (0.055-0.065, 3 Hz); He, Ning & Khan, Polymers 15(2):257 (2023) Table 4: 0.0114-0.0120 at 1 Hz, unreconciled (`references/materials_mechanics/fdm-polymer-dma-loss-factor`) |
 | Printed PA (unfilled), proxy for PA12-CF | 0.0625 | Struz et al. 2024 (0.05-0.075) |
 | Printed PETG-CF, proxy for PET-CF | 0.009 | Economides et al. 2024 (0.0082-0.0098) |
+| Recirculating-ball rail carriage contact (extrapolated) | 0.031 (range 0.006-0.031) | Imai & Noguchi, J. JSPE 87(8):704 (2021): dry size-25 guide zeta 0.3-1.55 %, lower with preload, higher with oil (`references/dynamics/linear-ball-guide-damping-ratio`) |
+| Aluminium sheet in bending | max(1e-4, Zener thermoelastic) | `references/materials_mechanics/aluminium-thermoelastic-zener-damping` (NASA TM-104626 check within 4.4 %) |
 | PMMA sheet | 0.03 | Cremer & Heckl via Irvine 2010 (2-4e-2) |
 | ACM / Dibond panel | 0.0048-0.0102 by thickness (0.0057 at 3 mm) | 3A Composites product guide |
 | Glass fibre, intrinsic (single fibre, vacuum) | 0.0011 | Pelisson et al. 2025 |
@@ -164,7 +175,7 @@ Springs in series carry one force, so their strain energies are in proportion to
 ## Assumptions & Valid Domain
 
 - Values are for low strain amplitude and roughly 1-100 Hz. Metal values are generic handbook numbers (one value per metal, not per alloy). Polymer DMA was run at 3 Hz (Struz) or 1-100 Hz (Economides); tan delta varies slowly with frequency in the glassy region.
-- **No openable source (PrintSim marks these "assumed" and keeps its previous value):** joint-element loss factor of bolted joints and panel fasteners (every value found - NASA SP-8050 zeta 3-10 % at launch amplitudes, Deaner et al. 0.16-1.2 % - is a whole-structure modal damping, and Deaner and NASA CR-1596 report little friction damping at low amplitude); linear profile-rail carriage contact; a cord-level loss factor of twisted, RFL-bonded belt cords and any measured longitudinal damping of a timing-belt span (only intrinsic single-fibre values exist: glass 0.0011, aramid 0.015, Pelisson et al. 2025 - lower bounds for a cord, which adds filament friction and adhesive hysteresis); TPU / cast PU; polycarbonate sheet; polychloroprene at room temperature; PPA-CF, PPS-CF, PC/PBT-GF, titanium; every printed polymer at a 50-60 C chamber temperature (only the trend is known: PETG and PLA rise above ~45 C, PA12-CF peaks near 55 C, ABS/ASA stay near their room-temperature values to 60 C).
+- **No openable source (PrintSim marks these "assumed" and keeps its previous value):** joint-element loss factor of bolted joints and panel fasteners (every value found - NASA SP-8050 zeta 3-10 % at launch amplitudes, Deaner et al. 0.16-1.2 % - is a whole-structure modal damping, and Deaner and NASA CR-1596 report little friction damping at low amplitude); linear profile-rail carriage contact at miniature size with grease (the size-25 dry measurement is extrapolated); a cord-level loss factor of twisted, RFL-bonded belt cords and any measured longitudinal damping of a timing-belt span (only intrinsic single-fibre values exist: glass 0.0011, aramid 0.015, Pelisson et al. 2025 - lower bounds for a cord, which adds filament friction and adhesive hysteresis); TPU / cast PU; polycarbonate sheet; polychloroprene at room temperature; PPA-CF, PPS-CF, PC/PBT-GF, titanium; every printed polymer at a 50-60 C chamber temperature (only the trend is known: PETG and PLA rise above ~45 C, PA12-CF peaks near 55 C, ABS/ASA stay near their room-temperature values to 60 C).
 - Where joint compliance is folded into beam end-fixity (frame corner joints) or into a condensed superelement (bolted printed assemblies), the joint's energy cannot be separated from the parts it joins, so its slip loss is not represented by a joint loss factor.
 
 ## Simulation Notes (`printsim`)
