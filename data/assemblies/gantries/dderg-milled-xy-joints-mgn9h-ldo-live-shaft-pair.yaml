@@ -1,0 +1,49 @@
+id: assemblies/gantries/dderg-milled-xy-joints-mgn9h-ldo-live-shaft-pair
+schema_version: 1
+record_type: assembly
+category: gantries
+name: dderg Milled XY-Joints (9/10 mm) + Ti Hardware + LDO Steel Live-Shafts + LDO MGN9H (Pair)
+manufacturer: dderg / Monolith Community
+aliases:
+- dderg XY-Joints (LDO live-shaft)
+- dderg's milled xy joints with LDO shafts
+tags:
+- gantry
+- xy-joint
+- cnc
+- mgn9h
+- monolith
+- ultralight
+verification: calculated
+specs:
+  mount_interface: mgn9h-y-rail
+  printed_mass_g: 0.0
+  hardware_mass_g: 50.4
+  misc_mass_g: 90.8
+  dressed_mass_g: 141.2
+printed_parts: []
+bom:
+- component_id: components/linear_rails/ldo-mgn9h
+  qty: 2
+relations:
+- rel: variant_of
+  target_id: assemblies/gantries/dderg-milled-ti-xy-joints-mgn9h-pair
+  notes: Same joint bodies; press-fit LDO steel live-shafts in place of the hollow Ti ones (+3.3 g per joint).
+- rel: compatible_with
+  target_id: assemblies/gantries/ldo-monolith-cnc-awd-9mm-gantry-kit
+  notes: Reuses the kit's LDO live-shaft idlers; the maker asks for 0.2 mm between pulley and bearing.
+- rel: governed_by
+  target_id: references/kinematics/corexy-motion
+sources:
+- type: measurement
+  title: 'Monolith Discord updates channel: The XY-Joint Weigh-In - The Road to 50k (CloakedWayne, 0.1 g scale)'
+  url: https://discord.com/channels/1227971059764953230/1333846047071539324/1539714719240167434
+  accessed: '2026-11-28'
+  notes: 'Weighed: 45.4 g per joint with Ti hardware and the LDO live-shaft, without X-beam fasteners; LDO MGN9H carriage 25.2 g without fasteners. The 70.6 g per side and 141.2 g per pair here are the sum of those two weighed values, not a separate weighing.'
+- type: product_page
+  title: 'Monolith Discord user-projects thread: dderg''s milled xy joints (dderg, maker)'
+  url: https://discord.com/channels/1227971059764953230/1469242646307536967/1559190774120452277
+  accessed: '2026-11-28'
+  notes: Maker on LDO live idlers, "will probably work ... you need 0.2mm spacing between the pulley and the bearing ... ldo shafts are steel, I would recommend using hollow aluminum shafts".
+notes: dderg milled XY-joint pair kept on the LDO kit's steel live-shafts, on LDO MGN9H carriages. 141.2 g per pair is calculated as 2 x (45.4 g weighed joint + 25.2 g weighed carriage), without X-beam fasteners; 6.6 g per pair heavier than the hollow Ti live-shaft build.
+updated: '2026-11-28'
