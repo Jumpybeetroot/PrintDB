@@ -1,0 +1,200 @@
+id: assemblies/toolheads/sphinx-tlw-sherpa-mini-tricorn
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Sphinx tLW CPAP Toolhead (Sherpa Mini + Tricorn, Micro Bowden)
+manufacturer: Sphinx Toolhead Project
+model: Sphinx tLW
+aliases:
+  - Sphinx
+  - Sphinx tLW
+  - Sphinx Toolhead
+  - rileyrandall Sphinx
+tags:
+  - toolhead
+  - sphinx
+  - cpap
+  - micro-bowden
+  - mgn12h
+  - monolith
+  - voron
+verification: community_reported
+field_provenance:
+  dressed_mass_g: cad_estimate
+  cg_offset_mm: cad_estimate
+  printed_mass_g: community_reported
+  hardware_mass_g: calculated
+  misc_mass_g: calculated
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 170.5
+  hardware_mass_g: 191.8
+  misc_mass_g: 47.8
+  dressed_mass_g: 410.1
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_offset_mm: [0.0, 0.4, -1.6]
+printed_parts:
+  - name: sphinx_main_body_<hotend> (hotend-specific main body)
+    material_id: materials/3dxtech-carbonx-abs-cf
+    walls: 8
+    infill_pct: 40.0
+    mass_g: 90.0
+    verification: community_reported
+    notes: Designer slicer mass estimate "90g". The only printed part that changes between hotend variants. Exact STEP solid volume 96.015 cm^3 (Goliath body) and 97.696 cm^3 (Dragon Ace Volcano body); the Tricorn body was not measured.
+  - name: rear_duct (CPAP part-cooling duct)
+    material_id: materials/3dxtech-carbonx-abs-cf
+    walls: 8
+    infill_pct: 40.0
+    mass_g: 34.0
+    verification: community_reported
+    notes: Designer slicer mass estimate "34g". Exact STEP solid volume 31.885 cm^3. CPAP hose socket is a 19.0 mm vertical bore opening at the top rear.
+  - name: extruder_mount (Sherpa Mini)
+    material_id: materials/3dxtech-carbonx-abs-cf
+    walls: 8
+    infill_pct: 40.0
+    mass_g: 20.0
+    verification: community_reported
+    notes: Designer slicer mass estimate "20g". Exact STEP solid volume 14.316 cm^3, which is 15.9 g fully solid at 1.11 g/cm^3, so 20 g is not reachable in ABS-CF without supports or a denser filament.
+  - name: sherpa_bracket (Sherpa Mini)
+    material_id: materials/3dxtech-carbonx-abs-cf
+    walls: 8
+    infill_pct: 40.0
+    mass_g: 17.0
+    verification: community_reported
+    notes: Designer slicer mass estimate "17g". Exact STEP solid volume 15.813 cm^3.
+  - name: mid_support
+    material_id: materials/3dxtech-carbonx-abs-cf
+    walls: 8
+    infill_pct: 40.0
+    mass_g: 6.5
+    verification: community_reported
+    notes: Designer slicer mass estimate "6-7g"; 6.5 g is the middle of that range. Exact STEP solid volume 6.080 cm^3.
+  - name: left_clamp_monolith (carriage belt clamp; left_clamp_voron on the Voron variant)
+    material_id: materials/3dxtech-carbonx-abs-cf
+    walls: 8
+    infill_pct: 40.0
+    mass_g: 1.5
+    verification: community_reported
+    notes: Designer slicer mass estimate "1-2g"; 1.5 g is the middle of that range. Exact STEP solid volume 1.214 cm^3 (Monolith) and 1.148 cm^3 (Voron).
+  - name: right_clamp_monolith (carriage belt clamp; right_clamp_voron on the Voron variant)
+    material_id: materials/3dxtech-carbonx-abs-cf
+    walls: 8
+    infill_pct: 40.0
+    mass_g: 1.5
+    verification: community_reported
+    notes: Designer slicer mass estimate "1-2g"; 1.5 g is the middle of that range. Exact STEP solid volume 1.214 cm^3 (Monolith) and 1.148 cm^3 (Voron).
+bom:
+  - component_id: components/extruders/annex-sherpa-mini
+    qty: 1
+    notes: Sherpa Mini with motor (115.0 g per the PrintDB record). The designer optimized the centre of mass with a CNC Sherpa Mini, whose mass may differ from the printed one.
+  - component_id: components/hotends/tricorn-long
+    qty: 1
+    notes: Tricorn (62.0 g per the PrintDB record). The repo says only "Tricorn"; the long version is assumed because the short one is listed separately for cnSphinx.
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Beacon (3.3 g). Cartographer is the other supported probe.
+  - component_id: components/fasteners/generic-iso7380-1-m3x6-steel
+    qty: 6
+    notes: Extruder mount, M3x6 BHCS (button head required here).
+  - component_id: components/fasteners/generic-iso7380-1-m3x8-steel
+    qty: 11
+    notes: M3x8 BHCS (rear duct 2, Sherpa bracket 3, main body 6).
+  - component_id: components/fasteners/generic-iso7380-1-m3x10-steel
+    qty: 2
+    notes: Rear duct, M3x10 BHCS.
+  - component_id: components/fasteners/generic-din934-m3-steel
+    qty: 6
+    notes: M3 hex nuts (rear duct 2, extruder mount 2, main body 2).
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+    notes: Designer states Sphinx is meant for an MGN12H carriage and recommends a higher-preload X rail. Monolith and Voron carriage variants differ only in the two belt clamps.
+  - rel: compatible_with
+    target_id: components/fans/wonsmart-ws9290-24-220-x200
+    notes: Remote CPAP part cooling. Designer calls the WS9290 duct the optimal option.
+  - rel: compatible_with
+    target_id: components/fans/wonsmart-ws7040-24-v200
+    notes: Remote CPAP part cooling, WS7040 duct option.
+  - rel: compatible_with
+    target_id: components/hotends/mellow-goliath-air
+    notes: Goliath / CHC XL main body (4x M2.5x8 BHCS). Its hotend seat is 15.25 mm below the carriage bolt-pattern centre in the STEP, which puts a 69.2 mm Goliath Air nozzle 2.85 mm below the duct outlets.
+  - rel: compatible_with
+    target_id: components/hotends/trianglelab-dragon-ace
+    notes: Dragon Ace MZE main body is published for both carriages (4x M2.5x10 BHCS).
+  - rel: compatible_with
+    target_id: components/hotends/trianglelab-dragon-ace-volcano
+    notes: Dragon Ace Volcano main body is published for both carriages (4x M2.5x10 BHCS).
+  - rel: compatible_with
+    target_id: components/sensors/cartographer-3d-v3
+    notes: Listed as a supported probe alongside Beacon.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: github
+    title: Sphinx-Toolhead repository README (riley-github), commit 8486d41 of 2026-11-19
+    url: https://github.com/riley-github/Sphinx-Toolhead
+    accessed: "2026-11-28"
+    notes: Current version Sphinx tLW (micro bowden). Supported hotends Tricorn, Goliath, CHC XL, RapidoX, Rapido UHF, Dragon UHF; extruder Sherpa Mini (Orbiter 2.0 in progress); probes Beacon and Cartographer; WS9290 or WS7040 blower ducts; MGN12H carriage; print settings 8 walls, 8 top/bottom layers, 40% infill; tested with Siraya Tech ABS-CF. License CC BY-NC-SA 4.0.
+  - type: cad
+    title: Designer's Onshape mass-properties screenshot (Images/sphinx_TLW_COM.png)
+    url: https://github.com/riley-github/Sphinx-Toolhead/blob/main/Images/sphinx_TLW_COM.png
+    accessed: "2026-11-28"
+    notes: Photo of an Onshape mass-properties dialog reading mass 410.095 g, volume 176457.669 mm^3, surface area 79186.541 mm^2, centre of mass -0.006 / -2.123 / -1.599 mm. Four items are selected but their names are cropped out, and the axis labels and origin are not visible. Source of dressed_mass_g and cg_offset_mm.
+  - type: cad
+    title: Sphinx tLW Voron assembly STEP (voron_sphinx_tLW.step, Goliath main body, exported 2026-10-20)
+    url: https://github.com/riley-github/Sphinx-Toolhead/blob/main/Sphinx%20tLW%20Assemblies%20and%20BOM/voron_sphinx_tLW.step
+    sha256: 6dcf282afc2c1c69fc5480d4cc74df2ae612f975c24fcec08004319a032079bc
+    accessed: "2026-11-28"
+    notes: Seven printed solids only (166.407 cm^3 total); no extruder, hotend, carriage, probe or fasteners are modelled. Source of the part volumes, the carriage bolt pattern, the Goliath hotend seat and the frame used for cg_offset_mm.
+  - type: cad
+    title: Sphinx tLW Monolith assembly STEP (monolith_sphinx_tLW.step, Dragon Ace Volcano main body, exported 2026-10-20)
+    url: https://github.com/riley-github/Sphinx-Toolhead/blob/main/Sphinx%20tLW%20Assemblies%20and%20BOM/monolith_sphinx_tLW.step
+    sha256: 368c9b68ef07da69d384660dcbc93055a3bf87bf289e4991b77a043809ea8da2
+    accessed: "2026-11-28"
+    notes: Seven printed solids only (168.219 cm^3 total). Same frame and bounding box as the Voron file; only the main body and the two belt clamps differ.
+  - type: slicer
+    title: Sphinx tLW per-part slicer mass estimates (Monolith Versions/README.md)
+    url: https://github.com/riley-github/Sphinx-Toolhead/blob/main/Monolith%20Versions/README.md
+    accessed: "2026-11-28"
+    notes: Main body 90g, left and right clamp 1-2g each, extruder mount 20g, Sherpa bracket 17g, mid support 6-7g, rear duct 34g. The Voron Versions README gives the same table. Source of printed_parts and printed_mass_g.
+  - type: github
+    title: Sphinx Toolhead Hardware BOM (Sphinx tLW Assemblies and BOM/BOM.md)
+    url: https://github.com/riley-github/Sphinx-Toolhead/blob/main/Sphinx%20tLW%20Assemblies%20and%20BOM/BOM.md
+    accessed: "2026-11-28"
+    notes: 60 common fasteners (M3x6 BHCS 6, M3x8 BHCS 11, M3x10 BHCS 2, M3x12 BHCS 10, M3x45 BHCS 2, M3 hex nut 6, M3 heat-set insert 23) plus 4 hotend screws (Tricorn 4x M3x12 BHCS; Goliath and CHC XL 4x M2.5x8; Rapido and Dragon Ace 4x M2.5x10). The same folder holds the full assembly STEPs monolith_sphinx_tLW.step and voron_sphinx_tLW.step.
+  - type: product_page
+    title: Designer's announcement of the Printables page in the Monolith Discord (rileyrandall, 2026-11-25)
+    url: https://discord.com/channels/1227971059764953230/1469728876073848852/1575220214180610091
+    accessed: "2026-11-28"
+    notes: Links https://www.printables.com/model/1929282-sphinx-toolhead-voron-monolith. A follow-up message says the designer's GitHub is linked from that page. The Printables page itself was not read (it refuses automated fetches).
+notes: >-
+  Printed CPAP toolhead by rileyrandall for Voron and Monolith MGN12H carriages. It wraps the X beam:
+  main body in front, Sherpa Mini on a plate above the beam, CPAP duct behind it, micro-bowden tube to
+  the hotend. MASS: dressed_mass_g is the designer's Onshape total (410.095 g). The screenshot does not
+  show which parts are selected, and the published assembly STEPs hold only the seven printed solids, so
+  what the total includes is not established. misc_mass_g (47.8 g) is only the remainder after the
+  printed parts (170.5 g of slicer estimates) and the itemised BOM (191.8 g). A bottom-up sum from
+  tracked records gives 362.3 g without a carriage block and 416.3 g with a HIWIN MGN12H block, both
+  before the fasteners that have no PrintDB record (14x M3x12 BHCS, 2x M3x45 BHCS, 23 M3 heat-set
+  inserts), so the designer's figure fits an on-rail total with the carriage far better than an
+  off-rail one; that is an inference. DATUMS measured in the STEPs (Onshape frame, +X right, -Y front,
+  +Z up): the MGN12H bolt pattern is four 3.5 mm holes at X +/-10, Z +/-10, centred on the origin, and
+  the carriage bolt face is at Y = -7.5 mm. The hotend axis is at X 0, Y -17.5 mm (10.0 mm in front of
+  the bolt face) in a 26 mm bore. The hotend seat is at Z = -15.25 mm on the Goliath body and
+  Z = -18.5 mm on the Dragon Ace Volcano body; the duct outlets, the lowest point, are at Z = -81.6 mm.
+  A 69.2 mm Goliath Air therefore has its nozzle at Z = -84.45 mm, 2.85 mm below the ducts. A
+  66.0 mm hotend on the other body's seat lands at Z = -84.5 mm, the same height, so the nozzle
+  height looks like a fixed datum and each main body sets its own seat. The body labelled Dragon
+  Ace Volcano therefore fits a 66 mm hotend, not the 59.4 mm in the Dragon Ace Volcano record,
+  which would leave the nozzle 3.7 mm above the ducts; that mismatch is unresolved. CENTRE OF MASS: the
+  designer's value (-0.006, -2.123, -1.599 mm) is taken to be in the same Onshape frame as the STEPs,
+  which puts it 0.4 mm from the centre of the carriage block (block centre 5.0 mm behind the bolt
+  face); cg_offset_mm restates it from that point. The frame match is inferred from this fit and from
+  the README saying the centre of mass was optimized, not shown in the screenshot. OTHER: the printed
+  material is recorded as CarbonX ABS+CF, the nearest tracked ABS-CF grade; the designer tested Siraya
+  Tech ABS-CF and recommends any filled ABS or better. Designer-published Klippain graphs (dated
+  05/01/26, machine not stated): X peak 129.3 Hz, damping ratio 0.081, MZV at 131.0 Hz; Y peak 85.7 Hz,
+  damping ratio 0.050, MZV at 88.6 Hz. A CNC-plate variant, cnSphinx (Chube Compact or Tricorn Short,
+  Sherpa Mini or Heavy), is in the same repo and marked work in progress; its Onshape screenshot reads
+  403.961 g. No scale weigh-in of a built Sphinx has been found yet.
+updated: "2026-11-28"
