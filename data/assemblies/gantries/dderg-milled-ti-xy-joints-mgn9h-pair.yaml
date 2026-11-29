@@ -2,14 +2,17 @@ id: assemblies/gantries/dderg-milled-ti-xy-joints-mgn9h-pair
 schema_version: 1
 record_type: assembly
 category: gantries
-name: dderg Lightweight Milled XY-Joints + Ti Hardware + LDO MGN9H (Pair)
+name: dderg Milled XY-Joints (9/10 mm) + Ti Hardware + Hollow Ti Live-Shafts + LDO MGN9H (Pair)
 manufacturer: dderg / Monolith Community
 aliases:
 - dderg XY-Joints
+- dderg's milled xy joints
+- dderg Lightweight XY-Joints
 - K3Z Milled XY-Joints
 tags:
 - gantry
 - xy-joint
+- cnc
 - titanium
 - mgn9h
 - monolith
@@ -28,12 +31,30 @@ bom:
 relations:
 - rel: made_of
   target_id: materials/titanium-grade5-ti6al4v
+  notes: Fasteners and hollow live-shafts only; the joint bodies are milled EN AW-6082 aluminium (7075 was trialled).
+- rel: compatible_with
+  target_id: assemblies/gantries/ldo-monolith-cnc-awd-9mm-gantry-kit
+  notes: Drop-in replacement for the kit's LDO CNC XY-joints on MGN9H Y carriages (Monolith short-path belt routing).
+- rel: variant_of
+  target_id: assemblies/gantries/ldo-monolith-cnc-xy-joints-mgn9h-pair
+  notes: Same station and carriage, 67.6 g lighter per pair.
 - rel: governed_by
   target_id: references/kinematics/corexy-motion
 sources:
 - type: measurement
-  title: Monolith Discord XY-Joint Weigh-In (CloakedWayne / dderg, 0.1g Scale)
-  accessed: '2026-11-26'
-  notes: 67.3 g each / 134.6 g pair (-67.6 g/pair vs LDO CNC MGN9H) using hollow Ti live-shafts and Ti fasteners.
-notes: Ultralight milled XY-joint pair with hollow Ti live shafts and MGN9H carriages (134.6 g/pair).
-updated: '2026-11-26'
+  title: 'Monolith Discord updates channel: The XY-Joint Weigh-In - The Road to 50k (CloakedWayne, 0.1 g scale)'
+  url: https://discord.com/channels/1227971059764953230/1333846047071539324/1539714719240167434
+  accessed: '2026-11-28'
+  notes: 'Per joint, without X-beam fasteners, Ti hardware: 45.4 g with the LDO live-shaft, 42.1 g with the hollow Ti live-shaft, 67.3 g with the LDO MGN9H carriage and hollow Ti live-shaft (134.6 g per pair). LDO kit joint for comparison: 75.9 g, 101.1 g with MGN9H.'
+- type: measurement
+  title: 'Monolith Discord updates channel: The First Results with Dderg XY-Joints - The Road to 50k (CloakedWayne)'
+  url: https://discord.com/channels/1227971059764953230/1333846047071539324/1569453747724230696
+  accessed: '2026-11-28'
+  notes: Saves 67.6 g per pair vs the LDO CNC joints; about 682 g vs about 750 g moving mass on the same 300 mm machine, with the recommended ZV acceleration about 11.3 % higher.
+- type: product_page
+  title: 'Monolith Discord user-projects thread: dderg''s milled xy joints (dderg, maker)'
+  url: https://discord.com/channels/1227971059764953230/1469242646307536967/1469242646307536967
+  accessed: '2026-11-28'
+  notes: 'Offered for MGN9 or MGN12 Y carriages and 9/10 mm or 12 mm belts, with 5 mm M3-threaded shafts cut to length. Maker statements in the thread: the MGN12 version is not recommended ("I tried it and it''s slower"); the 9/10 mm version does not fit W5 bearings; hollow aluminium shafts are recommended over the steel LDO ones; bearing bores are a clearance fit; "not designed for torsional loads, so your toolhead should be balanced to benefit from it"; about 100 to 120 USD per set; first batch of about 9 sets in November 2026; full assembly CAD not yet published.'
+notes: Lightweight milled aluminium XY-joint pair for the Monolith gantry, weighed with Ti hardware, hollow Ti live-shafts and LDO MGN9H carriages (67.3 g each, 134.6 g per pair, without X-beam fasteners). Only this 9/10 mm MGN9 build has been scale-weighed; the 12 mm belt and MGN12 versions exist but have no published weight. Stiffness has not been measured; the maker states the part is not designed for torsional loads.
+updated: '2026-11-28'
