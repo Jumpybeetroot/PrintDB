@@ -99,6 +99,16 @@ sources:
     url: https://www.sv-jme.eu/?p=2883
     accessed: "2026-11-29"
     notes: "Opened 2026-11-29. Table 1: 5PK V-ribbed belt, axial stiffness EA 30400 N per rib, viscoelastic damping 4.1 N s per rib, bending stiffness 5.2e-3 N m^2 per rib, identified in Cepon, Manin & Boltezar (2009), J. Sound Vib. 324, 283-296 (not opened). V-ribbed, not a toothed belt; it gives no preload or amplitude dependence."
+  - type: paper
+    title: "Raoof & Davies (2003), Simple determination of the axial stiffness for large-diameter independent wire rope core or fibre core wire ropes, J. Strain Analysis 38(6), 577-586 (doi 10.1243/030932403770735926); open copy at Loughborough repository, hdl 2134/4753, CC BY-NC-ND"
+    url: https://repository.lboro.ac.uk/articles/journal_contribution/Simple_determination_of_the_axial_stiffness_for_largediameter_independent_wire_rope_core_or_fibre_core_wire_ropes/9451025
+    accessed: "2026-11-29"
+    notes: "Analogue (steel wire rope and spiral strand). Opened 2026-11-29. Introduction (p. 578): under cyclic load perturbations on a mean preload, interwire friction makes the axial stiffness vary between two limits; 'The axial stiffnesses for small axial load changes (cf. the mean axial load) were shown to be significantly larger than for large axial load changes', because for small disturbances 'the helical wires stick together and the axially preloaded cable will effectively behave as a solid rod' (no-slip upper bound; full-slip lower bound with gross interwire slippage). p. 580: the no-slip stiffness is slightly dependent on mean load, the full-slip one independent of it, and both independent of the friction coefficient's magnitude; manufacturers' quoted rope stiffness is 'invariably the full-slip' value because of the large load ranges in shop tests. Table 3: measured no-slip / full-slip ratios 1.146 (40 mm IWRC, Strzemiecki & Hobbs) and 1.049-1.235, mean 1.115 (76 mm IWRC, Kraincanic & Hobbs); Table 1 predicted ratios 1.06-1.17."
+  - type: paper
+    title: "Miao (2016), Dynamic modulus and strain wave velocity in ballistic fibre strands, J. Materials Science 51, 5939-5947 (doi 10.1007/s10853-016-9895-6)"
+    url: https://link.springer.com/article/10.1007/s10853-016-9895-6
+    accessed: "2026-11-29"
+    notes: "Abstract read on the publisher page 2026-11-29 (full text paywalled). Parallel multifilament yarns: strain-wave (sonic) and quasi-static moduli 'match each other very closely'. Twisted yarns: fibres are compressed against each other, fibre-to-fibre friction 'plays a significant role', and the pulse-method moduli are 'significantly greater' than the quasi-static ones. The parallel-yarn control ties the gap to the twisted structure rather than to fibre viscoelasticity. Ballistic polymer fibres, not glass; no numbers taken from it."
 updated: "2026-11-29"
 ---
 
@@ -150,7 +160,13 @@ Wang et al. (2018) measured a 6 mm GT-2 belt (not Gates) at 0.8 mm/s. With the q
 
 ## Small-amplitude stiffness at low preload: what the literature says (2026-11-29)
 
-PrintSim's shaper benchmark under-predicts machines run below 15 N by about 10 % while machines at 50 N and above are unbiased. In the model that gap comes mostly from the straightening toe. The question is whether small vibrations about a preload go through the toe the way a slow first pull does. No source found measures this for a 2 mm or 3 mm pitch belt. A parallel 20-source survey on 2026-11-28 reached the same conclusion (one direct static-vs-dynamic comparison exists, Manin et al. 2003, on an 8 mm pitch glass-cord belt at about 309 N, where the two agree within 5 %; at that preload the toe is gone, so it does not discriminate). The closest evidence is from twisted fibre ropes (Zhang et al. 2023): cyclic stiffness rises with mean tension, attributed to the strand twist angle closing up, and falls with load amplitude. That points the same way as the hypothesis, qualitatively. Part of the rope effect is polymer viscoelasticity, which glass does not have, and the rope amplitudes (10-20 % of breaking strength) are far larger than a printer's. The question stays open.
+PrintSim's shaper benchmark under-predicts machines run below 15 N by about 10 % while machines at 50 N and above are unbiased. In the model that gap comes mostly from the straightening toe. The question is whether small vibrations about a preload go through the toe the way a slow first pull does. No source found measures this for a 2 mm or 3 mm pitch belt. A parallel 20-source survey on 2026-11-28 reached the same conclusion (one direct static-vs-dynamic comparison exists, Manin et al. 2003, on an 8 mm pitch glass-cord belt at about 309 N, where the two agree within 5 %; at that preload the toe is gone, so it does not discriminate). Three analogues point the same way:
+
+- **Steel wire rope and spiral strand** (Raoof & Davies 2003, citing Raoof & Hobbs and measurements by Strzemiecki & Hobbs and Kraincanic & Hobbs). Small load changes about a mean load give a stiffer "no-slip" response, because friction makes the helical wires act as a solid rod. Large load ranges give the "full-slip" stiffness that manufacturers quote. The measured ratio is 1.05-1.24.
+- **Twisted versus parallel fibre yarns** (Miao 2016). Strain-wave moduli exceed quasi-static ones only in twisted yarns, and this is attributed to fibre-to-fibre friction. In parallel yarns the two agree.
+- **Twisted polyester rope** (Zhang et al. 2023). Cyclic stiffness rises with mean tension, attributed to the strand twist angle closing, and falls with load amplitude. Part of that is polymer viscoelasticity, which glass lacks.
+
+So a twisted, RFL-bonded glass cord would be expected to be stiffer under small vibrations than its slow loading curve, and the gap would be largest where the slow curve is still in its toe. None of these sources gives the size of that effect for a 2-3 mm pitch belt at 5-20 N. The slip threshold also depends on the ratio of load amplitude to mean load, which is not small at printer belt tensions. The question stays open, but the direction now rests on measured analogues rather than on a guess.
 
 ## What would settle it
 
