@@ -20,6 +20,7 @@ specs:
   polymer_or_alloy: PPA (Polyphthalamide) + Carbon Fiber (Annealed)
   density_g_per_cm3: 1.25
   tensile_modulus_mpa: 10800.0
+  z_modulus_ratio: 0.36
   poissons_ratio: 0.35
   yield_strength_mpa: 165.0
   damping_ratio: 0.032
@@ -34,16 +35,31 @@ specs:
 relations:
 - rel: governed_by
   target_id: references/materials_mechanics/gantry-beam-deflection
-  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness,
+    and thermal bow.
 - rel: governed_by
   target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
-  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep
+    behavior.
+- rel: related_to
+  target_id: materials/bambu-ppa-cf
+  notes: 'Source of z_modulus_ratio. Bambu PPA-CF TDS V1.0: Z/X-Y tensile modulus
+    4300 / 11800 = 0.36 (not annealed; X1C, 52 C chamber).'
 sources:
 - type: datasheet
   title: Bambu Lab / Siraya Tech / MyTechFun Annealed PPA-CF TDS
   url: https://bambulab.com/
   accessed: '2026-11-26'
   notes: Synced from PrintSim MATERIAL_CATALOG (ppa_cf_printed).
-notes: Engineering properties for PPA-CF Annealed (High-Stiffness AWD Structural Filament) (E = 10800.0 MPa, rho
-  = 1.25 g/cm^3).
-updated: '2026-11-26'
+- type: datasheet
+  title: Bambu Filament Technical Data Sheet V1.0 - PPA-CF
+  url: https://store.bblcdn.com/05b0e4ca5ee14a4cb378cfa48df24f91.pdf
+  accessed: '2026-11-29'
+  notes: 'Source of z_modulus_ratio. Bambu PPA-CF TDS V1.0: Z/X-Y tensile modulus
+    4300 / 11800 = 0.36 (not annealed; X1C, 52 C chamber). Values as recorded on materials/bambu-ppa-cf.'
+notes: Engineering properties for PPA-CF Annealed (High-Stiffness AWD Structural Filament)
+  (E = 10800.0 MPa, rho = 1.25 g/cm^3). z_modulus_ratio 0.36 is from the one PPA-CF
+  datasheet that publishes a Z modulus (Bambu PPA-CF, unannealed specimens). The TDS
+  says a hotter chamber raises the Z properties most, so an annealed part probably
+  sits at or above it.
+updated: '2026-11-29'

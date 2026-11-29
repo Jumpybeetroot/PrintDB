@@ -19,6 +19,7 @@ specs:
   polymer_or_alloy: PET + 15% Chopped Carbon Fiber (Annealed)
   density_g_per_cm3: 1.29
   tensile_modulus_mpa: 5200.0
+  z_modulus_ratio: 0.55
   poissons_ratio: 0.36
   yield_strength_mpa: 74.0
   damping_ratio: 0.036
@@ -33,16 +34,41 @@ specs:
 relations:
 - rel: governed_by
   target_id: references/materials_mechanics/gantry-beam-deflection
-  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness,
+    and thermal bow.
 - rel: governed_by
   target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
-  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep
+    behavior.
+- rel: related_to
+  target_id: materials/bambu-pet-cf
+  notes: 'Source of z_modulus_ratio. Bambu PET-CF TDS: Z/X-Y tensile modulus 2160
+    / 4730 = 0.46 (annealed 80 C, 12 h).'
+- rel: related_to
+  target_id: materials/polymaker-fiberon-pet-cf17
+  notes: 'Source of z_modulus_ratio. Fiberon PET-CF17 TDS: Z/X-Y tensile modulus 3558
+    / 5481 = 0.65 (annealed 120 C, 10 h).'
 sources:
 - type: datasheet
   title: Bambu Lab / Polymaker / MyTechFun Annealed PET-CF15 TDS
   url: https://bambulab.com/
   accessed: '2026-11-26'
   notes: Synced from PrintSim MATERIAL_CATALOG (pet_cf_printed).
-notes: Engineering properties for PET-CF15 Annealed (Low-Creep Structural Filament) (E = 5200.0 MPa, rho = 1.29
-  g/cm^3).
-updated: '2026-11-26'
+- type: datasheet
+  title: Bambu Filament Technical Data Sheet V3.0 - PET-CF
+  url: https://store.bblcdn.com/9690d6226f024acab2ba0dd52dabb654.pdf
+  accessed: '2026-11-29'
+  notes: 'Source of z_modulus_ratio. Bambu PET-CF TDS: Z/X-Y tensile modulus 2160
+    / 4730 = 0.46 (annealed 80 C, 12 h). Values as recorded on materials/bambu-pet-cf.'
+- type: datasheet
+  title: Fiberon PET-CF17 Technical Data Sheet V1.0 (EN)
+  url: https://fiberon.polymaker.com/wp-content/uploads/TDS_FIBERON-PET-CF17_V1.0_EN.pdf
+  accessed: '2026-11-29'
+  notes: 'Source of z_modulus_ratio. Fiberon PET-CF17 TDS: Z/X-Y tensile modulus 3558
+    / 5481 = 0.65 (annealed 120 C, 10 h). Values as recorded on materials/polymaker-fiberon-pet-cf17.'
+notes: Engineering properties for PET-CF15 Annealed (Low-Creep Structural Filament)
+  (E = 5200.0 MPa, rho = 1.29 g/cm^3). z_modulus_ratio 0.55 is the mean of the two
+  annealed PET-CF datasheets that publish X-Y and Z tensile moduli from one specimen
+  series (Bambu PET-CF 0.46, Fiberon PET-CF17 0.65); the spread is wide, so treat
+  it as +/- 0.1.
+updated: '2026-11-29'

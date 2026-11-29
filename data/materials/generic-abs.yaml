@@ -18,6 +18,7 @@ specs:
   polymer_or_alloy: ABS
   density_g_per_cm3: 1.04
   tensile_modulus_mpa: 2100.0
+  z_modulus_ratio: 0.91
   flexural_modulus_mpa: 2200.0
   hd_temp_c: 95.0
   glass_transition_c: 105.0
@@ -37,6 +38,12 @@ specs:
     b3s_pa: 2.41941e+8
     b4s_per_k: 4.001e-3
 relations:
+  - rel: related_to
+    target_id: materials/bambu-abs
+    notes: "Source of z_modulus_ratio. Bambu ABS TDS V3.0: Z/X-Y tensile modulus 1960 / 2200 = 0.89 (annealed 80 C, 12 h)."
+  - rel: related_to
+    target_id: materials/polymaker-polylite-abs
+    notes: "Source of z_modulus_ratio. PolyLite ABS TDS V5.6: Z/X-Y tensile modulus 2080.9 / 2246.6 = 0.93 (90 C environment)."
   - rel: governed_by
     target_id: references/thermal/thermal-properties-vs-temperature-pvt
     notes: Two-domain Tait pvT equation that the tait_pvt coefficients plug into (specific volume, melt density, compressibility)
@@ -59,5 +66,15 @@ sources:
     url: https://par.nsf.gov/servlets/purl/10274466
     accessed: "2026-11-26"
     notes: "Origin of the Tait set: Section 2 states the double-domain Tait coefficients of Table 1 are for a generic ABS from the Autodesk/Moldflow materials database (its ref. [1]), 'intended for use when the specific grade of ABS is unknown'; the paper's joint fit on extruded Hatchbox ABS filament re-estimates only the melt-domain b3,m and b4,m alongside the viscosity coefficients."
-notes: Standard structural filament recommended for enclosed 3D printer parts such as Voron printed toolheads and gantry mounts. The tait_pvt block is the Autodesk/Moldflow generic-ABS two-domain Tait set as tabulated by Kazmer et al., with only the melt-domain b3m and b4m re-fitted by them on one extruded Hatchbox ABS filament; it gives 1043 kg/m^3 at 25 C and 0 Pa against this record's 1.04 g/cm^3, and pigment or rubber content shifts b5 and the melt expansivity.
-updated: "2026-11-26"
+  - type: datasheet
+    title: Bambu Filament Technical Data Sheet V3.0 - ABS
+    url: https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf
+    accessed: "2026-11-29"
+    notes: "Source of z_modulus_ratio. Bambu ABS TDS V3.0: Z/X-Y tensile modulus 1960 / 2200 = 0.89 (annealed 80 C, 12 h)."
+  - type: datasheet
+    title: Polymaker PolyLite ABS Technical Data Sheet V5.6
+    url: https://polymaker.com/wp-content/uploads/lana-downloads/TDS_Polymaker_PolyLite-ABS_V5.6_2025-12-30_EN.pdf
+    accessed: "2026-11-29"
+    notes: "Source of z_modulus_ratio. PolyLite ABS TDS V5.6: Z/X-Y tensile modulus 2080.9 / 2246.6 = 0.93 (90 C environment)."
+notes: Standard structural filament recommended for enclosed 3D printer parts such as Voron printed toolheads and gantry mounts. The tait_pvt block is the Autodesk/Moldflow generic-ABS two-domain Tait set as tabulated by Kazmer et al., with only the melt-domain b3m and b4m re-fitted by them on one extruded Hatchbox ABS filament; it gives 1043 kg/m^3 at 25 C and 0 Pa against this record's 1.04 g/cm^3, and pigment or rubber content shifts b5 and the melt expansivity. z_modulus_ratio 0.91 is the mean of the two ABS datasheets that publish X-Y and Z tensile moduli from one specimen series (Bambu ABS 0.89, PolyLite ABS 0.93). Dev & Hansen (2017, ABSplus P430 on a Stratasys Fortus, Table 5) measured E33/E11 = 2.13/2.47 = 0.86 on their conforming specimens and 0.96 on the averaged pairs, which brackets it. All are heated-chamber prints at 100 % infill, so open-frame desktop prints may sit lower.
+updated: '2026-11-29'

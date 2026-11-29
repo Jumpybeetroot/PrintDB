@@ -471,6 +471,35 @@
           "default": null,
           "title": "Yield Strength Mpa"
         },
+        "z_modulus_ratio": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Representative printed Z / X-Y tensile modulus ratio for a generic grade; cite the datasheets it is taken from in sources",
+          "title": "Z Modulus Ratio"
+        },
+        "z_tensile_modulus_mpa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Printed interlayer (Z) tensile modulus, from the same test series as tensile_modulus_mpa",
+          "title": "Z Tensile Modulus Mpa"
+        },
         "z_tensile_strength_mpa": {
           "anyOf": [
             {

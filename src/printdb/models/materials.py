@@ -56,6 +56,20 @@ class MaterialSpecs(BaseModel):
     yield_strength_mpa: float | None = Field(default=None, gt=0)
     tensile_strength_mpa: float | None = Field(default=None, gt=0, description="Ultimate tensile strength (XY for filaments)")
     z_tensile_strength_mpa: float | None = Field(default=None, gt=0, description="Printed interlayer (Z) tensile strength")
+    z_tensile_modulus_mpa: float | None = Field(
+        default=None,
+        gt=0,
+        description="Printed interlayer (Z) tensile modulus, from the same test series as tensile_modulus_mpa",
+    )
+    z_modulus_ratio: float | None = Field(
+        default=None,
+        gt=0,
+        le=1.5,
+        description=(
+            "Representative printed Z / X-Y tensile modulus ratio for a generic grade; "
+            "cite the datasheets it is taken from in sources"
+        ),
+    )
     creep_limit_n: float | None = Field(default=None, gt=0)
     damping_ratio: float | None = Field(default=None, ge=0, le=0.5)
     hd_temp_c: float | None = Field(default=None, gt=0)
