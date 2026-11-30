@@ -67,11 +67,14 @@ Messages synced from approved channels are stored **locally only** in a private,
 
 ## Invite the Bot
 
-> [!IMPORTANT]
-> **Invite link pending final Discord Application ID.** Once the bot application is registered in the Discord Developer Portal, the live OAuth2 invite URL (`permissions=66560`, `scope=bot`) will be published right here:
->
-> ```text
-> https://discord.com/oauth2/authorize?client_id=<PRINTDB_BOT_CLIENT_ID>&permissions=66560&scope=bot
-> ```
+Use the read-only OAuth2 invite link below (`permissions=66560`: **View Channels** + **Read Message History** only):
+
+- **[Invite PrintDB Research Bot (Read-Only)](https://discord.com/oauth2/authorize?client_id=1577025830109057154&permissions=66560&scope=bot)**
+
+Direct URL (for verification):
+
+```text
+https://discord.com/oauth2/authorize?client_id=1577025830109057154&permissions=66560&scope=bot
+```
 
 Have questions before inviting the bot to your server? Open a discussion or issue on [GitHub](https://github.com/Jumpybeetroot/PrintDB/issues) or reach out to `@Jumpybeetroot` on Discord.
