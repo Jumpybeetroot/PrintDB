@@ -3,10 +3,10 @@ schema_version: 1
 id: references/dynamics/bolted-joint-microslip-damping
 record_type: reference
 domain: dynamics
-title: "Bolted-Joint Microslip Damping — Measured Energy per Cycle, Power-Law Exponents and Preload Trend (Orion M4 Beam, Sandia Lap Joints)"
-summary: "Measured joint damping from three sources: a three-M4-bolt aluminium lap beam whose damping ratio falls from 0.29 % to 0.14 % as bolt torque rises from 0.10 to 0.80 N m (Teloli et al.), and Sandia steel/titanium joints where energy dissipated per cycle follows force^2.4 to 2.9 (a jointless bar gives 2.02), damping falls as clamp load rises, and damping drops about 25 % over 28,000 cycles. No data for M3-M6 polymer-to-metal joints or at 20-200 Hz."
+title: "Bolted-Joint Microslip Damping — Measured Energy per Cycle, Power-Law Exponents, Preload Trend and Bolted vs Welded Frames (Orion M4 Beam, Sandia Lap Joints, Irvine Compilation)"
+summary: "Measured joint damping: a three-M4-bolt aluminium lap beam whose damping ratio falls from 0.29 % to 0.14 % as bolt torque rises from 0.10 to 0.80 N m (Teloli et al.); Sandia steel/titanium joints where energy dissipated per cycle follows force^2.4 to 2.9 (a jointless bar gives 2.02), damping falls as clamp load rises, and damping drops about 25 % over 28,000 cycles; and, via Irvine (2010), a bolted steel frame near 30 Hz at 2.2-5.3 % (welded twin 1.2-2.2 %) rising with initial deflection, against 3-5 % in steel-building design codes. No data for M3-M6 polymer-to-metal joints or T-slot extrusion joints."
 verification: datasheet
-updated: "2026-11-29"
+updated: "2026-11-30"
 used_by:
   - printsim
 tags:
@@ -68,6 +68,27 @@ constants:
   iwan_bolted_leg_phi_max_mm: 0.01852
   iwan_bolted_leg_chi_ratio: -0.58
   iwan_bolted_leg_beta_ratio: 10.0
+  asoor2010_bolted_frame_damping_12p5kg_ratio: 0.022
+  asoor2010_bolted_frame_damping_25kg_ratio: 0.033
+  asoor2010_bolted_frame_damping_37p5kg_ratio: 0.038
+  asoor2010_bolted_frame_damping_50kg_ratio: 0.041
+  asoor2010_bolted_frame_damping_62p5kg_ratio: 0.047
+  asoor2010_bolted_frame_damping_75kg_ratio: 0.053
+  asoor2010_bolted_frame_damping_mean_ratio: 0.039
+  asoor2010_welded_frame_damping_12p5kg_ratio: 0.012
+  asoor2010_welded_frame_damping_75kg_ratio: 0.022
+  asoor2010_welded_frame_damping_mean_ratio: 0.015
+  asoor2010_welded_frame_fundamental_hz: 30
+  hartwigsen2003_jointed_frame_fundamental_hz: 24.3
+  hartwigsen2003_jointed_frame_damping_ratio: 0.0004
+  hartwigsen2003_monolithic_frame_fundamental_hz: 24.6
+  hartwigsen2003_monolithic_frame_damping_ratio: 0.0012
+  hartwigsen2003_jointed_beam_fundamental_hz: 132
+  hartwigsen2003_monolithic_beam_fundamental_hz: 139
+  nrc_rg161_welded_or_friction_bolted_steel_damping_ratio: 0.03
+  nrc_rg161_bearing_bolted_steel_damping_ratio: 0.05
+  asnzs1170_welded_steel_wind_damping_ratio: 0.02
+  asnzs1170_bolted_steel_wind_damping_ratio: 0.05
 variables:
   - symbol: "E_{cyc}"
     unit: J
@@ -105,13 +126,19 @@ sources:
     url: "https://digital.library.unt.edu/ark:/67531/metadc734906/m2/1/high_res_d/805877.pdf"
     accessed: "2026-11-29"
     notes: "p.10, Eq. 12: dissipation exponent for lap joints lies between 2.0 and 3.0. Fig. 7 (p.22): fit to the bolted leg gives 3 + chi = 2.42 with F_S = 504 lbf, phi_max = 7.29e-4 in, chi = -0.58, beta = 10. F_S was assumed, not fitted."
+  - type: paper
+    title: "T. Irvine, The Damping Characteristics of Bolted and Welded Joints, Vibrationdata tutorial, June 25, 2010"
+    url: "https://www.vibrationdata.com/tutorials2/bolted_joint_damping.pdf"
+    sha256: dfe087733c1eb8090d543fd5e3db7a881c81d32c86c4a54af02113d9679897a3
+    accessed: "2026-11-30"
+    notes: "A compilation; every value is second-hand. Table 1 (p.2), US NRC Regulatory Guide 1.61 (March 2007), steel buildings, operating-basis earthquake: welded steel or bolted steel with friction connections 3 %, bolted steel with bearing connections 5 %. Table 2 (p.3), AS/NZS 1170.2:2002, steel buildings, wind: welded 2 %, bolted 5 %. Sandia beam test (p.3, from Hartwigsen et al., Experimental study of non-linear effects in a typical shear lap joint configuration, J. Sound Vib. 2003): low-carbon steel beams 20.25 x 1 x 0.25 in, free-free on 6 ft nylon cords, impulse hammer; fundamental 132 Hz jointed, 139 Hz monolithic. Table 3 (p.6), Sandia frame with welded corners and one cut leg rejoined by bolted lap plates (monolithic twin has the plates welded): jointed 24.3 Hz, 0.04 %; monolithic 24.6 Hz, 0.12 %. Table 5 (p.7), from A. Asoor & M. Pashaei, Experimental Study on the Effects of Type of Joint on Damping, World Applied Sciences Journal 8(5), 2010: two identical frames, one welded and one bolted; initial static load 12.5 / 25 / 37.5 / 50 / 62.5 / 75 kg hung on a wire rope that was cut to start a ring-down; welded 1.2 / 1.3 / 1.3 / 1.4 / 1.9 / 2.2 % (mean 1.5 %), bolted 2.2 / 3.3 / 3.8 / 4.1 / 4.7 / 5.3 % (mean 3.9 %). Irvine says the source did not state the material ('presumably steel') or the bolted joint type, and that a time history shows the welded frame near 30 Hz. Text read 2026-11-30 from the PDF (pypdf text extraction)."
 ---
 
 ## Overview
 
 Bolted joints dissipate energy by microslip at the edge of the clamped contact. The measured signature is that energy per cycle grows faster than the square of the force amplitude, so the joint's equivalent loss factor rises with amplitude and falls with preload. A single constant loss factor per joint is valid only at a stated amplitude and preload.
 
-Every constant here passed a three-vote source check in deep-research runs on 2026-11-28 and 2026-11-29. Imperial values were converted with 1 lbf = 4.44822 N and 1 in-lb = 0.112985 N m.
+The Orion, Sandia report and Iwan constants passed a three-vote source check in deep-research runs on 2026-11-28 and 2026-11-29. The frame and design-code constants were added on 2026-11-30 from one read of the Irvine (2010) compilation, so they are second-hand. Imperial values were converted with 1 lbf = 4.44822 N and 1 in-lb = 0.112985 N m.
 
 ## Governing Equations
 
@@ -139,16 +166,31 @@ Sandia energy per cycle:
 | Titanium/stainless bolted lap, SAND2003-1193 Table 4 | 7560 | 267 / 534 / 801 / 1068 / 1423 | 4.30e-6 / 2.21e-5 / 5.88e-5 / 1.204e-4 / 2.533e-4 |
 | 4340 steel flat interface, SAND2000-1929C Table 1 | 5338 | 534 / 801 / 1068 / 1423 | 1.51e-5 / 4.14e-5 / 9.41e-5 / 2.35e-4 |
 
+Whole-frame damping, fundamental mode, via Irvine (2010):
+
+| Structure | fn (Hz) | Damping ratio | Conditions |
+|---|---|---|---|
+| Bolted frame (Asoor & Pashaei) | not stated | 2.2 / 3.3 / 3.8 / 4.1 / 4.7 / 5.3 % (mean 3.9 %) | Ring-down from an initial static load of 12.5 / 25 / 37.5 / 50 / 62.5 / 75 kg; material and bolt type not stated |
+| Welded twin frame | about 30 | 1.2 / 1.3 / 1.3 / 1.4 / 1.9 / 2.2 % (mean 1.5 %) | Same loads |
+| Sandia frame, bolted lap splice, welded corners | 24.3 | 0.04 % | Free-free, impulse hammer |
+| Sandia frame, monolithic | 24.6 | 0.12 % | Same |
+
+The Sandia frame damps less with its bolted splice than without it, as tabulated. Irvine quotes the original authors' conclusion that the welded corners did not show much microslip.
+
+Design-code damping ratios for steel buildings, for analysis when no measurement exists: welded or friction-bolted 3 % and bearing-bolted 5 % (US NRC RG 1.61, earthquake); welded 2 % and bolted 5 % (AS/NZS 1170.2, wind).
+
 ## Assumptions & Valid Domain
 
 - **Not printer hardware:** the Sandia specimens are steel and titanium at 3.6-8.9 kN clamp load and 220-340 Hz with force amplitudes of 267 N and up. Printer joints see a few newtons at 1-3 kN clamp load. Use the exponents and trends, not the absolute energies.
 - **System values:** every damping ratio here is for the whole test structure (beam or mass on a jointed leg) and includes material and rig losses. None is a per-joint loss factor.
 - **Orion:** one geometry at 1.7 kHz, preload given as torque not tension, alloy is 2xxx duraluminium, and the ratios were derived from a preprint table.
 - **History:** a run-in joint damps about 25 % less than a freshly assembled one, and reassembly scatter is 20-30 %.
-- **None found:** M3-M6 polymer-to-metal joints, T-slot extrusion joints, any printer-frame damping measurement, or temperature dependence.
+- **Frames:** the Asoor & Pashaei frames are probably steel, their excitation is a large initial deflection, and their joint type is unknown. The design-code values are building guidance, not tests.
+- **None found:** M3-M6 polymer-to-metal joints, T-slot extrusion joints (L-brackets, blind joints, gussets, corner cubes), any printer-frame damping measurement, or temperature dependence.
 - Rule of thumb, not checked: a 2024 review (Wang et al., Friction 12, doi:10.1007/s40544-023-0809-8, Sec. 3.1) states that energy per cycle in a bolted joint is independent of frequency.
 
 ## Simulation Notes (`printsim`)
 
 - Model joint damping as amplitude dependent, with the equivalent loss factor rising roughly as force^0.4 to ^0.9 and falling with preload. A constant value needs a stated reference amplitude.
 - The Orion numbers bound the low-amplitude damping an aluminium M4 lap joint adds to a beam: about 0.15 percentage points of damping ratio between loose and tight.
+- PrintSim's assumed frame base damping ratio of 0.039 equals the mean of the bolted Asoor & Pashaei frame, but that mean comes from large initial deflections. At the smallest load the same frame gave 2.2 %, and shaper-test excitation is small, so treat 0.039 as an upper bound rather than a typical value. This is an inference.

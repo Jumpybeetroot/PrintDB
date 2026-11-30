@@ -9,7 +9,7 @@ aliases:
   - Gates GT3 12mm
   - 2MGT-12
 verification: community_reported
-updated: "2026-11-27"
+updated: "2026-11-30"
 notes: >-
   12 mm Gates PowerGrip GT3 (2MGT) fiberglass-cord belt benchmarked against 12 mm
   Gates GT2 EPDM on the same 300 mm Monolith AWD testbed (CloakedWayne, 2024-12-23
@@ -52,7 +52,7 @@ sources:
     type: measurement
     url: https://monolith-gantry-updates.zen3d.eu/gt3-vs-gt2-epdm-belt-recommendation/
     accessed: "2026-11-27"
-    notes: "Klipper ADXL Y-axis shaper graphs: 12mm GT3 @ 20 lbf (ZV 111.0 / MZV 111.4 Hz) vs 12mm GT3 @ 45 lbf (ZV 115.4 / MZV 117.8 Hz) vs 12mm EPDM @ 20 lbf (ZV 114.8 / MZV 117.4 Hz)."
+    notes: "Klipper ADXL Y-axis shaper graphs: 12mm GT3 @ 20 lbf (ZV 111.0 / MZV 111.4 Hz) vs 12mm GT3 @ 45 lbf (ZV 115.4 / MZV 117.8 Hz) vs 12mm EPDM @ 20 lbf (ZV 114.8 / MZV 117.4 Hz). Re-read 2026-11-30: the page now shows 'April 10, 2025', from a 'Members Area post from February 10, 2025'; the shaper values sit in an image, not the text. The author's reading, from a photo of a 12 mm EPDM belt core next to a 12 mm GT3 core: 'it seems that 2MGT still uses the same tension members as before', GT3 'has a significantly softer base material', and 'in a tension member-limited scenario, the belt will have the same stiffness (~IS perf) as GT2'. The softer base is said to cost wear, tensioner range and idler rolling resistance. Author's caveat: 'in no way scientific enough to declare that these belts are identical in IS perf at their respective spec tensions.'"
 tags:
   - belt
   - 2mgt

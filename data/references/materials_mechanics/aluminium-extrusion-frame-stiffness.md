@@ -4,7 +4,7 @@ schema_version: 1
 record_type: reference
 domain: materials_mechanics
 title: Aluminium T-Slot Extrusion Section Properties, Torsion Weakness & Frame Racking Stiffness
-summary: Vendor-published bending and torsional section constants for 20, 30 and 40 mm T-slot profiles, bending versus torsional rigidity, and a semi-rigid-joint portal model for racking stiffness of an open cube frame compared with a shear panel.
+summary: "Vendor-published bending and torsional section constants for 20, 30, 40 and 80 mm T-slot profiles (including item Profile 8 variants with closed grooves; one to three closed grooves raise the 40x40 light's torsion constant 2.3-6x), bending versus torsional rigidity, and a semi-rigid-joint portal model for racking stiffness of an open cube frame compared with a shear panel."
 tags:
   - extrusion
   - t-slot
@@ -60,6 +60,62 @@ constants:
   rspro_20x40_slot5_mass_kg_per_m: 0.89
   rspro_40x40_slot8_ix_cm4: 9.18
   rspro_40x40_slot8_mass_kg_per_m: 1.5
+  item_profile8_40x40_e_ix_cm4: 7.38
+  item_profile8_40x40_e_it_cm4: 1.09
+  item_profile8_40x40_1n_light_ix_cm4: 9.54
+  item_profile8_40x40_1n_light_iy_cm4: 9.01
+  item_profile8_40x40_1n_light_it_cm4: 3.14
+  item_profile8_40x40_2n90_light_ix_cm4: 9.50
+  item_profile8_40x40_2n90_light_it_cm4: 5.41
+  item_profile8_40x40_2n180_light_ix_cm4: 10.12
+  item_profile8_40x40_2n180_light_iy_cm4: 9.12
+  item_profile8_40x40_2n180_light_it_cm4: 4.99
+  item_profile8_40x40_3n_light_ix_cm4: 9.62
+  item_profile8_40x40_3n_light_iy_cm4: 10.22
+  item_profile8_40x40_3n_light_it_cm4: 8.27
+  item_profile8_40x40_4n_light_ix_cm4: 9.79
+  item_profile8_40x40_4n_light_it_cm4: 8.02
+  item_profile8_40x40_2n90_e_ix_cm4: 8.06
+  item_profile8_40x40_2n90_e_it_cm4: 4.82
+  item_profile8_40x40_2n180_e_ix_cm4: 8.05
+  item_profile8_40x40_2n180_e_iy_cm4: 8.63
+  item_profile8_40x40_2n180_e_it_cm4: 4.64
+  item_profile8_80x40_light_ix_cm4: 16.60
+  item_profile8_80x40_light_iy_cm4: 69.54
+  item_profile8_80x40_light_it_cm4: 9.94
+  item_profile8_80x40_ix_cm4: 26.87
+  item_profile8_80x40_iy_cm4: 101.19
+  item_profile8_80x40_it_cm4: 18.83
+  item_profile8_80x40_e_ix_cm4: 15.15
+  item_profile8_80x40_e_iy_cm4: 57.81
+  item_profile8_80x40_e_it_cm4: 9.42
+  item_profile8_80x40_1n_light_ix_cm4: 16.92
+  item_profile8_80x40_1n_light_iy_cm4: 72.13
+  item_profile8_80x40_1n_light_it_cm4: 12.07
+  item_profile8_80x40_2n_light_ix_cm4: 17.73
+  item_profile8_80x40_2n_light_iy_cm4: 70.87
+  item_profile8_80x40_2n_light_it_cm4: 16.79
+  item_profile8_80x40_3n90_light_ix_cm4: 17.70
+  item_profile8_80x40_3n90_light_iy_cm4: 73.25
+  item_profile8_80x40_3n90_light_it_cm4: 19.61
+  item_profile8_80x40_6n_light_ix_cm4: 18.09
+  item_profile8_80x40_6n_light_iy_cm4: 74.31
+  item_profile8_80x40_6n_light_it_cm4: 25.23
+  item_profile8_80x40_2n180_e_ix_cm4: 15.85
+  item_profile8_80x40_2n180_e_iy_cm4: 54.51
+  item_profile8_80x40_2n180_e_it_cm4: 13.14
+  item_profile8_80x40_3n90_e_ix_cm4: 15.32
+  item_profile8_80x40_3n90_e_iy_cm4: 54.69
+  item_profile8_80x40_3n90_e_it_cm4: 17.95
+  item_profile8_80x40_4n180_e_ix_cm4: 15.12
+  item_profile8_80x40_4n180_e_iy_cm4: 55.41
+  item_profile8_80x40_4n180_e_it_cm4: 21.90
+  item_profile8_80x80_light_ix_cm4: 134.06
+  item_profile8_80x80_light_it_cm4: 80.80
+  item_profile8_80x80_ix_cm4: 187.70
+  item_profile8_80x80_it_cm4: 128.40
+  item_profile8_80x80_e_ix_cm4: 100.69
+  item_profile8_80x80_e_it_cm4: 50.93
 related_ids:
   - components/profiles/misumi-hfs5-2020
   - components/profiles/misumi-hfs5-2040
@@ -103,7 +159,13 @@ sources:
     url: https://docs.rs-online.com/d719/A700000008913624.pdf
     accessed: "2026-11-26"
     notes: 1.5 kg/m, moment of inertia 9.18 cm4, section modulus 4.59 cm3.
-updated: "2026-11-26"
+  - type: datasheet
+    title: "item Industrietechnik, Profiles and Accessories catalogue, Profile 8 pages 27-30 (20-page excerpt, third-party-hosted copy)"
+    url: https://5.imimg.com/data5/SELLER/Doc/2022/12/NJ/JT/CP/9306829/heavy-duty-aluminium-profiles.pdf
+    sha256: 9a7a9a356c1ea7a0e020ea3b254006af2cdd16cfae776e4d7a9cf24411828498
+    accessed: "2026-11-30"
+    notes: "Hosted on an IndiaMART seller server, not item's own site; no edition or year is printed. The PDF has no text layer; values were read from page renders on 2026-11-30. Material for all rows 'Al, anodized'. Columns A (cm2), m (kg/m), Ix, Iy, It (cm4), Wx, Wy (cm3). p.27: 40x40 E 5.07 / 1.37 / 7.38 / 7.38 / 1.09 / 3.69 / 3.69 (0.0.452.79); 40x40 light 6.46 / 1.74 / 9.00 / 9.00 / 1.36 (0.0.026.33); 40x40 9.16 / 2.47 / 13.96 / 13.96 / 1.88 (0.0.026.03). p.28: 40x40 1N light 6.64 / 1.79 / 9.54 / 9.01 / 3.14 (0.0.422.72); 40x40 2N90 E 4.83 / 1.30 / 8.06 / 8.06 / 4.82; 40x40 2N90 light 6.75 / 1.82 / 9.50 / 9.50 / 5.41 (0.0.404.50); 40x40 2N180 E 4.95 / 1.33 / 8.05 / 8.63 / 4.64; 40x40 2N180 light 6.78 / 1.83 / 10.12 / 9.12 / 4.99 (0.0.404.51); 40x40 3N light 6.96 / 1.90 / 9.62 / 10.22 / 8.27 (0.0.480.26); 40x40 4N light 6.86 / 1.86 / 9.79 / 9.79 / 8.02 (0.0.489.11, easy-to-open grooves); 80x40 E 8.93 / 2.42 / 15.15 / 57.81 / 9.42. p.29: 80x40 light 11.38 / 3.04 / 16.60 / 69.54 / 9.94 (0.0.026.34); 80x40 16.76 / 4.53 / 26.87 / 101.19 / 18.83 (0.0.026.04); 80x40 1N light 11.53 / 3.11 / 16.92 / 72.13 / 12.07; 80x40 2N light 11.60 / 3.13 / 17.73 / 70.87 / 16.79; 80x40 2N180 E 8.44 / 2.28 / 15.85 / 54.51 / 13.14; 80x40 3N90 E 8.24 / 2.22 / 15.32 / 54.69 / 17.95; 80x40 3N90 light 11.75 / 3.17 / 17.70 / 73.25 / 19.61; 80x40 4N180 E 8.04 / 2.17 / 15.12 / 55.41 / 21.90. p.30: 80x40 6N light 11.87 / 3.20 / 18.09 / 74.31 / 25.23 (easy-to-open grooves); 80x80 E 14.86 / 4.01 / 100.69 / 100.69 / 50.93; 80x80 light 19.75 / 5.33 / 134.06 / 134.06 / 80.80 (0.0.265.80); 80x80 26.66 / 7.19 / 187.70 / 187.70 / 128.40 (0.0.026.27). The 40x40 and 40x40 light rows match the item24 product pages above."
+updated: "2026-11-30"
 ---
 
 ## Overview
@@ -124,13 +186,42 @@ Printer frames built from T-slot extrusion are stiff in axial load and adequate 
 | item Profile 8 40×40 light | 6.46 | 1.74 | 9.00 | 1.36 |
 | RS PRO 40×40 (slot 8) | — | 1.50 | 9.18 | — |
 
-Same outer size does not mean same section: 40×40 profiles span $I = 9.0\text{–}14.0\ \text{cm}^4$ depending on wall layout. The PrintDB profile records (`iy_mm4`, `iz_mm4`, `j_mm4`) carry their own vendor values and must not be mixed with this table.
+Same outer size does not mean same section: 40×40 profiles span $I = 7.4\text{–}14.0\ \text{cm}^4$ depending on wall layout. The PrintDB profile records (`iy_mm4`, `iz_mm4`, `j_mm4`) carry their own vendor values and must not be mixed with this table. For scale, item's 20×20 $I_t = 0.07\ \text{cm}^4$ (700 mm⁴) is 11 % below the 783 mm⁴ that `components/profiles/misumi-hfs5-2020` computes for the Misumi section; the profiles differ, so this is a consistency check, not a correction.
+
+**item Profile 8 variants with closed grooves and 80 mm sections** (catalogue pp. 27-30). "$n$N" variants have $n$ grooves closed; 90 / 180 give the angle between two closed grooves. $I_{\min}$ is the smaller of $I_x$ and $I_y$; the ratio column is PrintDB arithmetic.
+
+| Profile | $A$ (cm²) | Mass (kg/m) | $I_x$ / $I_y$ (cm⁴) | $I_t$ (cm⁴) | $I_t / I_{\min}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 40×40 E | 5.07 | 1.37 | 7.38 | 1.09 | 0.15 |
+| 40×40 light (open) | 6.46 | 1.74 | 9.00 | 1.36 | 0.15 |
+| 40×40 1N light | 6.64 | 1.79 | 9.54 / 9.01 | 3.14 | 0.35 |
+| 40×40 2N180 light | 6.78 | 1.83 | 10.12 / 9.12 | 4.99 | 0.55 |
+| 40×40 2N90 light | 6.75 | 1.82 | 9.50 | 5.41 | 0.57 |
+| 40×40 4N light (easy-open grooves) | 6.86 | 1.86 | 9.79 | 8.02 | 0.82 |
+| 40×40 3N light | 6.96 | 1.90 | 9.62 / 10.22 | 8.27 | 0.86 |
+| 40×40 2N180 E | 4.95 | 1.33 | 8.05 / 8.63 | 4.64 | 0.58 |
+| 40×40 2N90 E | 4.83 | 1.30 | 8.06 | 4.82 | 0.60 |
+| 80×40 E | 8.93 | 2.42 | 15.15 / 57.81 | 9.42 | 0.62 |
+| 80×40 light (open) | 11.38 | 3.04 | 16.60 / 69.54 | 9.94 | 0.60 |
+| 80×40 | 16.76 | 4.53 | 26.87 / 101.19 | 18.83 | 0.70 |
+| 80×40 1N light | 11.53 | 3.11 | 16.92 / 72.13 | 12.07 | 0.71 |
+| 80×40 2N light | 11.60 | 3.13 | 17.73 / 70.87 | 16.79 | 0.95 |
+| 80×40 3N90 light | 11.75 | 3.17 | 17.70 / 73.25 | 19.61 | 1.11 |
+| 80×40 6N light (easy-open grooves) | 11.87 | 3.20 | 18.09 / 74.31 | 25.23 | 1.39 |
+| 80×40 2N180 E | 8.44 | 2.28 | 15.85 / 54.51 | 13.14 | 0.83 |
+| 80×40 3N90 E | 8.24 | 2.22 | 15.32 / 54.69 | 17.95 | 1.17 |
+| 80×40 4N180 E | 8.04 | 2.17 | 15.12 / 55.41 | 21.90 | 1.45 |
+| 80×80 E | 14.86 | 4.01 | 100.69 | 50.93 | 0.51 |
+| 80×80 light | 19.75 | 5.33 | 134.06 | 80.80 | 0.60 |
+| 80×80 | 26.66 | 7.19 | 187.70 | 128.40 | 0.68 |
+
+Closing grooves barely changes bending ($I$ within about 15 %) but multiplies torsion: one closed groove raises $I_t$ of the 40×40 light from 1.36 to 3.14 cm⁴ (2.3×), three raise it to 8.27 cm⁴ (6.1×). The 80 mm sections start near $I_t/I_{\min} = 0.6$ even with all grooves open, presumably because of their large closed central cavity (an inference from the drawings).
 
 ### 2. Bending and Torsional Rigidity
 $$
 (EI) = E\,I_x, \qquad (GJ) = G\,I_t, \qquad \varphi = \frac{T\,L}{G\,I_t}, \qquad \delta_{\text{mid}} = \frac{F L^3}{48\,E\,I_x}
 $$
-For the T-slot profiles above $I_t/I_x = 0.10\text{–}0.15$, whereas a closed thin-walled square tube of mid-wall width $b_m$ and wall $t$ has (Bredt) $I_t = b_m^3\,t$, of the same order as its $I_x$.
+For the open 20-40 mm T-slot profiles above $I_t/I_x = 0.10\text{–}0.15$ (closed-groove and 80 mm variants: 0.35-1.4), whereas a closed thin-walled square tube of mid-wall width $b_m$ and wall $t$ has (Bredt) $I_t = b_m^3\,t$, of the same order as its $I_x$.
 
 ### 3. Racking Stiffness of a Column with Semi-Rigid Joints (derived)
 A column of height $h$ whose ends are tied to much stiffer horizontal members through rotational springs $k_\theta$ deforms antisymmetrically under a lateral shear $V$; treating each half as a cantilever on a spring gives
