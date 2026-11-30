@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrintDB Community Bot — Interactive Discord Preview</title>
+  <meta name="description" content="Interactive preview of the ToS-compliant, opt-in /log-result Discord bot for PrintDB & PrintSim. Zero passive reading, no Message Content Intent." />
+  <style>
+    :root {
+      --bg: #111318;
+      --surface: #1a1d24;
+      --discord-bg: #313338;
+      --discord-sidebar: #2b2d31;
+      --discord-embed: #2b2d31;
+      --discord-text: #dbdee1;
+      --discord-muted: #949ba4;
+      --discord-blurple: #5865f2;
+      --discord-green: #248046;
+      --discord-amber: #f59e0b;
+      --discord-blue: #0a78bd;
+      --border: #2c313c;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: #eef1f5;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 19, 24, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d7dce5;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { background: #232833; border-color: #41495c; }
+    .nav-btn.primary {
+      background: var(--discord-blurple);
+      border-color: var(--discord-blurple);
+      color: #fff;
+    }
+    .nav-btn.primary:hover { background: #4752c4; }
+    .kofi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #181a20;
+      border: 1px solid #2f3542;
+      color: #f3f4f6;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .kofi-pill:hover { background: #232732; border-color: #FF5E5B; }
+
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 32px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: #b4bcc9;
+      font-size: 15.5px;
+    }
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #1b2230;
+      border: 1px solid #2b364d;
+      color: #c8d5ec;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mock Discord Window */
+    .discord-window {
+      background: var(--discord-bg);
+      border-radius: 12px;
+      border: 1px solid #1e1f22;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .discord-header {
+      background: var(--discord-sidebar);
+      padding: 12px 16px;
+      border-bottom: 1px solid #1f2023;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f2f3f5;
+    }
+    .discord-header .hash { color: var(--discord-muted); margin-right: 4px; }
+    .discord-header .sub { font-size: 12px; font-weight: 400; color: var(--discord-muted); }
+
+    .discord-messages {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .msg {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .msg.ephemeral {
+      background: rgba(88, 101, 242, 0.08);
+      border-left: 3px solid var(--discord-blurple);
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, #0a78bd, #38bdf8);
+    }
+    .msg-body { flex: 1; min-width: 0; }
+    .cmd-reply {
+      font-size: 12px;
+      color: var(--discord-muted);
+      margin-bottom: 4px;
+    }
+    .cmd-pill {
+      background: rgba(88, 101, 242, 0.22);
+      color: #c9cdfb;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    .msg-author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .author-name { font-weight: 600; font-size: 14.5px; color: #fff; }
+    .app-tag {
+      background: var(--discord-blurple);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+    }
+    .timestamp { font-size: 11.5px; color: var(--discord-muted); }
+    .msg-text { font-size: 14px; color: var(--discord-text); margin-bottom: 8px; }
+    .ephemeral-note { font-size: 12px; color: var(--discord-muted); margin-top: 8px; }
+
+    .embed {
+      background: var(--discord-embed);
+      border-left: 4px solid var(--discord-blue);
+      border-radius: 4px;
+      padding: 12px 14px;
+      max-width: 540px;
+    }
+    .embed.preview { border-left-color: var(--discord-amber); }
+    .embed.shared { border-left-color: #16a34a; }
+    .embed-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .embed-fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .embed-field { font-size: 13px; color: var(--discord-text); }
+    .embed-field.full { grid-column: 1 / -1; }
+    .embed-field-name {
+      font-weight: 700;
+      font-size: 12px;
+      color: #f2f3f5;
+      margin-bottom: 2px;
+    }
+    .embed-field code {
+      background: #1e1f22;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e3e6ec;
+    }
+    .delta-pos { color: #4ade80; font-weight: 600; }
+    .delta-neg { color: #38bdf8; font-weight: 600; }
+    .embed-footer {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--discord-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .d-btn {
+      border: none;
+      border-radius: 4px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: filter 0.15s, opacity 0.15s;
+    }
+    .d-btn:hover { filter: brightness(1.1); }
+    .d-btn.primary { background: var(--discord-blurple); }
+    .d-btn.success { background: var(--discord-green); }
+    .d-btn.secondary { background: #4e5058; }
+
+    /* Interactive Sandbox Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+    .panel p.lead {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #a9b3c4;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c7d0df;
+      margin: 10px 0 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #303747;
+      background: #11141c;
+      color: #f3f4f6;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .file-drop {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px dashed #3d465a;
+      background: #121620;
+      font-size: 12.5px;
+      color: #b4bfd2;
+    }
+    .action-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-ui {
+      border: 1px solid #354056;
+      background: #232a3a;
+      color: #eef2f8;
+      padding: 8px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ui:hover { background: #2c3549; }
+    .btn-ui.accent { background: var(--discord-blurple); border-color: var(--discord-blurple); color: #fff; }
+    .btn-ui.accent:hover { background: #4752c4; }
+
+    pre.yaml-box {
+      margin: 12px 0 0;
+      background: #0d1017;
+      border: 1px solid #262d3d;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #c8e1ff;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    @media (max-width: 800px) {
+      .cards-3 { grid-template-columns: 1fr; }
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .info-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .info-card p { margin: 0; font-size: 13.5px; color: #aeb8c9; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://github.com/Jumpybeetroot/PrintDB">
+      <span>PrintDB Community Bot</span>
+      <span class="brand-badge">100% Opt-In · Zero Scraping</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-btn" href="https://jumpybeetroot.github.io/PrintSim/">PrintSim 3D Studio</a>
+      <a class="nav-btn" href="https://github.com/Jumpybeetroot/PrintDB/blob/main/docs/COMMUNITY_BOT.md">Privacy &amp; Docs</a>
+      <a class="nav-btn" href="https://github.com/Jumpybeetroot/PrintDB/tree/main/bot">Source Code</a>
+      <a class="nav-btn primary" href="https://discord.com/oauth2/authorize?client_id=1577025830109057154&scope=applications.commands">Add Slash Command App</a>
+      <a class="kofi-pill" href="https://ko-fi.com/jumpybeetroot" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18.5 6H4.5C3.67 6 3 6.67 3 7.5V14.5C3 17.54 5.46 20 8.5 20H12.5C15.54 20 18 17.54 18 14.5V14H18.5C20.43 14 22 12.43 22 10.5V9.5C22 7.57 20.43 6 18.5 6ZM18.5 12H18V8H18.5C19.33 8 20 8.67 20 9.5V10.5C20 11.33 19.33 12 18.5 12Z" fill="#FF5E5B"/>
+          <path d="M10.5 15.8L7.6 13.1C6.8 12.3 6.8 11 7.6 10.2C8.3 9.5 9.5 9.5 10.2 10.2L10.5 10.5L10.8 10.2C11.5 9.5 12.7 9.5 13.4 10.2C14.2 11 14.2 12.3 13.4 13.1L10.5 15.8Z" fill="#fff"/>
+        </svg>
+        <span>Support on Ko-fi</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Organize Build-Log Shaper Results Right Inside Discord</h1>
+      <p>
+        A Discord-ToS-compliant, user-triggered <code>/log-result</code> slash command that turns Klipper ADXL345 CSVs
+        into clean before/after build cards — with an explicit per-post opt-in to share anonymized measurements to
+        <strong>PrintDB (CC0 1.0)</strong> for <strong>PrintSim</strong> calibration.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Zero Passive Reading</span>
+        <span class="pill">Message Content Intent: OFF</span>
+        <span class="pill">Permissions: 0 (applications.commands only)</span>
+        <span class="pill">No Chat Logs or User IDs Stored</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- Left: Authentic Discord Thread Preview -->
+      <div class="discord-window">
+        <div class="discord-header">
+          <div><span class="hash">#</span>build-logs &rsaquo; Monolith 300 AWD Build</div>
+          <div class="sub">Interactive Preview</div>
+        </div>
+        <div class="discord-messages" id="discordThread">
+          <!-- Baseline Card -->
+          <div class="msg">
+            <div class="avatar">DB</div>
+            <div class="msg-body">
+              <div class="cmd-reply">Builder used <span class="cmd-pill">/log-result</span></div>
+              <div class="msg-author">
+                <span class="author-name">PrintDB</span>
+                <span class="app-tag">APP</span>
+                <span class="timestamp">Today at 1:14 PM</span>
+              </div>
+              <div class="embed shared">
+                <div class="embed-title">Monolith 300 AWD</div>
+                <div class="embed-fields">
+                  <div class="embed-field">
+                    <div class="embed-field-name">Change Type</div>
+                    Baseline (initial measurement)
+                  </div>
+                  <div class="embed-field">
+                    <div class="embed-field-name">Toolhead Mass</div>
+                    <code>380 g</code>
+                  </div>
+                  <div class="embed-field">
+                    <div class="embed-field-name">Belt Tension</div>
+                    <code>110 Hz</code>
+                  </div>
+                  <div class="embed-field full">
+                    <div class="embed-field-name">What Changed</div>
+                    Baseline — 9mm 2GT belts, 110 Hz tension, CNC XY joints, 380g toolhead
+                  </div>
+                  <div class="embed-field full">
+                    <div class="embed-field-name">X-Axis Resonance</div>
+                    Peak: <code>62.4 Hz</code><br/>
+                    Shaper: <code>MZV @ 62.2 Hz</code> · Max Accel: <code>11,400 mm/s²</code> · Vibr: <code>0.8%</code>
+                  </div>
+                  <div class="embed-field full">
+                    <div class="embed-field-name">Y-Axis Resonance</div>
+                    Peak: <code>48.2 Hz</code><br/>
+                    Shaper: <code>MZV @ 48.0 Hz</code> · Max Accel: <code>6,800 mm/s²</code> · Vibr: <code>1.1%</code>
+                  </div>
+                  <div class="embed-field full">
+                    <div class="embed-field-name">Shared to PrintDB</div>
+                    Yes — CC0, anonymized
+                  </div>
+                </div>
+                <div class="embed-footer">PrintDB Build Log · Baseline Ref: 62.4/48.2/380</div>
+              </div>
+              <div class="btn-row">
+                <button class="d-btn secondary" type="button" id="loadFollowUpBtn">Log Follow-Up Mod</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Preview / Posted Card -->
+          <div id="liveSlot"></div>
+        </div>
+      </div>
+
+      <!-- Right: Live Interactive Tester -->
+      <div class="panel">
+        <h2>Try <code>/log-result</code> Right Here</h2>
+        <p class="lead">
+          Drop your own Klipper <code>resonances_x.csv</code> / <code>resonances_y.csv</code> or click
+          <strong>Simulate Follow-Up Mod</strong> to preview the exact Discord card and anonymized PrintDB payload.
+        </p>
+
+        <label for="printerInput">Printer</label>
+        <input id="printerInput" value="Monolith 300 AWD" />
+
+        <div class="row2">
+          <div>
+            <label for="changeTypeInput">Change Type</label>
+            <select id="changeTypeInput">
+              <option value="Toolhead / Extruder / Hotend" selected>Toolhead / Extruder</option>
+              <option value="Belts / Pulleys / Tension">Belts / Tension</option>
+              <option value="Gantry / Linear Rails / Joints">Gantry / Rails</option>
+              <option value="Motors / Drivers / Voltage">Motors / Drivers</option>
+              <option value="Baseline (initial measurement)">Baseline</option>
+            </select>
+          </div>
+          <div>
+            <label for="massInput">Toolhead Mass (g)</label>
+            <input id="massInput" type="number" value="295" />
+          </div>
+        </div>
+
+        <label for="changeInput">What Changed</label>
+        <input id="changeInput" value="Swapped to carbon carriage + lighter extruder (295g dressed), same 110 Hz belts" />
+
+        <div class="row2">
+          <div>
+            <label for="xHzInput">X Peak Hz (or upload CSV)</label>
+            <input id="xHzInput" type="number" step="0.1" value="70.8" />
+          </div>
+          <div>
+            <label for="yHzInput">Y Peak Hz (or upload CSV)</label>
+            <input id="yHzInput" type="number" step="0.1" value="52.6" />
+          </div>
+        </div>
+
+        <div class="file-drop">
+          <label for="csvUpload" style="margin-top:0;">Optional: Test a real Klipper <code>resonances_*.csv</code> (parsed locally in browser)</label>
+          <input id="csvUpload" type="file" accept=".csv,text/csv" style="margin-top:4px;" />
+          <div id="csvStatus" style="margin-top:6px;color:#93c5fd;"></div>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn-ui accent" type="button" id="previewBtn">Generate Private Preview</button>
+          <button class="btn-ui" type="button" id="resetBtn">Reset</button>
+        </div>
+
+        <label style="margin-top:16px;">What PrintDB Receives (ONLY if user clicks "Share to PrintDB")</label>
+        <pre class="yaml-box" id="yamlOut"></pre>
+      </div>
+    </section>
+
+    <section class="cards-3">
+      <div class="info-card">
+        <h3>1. Server Admin (30 Seconds)</h3>
+        <p>
+          Add the slash-command app (<code>scope=applications.commands</code>, <code>permissions=0</code>) and pick
+          which channels <code>/log-result</code> is enabled in under <strong>Server Settings &rarr; Integrations</strong>.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>2. Community Builders</h3>
+        <p>
+          Run <code>/log-result</code> with their mod notes &amp; Klipper CSVs, inspect their private preview, and click
+          <strong>Post to Thread</strong> or <strong>Post + Share to PrintDB (CC0)</strong>.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>3. Discord ToS &amp; Privacy</h3>
+        <p>
+          Zero passive message listening, zero <code>Message Content Intent</code>, zero off-platform chat logs, and
+          zero Discord usernames or user IDs ever leave the server.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BASELINE = { xHz: 62.4, yHz: 48.2, massG: 380 };
+
+    function fmtDelta(curr, prev, unit, dec = 1) {
+      if (curr == null || prev == null || Number.isNaN(curr)) return "";
+      const diff = curr - prev;
+      const sign = diff >= 0 ? "+" : "";
+      const pct = prev > 0 ? ` (${sign}${((diff / prev) * 100).toFixed(1)}%)` : "";
+      const cls = unit === "g" ? (diff <= 0 ? "delta-pos" : "delta-neg") : (diff >= 0 ? "delta-pos" : "delta-neg");
+      return ` <span class="${cls}">[${sign}${diff.toFixed(dec)} ${unit}${pct}]</span>`;
+    }
+
+    function mzvMaxAccel(fHz) {
+      return Math.round((2.95 * fHz * fHz) / 100) * 100;
+    }
+
+    function renderPreview(mode = "preview") {
+      const printer = document.getElementById("printerInput").value.trim() || "Monolith 300 AWD";
+      const changeType = document.getElementById("changeTypeInput").value;
+      const change = document.getElementById("changeInput").value.trim() || "—";
+      const mass = Number(document.getElementById("massInput").value);
+      const xHz = Number(document.getElementById("xHzInput").value);
+      const yHz = Number(document.getElementById("yHzInput").value);
+
+      const isPreview = mode === "preview";
+      const shared = mode === "shared";
+      const ref = `${xHz.toFixed(1)}/${yHz.toFixed(1)}/${Math.round(mass)}`;
+
+      const embedClass = isPreview ? "preview" : shared ? "shared" : "";
+      const title = `${isPreview ? "Preview — " : ""}${printer} (Follow-Up Delta)`;
+
+      const shareRow = isPreview
+        ? ""
+        : `<div class="embed-field full"><div class="embed-field-name">Shared to PrintDB</div>${shared ? "Yes — PrintDB Submission (CC0, anonymized)" : "No (Discord only)"}</div>`;
+
+      const buttons = isPreview
+        ? `<div class="btn-row">
+            <button class="d-btn primary" type="button" onclick="renderPreview('posted')">Post to Thread</button>
+            <button class="d-btn success" type="button" onclick="renderPreview('shared')">Post + Share to PrintDB (CC0)</button>
+            <button class="d-btn secondary" type="button" onclick="clearLive()">Cancel</button>
+          </div>
+          <div class="ephemeral-note">Only you can see this · Dismiss message</div>`
+        : `<div class="btn-row">
+            <button class="d-btn secondary" type="button" onclick="renderPreview('preview')">Log Follow-Up Mod</button>
+          </div>`;
+
+      document.getElementById("liveSlot").innerHTML = `
+        <div class="msg ${isPreview ? "ephemeral" : ""}">
+          <div class="avatar">DB</div>
+          <div class="msg-body">
+            <div class="cmd-reply">Builder used <span class="cmd-pill">/log-result</span></div>
+            <div class="msg-author">
+              <span class="author-name">PrintDB</span>
+              <span class="app-tag">APP</span>
+              <span class="timestamp">Just now</span>
+            </div>
+            ${isPreview ? '<div class="msg-text">Here\'s your <strong>private preview</strong>. Choose whether to post it to the thread only, or also share the anonymized measurements to <strong>PrintDB (CC0)</strong>:</div>' : ""}
+            <div class="embed ${embedClass}">
+              <div class="embed-title">${title}</div>
+              <div class="embed-fields">
+                <div class="embed-field"><div class="embed-field-name">Change Type</div>${changeType}</div>
+                <div class="embed-field"><div class="embed-field-name">Toolhead Mass</div><code>${Math.round(mass)} g</code>${fmtDelta(mass, BASELINE.massG, "g", 0)}</div>
+                <div class="embed-field"><div class="embed-field-name">Belt Tension</div><code>110 Hz</code></div>
+                <div class="embed-field full"><div class="embed-field-name">What Changed</div>${change}</div>
+                <div class="embed-field full"><div class="embed-field-name">X-Axis Resonance</div>Peak: <code>${xHz.toFixed(1)} Hz</code>${fmtDelta(xHz, BASELINE.xHz, "Hz", 1)}<br/>Shaper: <code>MZV @ ${xHz.toFixed(1)} Hz</code> · Max Accel: <code>${mzvMaxAccel(xHz).toLocaleString("en-US")} mm/s²</code></div>
+                <div class="embed-field full"><div class="embed-field-name">Y-Axis Resonance</div>Peak: <code>${yHz.toFixed(1)} Hz</code>${fmtDelta(yHz, BASELINE.yHz, "Hz", 1)}<br/>Shaper: <code>MZV @ ${yHz.toFixed(1)} Hz</code> · Max Accel: <code>${mzvMaxAccel(yHz).toLocaleString("en-US")} mm/s²</code></div>
+                ${shareRow}
+              </div>
+              <div class="embed-footer">${isPreview ? "Private preview · Nothing posted or shared yet" : "PrintDB Build Log"} · Baseline Ref: ${ref}</div>
+            </div>
+            ${buttons}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("yamlOut").textContent = [
+        `# Anonymized CC0 benchmark (no usernames, user IDs, or chat logs)`,
+        `printer: ${printer.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        `change_type: ${changeType.split(" ")[0].toLowerCase()}`,
+        `change_summary: "${change.replace(/"/g, '\\"')}"`,
+        `toolhead_mass_g: ${Math.round(mass)}   # delta: ${Math.round(mass - BASELINE.massG)} g`,
+        `x_peak_hz: ${xHz.toFixed(1)}           # delta: ${(xHz - BASELINE.xHz >= 0 ? "+" : "") + (xHz - BASELINE.xHz).toFixed(1)} Hz`,
+        `y_peak_hz: ${yHz.toFixed(1)}           # delta: ${(yHz - BASELINE.yHz >= 0 ? "+" : "") + (yHz - BASELINE.yHz).toFixed(1)} Hz`,
+        `verification: measured`,
+        `license: CC0-1.0`,
+      ].join("\n");
+    }
+
+    function clearLive() {
+      document.getElementById("liveSlot").innerHTML = "";
+    }
+
+    document.getElementById("previewBtn").addEventListener("click", () => renderPreview("preview"));
+    document.getElementById("loadFollowUpBtn").addEventListener("click", () => renderPreview("preview"));
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("xHzInput").value = "70.8";
+      document.getElementById("yHzInput").value = "52.6";
+      document.getElementById("massInput").value = "295";
+      document.getElementById("csvStatus").textContent = "";
+      renderPreview("preview");
+    });
+
+    // Quick local Klipper CSV peak detector
+    document.getElementById("csvUpload").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      const lines = text.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+      const header = (lines[0] || "").split(",").map((h) => h.trim().toLowerCase());
+      const fIdx = header.indexOf("freq");
+      const xyzIdx = header.indexOf("psd_xyz");
+      if (fIdx === -1 || xyzIdx === -1) {
+        document.getElementById("csvStatus").textContent = "Expected Klipper resonances_*.csv with freq & psd_xyz columns.";
+        return;
+      }
+      let bestF = 0, bestNorm = 0;
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(",");
+        const f = Number(cols[fIdx]);
+        const p = Number(cols[xyzIdx]);
+        if (f >= 10 && f <= 200 && p > 0) {
+          const norm = p / (f + 0.1);
+          if (norm > bestNorm) { bestNorm = norm; bestF = f; }
+        }
+      }
+      if (bestF > 0) {
+        const isY = /_y\b|y\.csv/i.test(file.name);
+        document.getElementById(isY ? "yHzInput" : "xHzInput").value = bestF.toFixed(1);
+        document.getElementById("csvStatus").textContent = `Parsed ${file.name}: primary peak ${bestF.toFixed(1)} Hz (${isY ? "Y" : "X"}-axis)`;
+        renderPreview("preview");
+      }
+    });
+
+    renderPreview("preview");
+  </script>
+</body>
+</html>

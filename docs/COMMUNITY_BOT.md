@@ -1,6 +1,6 @@
 # PrintDB Community Bot (`/log-result` Opt-In Design)
 
-> **Status:** 100% **user-triggered & opt-in** · **Zero passive reading** · **No `Message Content Intent`** · Open-source data ([CC0 1.0](../DATA_LICENSE))
+> **Status:** 100% **user-triggered & opt-in** · **Zero passive reading** · **No `Message Content Intent`** · Open-source data ([CC0 1.0](../DATA_LICENSE)) · **[Interactive Preview Site](https://jumpybeetroot.github.io/PrintDB/)**
 
 The **PrintDB Community Bot** helps 3D-printing Discord servers organize real-world build feedback (what changed on a machine + before/after Klipper ADXL345 shaper results and toolhead weights) directly inside Discord, while giving members an explicit, per-submission option to contribute anonymized measurements to **[PrintDB](https://github.com/Jumpybeetroot/PrintDB)** for **[PrintSim](https://jumpybeetroot.github.io/PrintSim/)** calibration.
 
