@@ -3,8 +3,8 @@ id: references/dynamics/belt-dynamic-vs-static-stiffness-evidence
 schema_version: 1
 record_type: reference
 domain: dynamics
-title: Published Evidence on Dynamic vs Static Timing-Belt Stiffness, Temperature & Tooth Compliance
-summary: Literature survey (2026-11-28) of what is actually published on small synchronous belt stiffness at vibration frequencies. One direct measurement gives a dynamic-to-static ratio of about 1.0 on an 8 mm pitch glass-cord belt; no publication supports the fitted 1.85 factor, and no measurement exists for 2 mm or 3 mm pitch tooth-mesh stiffness.
+title: Published Evidence on Dynamic vs Static Timing-Belt Stiffness, Temperature, Tooth Compliance & Belt Damping
+summary: Literature surveys (2026-11-28, 2026-11-30) of what is actually published on small synchronous belt stiffness and damping at vibration frequencies. Two glass-cord belts give a dynamic-to-static stiffness ratio of about 1.0 (an 8 mm pitch belt measured directly, and a 5 mm pitch Gates GT3 inferred from a resonance); no publication supports the fitted 1.85 factor. A poly-V belt identification gives an axial loss factor rising from about 0.034 at 40 Hz to 0.127 at 150 Hz (0.085 at 100 Hz). No stiffness, bending or damping measurement exists for a 2 mm or 3 mm pitch belt.
 tags:
   - belt
   - stiffness
@@ -29,7 +29,33 @@ variables:
   - symbol: "G"
     unit: MPa
     description: Belt tooth shear modulus
+  - symbol: "c_A"
+    unit: N*s
+    description: Kelvin-Voigt axial damping factor of the belt (axial force per unit strain rate), per rib in Čepon et al.
+  - symbol: "\\eta"
+    unit: dimensionless
+    description: Axial loss factor implied by a Kelvin-Voigt belt, eta = c_A * omega / EA
 constants:
+  jung2022_gt3_5mgt_static_stiffness_n_per_mm: 222
+  jung2022_stiffness_identification_frequency_hz: 1.0
+  jung2022_fixed_end_resonance_hz: 100
+  jung2022_rotor_idler_reflected_mass_kg: 0.583
+  jung2022_identified_reflected_mass_kg: 1.116
+  jung2022_moving_parts_mass_kg: 0.533
+  jung2022_pulley_radius_mm: 28.245
+  jung2022_force_amplitude_n: 50
+  jung2022_static_predicted_resonance_hz: 98.2
+  jung2022_inferred_dynamic_to_static_ratio: 1.04
+  cepon2011_5pk_axial_stiffness_per_rib_n: 30400
+  cepon2011_5pk_axial_damping_per_rib_n_s: 4.1
+  cepon2011_5pk_bending_stiffness_per_rib_n_m2: 5.2e-3
+  cepon2011_5pk_rayleigh_alpha_per_s: 2.8
+  cepon2011_5pk_rayleigh_beta_s: 1.8e-3
+  cepon2011_5pk_mass_per_length_kg_per_m: 0.096
+  cepon2011_5pk_rib_count: 5
+  cepon2011_inferred_loss_factor_40hz_ratio: 0.034
+  cepon2011_inferred_loss_factor_100hz_ratio: 0.085
+  cepon2011_inferred_loss_factor_150hz_ratio: 0.127
   manin2003_dynamic_to_static_stiffness_ratio: 1.0
   manin2003_dynamic_static_agreement_ratio: 0.05
   manin2003_hanging_mass_kg: 31.5
@@ -63,6 +89,10 @@ related_ids:
   - components/belts/gates-3gt-15mm
   - components/belts/elatech-at3-10mm
   - components/belts/elatech-at5-16mm
+  - components/belts/gates-gt3-2mgt-12mm
+  - references/dynamics/belt-pulley-wrap-bending-transition-compliance
+  - references/dynamics/component-loss-factors-modal-strain-energy
+  - references/dynamics/damping-models-rayleigh-modal-conversions
 sources:
   - type: paper
     title: "Manin, Michon, Comble & Dufour (2003), Détermination expérimentale des caractéristiques mécaniques de courroies de transmission, Revue des Composites et des Matériaux Avancés 13(3), 317-326 (doi 10.3166/rcma.13.317-326)"
@@ -122,21 +152,34 @@ sources:
     url: https://www.mdpi.com/2218-6581/7/4/75
     accessed: "2026-11-28"
     notes: "Quasi-static pull to rupture at a nominal 0.8 mm/s on a hand-cranked stand; no dynamic test. Contains no dynamic-to-static ratio."
-updated: "2026-11-29"
+  - type: paper
+    title: "Jung & Ramos (2022), A Large Force Haptic Interface with Modular Linear Actuators, arXiv:2203.03516"
+    url: https://arxiv.org/pdf/2203.03516
+    sha256: 87c40b822b86f40b06bbe786895e205db53bf7bc83ca92794627c8b9780e4acc
+    accessed: "2026-11-30"
+    notes: "Table I (p. 3): timing belt 'Gates PowerGrip GT3 5MGT, Glass fiber reinforced'; motor Turnigy 9235-100KV, pulley radius 28.245 mm; CFRP rod 1219 mm long, 158 g. Belt width, free span length and pretension are not stated. p. 3: 'The total linear inertia of the moving parts that includes the rod, timing belt, and belt tensioner is 0.533 kg.' Sec. IV (p. 5-6): reflected mass identified from a chirp test at zero motor current, m = 1.116 kg, Fstatic = 5.26 N, aviscous = 7.52 N s/m; 'The rotor and idler pulley reflected inertia were estimated as 0.583 kg by subtracting the inertia of the rod.' Frequency response (p. 6, Fig. 9): end-effector fixed to a solid frame, sinusoidal force command of 50 N; 'cutoff frequency near 30 Hz, and shows resonance around 100 Hz.' p. 7: 'the longitudinal stiffness of the timing belt was identified to 222 N/mm by fitting a linear spring model to the measured data at low frequency (1 Hz, Fig. 11).' The paper gives no belt damping and no frequency dependence of stiffness. The 98.2 Hz static prediction and the 1.04 ratio are PrintDB arithmetic, not the authors'. Text read 2026-11-30 from the arXiv PDF (pypdf text extraction)."
+  - type: paper
+    title: "Čepon, Manin & Boltežar (2011), Validation of a Flexible Multibody Belt-Drive Model, Strojniški vestnik - Journal of Mechanical Engineering 57(7-8), 539-546 (doi 10.5545/sv-jme.2010.257)"
+    url: https://doi.org/10.5545/sv-jme.2010.257
+    sha256: c2003309fe0164f7235d9db9144d82eeaa455b2d7034427cd22d59b3c09bcf1a
+    accessed: "2026-11-30"
+    notes: "Table 1 'Two-pulley belt-drive parameters' (p. 541): V-ribbed belt with five ribs and a K-rib section (5PK, Fig. 2); pulley radius 0.05 m, belt length 1.2 m, pulley inertia 0.013 kg m^2, centre distance 0.45 m, 'Density of the belt material' 0.096 kg/m, axial stiffness EA 30400 N/rib, 'Viscoelastic damping factor' cA 4.1 Ns/rib, bending stiffness EI 5.2e-3 Nm2/rib, Rayleigh alpha 2.8 1/s, Rayleigh beta 1.8e-3 s. The text says these belt properties are 'given in [15] and [16]': Čepon, Manin & Boltežar, Introduction of damping into the flexible multibody belt-drive model, J. Sound Vib. 324 (2009) 283-296, and Mech. Mach. Theory 45 (2010) 1424-1433 (not opened). Cord material, identification frequency, amplitude and tension are not stated in this paper; the drive tests used initial tensions T0 = 310 N and 411 N. The loss factors in this record (eta = 2 pi f cA / EA) assume a Kelvin-Voigt belt and are PrintDB arithmetic. Full-text PDF from the journal site, read 2026-11-30 (pypdf text extraction)."
+updated: "2026-11-30"
 ---
 
 ## Overview
 
 PrintSim multiplies the catalogue belt stiffness of Gates neoprene / fiberglass belts by a dynamic factor of 1.85 (see `references/dynamics/belt-tooth-wrap-and-2dof-coupling`). That factor is a fit to resonance measurements on one CoreXY testbed. This record holds the result of a literature survey run on 2026-11-28 that looked for published measurements able to confirm or replace it, together with the catalogue stiffness, mass, temperature and tooth-compliance data the survey turned up.
 
-The survey read 20 sources. Its conclusions about what does not exist are limited to those sources.
+The first survey read 20 sources. A second one on 2026-11-30 added a 5 mm pitch Gates GT3 actuator and a poly-V belt identification, both checked against the original PDFs. Conclusions about what does not exist are limited to the sources read.
 
 ## Dynamic versus static stiffness
 
 - **One direct comparison exists, and it gives a ratio of about 1.0.** Manin et al. (2003) measured an 8 mm pitch glass-cord rubber automotive belt by free decay of a hanging mass (about 34 Hz, about 309 N preload, ambient) and found the stiffness within 5 % of the static pull test once clamp compliance was removed.
+- **A second, weaker datapoint on a Gates GT3 belt also gives about 1.0.** Jung & Ramos (2022) built a linear actuator on a Gates PowerGrip GT3 5MGT glass-fibre belt. They identified a longitudinal belt stiffness of 222 N/mm at 1 Hz. With the end-effector fixed, the force response resonates "around 100 Hz", and the rotor plus idler pulley reflect 0.583 kg. If that resonance is the 0.583 kg mass on the 222 N/mm belt, static stiffness alone predicts $\sqrt{222\,000/0.583}/2\pi = 98.2$ Hz, a dynamic-to-static ratio of $(100/98.2)^2 = 1.04$. Reading "around 100 Hz" as ±10 % widens it to 0.84-1.25. The lumped-mass reading of the resonance, the ratio and the range are PrintDB inferences. Belt width, span length and pretension are not stated, and the frequency is read from a figure.
 - **No source gives a ratio for 2GT, 3GT, AT3, AT5 or HTD-3M** at 20-300 Hz, and none reports dependence on frequency, amplitude or temperature.
 - **Pretension dependence is stated only qualitatively.** Gates says higher installation tension raises tensile modulus; US 5,798,456 says the static curve is soft at low tension.
-- **Consequence.** The 1.85 factor is an empirical system calibration, not a measured belt property. It may be absorbing pretension nonlinearity (the Gates Table 6 value is taken at 0.1 % elongation, about 17-25 N on a 6-9 mm belt), tooth-mesh compliance or pulley and shaft compliance rather than a frequency effect. This reading is an inference, not a finding of any source.
+- **Consequence.** The 1.85 factor is an empirical system calibration, not a measured belt property. Neither glass-cord datapoint shows stiffening near 34-100 Hz. It may be absorbing pretension nonlinearity (the Gates Table 6 value is taken at 0.1 % elongation, about 17-25 N on a 6-9 mm belt), tooth-mesh compliance, idler or pulley-mesh compliance, or frame compliance modelled elsewhere, rather than a frequency effect. This reading is an inference, not a finding of any source.
 
 ## Catalogue tensile stiffness
 
@@ -170,14 +213,39 @@ No measured tooth-mesh stiffness for 2 mm or 3 mm pitch was found. Gates recomme
 
 Manufacturer nominal values, not weighings: Gates 2M GT 1.4, 3M GT 2.8 and HTD 3M 2.4 g/m per mm width for stock belts; long-length 3MR glass-fibre belting 2.29 g/m per mm width; BRECOclassic AT3 22 g/m at 10 mm; BRECOclassic AT5 52 g/m at 16 mm. Open-ended belting may be lighter than the stock constants: the long-length 3 mm value is 18 % below stock, and a scale-weighed 10 mm 2GT belt in PrintDB is 12.36 g/m against a nominal 14.0 g/m.
 
+## Belt damping and bending stiffness (poly-V analogue)
+
+The only belt damping and bending identification found is for an automotive V-ribbed belt, not a timing belt. Čepon, Manin & Boltežar (2011, Table 1) use, per rib of a 5PK belt: axial stiffness $EA = 30\,400$ N, Kelvin-Voigt axial damping $c_A = 4.1$ N·s, bending stiffness $EI = 5.2\times10^{-3}$ N·m², and Rayleigh coefficients $\alpha = 2.8$ s⁻¹, $\beta = 1.8\times10^{-3}$ s. The values come from their 2009 J. Sound Vib. identification, which was not opened. The cord material is not stated.
+
+For a Kelvin-Voigt belt the axial loss factor grows in proportion to frequency:
+$$
+\eta(f) = \frac{2\pi f\,c_A}{EA}
+$$
+
+| Frequency | 40 Hz | 100 Hz | 150 Hz |
+|---|---|---|---|
+| $\eta$ (PrintDB arithmetic) | 0.034 | 0.085 | 0.127 |
+
+- The 100 Hz value is close to PrintSim's constant fibreglass-cord belt loss factor of 0.088 (an assumed value, twice the old belt damping ratio 0.044). The source implies strong frequency dependence that a constant value does not capture. This is an order-of-magnitude check only.
+- The Rayleigh pair does not extrapolate: $\beta$ alone gives $\zeta = \beta\omega/2 = 0.57$ at 100 Hz (PrintDB arithmetic). It was fitted to the span modes of that rig.
+- A poly-V rib is far thicker than a GT2 belt, so the $EI$ value does not test a GT2 bending stiffness. It does confirm the method: fit span natural frequency against tension and take $EI$ from the intercept.
+
 ## Not found
 
 - Fibreglass cord tex, strand count or cord pitch for any Gates belt.
 - Steel strand layout for any polyurethane belt.
 - Any stiffness, mass or cord data from Elatech or ContiTech Synchroflex.
-- Any dynamic stiffness measurement on a 2 mm or 3 mm pitch belt.
+- Any dynamic stiffness, bending stiffness or span damping measurement on a 2 mm or 3 mm pitch belt.
+
+Unread leads from the 2026-11-30 survey (paywalled or bot-blocked, no values taken from them):
+
+- Long, Zhao, Shangguan & Zhu (2020), Modeling and validation of dynamic performances of timing belt driving systems, Mech. Syst. Signal Process. 144, 106910 (doi 10.1016/j.ymssp.2020.106910). The abstract says longitudinal dynamic stiffness depends on belt length, pretension, excitation amplitude and frequency, that damping depends on frequency, and that bending stiffness was measured. This is the most promising unread source.
+- Čepon, Manin & Boltežar (2009), J. Sound Vib. 324, 283-296: belt damping against tension and span length.
+- Manin, Besson, Michon, Dufour (2008), longitudinal stiffness and damping of multi-ribbed belts by mass ring-down (HAL hal-00506170).
+- Pislaru (2001), University of Huddersfield PhD thesis (eprints.hud.ac.uk/4616): a search snippet lists belt-drive resonances of 79-92 Hz on a CNC machine and a belt stiffness estimate.
 
 ## Simulation Notes
 
 - Keep `dynamic_stiffening_ratio` labelled as a fitted calibration. A direct measurement of 6-12 mm 2GT stiffness at 10-90 N pretension and 20-300 Hz would settle whether it is a frequency effect or a pretension effect.
 - A chamber-temperature model should reduce tooth-mesh stiffness far more than cord stiffness.
+- A belt loss factor proportional to frequency, $\eta \approx 0.085\,(f/100\ \text{Hz})$, matches the only identified belt damping and agrees with the present 0.088 near 100 Hz. Test it against the shaper benchmark before adopting it.

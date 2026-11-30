@@ -18,6 +18,7 @@ specs:
   polymer_or_alloy: 0.3mm Al Skins + PE Core Composite Panel
   density_g_per_cm3: 1.35
   tensile_modulus_mpa: 22000.0
+  flexural_modulus_mpa: 38400.0
   poissons_ratio: 0.33
   yield_strength_mpa: 85.0
   damping_ratio: 0.032
@@ -25,6 +26,9 @@ specs:
   specific_heat_j_per_kgk: 1100.0
   cte_um_per_mk: 24.0
   shear_modulus_mpa: 8200.0
+field_provenance:
+  flexural_modulus_mpa: calculated
+  cte_um_per_mk: datasheet
 relations:
 - rel: governed_by
   target_id: references/materials_mechanics/gantry-beam-deflection
@@ -32,11 +36,49 @@ relations:
 - rel: governed_by
   target_id: references/materials_mechanics/bolted-enclosure-panels-mitc4
   notes: Enclosure shear panel racking performance and heated-chamber suitability.
+- rel: governed_by
+  target_id: references/dynamics/component-loss-factors-modal-strain-energy
+  notes: Panel loss factor 0.0048-0.0102 by thickness from the same 3A Composites data sheet.
 sources:
 - type: datasheet
   title: 3A Composites Dibond ACM Technical Datasheet
   url: https://www.display.3acomposites.com/dibond
   accessed: '2026-11-26'
   notes: Synced from PrintSim MATERIAL_CATALOG (acm_dibond).
-notes: Engineering properties for ACM / Dibond Aluminum Composite Enclosure Panel (E = 22000.0 MPa, rho = 1.35 g/cm^3).
-updated: '2026-11-26'
+- type: datasheet
+  title: 3A Composites, DIBOND product guide (EN), Technical Data Sheet - DIBOND standard and DIBOND re
+  url: https://www.display.3acomposites.com/files/downloads/products/en/aluminium-composite-sheets/EN_DIBOND_ProductGuide.pdf
+  sha256: a85a4570e74c46bd554861ee49de0935c166d719575117b62e5ab0065bdb27f8
+  accessed: '2026-11-30'
+  notes: >-
+    Printed p. 7, DIBOND standard, panel thickness 2 / 3 / 4 / 6 mm: cover layer 0.3 mm;
+    weight 2.9 / 3.8 / 4.7 / 6.6 kg/m2; section modulus W 0.5 / 0.8 / 1.1 / 1.7 cm3/m;
+    rigidity E*I 345 / 865 / 1620 / 3840 kN cm2/m (34.5 / 86.5 / 162 / 384 N m2 per m width);
+    modulus of elasticity 70,000 N/mm2 (listed with the aluminium cover sheets); cover sheet
+    Rm 145-185 N/mm2, Rp0.2 110-175 N/mm2, A50 >= 3 %; core LDPE 0.9 g/cm3; sound transmission
+    loss Rw 23 / 24 / 25 / 26 dB; loss factor (d) 0.0048 / 0.0057 / 0.0072 / 0.0102 (test method
+    not stated); linear thermal expansion 2.4 mm/m per 100 C; thermal resistance R 0.0047 /
+    0.0080 / 0.0113 / 0.0180 m2K/W; U 5.72 / 5.61 / 5.50 / 5.30 W/m2K; service range -30 to
+    +80 C. Printed p. 8, DIBOND re (recycled): cover 0.25 mm, weight 2.8 / 3.7 / 4.7 / 6.6 kg/m2,
+    W 0.39 / 0.63 / 0.88 / 1.38 cm3/m, E*I 300 / 730 / 1350 / 3180 kN cm2/m, E 70,000 N/mm2,
+    Rm >= 105, Rp0.2 >= 75 N/mm2, recycled LDPE core 0.95 g/cm3. The sheet calls these typical
+    values subject to production variation. No alloy designation is printed. Read 2026-11-30
+    from the PDF (pypdf text extraction).
+notes: >-
+  Generic ACM / Dibond enclosure panel. The numeric specs other than flexural_modulus_mpa and
+  cte_um_per_mk are the PrintSim MATERIAL_CATALOG values (acm_dibond), which PrintSim reads back
+  from this record; on 2026-11-30 they were checked against the 3A Composites data sheet but left
+  unchanged, because changing them changes PrintSim results. flexural_modulus_mpa is the equivalent
+  bending modulus of a 3 mm panel, 12 E*I / t^3 from the data sheet rigidity (calculated; 51.8 /
+  38.4 / 30.4 / 21.3 GPa at 2 / 3 / 4 / 6 mm). Calculated comparisons with the data sheet:
+  (1) in-plane stiffness carried by the two skins alone is 2 * 0.3 / t * 70 GPa = 21 / 14 / 10.5 /
+  7 GPa at 2 / 3 / 4 / 6 mm, so the stored 22 GPa matches a 2 mm panel, not a 3 mm one; (2) by the
+  same skins-only reasoning the in-plane shear modulus of a 3 mm panel is about 5.3 GPa (G = 26.3
+  GPa for E = 70 GPa, nu = 0.33), against the stored 8.2 GPa; (3) areal mass over thickness gives
+  1.45 / 1.27 / 1.18 / 1.10 g/cm3, against the stored 1.35; (4) through-thickness conductivity
+  t / R is 0.43 / 0.38 / 0.35 / 0.33 W/mK, about a third of the stored 1.2; (5) the data sheet
+  loss factor 0.0057 at 3 mm is a damping ratio of about 0.003, against the stored 0.032; (6) the
+  stored 85 MPa yield is below the cover sheet Rp0.2 of 110-175 MPa. A thin-face sandwich with 70
+  GPa skins (E*t_f*d^2/2 plus the skins' own bending) gives E*I 30.7 / 76.9 / 144 N m2/m, about
+  11 % below the published 34.5 / 86.5 / 162, so a direct sandwich model needs that correction.
+updated: '2026-11-30'
