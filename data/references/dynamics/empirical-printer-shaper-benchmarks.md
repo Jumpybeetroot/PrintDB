@@ -48,6 +48,14 @@ constants:
   monolith_v24_awd_y_mzv_hz: 110.8
   monolith_dderg_300_awd_x_hz: 186.0
   monolith_dderg_300_awd_y_hz: 122.0
+  richardjm_v24_250_x_zv_vibrations_pct: 7.5
+  richardjm_v24_250_y_zv_vibrations_pct: 5.9
+  richardjm_v24_250_y_mzv_vibrations_pct: 0.7
+  turtdev_v24_300_x_zv_vibrations_pct: 4.1
+  shaketune_damping_reading_ratio: 0.644
+  unresolved_upper_mode_freq_ratio: 1.4
+  unresolved_upper_mode_height_ratio: 0.15
+  fe_secondary_peak_cap_ratio: 0.25
 related_ids:
   - references/dynamics/input-shaping-zv-mzv-ei
   - references/materials_mechanics/bolted-enclosure-panels-mitc4
@@ -83,7 +91,22 @@ sources:
     url: https://discord.com/channels/1227971059764953230/1518536050530582659/1539016361949265930
     accessed: "2026-11-29"
     notes: "Read from the posted graph PNGs. 2026-08-17 post (belts 225 Hz): X MZV 129.4 / Y MZV 87.8. 2026-07-27 post (https://discord.com/channels/1227971059764953230/1518536050530582659/1531448303005335562, belts ~205 Hz, motors below full current): X MZV 127.0 / Y MZV 85.8. Belt width read as 9-10 mm and X rail as Airtac 12 mm from the gantry photo (message 1523754905209405691)."
-updated: "2026-11-29"
+  - type: github
+    title: richardjm/voronpi-klipper-backup Shake&Tune v4.1.0 input-shaper graphs (2024-07-14), legends with every shaper's vibrations
+    url: https://github.com/richardjm/voronpi-klipper-backup/blob/c59b03ec/ShakeTune_results/input_shaper/inputshaper_20240714_111434_X.png
+    accessed: "2026-11-30"
+    notes: "X: ZV 66.8 Hz 7.5 %, MZV 65.8 2.7 %, EI 76.6 1.6 %, 2HUMP_EI 57.0 1.2 %, 3HUMP_EI 52.8 0.9 %; w0 64.9 Hz, zeta 0.044 (Shake&Tune). Y (inputshaper_20240714_111434_Y.png): ZV 49.2 5.9 %, MZV 46.8 0.7 %, EI 56.4 0.0 %; w0 46.4 Hz, zeta 0.051. Klipper's pick MZV / MZV. Transcribed in PrintSim data/touchstones/shaper_benchmarks.yaml (voron_24_250_tap_richardjm)."
+  - type: github
+    title: MakerBogans/KlipperConfig TurtDev V2-2891 Shake&Tune v2 graphs (2024-01-09)
+    url: https://github.com/MakerBogans/KlipperConfig/blob/bdadf8e3/TurtDev/V2-2891/K-ShakeTune_results/inputshaper/resonances_20240109_224312_X.png
+    accessed: "2026-11-30"
+    notes: "X: ZV 51.4 Hz 4.1 %, MZV 49.6 0.0 %, EI 59.8 0.0 %; w0 52.2 Hz, zeta 0.069 (Shake&Tune). PrintSim row voron_24_300_tap_turtdev."
+  - type: github
+    title: Klippain Shake&Tune shaketune/helpers/common_func.py (main) — compute_mechanical_parameters
+    url: https://raw.githubusercontent.com/Frix-x/klippain-shaketune/main/shaketune/helpers/common_func.py
+    accessed: "2026-11-30"
+    notes: "half_power = max_power / math.sqrt(2) on the PSD, then zeta = sqrt(0.5 - sqrt(1 / (4 + 4 bw^2 - bw^4))). On a mobility peak this reads 0.64 of the half-power (P_max / 2) damping ratio, checked numerically at zeta 0.04-0.10 (shaketune_damping_reading_ratio)."
+updated: "2026-11-30"
 ---
 
 ## Overview
@@ -145,3 +168,19 @@ Calibrated directly from verbatim Klipper `resonances_*.csv` PSD files (via `pri
 - **Lightweight X-axis vs 2020 + rail + backer (~180 g moving-Y delta, 9 mm belts):** Reducing X-beam assembly mass by ~180 g increased Y MZV recommended acceleration from **12,630 -> 14,540 mm/s^2** (+15.1%).
 - **Mass redistribution on 10 mm belts:** Moving mass off the toolhead into the XY joints (`368 g` toolhead -> `185 g` toolhead + `182 g` XY joints, constant total Y mass) shifted MZV accel only slightly (**14,470 -> 14,810 mm/s^2**), confirming Y resonance is governed primarily by total moving Y mass while X resonance tracks toolhead-only mass.
 - **Damping-ratio estimator bias:** Shake&Tune estimates damping ratio from the `peak / sqrt(2)` (-3 dB amplitude) half-power width on PSD plots, whereas stock Klipper uses `peak / 2` (-3 dB power); compare `zeta` values across tools accordingly.
+
+## 4. Content Above the Main Resonance on Measured Graphs (PrintSim PSD calibration, 2026-11-30)
+
+PrintSim's simulated graph was one clean peak on most machines, so ZV left about 0.5 % and Klipper's pre-2025-11 rule kept ZV where the real machines got MZV (15 of 34 axes agreed). Measured graphs carry more. "Bare peak" below is one mobility peak at the graph's own peak and half-power damping (a Shake&Tune damping ratio divided by 0.644, `shaketune_damping_reading_ratio`), fitted with Klipper's legacy rule.
+
+| Measured graph | ZV leaves | Bare peak leaves | Content the bare peak lacks |
+| :--- | ---: | ---: | :--- |
+| richardjm V2.4 250 Y (Shake&Tune v4.1.0) | 5.9 % (MZV 0.7, EI 0) | 1.5 % | a peak at 1.30–1.35x, 18–35 % tall (his X mode is at 1.40x) |
+| richardjm V2.4 250 X | 7.5 % | 0.9 % | 1.4–1.6x, 25–35 % |
+| TurtDev V2.4 300 X (Shake&Tune v2) | 4.1 % | 3.0 % | mostly width |
+| Achilles Trident R2 + Tap Y (raw CSV) | 13.1 % | 5.7 % | +75 % at 1.37x, in `psd_z` (toolhead pitch on the Tap carriage) |
+| Achilles Trident R2 + Tap X (raw CSV) | 6.3 % | 4.9 % | +6 % at 1.6x, in `psd_y` |
+| Annex K3 X (raw CSV) | 1.06 % | 0.68 % | +14 % at 1.07x (heavy upper skirt) |
+| Annex K3 Y (raw CSV) | 0.63 % | 0.55 % | nothing above about 3 % |
+
+PrintSim draws one unresolved mode at `unresolved_upper_mode_freq_ratio` times the main frequency, `unresolved_upper_mode_height_ratio` as tall, at the main peak's damping, and caps its FE secondary modes at `fe_secondary_peak_cap_ratio` of the main peak (the former 0.85 left ZV 12–13 % on the two Voron X axes above). ZV's residual at 1.4x its frequency is 0.61 and MZV's 0.18 (design damping 0.1), so a 15 % mode counts against ZV and not against MZV. Over PrintSim's real-machine benchmark this takes Klipper-before-c339bb0c agreement from 15 to 30 of 34 axes, with matched-type frequency MAPE 8.31 → 8.18 %. One ratio and height serve every machine: a clean real graph such as Annex K3 Y would now read MZV. Details: PrintSim `docs/physics/02_modal_adjoint_shaper.md` §4.6.
