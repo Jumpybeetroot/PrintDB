@@ -11,7 +11,7 @@
 
 - **Submit Real Hardware, Scale Weights & Datasheets**: Have a weighed toolhead, motor datasheet, fan P–Q curve, or belt spec? Drop it in 30 seconds via our **[Hardware & Data Submission Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=hardware_request.yml)** (no Git or YAML required).
 - **Share Real Klipper ADXL345 Resonance Logs**: Contribute real `resonances_x.csv` / `resonances_y.csv` logs and build specs via our **[ADXL Calibration Issue Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=adxl_calibration.yml)** to expand community benchmarks and tighten **PrintSim** calibration.
-- **For Discord Server Admins (Read-Only Research Bot)**: Want to help surface verified toolhead weights, hardware specs, and input-shaper benchmarks from your community's public technical channels? Review our strictly read-only **[PrintDB Community Research Bot Info & Privacy Policy](docs/COMMUNITY_BOT.md)** (permissions `66560`: `View Channels` + `Read Message History` only).
+- **For Discord Server Admins (Opt-In `/log-result` Bot)**: Want to organize build-log / ADXL shaper feedback in your server while letting members opt in to sharing anonymized measurements with PrintDB? See our ToS-compliant **[PrintDB Community Bot Design & Privacy Policy](docs/COMMUNITY_BOT.md)** (zero passive reading, no `Message Content Intent`, `applications.commands` only).
 - **Export Ready-to-Paste Kalico / Klipper Configs**: Generate verified stepper, thermistor, and MPC filament config snippets directly from datasheet records with `printdb export kalico`.
 - **Query Offline via CLI, Python `.to_si()`, or Local MCP**: Sub-millisecond SQLite + FTS5 full-text search, numeric filtering, BOM mass reconciliation, and graph traversal — plus a zero-setup local stdio **MCP server** (`printdb mcp`) for Claude Desktop, Cursor, Antigravity, and Gemini CLI.
 - **Dual-Licensed Open Data (`CC0 1.0` + `MIT`)**: Every record under `data/` is **CC0 1.0 Public Domain** so simulators, slicers, firmware projects, and CAD tools can ingest it freely with zero licensing friction.
@@ -127,7 +127,7 @@ PrintDB/
 ├── AGENTS.md                 # Entry-point guide for AI agents
 ├── CONTRIBUTING.md           # Community submission & PR guide
 ├── docs/
-│   ├── COMMUNITY_BOT.md      # Read-only Community Research Bot permissions, scoping & privacy policy
+│   ├── COMMUNITY_BOT.md      # Opt-in /log-result Discord bot design, scoping & privacy policy
 │   └── agent/
 │       ├── CREATING.md       # Bootstrapping, Pydantic models -> schemas, categories, indexing
 │       ├── ADDING.md         # Adding/updating entries, local/inbox ingestion, linting

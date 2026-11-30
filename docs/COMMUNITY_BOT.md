@@ -1,80 +1,78 @@
-# PrintDB Community Research Bot
+# PrintDB Community Bot (`/log-result` Opt-In Design)
 
-> **Status:** Strictly **read-only** · Least-privilege permissions (`66560`) · Open-source data ([CC0 1.0](../DATA_LICENSE))
+> **Status:** 100% **user-triggered & opt-in** · **Zero passive reading** · **No `Message Content Intent`** · Open-source data ([CC0 1.0](../DATA_LICENSE))
 
-The **PrintDB Community Research Bot** helps collect verifiable 3D-printer engineering data—such as scale-weighed toolhead masses, motor/fan measurements, belt/rail observations, and Klipper ADXL345 / input-shaper benchmarks—from public technical Discord channels into **[PrintDB](https://github.com/Jumpybeetroot/PrintDB)** so **[PrintSim](https://github.com/Jumpybeetroot/PrintSim)**, **Kalico / Klipper**, and the broader 3D printing community can benefit from real-world measurements.
+The **PrintDB Community Bot** helps 3D-printing Discord servers organize real-world build feedback (what changed on a machine + before/after Klipper ADXL345 shaper results and toolhead weights) directly inside Discord, while giving members an explicit, per-submission option to contribute anonymized measurements to **[PrintDB](https://github.com/Jumpybeetroot/PrintDB)** for **[PrintSim](https://jumpybeetroot.github.io/PrintSim/)** calibration.
 
-This page documents exactly what the bot can and cannot access, how server admins control its scope, and how community data is handled.
+It is designed from the ground up to align with Discord's **Developer Terms of Service & Developer Policy**:
+- **Zero passive scraping or reading** of channel history
+- **No `Message Content Intent`** enabled
+- **No off-platform chat logs** stored
+- **Explicit per-submission user opt-in** before any data is sent to PrintDB
 
 ---
 
-## Permissions Requested (Strictly Read-Only)
+## How `/log-result` Works
 
-The bot requests **only two permissions** (Discord permissions integer: `66560`):
+1. **User invokes `/log-result`** in an enabled build-log or input-shaper channel and fills in:
+   - Printer / frame baseline (e.g., Monolith, Voron 2.4, Trident, VzBoT)
+   - What changed (e.g., toolhead swap, belt tension/width, CNC gantry, motor/driver change)
+   - Optional Klipper `resonances_x.csv` / `resonances_y.csv` attachments and/or scale-measured mass (`g`)
+   - Explicit **`share_to_printdb`** opt-in (`True` / `False`, default `False`)
+2. **Instant in-channel summary card:** The bot parses the attached ADXL CSVs and replies in-channel with a clean, standardized summary card (peak frequencies, recommended shaper/accel, and before/after delta if linked to a prior run) — keeping server feedback organized and comparable.
+3. **Opt-in submission to PrintDB:** **Only** if the user explicitly sets `share_to_printdb: True` (or clicks the **"Share Anonymized Data to PrintDB (CC0)"** button), the bot submits the structured engineering measurements — with no Discord usernames, user IDs, or chat text — to PrintDB as a community benchmark submission.
 
-| Permission | Bit | Purpose |
-| :--- | :--- | :--- |
-| **View Channels** (`VIEW_CHANNEL`) | `1024` | View approved text channels, forum channels, and public threads |
-| **Read Message History** (`READ_MESSAGE_HISTORY`) | `65536` | Read historical messages, embeds, and attachment links in approved channels |
+---
 
-### What the Bot **Cannot** Do
-- Cannot send messages, reply, or add reactions
-- Cannot edit, pin, or delete messages
-- Cannot manage channels, threads, roles, webhooks, or server settings
-- Cannot kick, ban, timeout, or moderate members
-- Cannot read DMs or any channel/category its role is not explicitly allowed to view
+## Who Needs to Do What
+
+| Role | What They Do |
+| :--- | :--- |
+| **Server Admin** | 1. Add the app using the `applications.commands` invite link below (no `Read Message History` or mod permissions needed).<br>2. In **Server Settings → Integrations → PrintDB**, restrict `/log-result` to only the channels/forums where you want structured build feedback (e.g., `#build-logs`, `#input-shaper`). |
+| **Community Members** | Run `/log-result` whenever they want a formatted before/after shaper/mod card in Discord. Toggle `share_to_printdb: True` **only** if they want to contribute their anonymized measurements to PrintDB under CC0 1.0. |
+| **PrintDB Maintainer** | Hosts the stateless `/log-result` interaction handler (parses CSVs on the fly, never stores raw Discord messages), keeps `Message Content Intent` disabled, and validates/merges opted-in benchmark submissions into PrintDB. |
+
+---
+
+## Permissions & Discord ToS Alignment
+
+- **OAuth2 Scope:** `applications.commands` only (`permissions=0`)
+- **Privileged Intents:** **None** (`Message Content Intent` is **OFF**)
+- **What the Bot Cannot Do:**
+  - Cannot read channel history or passively listen to messages
+  - Cannot see any channel or message unless a user explicitly invokes `/log-result`
+  - Cannot read DMs, moderate members, or modify server settings
+
+---
+
+## Data Handling, Privacy & Opt-Out
+
+### What Gets Submitted to PrintDB (Only When User Opts In)
+- Structured engineering fields the user explicitly entered (printer class, mod description, mass in grams, ADXL resonance peaks / shaper metrics)
+- Verification tier (`measured` or `community_reported`)
+
+### What Is **Never** Collected or Stored
+- Any message from a user who did not explicitly invoke `/log-result`
+- Raw Discord chat logs, transcripts, or DMs
+- Discord user IDs, usernames, emails, or other personal information
+
+### Removal & Revocation
+- **Server admins** can disable `/log-result` per channel or remove the app at any time in **Server Settings → Integrations**.
+- **Any contributor** can request correction or removal of a submitted benchmark via a [Data Correction / Removal Issue](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=bug_report.yml).
+
+---
+
+## Add the App (Slash Commands Only — Zero Read Permissions)
 
 > [!NOTE]
-> **Gateway Intents:** The bot uses Discord's `Message Content` intent solely so it can read message text and attachment metadata in channels it is allowed to view. It communicates exclusively through Discord's official Bot API (via `discrawl`), respecting all Discord rate limits and Terms of Service.
+> The slash-command backend is currently being finalized with community server admins so the `/log-result` summary format matches what servers want for organizing build feedback.
 
----
-
-## How Server Admins Control Channel Scope
-
-Server admins have complete control over what the bot can see:
-
-1. **Authorize the bot** using the OAuth2 invite link below (requires **Manage Server**).
-2. **Scope its role to approved channels only** (recommended):
-   - In **Server Settings → Roles**, keep the bot's role without broad server-wide access, or explicitly deny `View Channels` on private, staff, `#general`, and `#off-topic` categories.
-   - Allow `View Channels` and `Read Message History` only on the technical/engineering channels or forums you approve (for example: `#hardware`, `#toolheads`, `#input-shaper`, `#build-logs`, `#testing`).
-3. **Revoke access at any time:** Removing the bot's role from a channel immediately stops access; kicking the bot removes it from the server completely.
-
----
-
-## Data Handling, Attribution & Privacy Policy
-
-### What Gets Published to PrintDB (`data/`)
-Only **distilled, factual engineering data** is added to the public PrintDB repository, for example:
-- Component specs and scale-measured weights (e.g., dressed toolhead mass in grams)
-- Input-shaper / ADXL345 resonance peaks and test configurations
-- Verification tier (`measured`, `community_reported`, `cad_estimate`, etc.)
-- A source citation linking back to the original public Discord message permalink so measurements remain verifiable
-
-### What Is **Never** Published to PrintDB
-- Raw chat logs or full conversation transcripts
-- Direct messages (DMs) or private/staff channels
-- Personal information (emails, user IDs, real names, or unrelated chatter)
-- Copyrighted vendor PDFs or proprietary binaries
-
-### Local Search Cache
-Messages synced from approved channels are stored **locally only** in a private, non-public SQLite index on the maintainer's machine so engineering lookups can be searched offline without repeatedly querying Discord. The raw archive is never committed to Git or redistributed.
-
-### Opt-Out & Removal Requests
-- **Server admins** can restrict channels or remove the bot at any time—no notice required.
-- **Any community member or admin** who wants a specific citation, attachment reference, or measurement removed or corrected can open a [Data Correction / Removal Issue](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=bug_report.yml) or contact `@Jumpybeetroot` directly. Requests are honored promptly.
-
----
-
-## Invite the Bot
-
-Use the read-only OAuth2 invite link below (`permissions=66560`: **View Channels** + **Read Message History** only):
-
-- **[Invite PrintDB Research Bot (Read-Only)](https://discord.com/oauth2/authorize?client_id=1577025830109057154&permissions=66560&scope=bot)**
+- **[Add PrintDB Slash Command App (`applications.commands`, `permissions=0`)](https://discord.com/oauth2/authorize?client_id=1577025830109057154&scope=applications.commands)**
 
 Direct URL (for verification):
 
 ```text
-https://discord.com/oauth2/authorize?client_id=1577025830109057154&permissions=66560&scope=bot
+https://discord.com/oauth2/authorize?client_id=1577025830109057154&scope=applications.commands
 ```
 
-Have questions before inviting the bot to your server? Open a discussion or issue on [GitHub](https://github.com/Jumpybeetroot/PrintDB/issues) or reach out to `@Jumpybeetroot` on Discord.
+Have feedback on what fields or before/after card layout would be most useful for your server? Open an issue on [GitHub](https://github.com/Jumpybeetroot/PrintDB/issues) or reach out to `@Jumpybeetroot` on Discord.
