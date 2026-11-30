@@ -41,8 +41,17 @@ bom:
     notes: 2x 350 mm solid MGN12 Y-rails + H-carriages (551.6 g pair)
 relations:
   - rel: made_of
-    target_id: materials/stainless-steel-304
-    notes: Laser-cut 3.0-3.2 mm XY-joint plates and 4.7-5.0 mm motor/tensioner structural plates.
+    target_id: materials/aluminum-5052-h32
+    notes: Laser-cut aluminium plates (3-3.2 mm XY-joint plates, 4.7-5 mm motor-mount and tensioner plates, per the Monolith_Gantry DXF file names). No Monolith gantry is steel. 5052-H32 is the default here because it is the grade laser-cutting services commonly stock in these gauges; 6061-T6 and 7075-T6 are the other common choices.
+  - rel: compatible_with
+    target_id: materials/aluminum-6061-t6
+    notes: Alternative plate grade for the same DXFs.
+  - rel: compatible_with
+    target_id: materials/aluminum-7075-t6
+    notes: Alternative plate grade for the same DXFs.
+  - rel: governed_by
+    target_id: references/materials_mechanics/monolith-gantry-cad-configurations
+    notes: Monolith_Gantry CAD repository facts (configurations, sheet gauges, FAQ trade-offs).
   - rel: governed_by
     target_id: references/dynamics/monolith-awd-scaling-and-m0-benchmarks
     notes: High-stiffness sheet-metal AWD architecture targeting >90% AWD scaling on 300x300 frames.
@@ -60,5 +69,10 @@ sources:
     url: https://monolith3d.xyz
     accessed: "2026-11-26"
     notes: Stacked laser-cut sheet-metal alternative to CNC billet blocks for 9 mm and 10 mm AWD CoreXY gantries.
-notes: Complete 300x300 Monolith Sheet Metal V2 AWD 9/10 mm gantry assembly (55 BOM items / 406 total parts from build.monolith3d.xyz) built from 3.0-3.2 mm XY-joint plates and 4.7-5.0 mm motor/tensioner plates.
-updated: "2026-11-26"
+  - type: cad
+    title: Monolith3D/Monolith_Gantry DXFs/Sheet_metal file names (commit 5a614aa053e91d6348939f447ec03b974694527a)
+    url: https://github.com/Monolith3D/Monolith_Gantry/tree/5a614aa053e91d6348939f447ec03b974694527a/DXFs/Sheet_metal
+    accessed: "2026-11-30"
+    notes: CC BY-NC-SA 4.0. DXF names give the plate gauges (XY joints 3-3.2 mm, motor mounts and tensioners 4.7-5 mm) but not the alloy; the aluminium grade follows the user's confirmation that no Monolith gantry is steel.
+notes: Complete 300x300 Monolith Sheet Metal V2 AWD 9/10 mm gantry assembly (55 BOM items / 406 total parts from build.monolith3d.xyz) built from laser-cut aluminium 3.0-3.2 mm XY-joint plates and 4.7-5.0 mm motor/tensioner plates (default 5052-H32; 6061-T6 or 7075-T6 also used). Corrected 2026-11-30 - the plate material was previously recorded as stainless steel 304, which was wrong.
+updated: "2026-11-30"
