@@ -1,0 +1,64 @@
+id: assemblies/toolheads/khaymkhaym-el-fuego-agua-burgo-sherpa-micro-chube-air
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: El Fuego, designer's weighed build (Agua Fuego SLM body + Burgo SLM Sherpa Micro + Chube Air + Beacon)
+manufacturer: KhaymKhaym
+model: El Fuego (Agua Fuego, water-cooled), 2025-08-07 build
+aliases:
+  - El Fuego weigh-in
+  - Agua Fuego Chube Air
+tags:
+  - toolhead
+  - slm-aluminum
+  - water-cooled
+  - direct-drive
+  - chube
+  - beacon
+  - monolith
+verification: community_reported
+field_provenance:
+  dressed_mass_g: measured
+  printed_mass_g: cad_estimate
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 94.24
+  misc_mass_g: 80.46
+  dressed_mass_g: 362.0
+bom:
+  - component_id: components/hotends/lukes-lab-chube-air
+    qty: 1
+    notes: Windowed Ti tube in the photos, so Chube Air. Catalog 79 g dressed used; the designer gives 68-71 g bare.
+  - component_id: components/extruders/annex-sherpa-micro
+    qty: 1
+    notes: Burgo's metal SLM Sherpa Micro repack with a round NEMA14 pancake, not the printed Sherpa Micro. Catalog 105 g (printed, with motor) used; the metal repack is heavier and the excess sits in misc_mass_g.
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Beacon fitted; the designer said he water-cools it. Revision not stated.
+relations:
+  - rel: variant_of
+    target_id: assemblies/toolheads/khaymkhaym-el-fuego-chube
+    notes: Same 3-part SLM toolhead, water-cooled Agua Fuego body and Chube Air, weighed off the rail.
+  - rel: mounts_to
+    target_id: components/linear_rails/ldo-mgn12h
+    notes: Bolts to a carriage block that stays on the rail. The block is not in dressed_mass_g.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: measurement
+    title: Monolith Discord, El Fuego Toolhead thread, designer's scale reading of the finished head
+    url: https://discord.com/channels/1227971059764953230/1382552084490096670/1403156612805431418
+    accessed: "2026-11-30"
+    notes: "KhaymKhaym, 2025-08-07: 'I estimated 354g in fusion, actual is 362g'. No scale photo was posted, and the scale resolution is not stated. A few minutes earlier he confirmed he water-cools the Beacon."
+  - type: measurement
+    title: Monolith Discord, El Fuego Toolhead thread, assembly photos of the weighed head
+    url: https://discord.com/channels/1227971059764953230/1382552084490096670/1403155882212327577
+    accessed: "2026-11-30"
+    notes: "Two photos posted just before the weigh-in (this message and 1403156099447656580): SLM body, Burgo's metal Sherpa Micro with a round NEMA14 pancake, Chube with windowed Ti tube, Beacon, loose heater and motor leads. No rail carriage block is visible. Read from the desktop cache by an earlier agent session; not re-checked for this record."
+  - type: measurement
+    title: Monolith Discord, El Fuego Toolhead thread, designer's Chube Air and Chube Conduction weights
+    url: https://discord.com/channels/1227971059764953230/1382552084490096670/1530282710793326903
+    accessed: "2026-11-30"
+    notes: "KhaymKhaym, 2026-07-24: Chube Air 68-71 g, Chube Conduction 71-74 g (bare, average)."
+notes: "Designer's 362 g scale reading of his finished El Fuego with the hotend, extruder, motor and Beacon fitted and no rail block. printed_mass_g is the 94.24 g CAD mass of the Rev1 release STLs, published a month after this build, so the weighed Agua Fuego body may differ slightly. misc_mass_g (80.46 g) is the remainder after catalog masses for the Chube Air, a printed Sherpa Micro and the Beacon; it stands for the metal Sherpa repack's extra mass, the water-cooling fittings, fasteners and the loose leads. PrintSim's el_fuego preset takes 326 g on-rail without the hotend from this: 362 - 79 g Chube Air - ~5 g leads + 48.3 g LDO MGN12H block."
+updated: "2026-11-30"

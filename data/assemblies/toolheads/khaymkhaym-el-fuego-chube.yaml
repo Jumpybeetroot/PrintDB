@@ -22,15 +22,15 @@ tags:
   - cad-cms
 verification: cad_estimate
 field_provenance:
-  dressed_mass_g: cad_estimate
+  dressed_mass_g: calculated
   hardware_mass_g: cad_estimate
   cg_offset_mm: community_reported
 specs:
   mount_interface: monolith-mgn12h-carriage
   printed_mass_g: 94.24
   hardware_mass_g: 246.6
-  misc_mass_g: 11.16
-  dressed_mass_g: 352.0
+  misc_mass_g: 75.16
+  dressed_mass_g: 416.0
   cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
   cg_offset_mm:
     - 0.0
@@ -80,6 +80,9 @@ relations:
   - rel: compatible_with
     target_id: components/fans/wm7575-220vac-cpap
     notes: Aire Fuego GS1 steals CPAP airflow via 2.5 mm internal channel (50 mm path, 8x 3.0-3.4 mm jet ports) to actively cool conduction plate (70->43.6 C @ 30 C chamber; 100->73.6 C @ 80 C chamber).
+  - rel: compatible_with
+    target_id: assemblies/toolheads/khaymkhaym-el-fuego-agua-burgo-sherpa-micro-chube-air
+    notes: The designer's own build, weighed at 362 g with a Chube Air and no rail block; this record's dressed_mass_g is derived from it.
   - rel: governed_by
     target_id: references/dynamics/craig-bampton-cms-superelements
     notes: "241,890-elem Tet4 CMS on 3-part release STLs (AlSi10Mg 68 GPa): 93.85 g bare (83.75 g body + 6.87 g Al belt plate + 3.62 g Ti ext plate), Port 1 [-0.32, -19.93, +2.28] mm k=[42,319, 127,968, 21,366] N/mm, 1,007 N/mm projected at 66 mm nozzle, f1=798 Hz, rb_max=0.0117 Hz."
@@ -89,5 +92,10 @@ sources:
     url: https://discord.com/channels/1227971059764953230/1382552084490096670
     accessed: "2026-11-26"
     notes: "Exact STL solid volumes: Main Body 31.37 cm3 (83.75 g SLM AlSi10Mg), Belt Plate Rev1 2.54 cm3 (6.87 g Al / 19.97 g steel), Titanium Extruder Plate 0.82 cm3 (3.62 g Ti-6Al-4V) = 94.24 g bare CAD. GOM Scan 1 MV200 pre-machine scan of Aire Fuego GS1: <=20 um contact-face deviation, 7.23 mm center plate, 50.67 mm mount-to-duct height, 8x 3.00-3.41 mm jet ports. Creator modal estimates: body torsion 180-260 Hz, motor rocking 250-400 Hz, extruder flex 300-450 Hz, hotend bending 350-600 Hz."
-notes: "3-part SLM metal CPAP toolhead (Agua Fuego water-cooled / Aire Fuego GS1 CPAP bleed-cooled) for Monolith MGN12H steel-plate gantries (~262 g excl. hotend, ~352 g dressed with Chube Conduction; nozzle offset [-0.3, -27.7, -63.7] mm, 1.92 mm nozzle clearance below halo ring). SLM body ~$45+$23 shipping / ~60 EUR Aire Fuego. Note: minor bug flagged in 2025-09-13 pinned STLs; updated GitHub release pending."
-updated: "2026-11-26"
+  - type: measurement
+    title: Monolith Discord, El Fuego Toolhead thread, designer's scale reading of the finished head
+    url: https://discord.com/channels/1227971059764953230/1382552084490096670/1403156612805431418
+    accessed: "2026-11-30"
+    notes: "KhaymKhaym, 2025-08-07: 362 g measured against a 354 g Fusion estimate, with Chube Air, Burgo SLM Sherpa Micro, Beacon and loose leads, no rail block (see assemblies/toolheads/khaymkhaym-el-fuego-agua-burgo-sherpa-micro-chube-air). dressed_mass_g here = 362 - 79 g Chube Air - ~5 g leads + 90 g Chube Conduction + 48.3 g LDO MGN12H = 416 g. The earlier 352 g was a parts sum of catalog masses and was ~64 g light; misc_mass_g (75.16 g) is the remainder after the BOM and CAD parts, most likely the metal Sherpa repack's extra mass plus fasteners and fittings."
+notes: "3-part SLM metal CPAP toolhead (Agua Fuego water-cooled / Aire Fuego GS1 CPAP bleed-cooled) for Monolith MGN12H steel-plate gantries (~326 g excl. hotend with the 48.3 g LDO block, ~416 g dressed with Chube Conduction; nozzle offset [-0.3, -27.7, -63.7] mm, 1.92 mm nozzle clearance below halo ring). SLM body ~$45+$23 shipping / ~60 EUR Aire Fuego. Note: minor bug flagged in 2025-09-13 pinned STLs; updated GitHub release pending."
+updated: "2026-11-30"
