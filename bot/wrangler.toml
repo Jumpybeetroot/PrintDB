@@ -1,0 +1,12 @@
+name = "printdb-community-bot"
+main = "src/index.mjs"
+compatibility_date = "2026-01-01"
+
+[vars]
+DISCORD_APPLICATION_ID = "1577025830109057154"
+DISCORD_PUBLIC_KEY = "8847064acf615cd3cd0453379a0066abfa8b0b5eef5a6f733935063f42855499"
+GITHUB_REPO = "Jumpybeetroot/PrintDB"
+
+# Set secrets via `npx wrangler secret put <NAME>`:
+#   GITHUB_TOKEN  (optional — fine-grained PAT with `issues: write` on Jumpybeetroot/PrintDB,
+#                  required for "Post + Share to PrintDB (CC0)" to auto-open anonymized issues)

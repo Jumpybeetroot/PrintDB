@@ -147,6 +147,7 @@ PrintDB/
 │   ├── catalog.json          # Compact machine-readable summary manifest
 │   ├── index.md              # Auto-generated 1-file LLM-wiki style catalog map
 │   └── manifest.json         # File fingerprints for auto-rebuild staleness checks
+├── bot/                      # Stateless Cloudflare Worker for opt-in /log-result Discord bot
 ├── src/printdb/              # Python library, Pydantic v2 models, CLI & optional FastMCP server
 └── tests/                    # Model, schema, unit, graph, query, and lint tests
 ```

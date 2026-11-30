@@ -1,0 +1,13 @@
+{
+  "name": "printdb-discord-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-scraping, opt-in /log-result Discord Interactions bot for PrintDB (Cloudflare Worker)",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "register-commands": "node scripts/register-commands.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  }
+}

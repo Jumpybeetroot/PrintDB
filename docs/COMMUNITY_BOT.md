@@ -65,7 +65,7 @@ It is designed from the ground up to align with Discord's **Developer Terms of S
 ## Add the App (Slash Commands Only — Zero Read Permissions)
 
 > [!NOTE]
-> The slash-command backend is currently being finalized with community server admins so the `/log-result` summary format matches what servers want for organizing build feedback.
+> The full stateless Cloudflare Worker source code (Ed25519 signature verification, Klipper ADXL CSV parser, private preview flow, and anonymized GitHub submitter) is open-source in [`bot/`](../bot/README.md).
 
 - **[Add PrintDB Slash Command App (`applications.commands`, `permissions=0`)](https://discord.com/oauth2/authorize?client_id=1577025830109057154&scope=applications.commands)**
 
