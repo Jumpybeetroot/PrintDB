@@ -63,7 +63,12 @@ sources:
     title: Klipper klippy/extras/shaper_defs.py (master) — generalized MZV(n, t) and damping-ratio polynomial EI fits
     url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/shaper_defs.py
     accessed: "2026-11-26"
-updated: "2026-11-26"
+  - type: github
+    title: 'Klipper commit 5da026a337 (PR #7048) "input_shaper: Updated definitions of *EI input shapers"'
+    url: https://github.com/Klipper3d/klipper/commit/5da026a337a681c29c66e47ca6d30dc52e9acf58
+    accessed: "2026-11-30"
+    notes: Merged 2025-09-22; the last tag with the closed-form EI family is v0.13.0 (2025-04-12), the first with the polynomial fits v0.14.0 (2026-11-20). Firmware history and the related Kalico commits are cited in references/dynamics/input-shapers-multi-hump-smooth-extruder-sync.
+updated: "2026-11-30"
 ---
 
 ## Overview
@@ -100,7 +105,7 @@ Allows up to $V_{\text{tol}} = 0.05$ residual vibration at $f_n$ in exchange for
 $$
 A_1 = \frac{1 + V_{\text{tol}}}{4}, \quad A_2 = \frac{1 - V_{\text{tol}}}{2}, \quad A_3 = \frac{1 + V_{\text{tol}}}{4}, \qquad t = \left[0,\; \frac{T_d}{2},\; T_d\right]
 $$
-For $\zeta > 0$ Kalico `main` scales these by $[1, K, K^2]$ and renormalizes; Klipper master instead uses polynomial fits in $\zeta$ and $V_{\text{tol}}$. Those fits, and the `2HUMP_EI` / `3HUMP_EI` impulse tables, are in `references/dynamics/input-shapers-multi-hump-smooth-extruder-sync`.
+For $\zeta > 0$ Kalico `main` scales these by $[1, K, K^2]$ and renormalizes, as did Klipper through v0.13.0. Klipper commit 5da026a337 (merged 2025-09-22; first tag v0.14.0) replaced EI, 2HUMP_EI and 3HUMP_EI with polynomial fits in $\zeta$ and $V_{\text{tol}}$, and Kalico `bleeding-edge-v2` took the same patch on 2026-11-02. Those fits, the `2HUMP_EI` / `3HUMP_EI` impulse tables, the 3HUMP_EI missing-comma bug (Klipper master 2025-09-22 to 2026-03-31) and a fit/MZV frequency-ratio test for telling the definitions apart are in `references/dynamics/input-shapers-multi-hump-smooth-extruder-sync` (§2a).
 
 ### 6. Residual Vibration Ratio at Arbitrary Frequency $\omega$
 $$
