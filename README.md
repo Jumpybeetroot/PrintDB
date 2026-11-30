@@ -11,6 +11,7 @@
 
 - **Submit Real Hardware, Scale Weights & Datasheets**: Have a weighed toolhead, motor datasheet, fan P–Q curve, or belt spec? Drop it in 30 seconds via our **[Hardware & Data Submission Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=hardware_request.yml)** (no Git or YAML required).
 - **Share Real Klipper ADXL345 Resonance Logs**: Contribute real `resonances_x.csv` / `resonances_y.csv` logs and build specs via our **[ADXL Calibration Issue Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=adxl_calibration.yml)** to expand community benchmarks and tighten **PrintSim** calibration.
+- **For Discord Server Admins (Read-Only Research Bot)**: Want to help surface verified toolhead weights, hardware specs, and input-shaper benchmarks from your community's public technical channels? Review our strictly read-only **[PrintDB Community Research Bot Info & Privacy Policy](docs/COMMUNITY_BOT.md)** (permissions `66560`: `View Channels` + `Read Message History` only).
 - **Export Ready-to-Paste Kalico / Klipper Configs**: Generate verified stepper, thermistor, and MPC filament config snippets directly from datasheet records with `printdb export kalico`.
 - **Query Offline via CLI, Python `.to_si()`, or Local MCP**: Sub-millisecond SQLite + FTS5 full-text search, numeric filtering, BOM mass reconciliation, and graph traversal — plus a zero-setup local stdio **MCP server** (`printdb mcp`) for Claude Desktop, Cursor, Antigravity, and Gemini CLI.
 - **Dual-Licensed Open Data (`CC0 1.0` + `MIT`)**: Every record under `data/` is **CC0 1.0 Public Domain** so simulators, slicers, firmware projects, and CAD tools can ingest it freely with zero licensing friction.
@@ -125,10 +126,12 @@ PrintDB/
 ├── ARCHITECTURE.md           # Format & backend decisions, graph/index design, roadmap
 ├── AGENTS.md                 # Entry-point guide for AI agents
 ├── CONTRIBUTING.md           # Community submission & PR guide
-├── docs/agent/
-│   ├── CREATING.md           # Bootstrapping, Pydantic models -> schemas, categories, indexing
-│   ├── ADDING.md             # Adding/updating entries, local/inbox ingestion, linting
-│   └── SEARCHING.md          # Fast local & cross-repo search (MCP, CLI, SQLite/graph, Python)
+├── docs/
+│   ├── COMMUNITY_BOT.md      # Read-only Community Research Bot permissions, scoping & privacy policy
+│   └── agent/
+│       ├── CREATING.md       # Bootstrapping, Pydantic models -> schemas, categories, indexing
+│       ├── ADDING.md         # Adding/updating entries, local/inbox ingestion, linting
+│       └── SEARCHING.md      # Fast local & cross-repo search (MCP, CLI, SQLite/graph, Python)
 ├── schemas/                  # Auto-generated JSON Schema (Draft 2020-12) from Pydantic v2 models
 ├── data/                     # Canonical community database (Git-tracked, CC0 1.0)
 │   ├── components/
@@ -154,6 +157,7 @@ PrintDB/
 
 - **Companion 3D Simulator:** **[PrintSim on GitHub](https://github.com/Jumpybeetroot/PrintSim)** · **[Launch 3D Web Studio](https://jumpybeetroot.github.io/PrintSim/)**
 - **Submit Data or Report an Issue:** **[Hardware / Data Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=hardware_request.yml)** · **[ADXL Calibration Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=adxl_calibration.yml)** · **[Physics Reference Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=reference_request.yml)** · **[Bug / Correction Form](https://github.com/Jumpybeetroot/PrintDB/issues/new?template=bug_report.yml)**
+- **Community Research Bot (For Server Admins):** **[Bot Permissions, Channel Scoping & Privacy Policy](docs/COMMUNITY_BOT.md)**
 - **Architecture & AI Agent Playbooks:** [ARCHITECTURE.md](ARCHITECTURE.md), [AGENTS.md](AGENTS.md), [CREATING.md](docs/agent/CREATING.md), [ADDING.md](docs/agent/ADDING.md), [SEARCHING.md](docs/agent/SEARCHING.md)
 - **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Support the Project:** If PrintDB or PrintSim helps your 3D printing or simulation builds, consider [supporting my work on Ko-fi](https://ko-fi.com/jumpybeetroot).
