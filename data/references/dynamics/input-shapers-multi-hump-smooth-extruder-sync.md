@@ -4,11 +4,13 @@ schema_version: 1
 record_type: reference
 domain: dynamics
 title: Multi-Hump EI, Generalized MZV & Smooth Input Shapers, Corner Smoothing, and Extruder Synchronization
-summary: 2HUMP_EI/3HUMP_EI closed forms and damped curve fits, Klipper's generalized MZV(n,t), the shaper-variance to corner-deviation relation, Kalico bleeding-edge polynomial smooth shapers, and how pressure-advance extruder motion is smoothed or synchronized with input shaping.
+summary: 2HUMP_EI/3HUMP_EI closed forms and damped curve fits, which Klipper/Kalico builds run which EI definitions (with the 3HUMP_EI missing-comma bug and a fit/MZV frequency-ratio fingerprint), Klipper's generalized MZV(n,t), the shaper-variance to corner-deviation relation, Kalico bleeding-edge polynomial smooth shapers, and how pressure-advance extruder motion is smoothed or synchronized with input shaping.
 tags:
   - input-shaping
   - 2hump-ei
   - 3hump-ei
+  - firmware-history
+  - shaper-calibrate
   - mzv
   - smooth-shaper
   - smoothing
@@ -69,11 +71,62 @@ sources:
   - type: github
     title: Kalico klippy/extras/shaper_defs.py (main) - closed-form EI, 2HUMP_EI, 3HUMP_EI
     url: https://raw.githubusercontent.com/KalicoCrew/kalico/main/klippy/extras/shaper_defs.py
-    accessed: "2026-11-26"
+    accessed: "2026-11-30"
+    notes: Re-checked 2026-11-30; Kalico main (the repository's default branch) still has the closed forms and no _get_shaper_from_expansion_coeffs.
   - type: github
     title: Klipper klippy/extras/shaper_defs.py (master) - generalized MZV(n,t), damped EI and multi-hump curve fits
     url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/shaper_defs.py
     accessed: "2026-11-26"
+  - type: github
+    title: 'Klipper commit 5da026a337 (PR #7048) "input_shaper: Updated definitions of *EI input shapers"'
+    url: https://github.com/Klipper3d/klipper/commit/5da026a337a681c29c66e47ca6d30dc52e9acf58
+    accessed: "2026-11-30"
+    notes: Authored 2024-02-14 by Dmitry Butyugin, merged to master 2025-09-22 (docs/Config_Changes.md entry dated 20250916). Replaces the closed-form EI, 2HUMP_EI and 3HUMP_EI with damping-polynomial fits evaluated by _get_shaper_from_expansion_coeffs; its 3HUMP_EI first amplitude row is missing a comma.
+  - type: github
+    title: 'Klipper commit 0d1445a723 (PR #7235) "shaper_defs: Fix missing comma in 3-HUMP EI shaper matrix"'
+    url: https://github.com/Klipper3d/klipper/commit/0d1445a7236717c6ab77b020e9950817461227d2
+    accessed: "2026-11-30"
+    notes: Merged 2026-03-31. Changes the first 3HUMP_EI amplitude row from [0.11275, 0.76632, 3.29160 -1.44380] to [0.11275, 0.76632, 3.29160, -1.44380].
+  - type: github
+    title: Klipper klippy/extras/shaper_defs.py at tag v0.13.0 (2025-04-12) - closed-form EI family
+    url: https://github.com/Klipper3d/klipper/blob/v0.13.0/klippy/extras/shaper_defs.py
+    accessed: "2026-11-30"
+    notes: Last tag before 5da026a337 (the GitHub compare v0.13.0...5da026a337 is "ahead"); tags are v0.13.0 then v0.14.0, so every tagged release up to v0.13.0 has the closed forms.
+  - type: github
+    title: Klipper klippy/extras/shaper_defs.py at tag v0.14.0 (2026-11-20) - polynomial EI family with the comma fix
+    url: https://github.com/Klipper3d/klipper/blob/v0.14.0/klippy/extras/shaper_defs.py
+    accessed: "2026-11-30"
+    notes: First tag with the polynomial fits; it also contains 0d1445a723, so no tagged release has the missing comma.
+  - type: github
+    title: 'Kalico commit 1bf4608f "input_shaper: Updated definitions of *EI input shapers" (bleeding-edge-v2)'
+    url: https://github.com/KalicoCrew/kalico/commit/1bf4608f2ababe8a886dfa524efb9e60f45e8aaf
+    accessed: "2026-11-30"
+    notes: Same patch (author date 2024-05-19), committed to bleeding-edge-v2 on 2026-11-02 together with the smoother series. bleeding-edge-v2 at fb200af0 (2026-10-05) still had the closed forms. Kalico's row is written [0.11275, 0.76632, 3.29160 - 1.44380], the same missing comma.
+  - type: github
+    title: Kalico commit e1c17dd6 - earlier copy of the *EI definitions patch on the smoother-series branches
+    url: https://github.com/KalicoCrew/kalico/commit/e1c17dd6a20d989b12f0303b8f30c35a61f40239
+    accessed: "2026-11-30"
+    notes: Committed 2025-09-26 with the missing comma; still reachable from the upstream feature branches feat/cold_extrude_bev2 and feat/homing_samples_bev2 (GitHub compare "ahead").
+  - type: github
+    title: 'Kalico commit 9c85e6ec (PR #1082) "shaper_defs: fix missing comma in 3hump_ei expansion coefficients"'
+    url: https://github.com/KalicoCrew/kalico/commit/9c85e6ec001e7b582c3cd4d5bfa7efbc0a43da21
+    accessed: "2026-11-30"
+    notes: Authored 2026-07-13, merged to bleeding-edge-v2 2026-11-18.
+  - type: github
+    title: 'Kalico commit fb4e09bc "docs: note 3hump_ei behavior change"'
+    url: https://github.com/KalicoCrew/kalico/commit/fb4e09bc750b5a638ea873cb5211f95bd92efdac
+    accessed: "2026-11-30"
+    notes: docs/Config_Changes.md entry 20261109 says the fix alters 3hump_ei motion at non-zero damping ratios; bleeding-edge-v2 tip on 2026-11-30.
+  - type: github
+    title: Kalico fork Jumpybeetroot/kalico main at b24155fd - still has the missing comma
+    url: https://github.com/Jumpybeetroot/kalico/commit/b24155fdf6077dd2a0de3fe3f91daeb4d2404a78
+    accessed: "2026-11-30"
+    notes: Fork based on a copy of the smoother series committed 2026-01-04 (the *EI patch as 36255dec, on top of upstream e1ca2fb4 of 2026-01-02).
+  - type: github
+    title: 'PrintSim PR #48 - EI, 2HUMP_EI and 3HUMP_EI fitted as each firmware build defined them (kinematics.shaper_ei_defs)'
+    url: https://github.com/Jumpybeetroot/PrintSim/pull/48
+    accessed: "2026-11-30"
+    notes: Source of the fit/MZV frequency ratios. Computed 2026-11-30 by running Klipper's own shaper_calibrate.fit_shaper on synthesized clean single-peak PSDs with four Klipper builds - shaper_calibrate 16b4b6b302 + shaper_defs 16b4b6b302 (closed forms), 16b4b6b302 + 5da026a337 and baf188bd62 + baf188bd62 (missing comma), baf188bd62 + 0d1445a723 (fixed). The same harness checked PrintSim's port against Kalico b24155fd and fb4e09bc (3HUMP_EI fits within 0.22 Hz).
   - type: github
     title: Klipper docs/Resonance_Compensation.md (master) - "Input shapers" technical section
     url: https://raw.githubusercontent.com/Klipper3d/klipper/master/docs/Resonance_Compensation.md
@@ -105,16 +158,16 @@ sources:
     url: https://stuff.mit.edu/people/wesing/pubs.html
     accessed: "2026-11-26"
     notes: Bibliographic pointer only. The paper itself could not be opened; the multi-hump amplitudes below are taken from the firmware source and their design conditions were verified numerically.
-updated: "2026-11-26"
+updated: "2026-11-30"
 ---
 
 ## Overview
 
-`references/dynamics/input-shaping-zv-mzv-ei` covers ZV, ZVD, MZV and the three-impulse EI shaper. This file adds what it lacks: the two- and three-hump EI shapers, the newer damped curve-fit and generalized-MZV definitions in Klipper master, the geometric meaning of Klipper's smoothing number, the polynomial "smooth shapers" of Kalico's `bleeding-edge-v2` branch (not present in Kalico `main` or Klipper master), and the interaction with pressure advance.
+`references/dynamics/input-shaping-zv-mzv-ei` covers ZV, ZVD, MZV and the three-impulse EI shaper. This file adds what it lacks: the two- and three-hump EI shapers, the newer damped curve-fit and generalized-MZV definitions in Klipper master, which firmware builds use which EI definitions (§2a), the geometric meaning of Klipper's smoothing number, the polynomial "smooth shapers" of Kalico's `bleeding-edge-v2` branch (not present in Kalico `main` or Klipper master), and the interaction with pressure advance.
 
 ## Governing Equations
 
-### 1. Multi-Hump EI, Closed Form (Kalico main; Klipper before the curve-fit update)
+### 1. Multi-Hump EI, Closed Form (Klipper through v0.13.0 / before 5da026a337; Kalico main)
 With $V = V_{\text{tol}}$, impulses every $T_d/2$ and damping applied as powers of $K$:
 $$
 \textbf{2HUMP\_EI:}\quad X = \sqrt[3]{V^2\big(\sqrt{1 - V^2} + 1\big)},\quad a_1 = \frac{3X^2 + 2X + 3V^2}{16X},\quad A = \big[a_1,\ (\tfrac12 - a_1)K,\ (\tfrac12 - a_1)K^2,\ a_1K^3\big],\quad t = \big[0, \tfrac12, 1, \tfrac32\big]T_d
@@ -124,8 +177,8 @@ $$
 $$
 *Design check (undamped 2-hump, $c = \cos(\pi r/2)$, $r = f/f_s$):* the symmetric shaper has $V(r) = |c\,(8a_1c^2 - 8a_1 + 1)|$, zero at $r = 1$ and at two side zeros; requiring the two interior maxima to equal $V_{\text{tol}}$ gives the cubic solved by $X$. Numerically ($V_{\text{tol}} = 0.05$, $\zeta = 0$): $a_1 = 0.1598$, humps of exactly 0.0500 at $r = 0.827, 1.173$, zeros at $0.691, 1, 1.309$; 3-hump $A = [0.1124, 0.2375, 0.3002, 0.2375, 0.1124]$, humps of 0.0500 at $r = 0.677, 1, 1.323$.
 
-### 2. Damped Curve Fits (Klipper master, Kalico bleeding-edge-v2)
-Scaling amplitudes by powers of $K$ preserves exact zeros (ZV, ZVD, MZV) but not the tolerance humps of EI-type shapers. Current Klipper replaces the EI family with polynomial fits in $\zeta$ (times in units of $1/f$, not $T_d$):
+### 2. Damped Curve Fits (Klipper 5da026a337 onward, v0.14.0, master; Kalico bleeding-edge-v2 from 2026-11-02)
+Scaling amplitudes by powers of $K$ preserves exact zeros (ZV, ZVD, MZV) but not the tolerance humps of EI-type shapers. Current Klipper replaces the EI family with polynomial fits in $\zeta$ (times in units of $1/f$, not $T_d$). The tables below are the corrected ones; §2a gives the 3HUMP_EI row that builds before the comma fix actually evaluate:
 $$
 t_i = \big(t_{i0} + t_{i1}\zeta + t_{i2}\zeta^2 + t_{i3}\zeta^3\big)/f, \qquad A_i = a_{i0} + a_{i1}\zeta + a_{i2}\zeta^2 + a_{i3}\zeta^3
 $$
@@ -155,6 +208,31 @@ $$
 $$
 t_2 = 0.4999 + (0.46159 + 8.57843v)v\,\zeta + (4.26169 - 108.644v)v\,\zeta^2 + (1.75601 + 336.989v)v\,\zeta^3
 $$
+
+### 2a. Which Builds Use Which EI Definitions
+Firmware in use runs one of three definitions of EI, 2HUMP_EI and 3HUMP_EI. Dates are GitHub commit dates, checked 2026-11-30:
+
+| Definitions | Klipper | Kalico |
+| :--- | :--- | :--- |
+| Closed form (§1; EI scaled by $[1, K, K^2]$) | Before 5da026a337, including every tagged release through v0.13.0 (2025-04-12) | `main` (the default branch, still on 2026-11-30); `bleeding-edge-v2` before 2026-11-02 |
+| Polynomial, 3HUMP_EI missing comma | 5da026a337 (merged 2025-09-22) up to 0d1445a723; never in a tagged release | `bleeding-edge-v2` 1bf4608f (2026-11-02) up to 9c85e6ec (2026-11-18). Earlier copies of the patch sit on the smoother-series branches: e1c17dd6 (2025-09-26; upstream `feat/cold_extrude_bev2`, `feat/homing_samples_bev2`) and a 2026-01-04 copy (36255dec) carried by the fork Jumpybeetroot/kalico `main` (b24155fd) |
+| Polynomial, fixed | 0d1445a723 (2026-03-31) onward; v0.14.0 (2026-11-20) | `bleeding-edge-v2` 9c85e6ec onward (tip fb4e09bc on 2026-11-30) |
+
+**The missing comma.** 5da026a337 writes the first 3HUMP_EI amplitude row as `[0.11275, 0.76632, 3.29160 -1.44380]`. Python reads `3.29160 -1.44380` as one subtraction, so the row has three entries, $[0.11275,\ 0.76632,\ 1.84780]$. `_get_shaper_from_expansion_coeffs` takes the polynomial order from `len(a[0])`, so every 3HUMP_EI pulse, times and amplitudes alike, is evaluated as a quadratic in $\zeta$ and loses its cubic coefficient, not only row 1. EI and 2HUMP_EI are unaffected. The error is zero at $\zeta = 0$ and grows with damping. Computed from the tables at 50 Hz, $\zeta = 0.1$, missing comma vs fixed:
+- raw amplitude sum 0.9856 vs 1.0000 (0.9964 at $\zeta = 0.05$, 0.9423 at $\zeta = 0.2$). Klipper divides by the sum in both `shaper_calibrate.py` and `kin_shaper.c`, so the pulse train is reshaped, not scaled;
+- $A_1$ 0.2079 vs 0.2209; duration 39.55 vs 39.66 ms;
+- residual-vibration humps (system $\zeta = 0.1$) 0.042 / 0.049 / 0.057 at $f/f_s$ = 0.645 / 0.987 / 1.393, vs 0.046 / 0.049 / 0.055 at 0.641 / 0.989 / 1.385;
+- smoothing at 5000 mm/s² 0.355 vs 0.362 mm; suggested max_accel 1565 vs 1533 mm/s².
+
+**Fingerprint: fitted frequency / MZV frequency.** The definitions change where `fit_shaper` places each EI-type shaper relative to MZV, whose definition did not change. On a clean single resonance peak, Klipper's own `fit_shaper` gives (computed 2026-11-30, PrintSim PR #48 harness):
+
+| Shaper / MZV | Closed form | Polynomial, missing comma | Polynomial, fixed |
+| :--- | :---: | :---: | :---: |
+| EI | 1.19–1.20 | 1.20–1.23 | 1.20–1.23 |
+| 2HUMP_EI | 1.48–1.51 | 1.54–1.58 | 1.54–1.58 |
+| 3HUMP_EI | 1.78–1.82 | 1.93–1.96 | 1.97–1.99 |
+
+2HUMP_EI and 3HUMP_EI separate closed forms from polynomials, and 3HUMP_EI also separates the missing comma from the fix; EI alone overlaps at 1.20.
 
 ### 3. Generalized MZV (Klipper master)
 `mzv(n, t)`: $n \ge 3$ equally spaced impulses over total duration $t\,T_d$ ($t < (n-1)/2$; default $n = 3$, $t = 0.75$). Undamped amplitudes solve $\sum A_i = 1$ with residual-vibration zeros at $f\,(1 + j/\tau)$, $j = 0..n-2$, where $\tau = t(n-2)/(n-2t-1)$; damping is then applied as $A_i \leftarrow A_i\,\kappa^{\,i}$, $\kappa = \exp\!\big(-\tfrac{2t}{n-1}\,\zeta\pi/\sqrt{1-\zeta^2}\big)$. For the default this reproduces the classic MZV (zeros at $f$ and $\tfrac53 f$).
@@ -192,10 +270,12 @@ $T_{sm} = c_T/f$ and $w(t) = \tfrac{1}{T_{sm}}\sum_k c_k (t/T_{sm})^k$ (coeffici
 - The closed-form multi-hump shapers meet $V_{\text{tol}}$ exactly only at $\zeta = 0$; with $\zeta = 0.1$ their center hump drops to 0.036 (EI) and 0.025 (3HUMP_EI), while the curve fits hold it near 0.05 (0.0506 and 0.0492, computed).
 - Smooth-shaper properties quoted below are numerical integrations of the source polynomials, not vendor-stated values. The smooth shapers are an experimental branch feature.
 - The Singhose et al. multi-hump paper was not opened; attribution of the closed forms and fit tables to it is by title only.
+- Commit dates say when a branch changed, not what a given printer ran: a calibration dated after 2025-09-22 can still come from an older build. Use the §2a fingerprint when the firmware version is unknown. The fingerprint ratios hold for a clean single peak; on multi-peak or broad PSDs the fits move for other reasons.
+- Kalico's `bleeding-edge-v2` is rebased, so its commit dates are when a commit last landed there; the same patch has other hashes and dates on older branches (§2a).
 
 ## Simulation Notes (`printsim` / `kalico`)
 
-- **Which definition to simulate:** pick by firmware. A `2hump_ei` at 50 Hz, $\zeta = 0.1$ has $\sigma_t^2 f^2 = 0.2159$ (closed form) vs 0.2265 (curve fit), i.e. about 5 % more smoothing and a lower suggested `max_accel` in Klipper master.
+- **Which definition to simulate:** pick by firmware (§2a), or by the fit/MZV fingerprint when the build is unknown. PrintSim PR #48 exposes the choice as `kinematics.shaper_ei_defs` (`closed_form` | `polynomial_missing_comma` | `polynomial`; `auto` follows the pick rule). A `2hump_ei` at 50 Hz, $\zeta = 0.1$ has $\sigma_t^2 f^2 = 0.2159$ (closed form) vs 0.2265 (curve fit), i.e. about 5 % more smoothing and a lower suggested `max_accel` in Klipper master.
 - **Smoothing constants** $\sigma_t^2 f^2$ at $\zeta = 0.1$ (so $o_{180} = a\,\sigma_t^2/2$): ZV 0.0616, MZV 0.0815, ZVD 0.1232, EI 0.1289, 2HUMP_EI 0.2159, 3HUMP_EI 0.3278 (closed forms); smoothers: `smooth_zv` 0.0670, `smooth_mzv` 0.0844, `smooth_ei` 0.0954, `smooth_2hump_ei` 0.0999, `smooth_si` 0.1005, `smooth_zvd_ei` 0.1472.
 - **Smoother suppression bands** ($V \le 0.05$ at $\zeta = 0.1$, as multiples of the smoother frequency, computed): `smooth_zv` 0.96–1.05, `smooth_mzv` 0.93–1.09, `smooth_ei` 0.91–1.53, `smooth_2hump_ei` 0.91–2.34, `smooth_zvd_ei` 0.79–1.85, `smooth_si` 0.91 to beyond 6. Being continuous kernels they also attenuate high frequencies better than impulse shapers (max $V$ for $1 \le f/f_s \le 6$: 0.41 for `smooth_zv` vs 0.73 for ZV).
 - **Pressure advance:** with unsynchronized PA, the PA smoothing window (default 0.04 s per the Kalico doc) is longer than most shaper durations; the bleeding-edge doc recommends retuning PA and reducing `pressure_advance_smooth_time` to about 0.02–0.01 s on direct-drive extruders when synchronization is enabled.
@@ -204,6 +284,6 @@ $T_{sm} = c_T/f$ and $w(t) = \tfrac{1}{T_{sm}}\sum_k c_k (t/T_{sm})^k$ (coeffici
 
 Recomputed in Python from the source definitions ($\zeta = 0.1$, $v_{\text{scv}} = 5$ mm/s).
 - **2HUMP_EI closed form at 50 Hz:** $V^2 = 0.0025$, $X = (0.0025 \times 1.99875)^{1/3} = 0.17096$, $a_1 = (0.08768 + 0.34192 + 0.0075)/2.7354 = 0.15980$. Duration $1.5\,T_d = 30.15$ ms; $\sigma_t^2 = 0.2159/2500 = 8.63\times10^{-5}$ s²; $o_{180}$ at 5000 mm/s² = 0.216 mm; suggested max_accel = 2767 mm/s² (90° term governs; $0.24/\sigma_t^2 = 2780$).
-- **3HUMP_EI closed form at 50 Hz:** duration 40.2 ms, $o_{180}$ at 5000 mm/s² = 0.328 mm, max_accel 1690 mm/s²; the Klipper-master curve fit gives 1533 mm/s².
+- **3HUMP_EI closed form at 50 Hz:** duration 40.2 ms, $o_{180}$ at 5000 mm/s² = 0.328 mm, max_accel 1690 mm/s²; the Klipper-master curve fit gives 1533 mm/s² (1565 mm/s² with the missing comma, §2a).
 - **`smooth_zv` at 50 Hz:** $T_{sm} = 0.8025/50 = 16.05$ ms; kernel integrates to 1.000000 and vanishes at both ends; $V(50\ \text{Hz}, \zeta = 0.1) = 0.010$ (0.039 at $\zeta = 0.075$, 0.040 at 0.15); $o_{180}$ at 5000 mm/s² = 0.067 mm vs 0.062 mm for ZV, so $0.24/\sigma_t^2 = 8958$ vs 9743 mm/s².
 - **Check against the Klipper docs example:** `2hump_ei` at 51.8 Hz → smoothing 0.201 mm, max_accel ≤ 3000 (doc); the closed form gives 0.2011 mm and 2983 mm/s², while the current curve fit gives 0.2110 mm and 2843 mm/s².
