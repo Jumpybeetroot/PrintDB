@@ -50,6 +50,8 @@ related_ids:
   - assemblies/gantries/monolith-sheet-metal-v2-awd-300
   - assemblies/gantries/monolith-printed-xy-joints-9mm-mgn9h-pair
   - assemblies/gantries/monolith-sheet-metal-xy-joints-9mm-mgn9h-pair
+  - assemblies/gantries/monolith-printed-xy-joints-6mm-mgn9h-pair
+  - assemblies/gantries/monolith-sheet-metal-xy-joints-6mm-mgn9h-pair
   - assemblies/gantries/ldo-monolith-cnc-awd-9mm-gantry-kit
   - assemblies/gantries/ldo-monolith-milled-z-joints-v2
   - materials/aluminum-5052-h32
