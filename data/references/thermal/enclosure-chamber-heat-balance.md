@@ -91,7 +91,7 @@ sources:
     url: https://www.engineeringtoolbox.com/emissivity-coefficients-d_447.html
     accessed: "2026-11-26"
     notes: Plastics 0.90-0.97; commercial aluminium sheet 0.09 (relevant to bare ACM skins).
-updated: "2026-11-26"
+updated: "2026-11-30"
 ---
 
 ## Overview
@@ -154,7 +154,7 @@ $$
 0.5 m cube enclosure ($A = 1.5\ \text{m}^2$, $V = 0.125\ \text{m}^3$), all six faces 3 mm `materials/acrylic-pmma-sheet` ($k = 0.19$), room at 25 °C, 350 mm bed at 110 °C with $G_{\text{bed}} = 3.39\ \text{W/K}$ (heated-bed reference example), $\dot{Q}_{\text{int}} = 55\ \text{W}$ (hotend ≈ 35 W plus motors/fans, assumed).
 
 - Outer-film check: 0.5 m tall face at 40 °C in 25 °C air (300 K properties): $\text{Ra}_L = 1.73\times10^8$, Churchill–Chu $\text{Nu} = 71.9$, $h_{\text{conv}} = 3.77$, $h_{\text{rad}} (\varepsilon = 0.9) = 5.83$, so $R_{se} = 1/9.61 = 0.104\ \text{m}^2\text{K/W}$ — consistent with using 0.13.
-- $U = 1/(0.13 + 0.003/0.19 + 0.13) = 3.63\ \text{W/(m}^2\text{K)}$ (6 mm acrylic: 3.43; 3 mm polycarbonate: 3.64; 3 mm ACM: 3.81). $(UA) = 5.44\ \text{W/K}$.
+- $U = 1/(0.13 + 0.003/0.19 + 0.13) = 3.63\ \text{W/(m}^2\text{K)}$ (6 mm acrylic: 3.43; 3 mm polycarbonate: 3.64; 3 mm ACM: 3.73, using the data sheet resistance $R = 0.0080\ \text{m}^2\text{K/W}$ from `materials/acm-dibond-panel`). $(UA) = 5.44\ \text{W/K}$.
 - Sealed: $T_c^{\text{passive}} = (3.39 \times 110 + 5.44 \times 25 + 55)/(3.39 + 5.44) = 63.9\ ^\circ\text{C}$; the bed supplies 156 W and the panels shed 211 W.
 - With 5 m³/h exchanged ($\rho c_p \dot{V} = 1.086 \times 1006.3 \times 5/3600 = 1.52\ \text{W/K}$): $T_c = 58.2\ ^\circ\text{C}$. With 20 m³/h (6.07 W/K): $T_c = 48.0\ ^\circ\text{C}$, and 140 W leaves with the air.
 - Active heater, sealed: $T_c^{*} = 70\ ^\circ\text{C} \Rightarrow \dot{Q}_{\text{htr}} = 5.44 \times 45 - 3.39 \times 40 - 55 = 54\ \text{W}$; $80\ ^\circ\text{C} \Rightarrow 142\ \text{W}$.
