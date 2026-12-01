@@ -1,0 +1,68 @@
+id: assemblies/gantries/monolith-sheet-metal-xy-joints-6mm-mgn9h-pair
+schema_version: 1
+record_type: assembly
+category: gantries
+name: Monolith Sheet-Metal XY-Joints 6 mm + MGN9H Carriages (Pair, AWD and 2WD)
+manufacturer: Monolith3D
+aliases:
+  - Monolith Sheet Metal XY Joint 6mm Pair
+  - Monolith Sheet Metal AWD 6mm XY Joints
+  - Monolith Sheet Metal 2WD 6mm XY Joints
+tags:
+  - gantry
+  - xy-joint
+  - sheet-metal
+  - 6mm
+  - mgn9h
+  - awd
+  - 2wd
+  - monolith
+verification: cad_estimate
+specs:
+  mount_interface: mgn9h-y-rail
+  printed_mass_g: 0.0
+  hardware_mass_g: 52.0
+  misc_mass_g: 123.7
+  dressed_mass_g: 175.6
+printed_parts: []
+bom:
+  - component_id: components/linear_rails/hiwin-mgn9h
+    qty: 2
+    notes: MGN9H H-block at the 26.0 g HIWIN datasheet mass, one per side (the scale-weighed LDO block is 25.2 g).
+relations:
+  - rel: made_of
+    target_id: materials/aluminum-5052-h32
+    notes: Laser-cut XY-joint plates a/b and the 6 mm-specific plate c (DXF gauge 3-3.2 mm) plus the 6 mm spacers a/b (DXF gauge 2 or 2.5 mm), taken solid at 2680 kg/m3. 6061-T6 or 7075-T6 change the bodies by density only.
+  - rel: compatible_with
+    target_id: materials/aluminum-6061-t6
+    notes: Alternative plate grade for the same DXFs.
+  - rel: compatible_with
+    target_id: materials/aluminum-7075-t6
+    notes: Alternative plate grade for the same DXFs.
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn9h
+    notes: Rides the Y rails on MGN9H H-blocks, rails facing inward.
+  - rel: variant_of
+    target_id: assemblies/gantries/monolith-sheet-metal-xy-joints-9mm-mgn9h-pair
+    notes: 6 mm belt version of the sheet-metal XY joints (52.4 g lighter per pair).
+  - rel: compatible_with
+    target_id: assemblies/gantries/monolith-printed-xy-joints-6mm-mgn9h-pair
+    notes: Printed counterpart on the same MGN9H Y carriages and 6 mm belts (168.0 g per pair).
+  - rel: governed_by
+    target_id: references/materials_mechanics/monolith-gantry-cad-configurations
+    notes: DXF plate gauges, Z-joint pairing and printed-vs-sheet-metal trade-offs from the Monolith_Gantry repository.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: cad
+    title: Monolith3D/Monolith_Gantry CAD/XY_left and CAD/XY_right Sheet_metal_AWD_6mm.step and Sheet_metal_2WD_6mm.step (commit 5a614aa053e91d6348939f447ec03b974694527a)
+    url: https://github.com/Monolith3D/Monolith_Gantry/tree/5a614aa053e91d6348939f447ec03b974694527a/CAD
+    accessed: "2026-11-30"
+    notes: CC BY-NC-SA 4.0. The AWD and 2WD 6 mm sheet-metal XY-joint STEPs carry the same parts (bodies 23.05 g per side in both). Plate gauges from DXFs/Sheet_metal file names; the DXFs do not name an alloy, and the spacer thickness used is the one modelled in the STEP.
+  - type: github
+    title: PrintSim scripts/monolith_xy_pair_mass.py (branch worktree-monolith-printed-sheet-gantry)
+    url: https://github.com/Jumpybeetroot/PrintSim/blob/worktree-monolith-printed-sheet-gantry/scripts/monolith_xy_pair_mass.py
+    accessed: "2026-11-30"
+    notes: Branch pushed, not merged into PrintSim main yet as of 2026-11-30. Bodies take the mass of PrintSim's bolted-assembly bake of each STEP (plates solid, 5052-H32 at 2680 kg/m3). Every other solid in the STEP is hardware at a stated density from its CAD volume - steel 7850 kg/m3 for screws, nuts, washers, pins, shims, bearings and T-nuts, aluminium 2700 kg/m3 for pulleys, standoffs and the M5xD8x5 idler-stack spacers (alloy not named in the BOM; aluminium assumed, as for the standoffs) - giving 38.8 g per side. The X-beam T-nuts and M5 screws are included. The MGN9H block is added at its datasheet mass instead of its CAD volume. The script reports the 175.6 g pair from unrounded parts; the rounded per-part figures here sum to 175.7 g.
+notes: Dressed pair of laser-cut aluminium Monolith 6 mm XY joints on MGN9H carriages, the same parts for AWD and 2WD - 175.6 g per pair = per side 23.0 g 5052-H32 bodies (plates and spacers, solid) + 38.8 g hardware (idlers, live shafts, bearings, screws, idler spacers assumed aluminium, X-beam T-nuts and M5 screws) + 26.0 g MGN9H block. Bodies and hardware (123.7 g per pair) are carried in misc_mass_g. CAD estimate, not weighed. Not steel.
+updated: "2026-11-30"

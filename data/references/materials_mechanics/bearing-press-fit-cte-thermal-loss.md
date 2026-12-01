@@ -53,6 +53,7 @@ related_ids:
   - assemblies/gantries/ldo-monolith-cnc-xy-joints-mgn12h-pair
   - assemblies/gantries/monolith-slm-al-xy-joints-mgn12h-pair
   - assemblies/gantries/monolith-sheet-metal-v2-awd-300
+  - materials/aluminum-5052-h32
 sources:
   - type: measurement
     title: Monolith3D CNC Aluminum Bearing Press-Fit Thermal Loosening & Belleville Preload Study
@@ -64,7 +65,7 @@ sources:
     url: https://www.iso.org/standard/45976.html
     accessed: "2026-11-26"
     notes: Hole tolerance class P6 for 10-18 mm nominal diameter spans -29 um to -18 um; combined with bearing OD tolerance (0 to -8 um) yields 10-29 um theoretical interference window (nominal ~7-26 um with machining stackup).
-updated: "2026-11-26"
+updated: "2026-11-30"
 ---
 
 ## Physical Mechanism
@@ -82,4 +83,4 @@ Under an ISO **P6** interference specification (up to $26\,\mu\text{m}$ maximum 
 ## Engineering Mitigation (Monolith3D Practice)
 
 1. **Axial Preload with M5 Belleville Disc Springs:** Insert an M5 Belleville spring washer (**$10.0 \times 5.2 \times 0.25\text{ mm}$**) in the double-shear idler/bearing stack. Even if radial bore interference relaxes at 65–85 °C chamber temperatures, the Belleville spring maintains positive axial clamping force across the inner/outer race seating shoulders without over-preloading the ball track.
-2. **Matched-CTE Housings:** Where heated chambers exceed 80–100 °C, switching bearing housings to laser-cut stainless steel (`materials/stainless-steel-304`, $\alpha \approx 17.3\,\mu\text{m/(m}\cdot\text{K)}$) or SLM Maraging Steel MS1 (`materials/slm-maraging-steel-ms1`, $\alpha \approx 10.3\,\mu\text{m/(m}\cdot\text{K)}$) drastically reduces or reverses thermal interference loss.
+2. **Matched-CTE Housings (general option, not the Monolith stock build):** Where heated chambers exceed 80–100 °C, a lower-CTE housing such as stainless steel (`materials/stainless-steel-304`, $\alpha \approx 17.3\,\mu\text{m/(m}\cdot\text{K)}$) or SLM Maraging Steel MS1 (`materials/slm-maraging-steel-ms1`, $\alpha \approx 10.3\,\mu\text{m/(m}\cdot\text{K)}$) reduces or reverses thermal interference loss. The Monolith sheet-metal gantry is not steel: its laser-cut plates are aluminium (default `materials/aluminum-5052-h32`, $\alpha \approx 23.8\,\mu\text{m/(m}\cdot\text{K)}$; 6061-T6 or 7075-T6 also used), so its bearing bores see the same aluminium-on-steel loss as the CNC 6061-T6 joints and rely on the Belleville axial preload above.

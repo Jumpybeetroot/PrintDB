@@ -1,0 +1,73 @@
+id: assemblies/gantries/monolith-printed-xy-joints-9mm-mgn9h-pair
+schema_version: 1
+record_type: assembly
+category: gantries
+name: Monolith Printed XY-Joints 9/10 mm + MGN9H Carriages (Pair, AWD and 2WD)
+manufacturer: Monolith3D
+aliases:
+  - Monolith Printed XY Joint 9mm Pair
+  - Monolith Printed AWD 9mm XY Joints
+  - Monolith Printed 2WD 9mm XY Joints
+tags:
+  - gantry
+  - xy-joint
+  - printed
+  - 9mm
+  - 10mm
+  - mgn9h
+  - awd
+  - 2wd
+  - monolith
+verification: cad_estimate
+specs:
+  mount_interface: mgn9h-y-rail
+  printed_mass_g: 49.7
+  hardware_mass_g: 52.0
+  misc_mass_g: 96.8
+  dressed_mass_g: 198.5
+printed_parts:
+  - name: XY joint printed bodies, left (CAD/XY_left/Printed_AWD_9mm.step)
+    material_id: materials/generic-abs
+    walls: 8
+    infill_pct: 40
+    layer_height_mm: 0.2
+    mass_g: 24.9
+    verification: cad_estimate
+    notes: 24.86 g AWD / 24.85 g 2WD. Monolith FAQ print settings (8 walls, 8 top/bottom layers, 40 % infill) with an assumed 0.4 mm line and 0.2 mm layer, ABS at 1.04 g/cm3. The FAQ recommends filled filament for 9/10 mm belts; scale by the filament density for other materials.
+  - name: XY joint printed bodies, right (CAD/XY_right/Printed_AWD_9mm.step)
+    material_id: materials/generic-abs
+    walls: 8
+    infill_pct: 40
+    layer_height_mm: 0.2
+    mass_g: 24.8
+    verification: cad_estimate
+    notes: 24.84 g AWD / 24.86 g 2WD. Same print assumptions as the left side.
+bom:
+  - component_id: components/linear_rails/hiwin-mgn9h
+    qty: 2
+    notes: MGN9H H-block at the 26.0 g HIWIN datasheet mass, one per side (the scale-weighed LDO block is 25.2 g).
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn9h
+    notes: Rides the Y rails on MGN9H H-blocks, rails facing inward.
+  - rel: compatible_with
+    target_id: assemblies/gantries/monolith-sheet-metal-xy-joints-9mm-mgn9h-pair
+    notes: Sheet-metal counterpart on the same MGN9H Y carriages and 9/10 mm belts (228.0 g per pair).
+  - rel: governed_by
+    target_id: references/materials_mechanics/monolith-gantry-cad-configurations
+    notes: Print settings, belt widths and printed-vs-sheet-metal trade-offs from the Monolith_Gantry repository.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: cad
+    title: Monolith3D/Monolith_Gantry CAD/XY_left and CAD/XY_right Printed_AWD_9mm.step and Printed_2WD_9mm.step (commit 5a614aa053e91d6348939f447ec03b974694527a)
+    url: https://github.com/Monolith3D/Monolith_Gantry/tree/5a614aa053e91d6348939f447ec03b974694527a/CAD
+    accessed: "2026-11-30"
+    notes: CC BY-NC-SA 4.0. The AWD and 2WD 9 mm printed XY-joint STEPs carry the same parts (pair bodies 49.70 g AWD, 49.71 g 2WD).
+  - type: github
+    title: PrintSim scripts/monolith_xy_pair_mass.py (branch worktree-monolith-printed-sheet-gantry)
+    url: https://github.com/Jumpybeetroot/PrintSim/blob/worktree-monolith-printed-sheet-gantry/scripts/monolith_xy_pair_mass.py
+    accessed: "2026-11-30"
+    notes: Branch pushed at commit 4a9a368, not merged into PrintSim main yet as of 2026-11-30. Printed bodies take the mass of PrintSim's bolted-assembly bake of each STEP at the FAQ print settings (infill and skin included). Every other solid in the STEP is hardware at a stated density from its CAD volume - steel 7850 kg/m3 for screws, nuts, washers, pins, shims, bearings and T-nuts, aluminium 2700 kg/m3 for pulleys, standoffs and idler spacers, solid ABS 1040 kg/m3 for the small printed idler spacers - giving 48.4 g per side. The X-beam T-nuts and M5 screws are included, as in the LDO kit's dressed pair. The MGN9H block is added at its datasheet mass instead of its CAD volume.
+notes: Dressed pair of printed Monolith 9/10 mm XY joints on MGN9H carriages, the same parts for AWD and 2WD - 198.5 g per pair = per side 24.8-24.9 g printed ABS bodies + 48.4 g hardware (idlers, live shafts, bearings, screws, the small printed idler spacers taken as solid ABS at 1.04 g/cm3, X-beam T-nuts and M5 screws; carried in misc_mass_g) + 26.0 g MGN9H block. CAD estimate, not weighed. Filled filaments (recommended by the FAQ for 9/10 mm belts) make the bodies heavier in proportion to their density.
+updated: "2026-11-30"
