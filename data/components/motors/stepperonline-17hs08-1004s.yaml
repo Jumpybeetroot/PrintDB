@@ -1,0 +1,41 @@
+schema_version: 1
+id: components/motors/stepperonline-17hs08-1004s
+record_type: component
+category: motors
+name: STEPPERONLINE 17HS08-1004S
+manufacturer: STEPPERONLINE
+model: 17HS08-1004S
+aliases:
+  - 17HS08-1004S
+  - OMC 17HS08-1004S
+verification: datasheet
+updated: "2026-12-02"
+notes: Ultra-light 20 mm pancake NEMA 17 stepper (140 g, 0.16 N*m) well suited for dual-X gantry-mounted Box Cartesian drives where minimizing Y moving mass is critical.
+tags:
+  - nema17
+  - 1-8deg
+  - 20mm
+  - pancake
+  - lightweight
+specs:
+  frame_size: NEMA17
+  body_length_mm: 20.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.16
+  rated_current_a: 1.0
+  phase_resistance_ohm: 3.5
+  phase_inductance_mh: 4.5
+  rotor_inertia_g_cm2: 22.0
+  mass_g: 140.0
+  shaft_diameter_mm: 5.0
+  max_temp_c: 130.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Phase inductance (4.5 mH), resistance (3.5 ohm), and rotor inertia (22 g*cm^2) govern high-RPM torque roll-off.
+sources:
+  - title: STEPPERONLINE 17HS08-1004S Official Datasheet
+    type: datasheet
+    url: https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-16ncm-22-6oz-in-1a-3-5v-42x42x20mm-4-wires-17hs08-1004s
+    accessed: "2026-12-02"
+    notes: Class B insulation (130 C max winding temp).

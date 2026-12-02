@@ -1,0 +1,39 @@
+schema_version: 1
+id: components/motors/stepperonline-23hs30-2804s
+record_type: component
+category: motors
+name: STEPPERONLINE 23HS30-2804S
+manufacturer: STEPPERONLINE
+model: 23HS30-2804S
+aliases:
+  - 23HS30-2804S
+  - OMC 23HS30-2804S
+verification: datasheet
+updated: "2026-12-02"
+notes: 76 mm NEMA 23 bipolar stepper (1.9 N*m holding torque, 2.8 A, 1.13 ohm, 5.4 mH, 440 g*cm^2 rotor inertia, 1.1 kg). High-torque stationary Y-axis stepper; pair with 24T-36T pulleys and 48V+ bus to offset rotor inertia and inductance.
+tags:
+  - nema23
+  - 1-8deg
+  - 76mm
+  - high-torque
+specs:
+  frame_size: NEMA23
+  body_length_mm: 76.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 1.9
+  rated_current_a: 2.8
+  phase_resistance_ohm: 1.13
+  phase_inductance_mh: 5.4
+  rotor_inertia_g_cm2: 440.0
+  mass_g: 1100.0
+  shaft_diameter_mm: 6.35
+  max_temp_c: 130.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 5.4 mH inductance and 440 g*cm^2 rotor inertia require larger pulleys (24T-36T) and high bus voltage for fast Y motion.
+sources:
+  - title: STEPPERONLINE 23HS30-2804S Official Datasheet
+    type: datasheet
+    url: https://www.omc-stepperonline.com/nema-23-bipolar-1-8deg-1-9nm-269oz-in-2-8a-3-2v-57x57x76mm-4-wires-23hs30-2804s
+    accessed: "2026-12-02"

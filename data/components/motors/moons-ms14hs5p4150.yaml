@@ -3,46 +3,39 @@ id: components/motors/moons-ms14hs5p4150
 record_type: component
 category: motors
 name: MOONS' MS14HS5P4150
-manufacturer: MOONS'
+manufacturer: MOONS' Industries
 model: MS14HS5P4150
 aliases:
-  - Moons MS14HS5P4150
-  - Voron V0.2 NEMA14 AB Motor
+  - MS14HS5P4150
+  - MOONS NEMA 14 55mm
 verification: datasheet
-updated: '2026-12-01'
-notes: >-
-  NEMA 14 (35 mm) 1.8 deg (200 steps/rev) 55 mm long bipolar hybrid stepper motor
-  commonly shipped in Formbot and LDO Voron 0.2 kits for CoreXY A/B drives.
+updated: "2026-12-02"
+notes: High-torque NEMA 14 bipolar stepper (240 g, 0.40 N*m, 1.5 A, 35 g*cm^2) used on Voron V0.2 A/B drives and ideal for lightweight high-punch Box Cartesian X axes.
 tags:
   - nema14
+  - 1-8deg
+  - 55mm
+  - lightweight
   - voron-v0
-  - corexy
-  - formbot
 specs:
   frame_size: NEMA14
+  body_length_mm: 55.0
   step_angle_deg: 1.8
   holding_torque_nm: 0.40
   rated_current_a: 1.5
   phase_resistance_ohm: 2.2
   phase_inductance_mh: 3.6
   rotor_inertia_g_cm2: 35.0
-  detent_torque_nm: 0.018
-  body_length_mm: 55.0
-  shaft_diameter_mm: 5.0
   mass_g: 240.0
+  shaft_diameter_mm: 5.0
   max_temp_c: 130.0
 relations:
   - rel: governed_by
     target_id: references/electromechanical/stepper-torque-bemf
-    notes: 1.8 deg NEMA14, 1.5 A/phase, 2.2 ohm, 3.6 mH, 35 g*cm^2 rotor inertia
-  - rel: governed_by
-    target_id: references/kinematics/corexy-motion
-    notes: Standard Voron 0.2 CoreXY A/B drive motor
+    notes: Phase inductance (3.6 mH), resistance (2.2 ohm), and rotor inertia (35 g*cm^2) govern high-RPM torque roll-off.
 sources:
-  - type: datasheet
-    title: MOONS' MS14HS5P4150 NEMA 14 Hybrid Stepper Motor Datasheet
-    url: https://www.moonsindustries.com/
-    accessed: '2026-12-01'
-    notes: >-
-      Holding torque 0.40 N*m (56.65 oz-in), 1.5 A/phase, 2.2 ohm +/-10%, 3.6 mH,
-      rotor inertia 35 g*cm^2, detent torque 18 mN*m, 55 mm length, 0.24 kg.
+  - title: MOONS' MS14HS5P4150 Official Datasheet
+    type: datasheet
+    url: https://www.moonsindustries.com/p/nema-14-standard-hybrid-stepper-motors/ms14hs5p4150-000004611110008907
+    accessed: "2026-12-02"
+    notes: 35 mm NEMA 14 frame, 55 mm body, 400 mN*m, 240 g.

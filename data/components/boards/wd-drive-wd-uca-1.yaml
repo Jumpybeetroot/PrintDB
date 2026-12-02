@@ -1,0 +1,53 @@
+schema_version: 1
+id: components/boards/wd-drive-wd-uca-1
+record_type: component
+category: boards
+name: WD DRIVE WD-UCA-1 USB-CAN Adapter
+manufacturer: WD DRIVE (WEI DONG DRIVE)
+model: WD-UCA-1
+aliases:
+  - WD-UC-1
+  - WD DRIVE USB-CAN Adapter
+verification: datasheet
+updated: "2026-12-02"
+tags:
+  - usb-can
+  - canbus
+  - canopen
+  - cia301
+  - cia305
+  - cia402
+  - candlelight
+  - gs-usb
+  - socketcan
+  - klipper
+  - wd-drive
+notes: >-
+  Two-in-one aluminum-housed USB 2.0 Type-C to CAN 2.0B adapter (50 kbps to 1 Mbps) with
+  physical red mode slide switch (unplug USB before switching): Master mode (up) acts as a
+  CANopen CiA 301/305 master gateway over USB VCP for wddrive-studio (LEDs: red=error,
+  green=activity); Bridge mode (down) runs open-source candleLight_fw for Linux SocketCAN,
+  gs_usb (Windows/macOS), Klipper, wdd-maintain-cli, and CANgaroo (LEDs: red=RX, green=TX).
+  Includes switchable 120 ohm bus termination (down=ON, up=OFF), USB 5 V supply (optional
+  external bus power), 3-pin KF2EDGR-3.81-3P CAN terminal labeled L/H/G, operating temp
+  0 to +50 C, Windows/Linux/macOS support. Exact housing dimensions from
+  usb-can-adapter-drawing.pdf: 69.88 x 38.92 x 17.8 mm (nominal 70 x 40 x 18 mm).
+specs:
+  board_type: other
+  bus: usb_can
+relations:
+  - rel: compatible_with
+    target_id: components/motors/wd-drive-stp-42-47-60
+    notes: "CANopen CiA 301/305 master or Klipper candleLight USB-CAN bridge for WD DRIVE drives."
+sources:
+  - type: product_page
+    title: "WD DRIVE USB-CAN Adapter (WD-UCA-1) Product Page"
+    url: "https://www.wd-drive.com/en/products/usb-can-adapter"
+    accessed: "2026-12-02"
+    notes: "Official mode, interface, electrical, LED, and environmental specifications."
+  - type: cad
+    title: "WD DRIVE WD-UCA-1 2D Engineering Dimension Sheet"
+    url: "https://www.wd-drive.com/downloads/usb-can-adapter-drawing.pdf"
+    sha256: "9a6b7a040199c4d7437a1a69712f4852b86c6d9b4498b23d0022dafaca2ca386"
+    accessed: "2026-12-02"
+    notes: "Exact aluminum housing dimensions 69.88 x 38.92 x 17.8 mm and L/H/G terminal labeling."

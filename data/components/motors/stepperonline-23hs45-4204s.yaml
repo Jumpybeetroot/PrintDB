@@ -1,0 +1,39 @@
+schema_version: 1
+id: components/motors/stepperonline-23hs45-4204s
+record_type: component
+category: motors
+name: STEPPERONLINE 23HS45-4204S
+manufacturer: STEPPERONLINE
+model: 23HS45-4204S
+aliases:
+  - 23HS45-4204S
+  - OMC 23HS45-4204S
+verification: datasheet
+updated: "2026-12-02"
+notes: Heavy-duty 113 mm NEMA 23 bipolar stepper (3.0 N*m holding torque, 4.2 A, 0.88 ohm, 3.4 mH, 800 g*cm^2 rotor inertia, 1.6 kg). Extreme low-RPM torque for stationary large-format Y axes; pair with 30T-36T pulleys to avoid reflected rotor inertia penalty.
+tags:
+  - nema23
+  - 1-8deg
+  - 113mm
+  - high-torque
+specs:
+  frame_size: NEMA23
+  body_length_mm: 113.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 3.0
+  rated_current_a: 4.2
+  phase_resistance_ohm: 0.88
+  phase_inductance_mh: 3.4
+  rotor_inertia_g_cm2: 800.0
+  mass_g: 1600.0
+  shaft_diameter_mm: 10.0
+  max_temp_c: 130.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 800 g*cm^2 rotor inertia reflects heavily through small pulleys; 30T-36T pulleys keep reflected inertia manageable.
+sources:
+  - title: STEPPERONLINE 23HS45-4204S Official Datasheet
+    type: datasheet
+    url: https://www.omc-stepperonline.com/nema-23-bipolar-3nm-425oz-in-4-2a-57x57x114mm-4-wires-cnc-stepper-motor-23hs45-4204s
+    accessed: "2026-12-02"

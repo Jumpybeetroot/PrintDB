@@ -1,0 +1,41 @@
+schema_version: 1
+id: components/motors/ldo-35sth52-1504ah
+record_type: component
+category: motors
+name: LDO 35STH52-1504AH
+manufacturer: LDO Motors
+model: LDO-35STH52-1504AH
+aliases:
+  - LDO 35STH52-1504AH
+  - Voron V0.2 A/B Motor
+verification: datasheet
+updated: "2026-12-02"
+notes: High-temperature Class H (180 C) NEMA 14 stepper (290 g, 0.37 N*m, 1.5 A) standard on Voron V0.2 A/B drives and suited for enclosed-chamber Box Cartesian X axes.
+tags:
+  - nema14
+  - 1-8deg
+  - 52mm
+  - high-temp
+  - voron-v0
+specs:
+  frame_size: NEMA14
+  body_length_mm: 52.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.37
+  rated_current_a: 1.5
+  phase_resistance_ohm: 2.8
+  phase_inductance_mh: 3.8
+  rotor_inertia_g_cm2: 51.8
+  mass_g: 290.0
+  shaft_diameter_mm: 5.0
+  max_temp_c: 180.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Phase inductance (3.8 mH), resistance (2.8 ohm), and rotor inertia (51.8 g*cm^2) govern high-RPM torque roll-off.
+sources:
+  - title: LDO-35STH52-1504AH Official Technical Datasheet
+    type: datasheet
+    url: https://ldomotion.com/p/35sth52-1504ah
+    accessed: "2026-12-02"
+    notes: Class H insulation (180 C max winding temp); 3.7 kg*cm holding torque, 290 g.

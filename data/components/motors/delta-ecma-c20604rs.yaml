@@ -1,0 +1,42 @@
+schema_version: 1
+id: components/motors/delta-ecma-c20604rs
+record_type: component
+category: motors
+name: Delta ECMA-C20604RS (400W 60mm AC Servo)
+manufacturer: Delta Electronics
+model: ECMA-C20604RS
+aliases:
+  - ECMA-C20604RS
+  - Delta B2 400W AC Servo
+verification: datasheet
+updated: "2026-12-02"
+notes: Industrial 400 W 60 mm flange AC servo motor (220 VAC drive, 1.27 N*m continuous / 3.82 N*m peak, 3000 RPM rated / 5000 RPM max, 17-bit encoder, low rotor inertia 277 g*cm^2, 1.6 kg). Massive torque and speed ceiling for stationary Box Cartesian Y drives with 12-15 mm steel-core or 3GT/AT5 belts.
+tags:
+  - ac-servo
+  - 60mm
+  - 400w
+  - closed-loop
+  - high-speed
+specs:
+  frame_size: NEMA23
+  body_length_mm: 130.6
+  step_angle_deg: 1.8
+  holding_torque_nm: 3.82
+  rated_current_a: 2.6
+  rated_voltage_v: 220.0
+  phase_resistance_ohm: 0.4
+  phase_inductance_mh: 0.6
+  rotor_inertia_g_cm2: 277.0
+  mass_g: 1600.0
+  shaft_diameter_mm: 14.0
+  max_temp_c: 155.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Industrial 400 W AC servo (1.27 N*m rated / 3.82 N*m peak, 3000-5000 RPM, 277 g*cm^2 rotor inertia, 17-bit encoder).
+sources:
+  - title: Delta ASDA-B2 / ECMA-C20604RS Official Technical Manual
+    type: datasheet
+    url: https://www.deltaww.com/
+    accessed: "2026-12-02"
+    notes: 400 W, 60 mm flange, 1.27 N*m rated / 3.82 N*m peak, 3000/5000 RPM, 0.277e-4 kg*m^2 inertia, 1.6 kg (no brake).

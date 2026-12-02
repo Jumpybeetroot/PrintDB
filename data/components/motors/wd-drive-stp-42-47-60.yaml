@@ -1,0 +1,75 @@
+schema_version: 1
+id: components/motors/wd-drive-stp-42-47-60
+record_type: component
+category: motors
+name: WD DRIVE STP-42-47-60 (42 Stepper Servo Motor)
+manufacturer: WD DRIVE (WEI DONG DRIVE)
+model: STP-42-47-60
+aliases:
+  - WD DRIVE 42 Stepper Servo
+  - stp42
+  - WD-STP-42-47-60
+verification: datasheet
+updated: "2026-12-02"
+tags:
+  - nema17
+  - 1-8deg
+  - closed-loop
+  - stepper-servo
+  - foc
+  - canopen
+  - cia402
+  - klipper
+  - wd-drive
+notes: >-
+  42 mm (NEMA 17, 42.3 mm flange) 2-phase 1.8 deg closed-loop stepper servo with integrated
+  20 kHz FOC driver, 14-bit (16384 CPR) magnetic encoder, and dual XT30(2+2) PB-M CAN 2.0B
+  daisy-chain connectors (VIN/GND + CAN_H/CAN_L). Native CANopen CiA 402 (all 8 operating
+  modes: PP/PV/PT/HM/IP/CSP/CSV/CST + vendor calibration mode -1) and Klipper (wdd.py) dual-protocol
+  support. Rated voltage 24-48 V DC (max < 52 V DC), operating temperature -10 to +50 C.
+  Motor stack length 47.4 +/- 0.2 mm; overall body length including integrated rear FOC PCB
+  and XT30(2+2) connectors 59.72 +/- 0.5 mm; shaft dia 5 mm with 4.5 mm D-flat, 24 mm front
+  length (from stepper-servo-42-drawing.pdf). Note: vendor web table lists detent torque as
+  0.6 N*m (matching holding torque); CiA 402 firmware defaults list 0x6072 max torque = 720 mN*m,
+  0x6073 max current = 3000 mA, 0x6076 rated torque = 600 mN*m, 0x607F/0x6080 max speed = 8000
+  (8 rev/s = 480 rpm), and 0x2210 rotor inertia default = 320 g*cm^2 vs datasheet rotor inertia
+  0.072 kg*cm^2 (72 g*cm^2).
+specs:
+  frame_size: NEMA17
+  body_length_mm: 47.4
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.6
+  rated_current_a: 2.5
+  rated_voltage_v: 48.0
+  phase_resistance_ohm: 0.9
+  phase_inductance_mh: 1.6
+  rotor_inertia_g_cm2: 72.0
+  detent_torque_nm: 0.6
+  max_temp_c: 50.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 24.0
+  mass_g: 350.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/foc-closed-loop-stepper-servo-control
+    notes: "20 kHz FOC cascaded position/velocity/current loops with 14-bit magnetic encoder."
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: "0.9 ohm / 1.6 mH 2-phase hybrid stator at 24-48 V DC."
+sources:
+  - type: product_page
+    title: "WD DRIVE 42 Stepper Servo Motor (STP-42-47-60) Product Page"
+    url: "https://www.wd-drive.com/en/products/stepper-servo-42"
+    accessed: "2026-12-02"
+    notes: "Official electrical, mechanical, encoder, and protocol specification tables at 25 C."
+  - type: cad
+    title: "WD DRIVE STP-42-47-60 2D Engineering Dimension Sheet"
+    url: "https://www.wd-drive.com/downloads/stepper-servo-42-drawing.pdf"
+    sha256: "f72a6224123b1f3d185f3d7f3b11604c32d3b74219362901ebf95d9383fa4491"
+    accessed: "2026-12-02"
+    notes: "Flange 42.3 mm, stack 47.4 +/- 0.2 mm, overall body with integrated rear PCB/XT30 59.72 +/- 0.5 mm."
+  - type: datasheet
+    title: "WD DRIVE CiA402 Operating Modes & Product Default Differences"
+    url: "https://www.wd-drive.com/en/docs/modes/cia402"
+    accessed: "2026-12-02"
+    notes: "stp42 firmware defaults: 0x6072=720 mN*m, 0x6073=3000 mA, 0x6076=600 mN*m, 0x2210=320 g*cm^2."

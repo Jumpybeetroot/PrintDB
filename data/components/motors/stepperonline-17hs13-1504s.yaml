@@ -1,0 +1,41 @@
+schema_version: 1
+id: components/motors/stepperonline-17hs13-1504s
+record_type: component
+category: motors
+name: STEPPERONLINE 17HS13-1504S
+manufacturer: STEPPERONLINE
+model: 17HS13-1504S
+aliases:
+  - 17HS13-1504S
+  - OMC 17HS13-1504S
+verification: datasheet
+updated: "2026-12-02"
+notes: Short-stack 33 mm NEMA 17 stepper (220 g, 0.23 N*m, 1.5 A) with very low phase inductance (1.6 mH) and resistance (1.1 ohm) for high-speed 48 V gantry-mounted Box Cartesian X axes.
+tags:
+  - nema17
+  - 1-8deg
+  - 33mm
+  - lightweight
+  - low-inductance
+specs:
+  frame_size: NEMA17
+  body_length_mm: 33.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.23
+  rated_current_a: 1.5
+  phase_resistance_ohm: 1.1
+  phase_inductance_mh: 1.6
+  rotor_inertia_g_cm2: 35.0
+  mass_g: 220.0
+  shaft_diameter_mm: 5.0
+  max_temp_c: 130.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Low phase inductance (1.6 mH), resistance (1.1 ohm), and rotor inertia (35 g*cm^2) sustain high-RPM torque on 24-48 V buses.
+sources:
+  - title: STEPPERONLINE / OSMTEC 17HS13-1504S Datasheet
+    type: datasheet
+    url: https://www.omc-stepperonline.com/
+    accessed: "2026-12-02"
+    notes: 33 mm short-body NEMA 17, 1.5 A, 1.1 ohm, 1.6 mH, 23 N*cm, 220 g.
