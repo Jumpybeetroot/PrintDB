@@ -28,6 +28,7 @@ specs:
   rotor_inertia_g_cm2: 82.0
   max_temp_c: 130.0
   shaft_diameter_mm: 5.0
+  shaft_length_mm: 45.0
   mass_g: 375.0
 relations:
 - rel: governed_by
@@ -40,8 +41,8 @@ relations:
 sources:
 - type: datasheet
   title: Isik's Tech Ouroboros-Stepper.pdf (ENCSTP) Official Specification
-  url: https://github.com/tanaes/whopping_Voron_mods
-  accessed: '2026-11-26'
-  notes: Class B insulation (130 C max winding temp); verified against PrintSim STEPPER_CATALOG.
-notes: 48 mm 1.8 deg NEMA 17 integrated with a 1000 PPR optical encoder for TMC4671 / Kalico closed-loop FOC operation.
-updated: '2026-11-26'
+  url: https://docs.isiks.tech/ouroboros/Ouroboros-Stepper.pdf
+  accessed: '2026-12-02'
+  notes: HTTP 200 verified 2026-12-02. Class B insulation (130 C max winding temp), 45 mm x 5 mm shaft for double-shear 9 mm CoreXY, 1000 PPR (4000 CPR quadrature) optical encoder; verified against PrintSim STEPPER_CATALOG.
+notes: 48 mm 1.8 deg NEMA 17 integrated with a 1000 PPR optical encoder and 45 mm shaft for TMC4671 / Kalico closed-loop FOC operation.
+updated: '2026-12-02'
