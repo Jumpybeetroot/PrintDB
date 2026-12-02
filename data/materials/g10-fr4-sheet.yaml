@@ -1,0 +1,44 @@
+schema_version: 1
+id: materials/g10-fr4-sheet
+record_type: material
+category: materials
+name: G10 / FR4 Fiberglass-Epoxy Laminate
+manufacturer: Generic
+aliases:
+  - G10
+  - FR4
+  - Garolite G-10
+verification: datasheet
+updated: "2026-12-01"
+tags:
+  - composite
+  - fiberglass
+  - spacer
+  - thermal-break
+  - structural
+notes: >
+  NEMA LI 1 Grade G-10 / FR-4 woven E-glass epoxy thermoset laminate. Used for rigid continuous
+  frame-to-panel thermal-break spacer strips and bolt standoffs; resists bolt preload crush while
+  isolating chamber heat from aluminum extrusions. Through-thickness modulus ~8.5 GPa (z_modulus_ratio ~0.42)
+  and interlaminar shear ~3.6 GPa.
+sources:
+  - title: NEMA LI 1 / MatWeb G-10 / FR-4 Epoxy Glass Cloth Laminate Datasheet
+    type: datasheet
+    url: https://www.matweb.com/
+    accessed: "2026-12-01"
+    notes: "In-plane tensile/flexural modulus 18.6-24 GPa (nominal 20 GPa), through-thickness E_z ~8.5 GPa, G_xz ~3.6 GPa, density 1.85 g/cm3, k 0.29 W/mK, Cp 1150 J/kgK, CTE 12 um/mK, compressive strength >400 MPa."
+specs:
+  material_class: composite
+  polymer_or_alloy: Woven E-Glass / Epoxy Laminate (NEMA G-10 / FR-4)
+  density_g_per_cm3: 1.85
+  tensile_modulus_mpa: 20000.0
+  z_tensile_modulus_mpa: 8500.0
+  z_modulus_ratio: 0.425
+  shear_modulus_mpa: 3600.0
+  poissons_ratio: 0.19
+  yield_strength_mpa: 280.0
+  thermal_conductivity_w_per_mk: 0.29
+  specific_heat_j_per_kgk: 1150.0
+  cte_um_per_mk: 12.0
+  damping_ratio: 0.012
+  glass_transition_c: 135.0

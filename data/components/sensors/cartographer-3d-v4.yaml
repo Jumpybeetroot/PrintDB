@@ -1,0 +1,50 @@
+schema_version: 1
+id: components/sensors/cartographer-3d-v4
+record_type: component
+category: sensors
+name: Cartographer 3D v4 Eddy-Current Probe (Survey Touch)
+manufacturer: Cartographer 3D
+model: Cartographer v4
+aliases:
+  - Cartographer v4
+  - Cartographer 3D v4 Standard
+  - Cartographer 3D v4 Flat Pack
+  - Cartographer 3D v4 Low Profile
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  sensor_type: probe
+  interface: usb
+  kalico_sensor_type: cartographer
+  mass_g: 5.5
+  max_temp_c: 105.0
+  min_temp_c: null
+  nominal_resistance_ohm: null
+  beta_k: null
+relations:
+  - rel: variant_of
+    target_id: components/sensors/cartographer-3d-v3
+    notes: Updated hardware revision sharing the 31.6 mm M3 mounting pattern and Standard/Flat/Low-Profile form factors with higher thermal rating and Survey Touch support
+sources:
+  - type: datasheet
+    title: Cartographer 3D Official Documentation (v3/v4 Hardware & Mounting)
+    url: https://docs.cartographer3d.com/
+    accessed: "2026-12-01"
+    notes: "USB/CAN selectable via 4-pin JST-PH 2.0, onboard ADXL345 accelerometer, 31.6 mm 2x M3 mounting hole spacing, ~38.0 x 27.5 mm H-footprint, 2.6-3.0 mm recommended nozzle Z recess, high-temperature coil/PCB rated up to 105 C. Bare PCB+coil mass ~5.5 g community reported."
+  - type: github
+    title: Cartographer3D/cartographer-probe Official CAD & STEP Repository
+    url: https://github.com/Cartographer3D/cartographer-probe
+    accessed: "2026-12-01"
+    notes: "Official STEP geometry for Standard, Flat Pack, and Low-Profile assemblies."
+tags:
+  - probe
+  - eddy-current
+  - usb
+  - can
+  - adxl345
+  - survey-touch
+  - klipper
+  - kalico
+notes: High-temperature eddy-current scanning and contact-touch bed probe with integrated ADXL345 accelerometer (USB/CAN). Shares the 31.6 mm 2x M3 mounting pattern (38.0 x 27.5 mm footprint; 2.6-3.0 mm recommended Z recess above nozzle tip) across Standard, Flat Pack, and Low-Profile variants.
+updated: "2026-12-01"

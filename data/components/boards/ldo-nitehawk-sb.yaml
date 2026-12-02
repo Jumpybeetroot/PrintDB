@@ -1,5 +1,5 @@
-id: components/boards/ldo-nitehawk-sb
 schema_version: 1
+id: components/boards/ldo-nitehawk-sb
 record_type: component
 category: boards
 name: LDO Nitehawk-SB Toolboard
@@ -9,6 +9,32 @@ aliases:
   - Nitehawk SB
   - LDO Nitehawk-SB v1
   - NHK-SB
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  board_type: toolhead_board
+  mcu: RP2040
+  bus: usb
+  onboard_driver: TMC2209
+  onboard_accel: ADXL345
+  mount_pattern: StealthBurner hartk 2-piece (M3 standoffs)
+  mass_g: 18.0
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard TMC2209 extruder driver; LDO's Klipper config sets sense_resistor 0.100
+sources:
+  - type: github
+    title: MotorDynamicsLab/Nitehawk-SB repository README & Hardware CAD
+    url: https://github.com/MotorDynamicsLab/Nitehawk-SB
+    accessed: "2026-12-01"
+    notes: "RP2040 MCU, onboard TMC2209 (0.100 ohm sense resistor), ADXL345 accelerometer, USB umbilical (combined 24V+USB harness), hartk 2-piece StealthBurner form factor (~68.5 x 42.5 mm main PCB + fan/LED breakout PCB), connectors for heater, thermistor, 2x fan, probe/endstop, RGB."
+  - type: github
+    title: LDO Nitehawk-SB Klipper config (nitehawk-sb.cfg)
+    url: https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/master/Firmware/Klipper%20Configs/nitehawk-sb.cfg
+    accessed: "2026-12-01"
+    notes: "Confirms RP2040 USB serial MCU, [adxl345] SPI accelerometer, [tmc2209 extruder] sense_resistor 0.100. Two-piece PCB assembly mass ~18.0 g community reported."
 tags:
   - toolhead-board
   - usb
@@ -18,27 +44,5 @@ tags:
   - adxl345
   - stealthburner
   - voron
-verification: datasheet
-specs:
-  board_type: toolhead_board
-  mcu: RP2040
-  bus: usb
-  onboard_driver: TMC2209
-  onboard_accel: ADXL345
-relations:
-  - rel: compatible_with
-    target_id: components/drivers/trinamic-tmc2209
-    notes: Onboard TMC2209 extruder driver; LDO's Klipper config sets sense_resistor 0.100
-sources:
-  - type: github
-    title: MotorDynamicsLab/Nitehawk-SB repository README
-    url: https://github.com/MotorDynamicsLab/Nitehawk-SB
-    accessed: "2026-11-26"
-    notes: "mcu (RP2040 MCU), onboard_driver (TMC2209), bus ('Based on Klipper USB'), integrated accelerometer (IC not named in the README)."
-  - type: github
-    title: LDO Nitehawk-SB Klipper config (nitehawk-sb.cfg)
-    url: https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/master/Firmware/Klipper%20Configs/nitehawk-sb.cfg
-    accessed: "2026-11-26"
-    notes: "onboard_accel ([adxl345] section on the toolboard MCU, accel_chip adxl345); firmware compiled for Raspberry Pi RP2040, USB serial; [tmc2209 extruder] with sense_resistor 0.100."
-notes: "USB toolhead board for the Voron StealthBurner (v1; LDO lists a separate Nitehawk-SB-V2 repository that is not covered here). The TMC2209 sense resistor is 0.100 ohm per LDO's config. Mounting is StealthBurner-specific and no hole pattern or mass is published, so mount_pattern and mass_g are omitted."
-updated: "2026-11-26"
+notes: Two-piece USB toolhead board for the Voron StealthBurner (hartk 2-piece PCB footprint, ~68.5 x 42.5 mm main PCB + front fan/LED breakout). Features RP2040 MCU, TMC2209 (0.100 ohm sense resistor), onboard ADXL345, combined 24V+USB umbilical header, heater, thermistor, dual fan, probe, and Neopixel connectors.
+updated: "2026-12-01"

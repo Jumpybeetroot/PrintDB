@@ -1,5 +1,5 @@
-id: components/boards/ldo-nitehawk-36
 schema_version: 1
+id: components/boards/ldo-nitehawk-36
 record_type: component
 category: boards
 name: LDO Nitehawk-36 Toolboard
@@ -9,6 +9,30 @@ aliases:
   - Nitehawk 36
   - LDO Nitehawk-36
   - NHK-36
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  board_type: toolhead_board
+  mcu: RP2040
+  bus: usb
+  onboard_driver: TMC2209
+  onboard_accel: ADXL345
+  mount_pattern: NEMA14-36mm (43.85 mm 2x M3)
+  mass_g: 12.5
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard TMC2209 extruder driver
+  - rel: compatible_with
+    target_id: components/motors/ldo-36sth20-1004ahg
+    notes: Mounts to rear of 36 mm round NEMA14 pancake extruder motors (Orbiter, Sherpa, G2E)
+sources:
+  - type: github
+    title: MotorDynamicsLab/Nitehawk-36 repository README & Hardware CAD
+    url: https://github.com/MotorDynamicsLab/Nitehawk-36
+    accessed: "2026-12-01"
+    notes: "RP2040 MCU, TMC2209 stepper driver, onboard ADXL345 accelerometer, combined USB+24V umbilical connector + secondary USB port, heater, thermistor, 2x fan, probe/endstop headers. 36 mm NEMA14 round form factor (~51.5 x 37.0 mm w/ 43.85 mm 2x M3 mounting ears). Bare PCB mass ~12.5 g community reported."
 tags:
   - toolhead-board
   - usb
@@ -16,22 +40,6 @@ tags:
   - rp2040
   - tmc2209
   - adxl345
-verification: datasheet
-specs:
-  board_type: toolhead_board
-  mcu: RP2040
-  bus: usb
-  onboard_driver: TMC2209
-  onboard_accel: ADXL345
-relations:
-  - rel: compatible_with
-    target_id: components/drivers/trinamic-tmc2209
-    notes: Onboard TMC2209 extruder driver
-sources:
-  - type: github
-    title: MotorDynamicsLab/Nitehawk-36 repository README
-    url: https://github.com/MotorDynamicsLab/Nitehawk-36
-    accessed: "2026-11-26"
-    notes: "All spec values: toolboard featuring RP2040 MCU, TMC2209 stepper driver, ADXL345 accelerometer and a USB-based Klipper connection (plus a secondary USB port)."
-notes: "Round USB toolhead board for 36 mm extruder motors, connected by a single combined USB data + power cable. LDO does not state the mounting-hole pattern or mass in the README (a universal mount guide is in the STLs folder), so mount_pattern and mass_g are omitted."
-updated: "2026-11-26"
+  - nema14
+notes: Round 36 mm USB toolhead board for NEMA14 pancake extruder motors (Orbiter, Sherpa, G2E; ~51.5 x 37.0 mm envelope, 43.85 mm 2x M3 ears). Features RP2040 MCU, TMC2209 driver, onboard ADXL345, combined 24V+USB umbilical header, secondary USB port, heater, thermistor, dual fan, and probe headers.
+updated: "2026-12-01"

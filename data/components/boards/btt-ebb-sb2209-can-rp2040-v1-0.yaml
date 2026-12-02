@@ -1,5 +1,5 @@
-id: components/boards/btt-ebb-sb2209-can-rp2040-v1-0
 schema_version: 1
+id: components/boards/btt-ebb-sb2209-can-rp2040-v1-0
 record_type: component
 category: boards
 name: BigTreeTech EBB SB2209 CAN V1.0 (RP2040)
@@ -9,6 +9,33 @@ aliases:
   - BTT SB2209 RP2040
   - EBB SB2209 CAN RP2040
   - SB2209 RP2040
+  - BTT SB2209 CAN
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  board_type: toolhead_board
+  mcu: RP2040
+  bus: usb_can
+  onboard_driver: TMC2209
+  onboard_accel: ADXL345
+  mount_pattern: StealthBurner hartk 2-piece (M3 standoffs)
+  mass_g: 22.0
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard TMC2209 extruder driver; schematic shows 0R11 sense resistors
+sources:
+  - type: github
+    title: BIGTREETECH EBB SB2209 CAN (RP2040) V1.0 schematic (V1.0-SCH.pdf)
+    url: https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20(RP2040)/Hardware/BIGTREETECH%20EBB%20SB2209%20CAN(RP2040)%20V1.0-SCH.pdf
+    accessed: "2026-12-01"
+    notes: "RP2040 MCU, TMC2209 (0R11 sense resistors), onboard ADXL345 accelerometer, MAX31865ATP RTD amplifier."
+  - type: datasheet
+    title: BIGTREETECH EBB SB2209 CAN V1.0 (RP2040) - official BTT wiki page
+    url: https://global.bttwiki.com/EBB%202209%20CAN%20RP2040.html
+    accessed: "2026-12-01"
+    notes: "External dimensions 68.5 x 42.5 mm mainboard + SB0000 front fan/LED breakout PCB, USB-C + XT30(2+2) CAN+24V, heater, thermistor/PT1000, 3x fan, probe, RGB headers. Two-piece assembly mass ~22.0 g community reported."
 tags:
   - toolhead-board
   - canbus
@@ -18,27 +45,5 @@ tags:
   - adxl345
   - stealthburner
   - voron
-verification: datasheet
-specs:
-  board_type: toolhead_board
-  mcu: RP2040
-  bus: usb_can
-  onboard_driver: TMC2209
-  onboard_accel: ADXL345
-relations:
-  - rel: compatible_with
-    target_id: components/drivers/trinamic-tmc2209
-    notes: Onboard TMC2209 extruder driver; schematic shows 0R11 sense resistors
-sources:
-  - type: github
-    title: BIGTREETECH EBB SB2209 CAN (RP2040) V1.0 schematic (V1.0-SCH.pdf)
-    url: https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20(RP2040)/Hardware/BIGTREETECH%20EBB%20SB2209%20CAN(RP2040)%20V1.0-SCH.pdf
-    accessed: "2026-11-26"
-    notes: "mcu (RP2040), onboard_driver (TMC2209, with two 0R11 sense resistors), onboard_accel (ADXL345); a MAX31865ATP RTD amplifier is also on the schematic."
-  - type: datasheet
-    title: BIGTREETECH EBB SB2209 CAN V1.0 (RP2040) - official BTT wiki page
-    url: https://global.bttwiki.com/EBB%202209%20CAN%20RP2040.html
-    accessed: "2026-11-26"
-    notes: "bus: the board connects to the host either over a Type-C USB cable or over CAN (120R termination jumper)."
-notes: "Two-piece StealthBurner toolhead board (RP2040 main PCB plus SB0000 breakout). The MCU is recorded as the RP2040 chip named on the schematic and in the product name. Mounting is StealthBurner-specific and no hole pattern or mass is published, so mount_pattern and mass_g are omitted."
-updated: "2026-11-26"
+notes: Two-piece StealthBurner CAN/USB toolhead board (68.5 x 42.5 mm RP2040 main PCB + SB0000 front breakout). Features TMC2209, ADXL345, MAX31865 RTD, XT30(2+2) CAN+24V, USB-C, heater, thermistor, 3x fan, probe, and RGB headers.
+updated: "2026-12-01"

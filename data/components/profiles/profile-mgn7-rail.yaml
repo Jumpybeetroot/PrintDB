@@ -1,0 +1,44 @@
+schema_version: 1
+id: components/profiles/profile-mgn7-rail
+record_type: component
+category: profiles
+name: MGN7H Linear Rail (7x4.8mm)
+manufacturer: HIWIN
+model: PROFILE-MGN7-RAIL
+aliases:
+  - mgn7_rail
+  - MGN7H Linear Rail (7x4.8mm)
+verification: datasheet
+updated: '2026-12-01'
+notes: >-
+  Homogenized cross-section properties of bare HIWIN MGN7R hardened steel rail
+  (7.0 x 4.8 mm, 0.220 kg/m) including Gothic-arch ball grooves and M2 counterbores
+  at 15 mm pitch, scaled from HIWIN MGN9R Tet10 groove/bore ratios.
+tags:
+  - profile
+  - rail
+  - structure
+  - mgn7
+specs:
+  area_mm2: 28.025478
+  default_material_id: materials/steel-4140
+  iy_mm4: 55.5
+  iz_mm4: 118.0
+  j_mm4: 104.0
+  mass_g_per_m: 220.0
+  outer_height_mm: 4.8
+  outer_width_mm: 7.0
+  profile_type: rail
+  wall_thickness_mm: null
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Cross-sectional area A and Iy, Iz, J govern Timoshenko/Euler-Bernoulli beam bending and torsion.
+sources:
+  - type: datasheet
+    title: HIWIN MGN7R Rail Section Geometry (7x4.8 mm)
+    url: https://www.hiwin.co.uk/products/linear-guideways/mgn-mgw-series
+    accessed: '2026-12-01'
+    notes: >-
+      HIWIN MG Series catalog: W_R=7.0 mm, H_R=4.8 mm, P=15 mm M2 counterbore,
+      rail weight 0.22 kg/m (28.03 mm^2 @ 7850 kg/m^3).

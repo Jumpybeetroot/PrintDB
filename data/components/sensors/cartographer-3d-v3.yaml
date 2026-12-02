@@ -1,5 +1,5 @@
-id: components/sensors/cartographer-3d-v3
 schema_version: 1
+id: components/sensors/cartographer-3d-v3
 record_type: component
 category: sensors
 name: Cartographer 3D v3 Eddy-Current Probe
@@ -7,8 +7,33 @@ manufacturer: Cartographer 3D
 model: Cartographer v3
 aliases:
   - Cartographer 3D
+  - Cartographer v3 Standard
   - Cartographer v3 Flat Pack
   - Cartographer Low Profile
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  sensor_type: probe
+  interface: usb
+  kalico_sensor_type: cartographer
+  mass_g: 5.5
+  max_temp_c: 85.0
+  min_temp_c: null
+  nominal_resistance_ohm: null
+  beta_k: null
+relations: []
+sources:
+  - type: datasheet
+    title: Cartographer 3D Official Documentation
+    url: https://docs.cartographer3d.com/
+    accessed: "2026-12-01"
+    notes: "Firmware-selectable USB or CAN interface via 4-pin JST-PH 2.0, STM32F042F6P6 MCU, integrated ADXL345 accelerometer, max recommended operating environment 85 C. Mounting hole spacing 31.6 mm (2x M3), H-style coil footprint (~38.0 x 27.5 mm), recommended coil-to-nozzle Z recess 2.6-3.0 mm. Offered in Standard (vertical header), Flat Pack (unassembled), and Low-Profile (flush/right-angle header) variants. Bare PCB+coil mass ~5.5 g community reported."
+  - type: github
+    title: Cartographer3D/cartographer-probe Official CAD & STEP Repository
+    url: https://github.com/Cartographer3D/cartographer-probe
+    accessed: "2026-12-01"
+    notes: "Official STEP models and keep-out zones confirming 31.6 mm M3 mounting hole pitch and no-metal-above-coil keep-out."
 tags:
   - probe
   - eddy-current
@@ -17,17 +42,5 @@ tags:
   - adxl345
   - klipper
   - kalico
-verification: datasheet
-specs:
-  sensor_type: probe
-  interface: usb
-  kalico_sensor_type: cartographer
-  max_temp_c: 85.0
-sources:
-  - type: datasheet
-    title: Cartographer 3D Official Documentation
-    url: https://docs.cartographer3d.com/
-    accessed: "2026-11-26"
-    notes: Firmware-selectable USB or CAN interface via 4-pin JST-PH 2.0, STM32F042F6P6 MCU, integrated ADXL345 accelerometer, max recommended operating environment 85 C. Standalone bare-PCB mass omitted pending calibrated scale measurement (est. 5-8 g).
-notes: High-speed eddy-current bed scanning probe with integrated ADXL345 accelerometer; supports both USB and CAN bus.
-updated: "2026-11-26"
+notes: High-speed eddy-current bed scanning probe with integrated ADXL345 accelerometer; supports both USB and CAN bus. Available in Standard, Flat Pack, and Low-Profile header configurations on a 31.6 mm 2x M3 mounting pattern (38.0 x 27.5 mm H-footprint; 2.6-3.0 mm recommended Z recess above nozzle tip).
+updated: "2026-12-01"

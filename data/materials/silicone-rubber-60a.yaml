@@ -1,0 +1,39 @@
+schema_version: 1
+id: materials/silicone-rubber-60a
+record_type: material
+category: materials
+name: Solid Silicone Rubber Gasket (Shore 60A)
+manufacturer: Generic
+aliases:
+  - Silicone 60A
+  - Solid Silicone Strip
+verification: datasheet
+updated: "2026-12-01"
+tags:
+  - elastomer
+  - silicone
+  - gasket
+  - panels
+  - high-temp
+notes: >
+  Solid high-temperature Shore 60A silicone elastomer gasket strip (VMQ). Nearly incompressible
+  (nu ~0.49), developing strong Gent/Lindley shape-factor stiffening in normal compression when
+  clamped between frame extrusion and panel while retaining moderate shear compliance and >180 C stability.
+sources:
+  - title: MatWeb / Parker O-Ring Handbook Shore 60A Silicone Elastomer Reference
+    type: datasheet
+    url: https://www.matweb.com/
+    accessed: "2026-12-01"
+    notes: "Shore 60A Gent modulus E0 ~3.6 MPa, G ~1.2 MPa, density 1.20 g/cm3, nu 0.49, k 0.20 W/mK, Cp 1300 J/kgK, continuous service to 200 C."
+specs:
+  material_class: polymer
+  polymer_or_alloy: Solid Silicone Elastomer (VMQ, Shore 60A)
+  density_g_per_cm3: 1.20
+  tensile_modulus_mpa: 3.6
+  shear_modulus_mpa: 1.2
+  poissons_ratio: 0.49
+  yield_strength_mpa: 6.5
+  thermal_conductivity_w_per_mk: 0.20
+  specific_heat_j_per_kgk: 1300.0
+  cte_um_per_mk: 250.0
+  damping_ratio: 0.11

@@ -40,6 +40,20 @@ sources:
   notes: 'High-Tg (125 C onset) +/-45/0 20x20 mm CF X-beam (measured 196.1 g/m: 64.7/74.5/84.3 g at 330/380/430
     mm; 100% torsion retention after 10h @ 100 C, 92.3% @ 110 C). Requires two-wall clamped internal PET-CF/PC-CF
     inserts.'
-notes: 'High-Tg (125 C onset) +/-45/0 20x20 mm CF X-beam (measured 196.1 g/m: 64.7/74.5/84.3 g at 330/380/430 mm;
-  100% torsion retention after 10h @ 100 C, 92.3% @ 110 C). Requires two-wall clamped internal PET-CF/PC-CF inserts.'
-updated: '2026-11-26'
+- type: measurement
+  title: Monolith Discord Carbonara Thread — Brazuka confirms bidirectional woven layup
+  url: https://discord.com/channels/1227971059764953230/1232628655595847720/1469422955057516771
+  accessed: '2026-12-01'
+  notes: 'In response to "is this bidirectional weave or unidirectional?" (2026-02-06), Brazuka confirmed "bi directional" / "carbonara is bi directional" (exact ply-by-ply schedule undisclosed).'
+- type: measurement
+  title: Monolith Discord Carbonara Thread — Brazuka explains mandrel wrap + closed-mold oven cure
+  url: https://discord.com/channels/1227971059764953230/1232628655595847720/1377952427818487808
+  accessed: '2026-12-01'
+  notes: 'Brazuka (2025-05-30): tubes are made by wrapping carbon sheets around a solid mandrel base, impregnating with resin, and curing inside a mold in a furnace.'
+- type: datasheet
+  title: West3D & 3DKatten Carbonara Product Specs and Macro Photos
+  url: https://west3d.com/products/carbonara-carbon-fiber-x-beam-for-voron-3d-printers
+  accessed: '2026-12-01'
+  notes: 'Confirms multiple layers of woven carbon fiber with a 0/90 3K 2x2 twill matte/satin cosmetic top layer, rounded outer corners, and 130 C high-temp resin.'
+notes: 'High-Tg (125 C onset) bidirectional woven 20x20 mm CF X-beam (measured 196.1 g/m: 64.7/74.5/84.3 g at 330/380/430 mm; 100% torsion retention after 10h @ 100 C, 92.3% @ 110 C). Mandrel roll-wrapped with multiple layers of bidirectional woven carbon fiber (0/90 3K 2x2 twill matte/satin cosmetic outer ply, rounded outer corners, smooth mandrel inner bore), closed-mold oven-cured; exact internal ply schedule undisclosed. Custom 2.0 mm and 3.0 mm wall options also offered. Requires two-wall clamped internal PET-CF/PC-CF inserts.'
+updated: '2026-12-01'

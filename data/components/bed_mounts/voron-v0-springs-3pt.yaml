@@ -1,0 +1,36 @@
+schema_version: 1
+record_type: component
+id: components/bed_mounts/voron-v0-springs-3pt
+category: bed_mounts
+name: 3-Point Bed Springs + Thumbscrews (Voron V0.2)
+manufacturer: Voron Design
+model: V0.2 Springs 3-Pt
+aliases:
+  - springs_3pt
+  - Voron V0.2 Springs 3-Pt
+verification: calculated
+updated: "2026-12-01"
+notes: Stock Voron V0.2 3-point M3 compression springs with knurled leveling thumbscrews on 1515/Kirigami cantilevered bed carrier; statically determinate 3-point leveling with low radial thermal constraint.
+specs:
+  mount_points_count: 3
+  kinematic_type: compliant
+  axial_stiffness_n_per_mm: 14.0
+  lateral_stiffness_n_per_mm: 4.0
+  thermal_restraint_n_per_mm: 7.5
+  standoff_height_mm: 14.0
+  damping_delta_ratio: 0.004
+relations:
+  - target_id: references/materials_mechanics/heated-bed-plate-thermal-warp
+    rel: governed_by
+    notes: Radial thermal restraint stiffness governs heated bed thermal post-buckling taco warp.
+sources:
+  - type: github
+    title: Voron-0 Official V0.2r1 BOM & Assembly Manual (3-Point M3 Bed Springs)
+    url: https://github.com/VoronDesign/Voron-0
+    accessed: "2026-12-01"
+    notes: Official V0.2r1 manual specifies 3x M3 bed springs + thumbnuts on cantilevered 1515/Kirigami bed carrier.
+tags:
+  - bed-mount
+  - compliant
+  - bed
+  - voron-v0

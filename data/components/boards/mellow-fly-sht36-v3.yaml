@@ -1,5 +1,5 @@
-id: components/boards/mellow-fly-sht36-v3
 schema_version: 1
+id: components/boards/mellow-fly-sht36-v3
 record_type: component
 category: boards
 name: Mellow Fly SHT36 V3
@@ -9,6 +9,30 @@ aliases:
   - Fly SHT36 V3
   - Mellow SHT36 V3
   - FLY-SHT36-V3
+verification: datasheet
+field_provenance:
+  mass_g: community_reported
+specs:
+  board_type: toolhead_board
+  mcu: RP2040
+  bus: can
+  onboard_driver: TMC2209
+  onboard_accel: LIS2DW
+  mount_pattern: NEMA14-36mm (43.84 mm 2x M3)
+  mass_g: 12.5
+relations:
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard TMC2209 extruder driver
+  - rel: compatible_with
+    target_id: components/motors/ldo-36sth20-1004ahg
+    notes: Mounts to rear of 36 mm round NEMA14 pancake extruder motors
+sources:
+  - type: datasheet
+    title: Mellow FLY docs - FLY-SHT36 V3 product page
+    url: https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3
+    accessed: "2026-12-01"
+    notes: "RP2040 dual-core ARM Cortex-M0+ @ 133 MHz, onboard TMC2209, onboard LIS2DW accelerometer (Max V3 adds LDC1612), CAN/RS232 mode via XT30(2+2) + USB-C boot/flash port, DC 12V-24V, external dimensions 51.27 x 36.26 mm, 43.84 mm 2x M3 mounting hole spacing, heater, thermistor, 2x fan, probe/endstop, RGB headers. Bare board mass ~12.5 g community reported."
 tags:
   - toolhead-board
   - canbus
@@ -17,22 +41,6 @@ tags:
   - rp2040
   - tmc2209
   - lis2dw
-verification: datasheet
-specs:
-  board_type: toolhead_board
-  mcu: RP2040
-  bus: can
-  onboard_driver: TMC2209
-  onboard_accel: LIS2DW
-relations:
-  - rel: compatible_with
-    target_id: components/drivers/trinamic-tmc2209
-    notes: Onboard TMC2209 extruder driver
-sources:
-  - type: datasheet
-    title: Mellow FLY docs - FLY-SHT36 V3 product page
-    url: https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3
-    accessed: "2026-11-26"
-    notes: "mcu (Raspberry Pi rp2040, dual-core ARM Cortex-M0+ @ 133MHz); onboard_driver (Onboard TMC2209); onboard_accel (onboard sensors LIS2DW; the Max V3 additionally has an LDC1612); bus (supports CAN mode and RS232 mode; the Type-C port is used to enter boot mode for firmware updates); input DC12V-24V."
-notes: "CAN toolhead board for 36 mm extruder motors; it can alternatively run over RS232, and the USB Type-C port is documented for firmware flashing. The product-parameter list on Mellow's page is shared across the SHT36 V3 / Plus V3 / Max V3 family. Dimensions, mounting pattern and mass are not stated on the page."
-updated: "2026-11-26"
+  - nema14
+notes: Compact 36 mm CAN/RS232 toolhead board (51.27 x 36.26 mm, 43.84 mm 2x M3 mounting spacing) for rear NEMA14 pancake extruder motors. Features RP2040, TMC2209, onboard LIS2DW accelerometer, XT30(2+2) CAN+24V, USB-C boot port, heater, thermistor, dual fan, probe, and RGB headers.
+updated: "2026-12-01"

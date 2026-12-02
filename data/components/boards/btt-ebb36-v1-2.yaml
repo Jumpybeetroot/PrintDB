@@ -1,5 +1,5 @@
-id: components/boards/btt-ebb36-v1-2
 schema_version: 1
+id: components/boards/btt-ebb36-v1-2
 record_type: component
 category: boards
 name: BigTreeTech EBB36 CAN v1.2
@@ -8,13 +8,8 @@ model: EBB36 v1.2
 aliases:
   - BTT EBB36
   - EBB36 CAN
-tags:
-  - toolhead-board
-  - canbus
-  - tmc2209
-  - adxl345
-  - voron
-verification: community_reported
+  - EBB36 v1.2
+verification: datasheet
 field_provenance:
   mass_g: community_reported
 specs:
@@ -23,17 +18,28 @@ specs:
   bus: usb_can
   onboard_driver: TMC2209
   onboard_accel: ADXL345
-  mount_pattern: NEMA14-36mm
+  mount_pattern: NEMA14-36mm (43.85 mm 2x M3)
   mass_g: 12.0
 relations:
   - rel: compatible_with
     target_id: components/motors/ldo-36sth20-1004ahg
     notes: Mounts directly to the rear of 36 mm round NEMA14 pancake extruder motors
+  - rel: compatible_with
+    target_id: components/drivers/trinamic-tmc2209
+    notes: Onboard TMC2209 UART extruder driver
 sources:
   - type: github
     title: BigTreeTech EBB36 v1.2 Official Hardware Repository & Manual
     url: https://github.com/bigtreetech/EBB
-    accessed: "2026-11-26"
-    notes: STM32G0B1 MCU, onboard TMC2209 UART extruder driver, onboard ADXL345 SPI accelerometer, USB/CAN interface. Bare board mass reported ~10-15 g (12.0 g nominal midpoint pending scale weigh-in).
-notes: Compact 36 mm circular CAN/USB toolhead MCU board widely paired with Sherpa Mini, Orbiter, and Clockwork 2 extruders.
-updated: "2026-11-26"
+    accessed: "2026-12-01"
+    notes: "Official dimensions 51.5 x 37.0 mm, 43.85 mm 2x M3 mounting hole spacing, STM32G0B1CBT6 MCU, onboard TMC2209 UART driver, onboard ADXL345 SPI accelerometer, XT30(2+2) CAN+24V umbilical, USB-C, heater terminal, thermistor, 2x fan, probe/endstop, RGB headers. Bare board mass ~12.0 g community reported."
+tags:
+  - toolhead-board
+  - canbus
+  - usb
+  - tmc2209
+  - adxl345
+  - nema14
+  - voron
+notes: Compact 36 mm circular CAN/USB toolhead MCU board (51.5 x 37.0 mm, 43.85 mm 2x M3 ears) for rear NEMA14 pancake extruder mounting (Sherpa, Orbiter, G2E, CW2). Features STM32G0B1CBT6, TMC2209, ADXL345, XT30(2+2) CAN+24V, USB-C, heater, thermistor, dual fan, probe, and RGB headers.
+updated: "2026-12-01"

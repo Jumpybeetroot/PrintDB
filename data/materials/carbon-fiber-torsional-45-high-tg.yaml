@@ -42,6 +42,15 @@ sources:
   url: https://github.com/Brazuka-1/Carbonara_CF_tube
   accessed: '2026-11-26'
   notes: Synced from PrintSim MATERIAL_CATALOG (carbon_fiber_torsional_45).
-notes: Engineering properties for Carbon Fiber Tube — +/-45/0 Torsional High-Tg (Carbonara / T700) (E = 87000.0
-  MPa, rho = 1.56 g/cm^3).
-updated: '2026-11-26'
+- type: measurement
+  title: Monolith Discord Carbonara Thread — Brazuka confirms bidirectional woven layup
+  url: https://discord.com/channels/1227971059764953230/1232628655595847720/1469422955057516771
+  accessed: '2026-12-01'
+  notes: 'Brazuka (2026-02-06) confirmed Carbonara is bidirectional woven; combined with PrintSim 11-machine shaper sensitivity (2026-12-01), real machines require G >= 12-18 GPa (+/-45 plies) and E_x >= 62-65 GPa.'
+- type: datasheet
+  title: West3D Carbonara Product Specification
+  url: https://west3d.com/products/carbonara-carbon-fiber-x-beam-for-voron-3d-printers
+  accessed: '2026-12-01'
+  notes: Multiple layers of woven carbon fiber with a 0/90 3K 2x2 twill cosmetic top layer and 130 C resin.
+notes: 'Engineering properties for Carbon Fiber Tube — +/-45/0 Torsional High-Tg (Carbonara / T700) (E = 87000.0 MPa, G = 15700.0 MPa, rho = 1.56 g/cm^3). Density, Tg (125 C onset), and thermal torsion retention (100% @ 100 C, 92.3% @ 110 C) are measured; elastic constants (E_x, G_xy, e2_ratio) are CLT-estimated because Brazuka/vendors have not published the exact ply-by-ply schedule. Brazuka and West3D confirm multi-layer bidirectional woven carbon fiber (0/90 3K 2x2 twill outer cosmetic ply, mandrel-wrapped and closed-mold oven-cured). PrintSim sensitivity testing across 11 measured Carbonara machines (2026-12-01) confirms high torsional shear modulus (G >= 12-18 GPa, i.e., +/-45 plies present; pure 0/90 G = 5 GPa underpredicts stiff Monolith 300 Y-shaper by 2.1-3.7%) and shows current 87/15.7 GPa (4.45% MAPE) and a bidirectional woven hybrid 65/12.0 GPa (e2 = 0.85, 4.51% MAPE) are statistically tied within 0.06 pp.'
+updated: '2026-12-01'

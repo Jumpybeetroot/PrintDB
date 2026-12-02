@@ -1,0 +1,40 @@
+schema_version: 1
+id: materials/rubberized-cork-gasket
+record_type: material
+category: materials
+name: Rubberized Cork Gasket (Nitrile-Bonded, ASTM F104)
+manufacturer: Generic
+aliases:
+  - Cork-Rubber
+  - Nitrile Cork Gasket
+  - Neoprene Cork
+verification: datasheet
+updated: "2026-12-01"
+tags:
+  - elastomer
+  - cork
+  - gasket
+  - panels
+  - damping
+notes: >
+  Nitrile/neoprene-bonded cork composition sheet gasket (ASTM F104 F225000 / Amorim Corkcomposites).
+  Higher compressive/shear modulus and friction coefficient than foam tapes with moderate
+  compressibility (20-35%) and strong vibration damping under bolted panel preload.
+sources:
+  - title: ASTM F104 F225000 / Amorim Nitrile-Bonded Cork-Rubber Gasket Datasheet
+    type: datasheet
+    url: https://www.amorimcorkcomposites.com/
+    accessed: "2026-12-01"
+    notes: "Density 0.72 g/cm3, compressibility 25-35% at 2.8 MPa, recovery >=75%, nominal E ~24 MPa, G ~8.5 MPa, k 0.075 W/mK, loss factor ~0.24-0.28."
+specs:
+  material_class: composite
+  polymer_or_alloy: Nitrile-Bonded Cork Composition (ASTM F104 F225000)
+  density_g_per_cm3: 0.72
+  tensile_modulus_mpa: 24.0
+  shear_modulus_mpa: 8.5
+  poissons_ratio: 0.35
+  yield_strength_mpa: 2.8
+  thermal_conductivity_w_per_mk: 0.075
+  specific_heat_j_per_kgk: 1800.0
+  cte_um_per_mk: 80.0
+  damping_ratio: 0.13

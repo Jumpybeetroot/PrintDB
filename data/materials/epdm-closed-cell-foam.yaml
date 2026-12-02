@@ -1,0 +1,38 @@
+schema_version: 1
+id: materials/epdm-closed-cell-foam
+record_type: material
+category: materials
+name: Closed-Cell EPDM Foam Gasket (ASTM D1056 2A2)
+manufacturer: Generic
+aliases:
+  - EPDM Foam Tape
+  - ASTM D1056 2A2
+verification: datasheet
+updated: "2026-12-01"
+tags:
+  - elastomer
+  - foam
+  - gasket
+  - panels
+  - damping
+notes: >
+  Medium-firm closed-cell EPDM sponge/foam sealing tape (ASTM D1056 2A2/2A3, 25% CFD ~40-60 kPa).
+  Standard Voron/enclosure perimeter gasket strip; compresses 40-65% when bolted panels are cranked down.
+sources:
+  - title: ASTM D1056 2A2/2A3 Closed-Cell EPDM Sponge Rubber Reference
+    type: datasheet
+    url: https://www.astm.org/d1056-20.html
+    accessed: "2026-12-01"
+    notes: "25% compression force deflection 35-63 kPa (~0.24 MPa nominal unconfined modulus, G ~0.085 MPa), density 0.14 g/cm3, k 0.042 W/mK, viscoelastic loss factor ~0.25-0.30."
+specs:
+  material_class: polymer
+  polymer_or_alloy: Closed-Cell EPDM Sponge Rubber (ASTM D1056 2A2)
+  density_g_per_cm3: 0.14
+  tensile_modulus_mpa: 0.24
+  shear_modulus_mpa: 0.085
+  poissons_ratio: 0.30
+  yield_strength_mpa: 0.40
+  thermal_conductivity_w_per_mk: 0.042
+  specific_heat_j_per_kgk: 1600.0
+  cte_um_per_mk: 160.0
+  damping_ratio: 0.15

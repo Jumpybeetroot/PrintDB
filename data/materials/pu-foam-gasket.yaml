@@ -1,0 +1,40 @@
+schema_version: 1
+id: materials/pu-foam-gasket
+record_type: material
+category: materials
+name: Polyurethane (PU) Foam Gasket Tape
+manufacturer: Generic
+aliases:
+  - PU Foam
+  - Poron Urethane Foam
+  - Polyurethane Sealing Tape
+verification: datasheet
+updated: "2026-12-01"
+tags:
+  - elastomer
+  - foam
+  - gasket
+  - panels
+  - damping
+notes: >
+  Soft open/microcellular polyurethane foam gasket strip (e.g. Poron 4701-30 / soft PU weatherstrip).
+  Compresses easily (50-75%) when bolted structural panels are cranked down; low shear stiffness,
+  high viscoelastic damping, and good thermal sealing.
+sources:
+  - title: Rogers PORON 4701-30 / Microcellular Polyurethane Foam Datasheet
+    type: datasheet
+    url: https://www.rogerscorp.com/
+    accessed: "2026-12-01"
+    notes: "25% CFD 14-35 kPa (~0.09 MPa nominal unconfined modulus, G ~0.032 MPa), density 0.09-0.24 g/cm3 (nominal soft tape 0.09 g/cm3), k 0.038 W/mK, viscoelastic loss factor ~0.34."
+specs:
+  material_class: polymer
+  polymer_or_alloy: Microcellular Polyurethane Foam (PU)
+  density_g_per_cm3: 0.09
+  tensile_modulus_mpa: 0.09
+  shear_modulus_mpa: 0.032
+  poissons_ratio: 0.20
+  yield_strength_mpa: 0.25
+  thermal_conductivity_w_per_mk: 0.038
+  specific_heat_j_per_kgk: 1500.0
+  cte_um_per_mk: 150.0
+  damping_ratio: 0.17

@@ -1,5 +1,5 @@
-id: components/sensors/beacon-rev-h
 schema_version: 1
+id: components/sensors/beacon-rev-h
 record_type: component
 category: sensors
 name: Beacon Probe Rev H
@@ -7,21 +7,21 @@ manufacturer: Beacon3D
 model: Rev H
 aliases:
   - Beacon Rev H
+  - Beacon RevH Normal
+  - Beacon RevH Low-Profile
   - Beacon Contact
   - Beacon Eddy Probe
-tags:
-  - probe
-  - eddy-current
-  - accelerometer
-  - usb
-  - lightweight
 verification: datasheet
+field_provenance: {}
 specs:
   sensor_type: probe
   interface: usb
   kalico_sensor_type: beacon
-  max_temp_c: 110.0
   mass_g: 3.3
+  max_temp_c: 110.0
+  min_temp_c: null
+  nominal_resistance_ohm: null
+  beta_k: null
 relations:
   - rel: governed_by
     target_id: references/dynamics/input-shaping-zv-mzv-ei
@@ -30,7 +30,14 @@ sources:
   - type: product_page
     title: Beacon3D Rev H Official Technical Specifications
     url: https://beacon3d.com/
-    accessed: "2026-11-26"
-    notes: Official mass 3.3 g, USB interface, eddy-current surface scanner with contact probing and onboard accelerometer.
-notes: Ultralight USB eddy-current bed scanner and contact probe with integrated accelerometer.
-updated: "2026-11-26"
+    accessed: "2026-12-01"
+    notes: "Official mass 3.3 g, planar board dimensions 38.0 x 27.5 mm, 31.6 mm 2x M3 mounting hole spacing, USB interface (Normal vertical/top cable exit and Low-Profile flush rear cable exit), 2.6-3.0 mm nominal nozzle-to-coil Z recess, max operating temp 110 C, onboard high-temperature accelerometer and Contact probing."
+tags:
+  - probe
+  - eddy-current
+  - accelerometer
+  - usb
+  - lightweight
+  - contact-probe
+notes: Ultralight (3.3 g) USB eddy-current bed scanner and contact probe with integrated accelerometer. Planar 38.0 x 27.5 mm PCB/coil envelope with 31.6 mm 2x M3 mounting holes; offered in Normal (StealthBurner/Annex) and Low-Profile (VzBoT/RatRig/K3) cable orientations; nominal 2.6-3.0 mm Z recess above nozzle tip.
+updated: "2026-12-01"
