@@ -20,21 +20,44 @@ specs:
   density_g_per_cm3: 1.07
   tensile_modulus_mpa: 2200.0
   flexural_modulus_mpa: 2200.0
+  poissons_ratio: 0.35
   hd_temp_c: 96.0
   glass_transition_c: 100.0
   print_temp_c: 250.0
   thermal_conductivity_w_per_mk: 0.17
   specific_heat_j_per_kgk: 1400.0
   cte_um_per_mk: 88.0
+  tait_pvt:
+    b5_k: 373.15
+    b6_k_per_pa: 2.300e-7
+    b1m_m3_per_kg: 9.570e-4
+    b2m_m3_per_kgk: 6.350e-7
+    b3m_pa: 2.750e+8
+    b4m_per_k: 2.850e-3
+    b1s_m3_per_kg: 9.570e-4
+    b2s_m3_per_kgk: 2.980e-7
+    b3s_pa: 2.350e+8
+    b4s_per_k: 4.000e-3
 relations:
   - rel: governed_by
     target_id: references/thermal/hotend-lumped-thermal-model
     notes: Thermal properties for enclosed high-temp extrusion and Kalico MPC
+  - rel: governed_by
+    target_id: references/thermal/thermal-properties-vs-temperature-pvt
+    notes: Two-domain Tait pvT equation for amorphous SAN-matrix ASA melt density and bulk modulus
+  - rel: related_to
+    target_id: materials/generic-abs
+    notes: ASA shares the styrene-acrylonitrile (SAN) continuous matrix with ABS, substituting acrylic rubber for polybutadiene
 sources:
   - type: datasheet
     title: Standard Acrylonitrile Styrene Acrylate (ASA) Engineering Property Reference
     url: https://www.matweb.com/
     accessed: "2026-11-26"
     notes: Representative bulk ASA properties; closely matches ABS stiffness and heat resistance with improved UV stability.
-notes: Standard enclosed-printer structural filament alongside ABS for toolheads and gantry brackets.
-updated: "2026-11-26"
+  - type: paper
+    title: "Zoller & Walsh (1995), Standard Pressure-Volume-Temperature Data for Polymers & Kazmer et al. (2021) SAN/styrenic Tait baseline"
+    url: https://par.nsf.gov/servlets/purl/10274466
+    accessed: "2026-12-03"
+    notes: Representative amorphous SAN-matrix ASA two-domain Tait PVT set anchored to ASA Tg (373.15 K) and solid density (1070 kg/m^3 at 25 C, 0 Pa; melt K_bulk = 1945 MPa at 260 C, 0 Pa; amorphous so b7-b9 = 0).
+notes: Standard enclosed-printer structural filament alongside ABS for toolheads and gantry brackets. Two-domain Tait pvT block reflects the SAN continuous phase shared with ABS adjusted for acrylic elastomer density (1.07 g/cm^3) and Tg (100 C).
+updated: "2026-12-03"

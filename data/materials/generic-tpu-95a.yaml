@@ -5,19 +5,20 @@ category: materials
 name: TPU 95A (Flexible Elastomer Filament)
 manufacturer: Generic
 aliases:
-- TPU 95A
-- Thermoplastic Polyurethane 95A
+  - TPU 95A
+  - Thermoplastic Polyurethane 95A
 tags:
-- filament
-- tpu
-- flexible
-- elastomer
+  - filament
+  - tpu
+  - flexible
+  - elastomer
 verification: datasheet
 specs:
   material_class: filament
   polymer_or_alloy: TPU 95A
   density_g_per_cm3: 1.21
   tensile_modulus_mpa: 26.0
+  poissons_ratio: 0.485
   glass_transition_c: -35.0
   melt_temp_c: 165.0
   print_temp_c: 230.0
@@ -25,15 +26,34 @@ specs:
   power_law_index_ratio: 0.48
   thermal_conductivity_w_per_mk: 0.19
   specific_heat_j_per_kgk: 1950.0
+  tait_pvt:
+    b5_k: 438.15
+    b6_k_per_pa: 1.200e-7
+    b1m_m3_per_kg: 8.650e-4
+    b2m_m3_per_kgk: 6.400e-7
+    b3m_pa: 1.350e+8
+    b4m_per_k: 4.100e-3
+    b1s_m3_per_kg: 8.650e-4
+    b2s_m3_per_kgk: 2.750e-7
+    b3s_pa: 2.100e+8
+    b4s_per_k: 3.800e-3
 relations:
-- rel: governed_by
-  target_id: references/thermal/polymer-extrusion-rheology-graetz
-  notes: Low modulus and high melt viscosity limit volumetric flow and require short direct-drive paths.
+  - rel: governed_by
+    target_id: references/thermal/polymer-extrusion-rheology-graetz
+    notes: Low modulus and high melt viscosity limit volumetric flow and require short direct-drive paths.
+  - rel: governed_by
+    target_id: references/thermal/thermal-properties-vs-temperature-pvt
+    notes: Two-domain Tait pvT equation for Shore 95A TPU melt and confined elastomer bulk modulus
 sources:
-- type: datasheet
-  title: Generic 95A Shore Hardness TPU Filament Thermal & Rheology Reference
-  url: https://www.matweb.com/
-  accessed: '2026-11-26'
-  notes: Synced from PrintSim FILAMENT_CATALOG (tpu_95a).
-notes: Flexible 95A thermoplastic polyurethane filament for vibration-damping feet, gaskets, and flexible parts.
-updated: '2026-11-26'
+  - type: datasheet
+    title: Generic 95A Shore Hardness TPU Filament Thermal & Rheology Reference (NinjaTek Cheetah 95A / PolyFlex TPU95)
+    url: https://www.matweb.com/
+    accessed: "2026-11-26"
+    notes: Synced from PrintSim FILAMENT_CATALOG (tpu_95a); NinjaTek Cheetah 95A tensile modulus 26 MPa (ASTM D638), PolyFlex TPU95 29-33.6 MPa.
+  - type: paper
+    title: "Zoller & Walsh (1995), Standard Pressure-Volume-Temperature Data for Polymers — Polyurethane Elastomer PVT Range"
+    url: https://www.taylorfrancis.com/books/mono/10.1201/9780203738849/standard-pressure-volume-temperature-data-polymers-paul-zoller-david-walsh
+    accessed: "2026-12-03"
+    notes: Representative Shore 95A ester/ether TPU two-domain Tait PVT set anchored to hard-segment melt transition (b5 = 438.15 K = 165 C) and solid density (1210 kg/m^3 at 25 C, 0 Pa; melt K_bulk = 1157 MPa at 230 C, 0 Pa).
+notes: Flexible 95A thermoplastic polyurethane filament for vibration-damping feet, gaskets, and flexible parts. Two-domain Tait pvT block characterizes both melt compressibility at 210-240 C and near-incompressible solid bulk modulus (~2 GPa) under radial guide confinement.
+updated: "2026-12-03"

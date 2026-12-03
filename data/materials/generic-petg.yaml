@@ -17,21 +17,41 @@ specs:
   density_g_per_cm3: 1.27
   tensile_modulus_mpa: 2100.0
   flexural_modulus_mpa: 2100.0
+  poissons_ratio: 0.38
   hd_temp_c: 70.0
   glass_transition_c: 80.0
   print_temp_c: 240.0
   thermal_conductivity_w_per_mk: 0.2
   specific_heat_j_per_kgk: 1200.0
   cte_um_per_mk: 60.0
+  tait_pvt:
+    b5_k: 353.15
+    b6_k_per_pa: 2.000e-7
+    b1m_m3_per_kg: 8.040e-4
+    b2m_m3_per_kgk: 5.850e-7
+    b3m_pa: 1.680e+8
+    b4m_per_k: 4.450e-3
+    b1s_m3_per_kg: 8.040e-4
+    b2s_m3_per_kgk: 3.000e-7
+    b3s_pa: 2.450e+8
+    b4s_per_k: 4.100e-3
 relations:
   - rel: governed_by
     target_id: references/thermal/hotend-lumped-thermal-model
     notes: Density (1.27 g/cm^3) and specific heat (1200 J/(kg*K)) for hotend melt power and Kalico MPC
+  - rel: governed_by
+    target_id: references/thermal/thermal-properties-vs-temperature-pvt
+    notes: Two-domain Tait pvT equation for amorphous glycol-modified polyester melt density and bulk modulus
 sources:
   - type: datasheet
     title: Standard Glycol-Modified PET (PETG) Engineering Property Reference
     url: https://www.matweb.com/
     accessed: "2026-11-26"
     notes: Representative bulk PETG thermal and mechanical properties.
-notes: Chemical-resistant amorphous copolyester filament suitable for unenclosed printer parts.
-updated: "2026-11-26"
+  - type: paper
+    title: "Zoller & Walsh (1995), Standard Pressure-Volume-Temperature Data for Polymers, Technomic Publishing, Lancaster, PA"
+    url: https://www.taylorfrancis.com/books/mono/10.1201/9780203738849/standard-pressure-volume-temperature-data-polymers-paul-zoller-david-walsh
+    accessed: "2026-12-03"
+    notes: Amorphous polyester / glycol-modified PET representative two-domain Tait PVT parameter range (b5 = 353.15 K = Tg; gives 1270 kg/m^3 at 25 C and melt K_bulk = 902 MPa at 245 C, 0 Pa; amorphous so b7-b9 = 0).
+notes: Chemical-resistant amorphous copolyester filament suitable for unenclosed printer parts. Two-domain Tait pvT set captures amorphous PETG melt compressibility consistent with Zoller & Walsh (1995) amorphous polyester dilatometry and generic Moldflow PETG ranges.
+updated: "2026-12-03"

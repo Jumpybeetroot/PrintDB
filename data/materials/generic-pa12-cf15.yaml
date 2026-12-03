@@ -5,14 +5,14 @@ category: materials
 name: PA12-CF15 (Carbon-Fiber Nylon 12 Filament)
 manufacturer: Generic
 aliases:
-- PA12-CF
-- PA12-CF15
-- Nylon CF
+  - PA12-CF
+  - PA12-CF15
+  - Nylon CF
 tags:
-- filament
-- pa12-cf
-- carbon-fiber
-- structural
+  - filament
+  - pa12-cf
+  - carbon-fiber
+  - structural
 verification: datasheet
 specs:
   material_class: filament
@@ -33,69 +33,65 @@ specs:
   bed_temp_c: 100.0
   melt_temp_c: 178.0
   power_law_index_ratio: 0.44
+  tait_pvt:
+    b5_k: 428.18
+    b6_k_per_pa: 2.390e-7
+    b1m_m3_per_kg: 1.0125e-3
+    b2m_m3_per_kgk: 7.521e-7
+    b3m_pa: 9.062e+7
+    b4m_per_k: 2.876e-3
+    b1s_m3_per_kg: 9.678e-4
+    b2s_m3_per_kgk: 4.643e-7
+    b3s_pa: 1.575e+8
+    b4s_per_k: 1.740e-3
 relations:
-- rel: governed_by
-  target_id: references/materials_mechanics/gantry-beam-deflection
-  notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
-- rel: governed_by
-  target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
-  notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
-- rel: related_to
-  target_id: materials/polymaker-fiberon-pa12-cf10
-  notes: 'Source of tensile_modulus_mpa and z_modulus_ratio. Fiberon PA12-CF10 TDS V1.1, dry
-    (annealed 100 C, 16 h), ISO 527: Young''s modulus X-Y 3311.2 MPa, Z 1806.6 MPa, Z / X-Y = 0.55.'
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Modulus, density, and CTE govern structural stiffness, specific stiffness, and thermal bow.
+  - rel: governed_by
+    target_id: references/materials_mechanics/mahieux-reifsnider-polymer-temp
+    notes: Temperature-dependent modulus softening E(T), HDT, and sustained-load creep behavior.
+  - rel: governed_by
+    target_id: references/thermal/thermal-properties-vs-temperature-pvt
+    notes: Two-domain Tait pvT equation for PA12 matrix scaled for 15 wt% carbon fiber volume fraction via Reuss compressibility mixture
+  - rel: related_to
+    target_id: materials/polymaker-fiberon-pa12-cf10
+    notes: "Source of tensile_modulus_mpa and z_modulus_ratio. Fiberon PA12-CF10 TDS V1.1, dry (annealed 100 C, 16 h), ISO 527: Young's modulus X-Y 3311.2 MPa, Z 1806.6 MPa, Z / X-Y = 0.55."
 sources:
-- type: datasheet
-  title: Polymaker Fiberon PA12-CF15 & MyTechFun Conditioned TDS
-  url: https://polymaker.com/
-  accessed: '2026-11-26'
-  notes: Synced from PrintSim MATERIAL_CATALOG (pa12_cf_printed). Polymaker sells no Fiberon PA12-CF15
-    (its PA12 grade is Fiberon PA12-CF10), so this entry records where the remaining fields came from;
-    it is not a datasheet for them. It is no longer the source of tensile_modulus_mpa (was 6200 MPa).
-- type: datasheet
-  title: Fiberon PA12-CF10 Technical Data Sheet V1.1 (EN)
-  url: https://fiberon.polymaker.com/wp-content/uploads/TDS_FIBERON-PA12-CF10_V1.1_EN.pdf
-  accessed: '2026-11-29'
-  notes: 'Source of tensile_modulus_mpa and z_modulus_ratio. Mechanical properties - dry status (all
-    specimens annealed at 100 C for 16 h), ISO 527 / GB/T 1040: Young''s modulus X-Y 3311.2 +/- 134.9
-    MPa, Z 1806.6 +/- 145.7 MPa, ratio 0.546. Wet status (48 h in 60 C water, 2.92 % moisture): 3131.7 /
-    1622.0 MPa, ratio 0.518. Printed at 300 C, 100 % infill, 2 shells. Values as recorded on
-    materials/polymaker-fiberon-pa12-cf10.'
-- type: datasheet
-  title: Bambu Filament Technical Data Sheet V3.0 - PAHT-CF (University of Waterloo RPC copy)
-  url: https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf
-  accessed: '2026-11-29'
-  notes: 'Cross-check only. Dry state, specimens annealed and dried at 80 C for 12 h, 100 % infill,
-    ISO 527 / GB/T 1040: Young''s modulus X-Y 3860 +/- 230 MPa, Z 2180 +/- 130 MPa, ratio 0.565
-    (TDS V2.0 gives the same pair). Composition "PA 12 and other long-chain PA, carbon fiber" with
-    Tm 225 C and Tg 70 C, so it is a PA12 blend rather than PA12; CF content not stated.'
-- type: datasheet
-  title: Filalab PA12 CF15 Technical Data Sheet (last updated 2025-01-03)
-  url: https://www.materialpro3d.cz/user/related_files/filalab-pa12-cf15-technical-data-sheet.pdf
-  accessed: '2026-11-29'
-  notes: 'Cross-check only. 15 % CF PA12, ISO 527 tensile modulus 3650 MPa "as printed" (1 mm/min),
-    tensile strength 50 MPa, density 1.05 g/cm^3. No print orientation and no Z value.'
-- type: datasheet
-  title: Fiberlogy Nylon PA12+CF15 Technical Data Sheet (last update 2025-05-20)
-  url: https://fiberlogy.com/app/uploads/2026/05/FIBERLOGY_NYLONPA12CF15_TDS.pdf
-  accessed: '2026-11-29'
-  notes: 'Not used. ISO 527 tensile modulus 7300 MPa, tensile strength 120 MPa, density 1.07 g/cm^3,
-    Tm 178 C. The sheet does not say whether specimens were printed or moulded, gives no orientation
-    and no Z value; its HDT (170 / 150 C) and Charpy (75 / 15 kJ/m^2) equal the Spectrum PA12 CF15
-    sheet, which suggests shared compound data.'
-- type: datasheet
-  title: Spectrum Filaments PA12 CF15 Technical Data Sheet (preparation date 2024-10-05)
-  url: https://spectrumfilaments.com/wp-content/uploads/2024/11/en_tds_spectrum_pa12_cf15.pdf
-  accessed: '2026-11-29'
-  notes: 'Not used. ISO 527-1/2 tensile modulus 8000 MPa, tensile stress at break 125 MPa, density
-    1.07 g/cm^3. No specimen type, orientation or Z value.'
-notes: Engineering properties for a printed PA12 carbon-fibre filament (E = 3311.2 MPa, rho = 1.18 g/cm^3).
-  No 15 % CF PA12 sheet found publishes X-Y and Z moduli from printed specimens (Fiberlogy 7300 and Spectrum
-  8000 MPa give no specimen type; Filalab 3650 MPa as printed gives no orientation), so tensile_modulus_mpa
-  and z_modulus_ratio both come from Polymaker Fiberon PA12-CF10 TDS V1.1, the PA12 carbon-fibre grade
-  whose sheet gives both from one dry, annealed specimen series (3311.2 / 1806.6 MPa). It has 10 % CF, not
-  15 %. Bambu PAHT-CF, a PA12 blend, gives 3860 / 2180 MPa (0.565) and Filalab PA12 CF15 3650 MPa X-Y, so
-  printed PA12-CF sits near 3.3-3.9 GPa in-plane. The previous 6200 MPa matched no datasheet. Moisture is
-  not in the modulus; Fiberon's wet column is 5 % lower in X-Y and 10 % lower in Z. Density 1.18 g/cm^3
-  is above every PA12-CF sheet cited here (1.05-1.07 g/cm^3) and is unchanged pending its own source.
-updated: '2026-11-29'
+  - type: datasheet
+    title: Polymaker Fiberon PA12-CF15 & MyTechFun Conditioned TDS
+    url: https://polymaker.com/
+    accessed: "2026-11-26"
+    notes: Synced from PrintSim MATERIAL_CATALOG (pa12_cf_printed). Polymaker sells no Fiberon PA12-CF15 (its PA12 grade is Fiberon PA12-CF10), so this entry records where the remaining fields came from; it is not a datasheet for them. It is no longer the source of tensile_modulus_mpa (was 6200 MPa).
+  - type: datasheet
+    title: Fiberon PA12-CF10 Technical Data Sheet V1.1 (EN)
+    url: https://fiberon.polymaker.com/wp-content/uploads/TDS_FIBERON-PA12-CF10_V1.1_EN.pdf
+    accessed: "2026-11-29"
+    notes: "Source of tensile_modulus_mpa and z_modulus_ratio. Mechanical properties - dry status (all specimens annealed at 100 C for 16 h), ISO 527 / GB/T 1040: Young's modulus X-Y 3311.2 +/- 134.9 MPa, Z 1806.6 +/- 145.7 MPa, ratio 0.546. Wet status (48 h in 60 C water, 2.92 % moisture): 3131.7 / 1622.0 MPa, ratio 0.518. Printed at 300 C, 100 % infill, 2 shells. Values as recorded on materials/polymaker-fiberon-pa12-cf10."
+  - type: datasheet
+    title: Bambu Filament Technical Data Sheet V3.0 - PAHT-CF (University of Waterloo RPC copy)
+    url: https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf
+    accessed: "2026-11-29"
+    notes: "Cross-check only. Dry state, specimens annealed and dried at 80 C for 12 h, 100 % infill, ISO 527 / GB/T 1040: Young's modulus X-Y 3860 +/- 230 MPa, Z 2180 +/- 130 MPa, ratio 0.565 (TDS V2.0 gives the same pair). Composition \"PA 12 and other long-chain PA, carbon fiber\" with Tm 225 C and Tg 70 C, so it is a PA12 blend rather than PA12; CF content not stated."
+  - type: datasheet
+    title: Filalab PA12 CF15 Technical Data Sheet (last updated 2025-01-03)
+    url: https://www.materialpro3d.cz/user/related_files/filalab-pa12-cf15-technical-data-sheet.pdf
+    accessed: "2026-11-29"
+    notes: "Cross-check only. 15 % CF PA12, ISO 527 tensile modulus 3650 MPa \"as printed\" (1 mm/min), tensile strength 50 MPa, density 1.05 g/cm^3. No print orientation and no Z value."
+  - type: datasheet
+    title: Fiberlogy Nylon PA12+CF15 Technical Data Sheet (last update 2025-05-20)
+    url: https://fiberlogy.com/app/uploads/2026/05/FIBERLOGY_NYLONPA12CF15_TDS.pdf
+    accessed: "2026-11-29"
+    notes: "Not used. ISO 527 tensile modulus 7300 MPa, tensile strength 120 MPa, density 1.07 g/cm^3, Tm 178 C. The sheet does not say whether specimens were printed or moulded, gives no orientation and no Z value; its HDT (170 / 150 C) and Charpy (75 / 15 kJ/m^2) equal the Spectrum PA12 CF15 sheet, which suggests shared compound data."
+  - type: datasheet
+    title: Spectrum Filaments PA12 CF15 Technical Data Sheet (preparation date 2024-10-05)
+    url: https://spectrumfilaments.com/wp-content/uploads/2024/11/en_tds_spectrum_pa12_cf15.pdf
+    accessed: "2026-11-29"
+    notes: "Not used. ISO 527-1/2 tensile modulus 8000 MPa, tensile stress at break 125 MPa, density 1.07 g/cm^3. No specimen type, orientation or Z value."
+  - type: paper
+    title: "Grilamid L20G Polyamide 12 Two-Domain Tait PVT Dataset (FNR Biopolymers / Moldflow PA12 Database) with 15 wt% Carbon Fiber Reuss Scaling"
+    url: https://www.fnr.de/
+    accessed: "2026-12-03"
+    notes: "Neat PA12 Grilamid L20G melt Tait constants (b5 = 428.18 K, b6 = 2.390e-7 K/Pa, b1m = 1.0920e-3 m^3/kg, b2m = 8.849e-7 m^3/(kg*K), b3m = 8.237e7 Pa, b4m = 2.876e-3 /K) adjusted for 15 wt% (~9.1 vol%) incompressible carbon fiber via Reuss rule of mixtures (b3m_comp = b3m / (1 - phi_cf) = 9.062e7 Pa; K_bulk = 697 MPa at 285 C, 0 Pa)."
+notes: Engineering properties for a printed PA12 carbon-fibre filament (E = 3311.2 MPa, rho = 1.18 g/cm^3). No 15 % CF PA12 sheet found publishes X-Y and Z moduli from printed specimens (Fiberlogy 7300 and Spectrum 8000 MPa give no specimen type; Filalab 3650 MPa as printed gives no orientation), so tensile_modulus_mpa and z_modulus_ratio both come from Polymaker Fiberon PA12-CF10 TDS V1.1, the PA12 carbon-fibre grade whose sheet gives both from one dry, annealed specimen series (3311.2 / 1806.6 MPa). It has 10 % CF, not 15 %. Bambu PAHT-CF, a PA12 blend, gives 3860 / 2180 MPa (0.565) and Filalab PA12 CF15 3650 MPa X-Y, so printed PA12-CF sits near 3.3-3.9 GPa in-plane. The previous 6200 MPa matched no datasheet. Moisture is not in the modulus; Fiberon's wet column is 5 % lower in X-Y and 10 % lower in Z. Density 1.18 g/cm^3 is above every PA12-CF sheet cited here (1.05-1.07 g/cm^3) and is unchanged pending its own source. Two-domain Tait pvT parameters derive from neat PA12 (Grilamid L20G) adjusted for 15 wt% carbon fiber via Reuss compressibility scaling.
+updated: "2026-12-03"

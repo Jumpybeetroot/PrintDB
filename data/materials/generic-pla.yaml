@@ -18,21 +18,41 @@ specs:
   density_g_per_cm3: 1.24
   tensile_modulus_mpa: 3500.0
   flexural_modulus_mpa: 3600.0
+  poissons_ratio: 0.36
   hd_temp_c: 55.0
   glass_transition_c: 60.0
   print_temp_c: 210.0
   thermal_conductivity_w_per_mk: 0.13
   specific_heat_j_per_kgk: 1800.0
   cte_um_per_mk: 68.0
+  tait_pvt:
+    b5_k: 348.15
+    b6_k_per_pa: 9.547e-8
+    b1m_m3_per_kg: 8.260e-4
+    b2m_m3_per_kgk: 8.503e-7
+    b3m_pa: 1.628e+8
+    b4m_per_k: 6.220e-3
+    b1s_m3_per_kg: 8.210e-4
+    b2s_m3_per_kgk: 4.469e-7
+    b3s_pa: 2.142e+8
+    b4s_per_k: 6.079e-3
 relations:
   - rel: governed_by
     target_id: references/thermal/hotend-lumped-thermal-model
     notes: Density (1.24 g/cm^3) and specific heat (1800 J/(kg*K)) parameterize Kalico MPC melt power feedforward
+  - rel: governed_by
+    target_id: references/thermal/thermal-properties-vs-temperature-pvt
+    notes: Two-domain Tait pvT equation that the tait_pvt coefficients plug into (specific volume, melt density, compressibility)
 sources:
   - type: datasheet
     title: Standard Polylactic Acid (Ingeo 4043D / Generic PLA) Engineering Property Reference
     url: https://www.matweb.com/
     accessed: "2026-11-26"
     notes: Representative bulk PLA properties widely used for Kalico MPC (filament_density=1.24, filament_heat_capacity=1.80 J/(g*K)).
-notes: High-stiffness, low-HDT filament. Not recommended for enclosed structural toolhead parts due to low glass transition (~60 C).
-updated: "2026-11-26"
+  - type: paper
+    title: "Sato, Inohara, Takishima, Masuoka, Imaizumi, Yamamoto & Takasugi (2000), Pressure-volume-temperature behavior of polylactide, poly(butylene succinate), and poly(butylene succinate-co-adipate), Polymer Engineering and Science 40(12), 2602-2609"
+    url: https://doi.org/10.1002/pen.11390
+    accessed: "2026-12-03"
+    notes: High-pressure dilatometry PVT measurements for polylactide (313-493 K, up to 200 MPa) forming the experimental basis for NatureWorks PLA two-domain Tait PVT sets (Moldflow MAT2238 dataset; gives 1252 kg/m^3 at 25 C and 1058 kg/m^3, K_bulk = 763 MPa at 215 C, 0 Pa).
+notes: High-stiffness, low-HDT filament. Not recommended for enclosed structural toolhead parts due to low glass transition (~60 C). Two-domain Tait pvT block is the NatureWorks Ingeo PLA (Moldflow MAT2238) amorphous/low-crystallinity fit consistent with Sato et al. (2000).
+updated: "2026-12-03"

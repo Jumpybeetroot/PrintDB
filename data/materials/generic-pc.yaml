@@ -28,11 +28,31 @@ specs:
   thermal_conductivity_w_per_mk: 0.20
   specific_heat_j_per_kgk: 1150.0
   cte_um_per_mk: 67.5
+  tait_pvt:
+    b5_k: 420.15
+    b6_k_per_pa: 3.500e-7
+    b1m_m3_per_kg: 8.580e-4
+    b2m_m3_per_kgk: 5.500e-7
+    b3m_pa: 1.750e+8
+    b4m_per_k: 4.000e-3
+    b1s_m3_per_kg: 8.580e-4
+    b2s_m3_per_kgk: 2.020e-7
+    b3s_pa: 2.600e+8
+    b4s_per_k: 3.800e-3
+relations:
+  - rel: governed_by
+    target_id: references/thermal/thermal-properties-vs-temperature-pvt
+    notes: Two-domain Tait pvT equation for amorphous bisphenol-A polycarbonate melt density and compressibility
 sources:
   - type: datasheet
     title: MatWeb / AZoM Bulk Polycarbonate Engineering Properties
     url: https://www.matweb.com/
     accessed: "2026-11-26"
     notes: "Representative bulk PC midpoints: density 1.20-1.22 g/cm^3, E 2300-2400 MPa, Poisson 0.37-0.38, yield 55-70 MPa, HDT 128-142 C @ 1.8 MPa, Tg 145-150 C, k 0.19-0.22 W/(m*K), Cp 1100-1200 J/(kg*K), CTE 65-70 um/(m*K)."
-notes: Tough amorphous thermoplastic used for enclosure glazing and high-temp printed mounts; note ~3x CTE of aluminum prevents structural shear panel use in heated chambers.
-updated: "2026-11-26"
+  - type: paper
+    title: "Zoller & Walsh (1995), Standard Pressure-Volume-Temperature Data for Polymers — Bisphenol-A Polycarbonate (Makrolon / Lexan Moldflow Benchmark)"
+    url: https://www.taylorfrancis.com/books/mono/10.1201/9780203738849/standard-pressure-volume-temperature-data-polymers-paul-zoller-david-walsh
+    accessed: "2026-12-03"
+    notes: Representative unfilled polycarbonate two-domain Tait PVT set (b5 = 420.15 K = 147 C Tg, b6 = 3.50e-7 K/Pa; gives 1200 kg/m^3 at 25 C and melt K_bulk = 1196 MPa at 270 C, 0 Pa; amorphous so b7-b9 = 0).
+notes: Tough amorphous thermoplastic used for enclosure glazing and high-temp printed mounts; note ~3x CTE of aluminum prevents structural shear panel use in heated chambers. Two-domain Tait pvT block matches Makrolon/Lexan bisphenol-A PC dilatometry.
+updated: "2026-12-03"
