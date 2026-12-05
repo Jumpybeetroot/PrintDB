@@ -43,7 +43,7 @@ sources:
     accessed: "2026-12-04"
     notes: Printables model page, BOM, and Sheethead_VZDuct v1.step assembly by Nicorn (@Nicorn_574492, updated 2026-06-09).
   - type: measurement
-    title: Monolith Discord #user-projects Sheethead release thread
+    title: "Monolith Discord #user-projects Sheethead release thread"
     url: https://discord.com/channels/1227971059764953230/1362176132971102460/1362176132971102460
     accessed: "2026-12-04"
     notes: "Nicorn, 2025-04-16: Sheet metal toolhead inspired by Monolith sheet-metal gantry and VzBoT; Contender hotend has same mounting pattern and full length as Rapido UHF."

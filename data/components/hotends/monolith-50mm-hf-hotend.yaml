@@ -49,12 +49,12 @@ relations:
     notes: 45 mm HF3 melt zone inside 9 mm OD aluminum block with smooth 6 mm OD Creality K1-style titanium heatbreak and V6 nozzle; measured 78-83 mm^3/s peak flow (0.4-0.5 mm nozzle @ 300 C), HF3 outlet avg 287 C vs 247 C straight bore at 50 mm^3/s ABS.
 sources:
   - type: product_page
-    title: Monolith Toolhead BOM V0.20 (Google Sheets, #members-updates msg 1448034925713555509)
+    title: "Monolith Toolhead BOM V0.20 (Google Sheets, #members-updates msg 1448034925713555509)"
     url: https://docs.google.com/spreadsheets/d/1x50a4QNXg-_TPIghzgsktWtkPTym6i2RmYKyAYM3-6c/edit?usp=sharing
     accessed: "2026-12-03"
     notes: BOM V0.20 lists Creality K1-style smooth 6 mm OD titanium heatbreak (ground to fit), 47 mm Supervolcano heater cartridge (80 W tested, 100 W+ recommended), 3 mm OD PT1000 thermistor, V6 nozzle, BN paste, custom RTV silicone sock, and SLM_Heater_block_base/HF_steel (superseded by aluminum block in 2026).
   - type: measurement
-    title: Monolith Discord #updates & #members-updates (CloakedWayne, msgs 1428289188901683241, 1575123083004481541, 1572332014013644911)
+    title: "Monolith Discord #updates & #members-updates (CloakedWayne, msgs 1428289188901683241, 1575123083004481541, 1572332014013644911)"
     url: https://discord.com/channels/1227971059764953230/1333846047071539324/1575123083004481541
     accessed: "2026-12-03"
     notes: Volumetric Flow Test 2 (msg 1428289188901683241) measured 83 mm^3/s on 0.5 mm nozzle and high 70s on 0.4 mm nozzle at 300 C w/ SLM steel block. HF3 Melt Zone Simulation (msg 1575123083004481541, Sep 2026) documents 45 mm heated length inside 9 mm OD aluminum cylinder (287 C avg / >262 C core at 50 mm^3/s ABS). Thermal Z Offset (msg 1572332014013644911, Nov 2026) confirms aluminum heater block + aluminum toolhead body with ~0.1 mm / 100 C Z expansion.

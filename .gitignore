@@ -22,3 +22,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Cloudflare Wrangler local dev cache
+.wrangler/

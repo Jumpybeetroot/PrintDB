@@ -67,12 +67,12 @@ relations:
     notes: Back-solved ~265 +/-15 g on-rail dressed mass from CloakedWayne ~750 g 300 mm AWD moving Y-gantry benchmark (218 g excl. 52 g hotend, incl. 48.3 g MGN12H).
 sources:
   - type: product_page
-    title: Monolith Toolhead BOM V0.20 (Google Sheets, #members-updates msg 1448034925713555509)
+    title: "Monolith Toolhead BOM V0.20 (Google Sheets, #members-updates msg 1448034925713555509)"
     url: https://docs.google.com/spreadsheets/d/1x50a4QNXg-_TPIghzgsktWtkPTym6i2RmYKyAYM3-6c/edit?usp=sharing
     accessed: "2026-12-03"
     notes: Full BOM V0.20 with 4 SLM structural parts (SLM_toolhead_body_aluminum, SLM_shield, SLM_Belt_clamp_aluminum, SLM_Hotend_brace_titanium), 37:2 double-start worm w/ Bondtech plastic LGX/HGX gears & U 3x15.8x4 idler, 47 mm Supervolcano heater, K1 smooth Ti heatbreak, V6 nozzle, Beacon RevH Normal profile, 15 mm ID CPAP hose, Z2 MGN12H, Kalico min-fan-speed prerequisite.
   - type: product_page
-    title: Monolith3D A 750g Comparison (Discord #updates msg 1534636361850683614, Apr 2026)
+    title: "Monolith3D A 750g Comparison (Discord #updates msg 1534636361850683614, Apr 2026)"
     url: https://monolith3d.xyz/updates/gantry/a-750g-comparison.html
     accessed: "2026-12-03"
     notes: Back-solved ~265 +/-15 g on-rail dressed mass from ~750 g moving Y-mass minus 210 g LDO CNC XY-joints, 121 g Carbonara 300 mm, and ~154 g hollow MGN12 X-rail. Fixed-gantry config uses Al hotend block + press-fit worm (-20 g vs SS block + set-screw worm).

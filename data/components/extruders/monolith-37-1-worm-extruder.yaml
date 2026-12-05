@@ -38,7 +38,7 @@ relations:
     notes: 37:2 (18.5:1) double-start worm reduction driving a genuine Bondtech plastic LGX/HGX gear with U 3x15.8x4 grooved ball-bearing idler and 2x F3-8M thrust bearings.
 sources:
   - type: product_page
-    title: Monolith Toolhead BOM V0.20 (Google Sheets, #members-updates msg 1448034925713555509)
+    title: "Monolith Toolhead BOM V0.20 (Google Sheets, #members-updates msg 1448034925713555509)"
     url: https://docs.google.com/spreadsheets/d/1x50a4QNXg-_TPIghzgsktWtkPTym6i2RmYKyAYM3-6c/edit?usp=sharing
     accessed: "2026-12-03"
     notes: BOM V0.20 specifies 37:2 gear ratio with integrated double-start worm 20 mm LDO stepper (works on 24 V; single-start 0.5-module steel worm was 37:1 and required 48 V), genuine Bondtech plastic LGX/HGX gearset (steel gearset no longer recommended due to worm wear), U 3x15.8x4 U-groove ball bearing idler, 2x F3-8M thrust ball bearings, 2x M3x6x0.25 3-point wave washers.
