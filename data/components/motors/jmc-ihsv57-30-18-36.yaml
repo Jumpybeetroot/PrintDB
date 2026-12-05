@@ -9,14 +9,18 @@ aliases:
   - iHSV57-30-18-36
   - JMC 180W Integrated Servo
 verification: datasheet
-updated: "2026-12-02"
-notes: 180 W integrated closed-loop NEMA 23 DC servo (36 VDC nominal, 20-50 VDC range, 0.57-0.60 N*m continuous / 1.71 N*m peak, 3000 RPM rated, 300 g*cm^2 rotor inertia, 1.6 kg). Popular stationary Y-axis upgrade for large Box Cartesian and HevORT printers.
+updated: "2026-12-04"
+notes: >-
+  180 W integrated closed-loop NEMA 23 3-phase BLDC/DC servo (36 VDC nominal, 20-50 VDC range, 8 poles /
+  4 pole pairs, 0.57-0.60 N*m continuous / 1.71 N*m peak, 3000 RPM rated, 300 g*cm^2 rotor inertia, 1.6 kg).
+  Datasheet line-to-line R = 0.53 ohm / L = 0.58 mH -> 0.265 ohm / 0.29 mH per Y-connected phase.
 tags:
   - nema23
   - servo
   - integrated-servo
   - closed-loop
   - 180w
+  - 8-pole
 specs:
   frame_size: NEMA23
   body_length_mm: 116.0
@@ -24,8 +28,8 @@ specs:
   holding_torque_nm: 1.71
   rated_current_a: 7.5
   rated_voltage_v: 36.0
-  phase_resistance_ohm: 0.35
-  phase_inductance_mh: 0.8
+  phase_resistance_ohm: 0.265
+  phase_inductance_mh: 0.29
   rotor_inertia_g_cm2: 300.0
   mass_g: 1600.0
   shaft_diameter_mm: 8.0
@@ -33,10 +37,10 @@ specs:
 relations:
   - rel: governed_by
     target_id: references/electromechanical/stepper-torque-bemf
-    notes: Closed-loop 180 W servo rated 0.57 N*m continuous / 1.71 N*m peak up to 3000 RPM; low rotor inertia (300 g*cm^2) pairs well with 24T-36T pulleys.
+    notes: Closed-loop 180 W 4-pole-pair 3-phase BLDC servo (0.60 N*m rated / 1.71 N*m peak up to 3000 RPM, 300 g*cm^2 inertia).
 sources:
-  - title: JMC iHSV57-30-18-36 Official Datasheet
+  - title: JMC iHSV57-30-18-36 Official Datasheet & Manual
     type: datasheet
     url: https://www.jmc-motor.com/
-    accessed: "2026-12-02"
-    notes: 180 W, 36 VDC (20-50 VDC), 7.5 A, 0.57 N*m rated / ~1.71 N*m peak, 3000 RPM, 30 kg*mm^2 inertia, 1.6 kg.
+    accessed: "2026-12-04"
+    notes: 180 W, 36 VDC (20-50 VDC), 8 poles (4 pole pairs), 0.60/1.71 N*m, 7.5 A, 3000 RPM, R_ll=0.53 ohm, L_ll=0.58 mH, 30 kg*mm^2 inertia, 1.6 kg.

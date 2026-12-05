@@ -1,0 +1,50 @@
+schema_version: 1
+id: components/motors/delta-ecma-c20401rs
+record_type: component
+category: motors
+name: Delta ECMA-C20401RS (100W 40mm Ultra-Low-Inertia AC Servo)
+manufacturer: Delta Electronics
+model: ECMA-C20401RS
+aliases:
+  - ECMA-C20401RS
+  - Delta B2 100W 40mm AC Servo
+verification: datasheet
+updated: "2026-12-04"
+tags:
+  - ac-servo
+  - 40mm
+  - 100w
+  - low-inertia
+  - closed-loop
+  - high-speed
+  - 10-pole
+specs:
+  frame_size: NEMA17
+  body_length_mm: 101.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.96
+  rated_current_a: 2.7
+  rated_voltage_v: 310.0
+  phase_resistance_ohm: 4.65
+  phase_inductance_mh: 12.0
+  rotor_inertia_g_cm2: 37.0
+  mass_g: 500.0
+  shaft_diameter_mm: 8.0
+  shaft_length_mm: 25.0
+  max_temp_c: 155.0
+notes: >-
+  100 W 40x40 mm flange ultra-low-inertia 3-phase AC servo motor (Delta ASDA-B2 / A2 series, no brake).
+  10 poles (5 pole pairs), 17-bit incremental encoder, 3000 RPM rated / 5000 RPM max, 0.32 N*m continuous
+  at 0.90 A RMS / 0.96 N*m peak at 2.70 A RMS (Kt = 0.356 N*m/A). Datasheet armature (line-to-line)
+  resistance 9.30 ohm / inductance 24.0 mH -> 4.65 ohm / 12.0 mH per Y-connected phase. Rotor inertia
+  0.037e-4 kg*m^2 (37 g*cm^2, less than half a 48 mm NEMA 17 hybrid stepper) on a 220 VAC (~310 VDC) bus.
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 100 W 5-pole-pair 3-phase AC servo (0.32 N*m rated / 0.96 N*m peak, 37 g*cm^2 rotor inertia, 5000 RPM max).
+sources:
+  - title: Delta ASDA-B2 / ECMA-C20401RS Official Datasheet
+    type: datasheet
+    url: https://www.deltaww.com/
+    accessed: "2026-12-04"
+    notes: 100 W, 40 mm flange, 0.32/0.96 N*m, 0.90/2.70 A, 3000/5000 RPM, R_ll=9.30 ohm, L_ll=24.0 mH, J=0.037e-4 kg*m^2, 0.5 kg, 8 mm shaft, 10 poles.

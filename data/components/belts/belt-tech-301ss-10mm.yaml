@@ -1,0 +1,49 @@
+schema_version: 1
+id: components/belts/belt-tech-301ss-10mm
+record_type: component
+category: belts
+name: Belt Technologies 301 Full-Hard Stainless Steel Band (10mm x 0.051mm)
+manufacturer: Belt Technologies
+model: 301FH-SS-10x0.051
+aliases:
+  - 301 SS Steel Band 10mm
+  - Steel Ribbon Capstan 10mm (0.002 in)
+verification: datasheet
+updated: "2026-12-04"
+tags:
+  - steel-band
+  - capstan
+  - metal-belt
+  - 10mm
+  - 301-stainless
+  - zero-tooth-shear
+specs:
+  profile: other
+  pitch_mm: 2.0
+  width_mm: 10.0
+  total_height_mm: 0.051
+  core_material: steel
+  body_material: steel_band
+  mass_g_per_m: 4.03
+  tensile_stiffness_n_per_strain: 98430.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 1000000.0
+  min_pulley_diameter_mm: 25.5
+  max_working_tension_n: 100.0
+  breaking_strength_n: 560.0
+notes: >-
+  Monolithic 301 Full-Hard stainless steel drive band (0.002 in / 0.051 mm thick x 10 mm wide, E = 193 GPa,
+  rho = 7900 kg/m^3, yield >= 1100 MPa). Cross-section A = 0.51 mm^2 -> Hookean axial rigidity EA = 98.43 kN
+  with zero helical-cord crimp, zero elastomer tooth shear, zero chordal VFA, and zero thermal softening up
+  to 300 C. Requires crowned/pinned capstan pulleys and idlers >= 25.5 mm OD (D/t >= 500; 31.9 mm at D/t = 625
+  for >10^6 flex cycles per Belt Technologies bending-fatigue guidelines, sigma_b = E*t/D).
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/belt-stiffness-resonance
+    notes: Monolithic 301 SS tension strip EA = E * w * t = 98.43 kN with Euler-Bernoulli flexural rigidity EI = E*w*t^3/12.
+sources:
+  - title: Belt Technologies Metal Belt Design Guide (301 Full-Hard Stainless Steel)
+    type: datasheet
+    url: https://www.belttechnologies.com/
+    accessed: "2026-12-04"
+    notes: Type 301 Full-Hard SS; E = 193 GPa (28e6 psi), yield >= 1100 MPa, rho = 7900 kg/m^3, D/t = 400-625 for high-cycle fatigue life.

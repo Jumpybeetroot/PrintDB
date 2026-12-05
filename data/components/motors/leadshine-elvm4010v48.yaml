@@ -1,0 +1,50 @@
+schema_version: 1
+id: components/motors/leadshine-elvm4010v48
+record_type: component
+category: motors
+name: Leadshine ELVM4010V48FH (100W 40mm 48V Low-Inertia DC Servo)
+manufacturer: Leadshine
+model: ELVM4010V48FH-B25-HD
+aliases:
+  - ELVM4010V48FH-B25-HD
+  - Leadshine 100W 48V 40mm Servo
+verification: datasheet
+updated: "2026-12-04"
+tags:
+  - dc-servo
+  - bldc-servo
+  - 40mm
+  - 48v
+  - 100w
+  - low-inertia
+  - closed-loop
+  - 10-pole
+specs:
+  frame_size: NEMA17
+  body_length_mm: 99.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.96
+  rated_current_a: 15.2
+  rated_voltage_v: 48.0
+  phase_resistance_ohm: 0.275
+  phase_inductance_mh: 0.165
+  rotor_inertia_g_cm2: 62.0
+  mass_g: 460.0
+  shaft_diameter_mm: 8.0
+  max_temp_c: 155.0
+notes: >-
+  100 W 40x40 mm flange 48 VDC low-inertia 3-phase PMSM/BLDC servo motor (Leadshine ELVM series, no brake,
+  2500 PPR optical encoder or 17-bit magnetic option). 10 poles (5 pole pairs), 3000 RPM rated / 4000 RPM
+  max, 0.32 N*m continuous at 5.7 A RMS / 0.96 N*m peak (Kt = 0.063 N*m/A, Ke = 3.8 V/krpm, max 17.7 A).
+  Datasheet line-to-line R = 0.55 ohm / L = 0.33 mH -> 0.275 ohm / 0.165 mH per Y-connected phase. Rotor
+  inertia 0.062e-4 kg*m^2 (62 g*cm^2).
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: 100 W 48 VDC 5-pole-pair 3-phase BLDC servo (0.32 N*m rated / 0.96 N*m peak, 62 g*cm^2 inertia, 4000 RPM).
+sources:
+  - title: Leadshine ELVM4010V48FH-B25-HD Official Datasheet
+    type: datasheet
+    url: https://www.leadshine.com/
+    accessed: "2026-12-04"
+    notes: 100 W, 40 mm flange, 24-48 VDC, 0.32/0.96 N*m, 5.7/17.7 A, 3000/4000 RPM, R_ll=0.55 ohm, L_ll=0.33 mH, J=0.062e-4 kg*m^2, Kt=0.063 N*m/A, 10 poles.
