@@ -1,0 +1,99 @@
+id: assemblies/toolheads/monkeybonkey-p4t-v1-4-orbiter2-dav
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: P4T v1.4 Performance 4010 Toolhead, printed PET-CF (Orbiter 2 + Dragon Ace Volcano + Beacon)
+manufacturer: MonkeyBonkey (MonkeyBonkey22)
+model: P4T v1.4
+aliases:
+  - P4T
+  - P4T v1.4
+  - Performance 4010 Toolhead
+tags:
+  - toolhead
+  - p4t
+  - monolith
+  - dual-4010
+  - unibody
+  - printed
+  - orbiter2
+  - beacon
+  - direct-drive
+verification: cad_estimate
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 103.5
+  hardware_mass_g: 267.65
+  misc_mass_g: 42.3
+  dressed_mass_g: 413.5
+  cg_datum: X-beam 2020 centerline w/ front MGN12H rail (+X right, -Y front, +Z up)
+  cg_offset_mm: [0.0, -22.6, 0.4]
+printed_parts:
+  - name: P4T v1.4 Unibody (87.20 cm^3)
+    material_id: materials/generic-pet-cf15-annealed
+    walls: 6
+    infill_pct: 40.0
+    mass_g: 96.6
+    verification: cad_estimate
+    notes: Single-piece PET-CF unibody printed front-face down (Monolith print settings, 6 walls, 6 top/bottom layers, 40-60% infill; 40% lower bound used).
+  - name: Orbiter 2 Left & Right Mounting Braces (1.80 + 3.02 cm^3)
+    material_id: materials/generic-pet-cf15-annealed
+    walls: 6
+    infill_pct: 40.0
+    mass_g: 5.8
+    verification: cad_estimate
+    notes: Optional/recommended Orbiter 2 braces bolted to the top of the unibody with 4x M3x16 SHCS.
+  - name: 2x A4T 4010 Backflow Inhibitor Fan Inserts (2 x 0.46 cm^3)
+    material_id: materials/generic-pet-cf15-annealed
+    walls: 6
+    infill_pct: 40.0
+    mass_g: 1.1
+    verification: cad_estimate
+    notes: A4T fan inserts seated in the 4010 blower outlets (added in V1.1).
+bom:
+  - component_id: components/extruders/ldo-orbiter-v2-0
+    qty: 1
+    notes: LDO Orbiter v2.0 tilted 10 deg rearward with left/right printed mounting braces (135 g).
+  - component_id: components/hotends/trianglelab-dragon-ace-volcano
+    qty: 1
+    notes: Dragon Ace Volcano / Dragon Ace + MZE (45 g catalog, 59.4 mm OAL); bolted with 4x M2.5x40 SHCS + 6 mm OD DIN 125 washers.
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: HIWIN MGN12H carriage block (54.0 g); unibody clamps through the 2.24 mm Monolith Type 1 SLM Al belt clamp with 4x M3x30 SHCS.
+  - component_id: components/fans/gdstime-gdb4010-24v-9500rpm
+    qty: 2
+    notes: Dual 4010 radial blowers (12.0 g each) with A4T backflow inhibitor inserts; community also runs 12,000 RPM GDSTIME / Honeybadger 4010s (~4.28 CFM ea).
+  - component_id: components/fans/delta-asb02505sha-ay6b
+    qty: 1
+    notes: 2510 axial heatsink fan (6.35 g) mounted behind the hotend under the 2020 X-beam, blowing forward through the DAV heatsink.
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Beacon Rev H / Cartographer V4 on rear integrated boss 26.0 mm behind nozzle, PCB bottom 2.60 mm above nozzle tip (3.3 g bare).
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+    notes: Clamped to front MGN12H through the 2.24 mm Monolith Type 1 SLM belt clamp (supports up to 12 mm belts).
+  - rel: compatible_with
+    target_id: assemblies/gantries/monolith-belt-clamp-slm
+    notes: Uses the Monolith Universal Type 1 SLM Al belt clamp (2.472 cm^3, 6.6 g), carried in misc_mass_g along with 35.7 g stainless fasteners/inserts.
+  - rel: compatible_with
+    target_id: components/hotends/lukes-lab-chube-compact
+    notes: Official P4T Chube Compact unibody variant shares the Z = -76.0 mm nozzle datum using 4x M3x50 SHCS.
+  - rel: compatible_with
+    target_id: components/extruders/annex-sherpa-mini
+    notes: Official P4T Sherpa Mini CAD variant replaces Orbiter 2 on the top pad.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: cad
+    title: MonkeyBonkey22/P4T GitHub repository (P4T CAD V1.4.step, README.md, Images/COM P4TV1_4.png)
+    url: https://github.com/MonkeyBonkey22/P4T
+    accessed: "2026-12-05"
+    notes: "Exact solid volumes measured from P4T CAD V1.4.step: unibody 87.201 cm^3 (96.6 g printed PET-CF at 6 walls / 6 top-bottom / 40% gyroid infill), Orbiter 2 left/right braces 1.801 + 3.015 cm^3 (5.8 g), 2x A4T fan inserts 0.920 cm^3 (1.1 g), Monolith Type 1 SLM clamp 2.472 cm^3 (6.6 g), stainless steel fasteners 4.416 cm^3 (34.9 g) + brass inserts 0.091 cm^3 (0.8 g). Nozzle tip at [0.0, -32.64, -76.0] mm from 2020 X-beam centreline (both DAV 59.4 mm and Chube Compact 47.2 mm share Z = -76.0 mm). README quotes ~443 g CAD (100% solid PET-CF) / ~450 g IRL; COM P4TV1_4.png shows CoM 6.937 mm forward of MGN12 rail ball raceway (Y = -22.44 mm from X-beam centreline) and 1.188 mm below centreline."
+  - type: measurement
+    title: Monolith Discord, P4T toolhead development thread (opening post & V1.1-V1.4 notes)
+    url: https://discord.com/channels/1227971059764953230/1532068496337404074/1532068496337404074
+    accessed: "2026-12-05"
+    notes: "MonkeyBonkey, 2026-07-29 (edited for V1.4): 'CAD says the toolhead weighs ~443g with the MGN12H, body printed from PET-CF, stainless steel hardware, Orbiter 2 + braces, and DAV. The toolhead IRL will probably weigh about 450g.' Supports up to 12 mm belts on Monolith belt path."
+notes: Single-piece performance dual-4010 toolhead designed for centre-of-mass balance and rigidity on Monolith belt-path CoreXY gantries (supports up to 12 mm belts via the Monolith Type 1 SLM belt clamp). Tilts the Orbiter v2.0 10 deg rearward over the X-beam so the dressed CoG sits inside the MGN12H carriage block (Y -22.6 mm, Z +0.4 mm from 2020 X-beam centreline; designer's solid-CAD render COM P4TV1_4.png reads 6.94 mm in front of the MGN12 ball raceway = Y -22.44 mm, Z -1.19 mm, and 443 g CAD / ~450 g IRL). Also ships a Chube Compact unibody (sharing the same Z = -76.0 mm nozzle datum with 4x M3x50 screws) and a Sherpa Mini variant.
+updated: "2026-12-05"
