@@ -1,0 +1,64 @@
+schema_version: 1
+record_type: assembly
+id: assemblies/toolheads/fiberstream-cpap
+category: toolheads
+name: Fiberstream (Fibre Steam) CPAP Toolhead (RIDGA/BMG, ABS-GF25)
+manufacturer: Dr. Rafi (Shamoon78) / Smolboi
+model: Fiberstream CPAP
+aliases:
+  - Fiberstream
+  - Fibre Steam
+  - Fiberstream CPAP
+  - Angry Tool Head
+verification: calculated
+updated: "2026-12-05"
+tags:
+  - toolhead
+  - cpap
+  - front-rail
+  - mgn12h
+  - monolith
+  - abs-gf
+bom:
+  - component_id: components/hotends/mellow-goliath-air
+    qty: 1
+    notes: "96 g Mellow Goliath Air (69.2 mm OAL, Dragon/Goliath 4-bolt pattern); also fits 50 g Peopoly Lancer Long (75.0 mm OAL) via Lancer adapter."
+  - component_id: components/linear_rails/ldo-mgn12h
+    qty: 1
+    notes: "Front-mounted MGN12H linear carriage block (48.3 g bare; ~54 g greased)."
+printed_parts:
+  - name: "Fiberstream Main CPAP Duct, Carriage Backplate, Probe Lower Brace, Rear Board Bracket & Belt Clamps (Qidi ABS-GF25)"
+    material_id: materials/qidi-abs-gf25
+    mass_g: 87.2
+    notes: "94.78 cm3 printed CAD volume in FIbre_Steam_RIDGA_Goliath_Mgn12_Cpap18.stp at 4 walls, 5 top/bottom, 40% gyroid infill (87.2 g in Qidi ABS-GF25)."
+    verification: calculated
+specs:
+  mount_interface: mgn12h-front-rail
+  cg_datum: "MGN12H carriage bolt face (+X right, -Y front, +Z up)"
+  cg_offset_mm: [0.0, -18.0, 4.0]
+  printed_mass_g: 87.2
+  hardware_mass_g: 144.3
+  misc_mass_g: 162.5
+  dressed_mass_g: 394.0
+relations:
+  - rel: compatible_with
+    target_id: components/fans/ws7040-24-v200-cpap
+    notes: "Remote CPAP part cooling via 18 mm top CPAP duct inlet."
+  - rel: compatible_with
+    target_id: components/hotends/peopoly-lancer-long
+    notes: "Used by Ingstronmentalist (Greg Trident 300 AWD) with Peopoly Lancer Long (Dec 2024 – Feb 2025) and Mellow Goliath Air (Feb – Apr 2025)."
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "298 g on-rail excl. hotend and EBB36 (348 g w/ 50 g Lancer Long; 394 g w/ 96 g Goliath Air; +30 g when EBB36 CAN board is mounted on rear wrap-around bracket)."
+sources:
+  - title: "Dr. Rafi (Shamoon78) Angry_Tool_Head / Fiberstream Official CAD (FIbre_Steam_RIDGA_Goliath_Mgn12_Cpap18.stp)"
+    type: cad
+    url: "https://github.com/Shamoon78/Angry_Tool_Head"
+    accessed: "2026-12-05"
+    notes: "52-solid STEP assembly: 94.78 cm3 printed body across 6 parts (main duct 51.19, backplate 17.41, rear board bracket 13.34, lower probe brace 11.38, 2x belt clamps 1.47 cm3), RIDGA/BMG helical gearset + LDO-36STH20-1004 rear pancake motor, 2510 HEF, Cartographer/Beacon probe, MGN12H front carriage; build directions verified against Printing_Layout.stp."
+  - title: "Monolith Discord — Siboor 9mm AWD Printed (Greg) build thread"
+    type: product_page
+    url: "https://discord.com/channels/1227971059764953230/1313726459948568577"
+    accessed: "2026-12-05"
+    notes: "Smolboi / Ingstronmentalist Fiberstream CPAP toolhead remix (Printables 1219174) run in Epochs 1-4 with Peopoly Lancer Long and Mellow Goliath Air."
+notes: "Fiberstream (Fibre Steam) CPAP direct-drive toolhead by Dr. Rafi (Shamoon78), remixed by Smolboi/Ingstronmentalist. Integrates RIDGA/BMG 5:1 extruder with rear-mounted NEMA14 pancake motor and twin front CPAP ducts wrapping a Goliath/Lancer hotend. Misc hardware (162.5 g): LDO-36STH20-1004 (85 g), RIDGA/BMG gearset/bearings/tensioner (30 g), 2510 fan (6.4 g), eddy probe (3.5 g), fasteners/heatsets/standoffs (37.6 g)."

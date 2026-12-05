@@ -1,0 +1,44 @@
+id: components/profiles/carbontime-20x20x1-5-cf-xbeam
+schema_version: 1
+record_type: component
+category: profiles
+name: CarbonTime / Reboom 20x20x1.5mm CF X-Beam (300mm Drilled, 102g)
+manufacturer: CarbonTime / Reboom
+model: CT-20X20X1.5-300
+aliases:
+  - CarbonTime 20x20x1.5mm CF X-Beam
+  - Reboom 20x20 CF X-Beam
+  - cf_tube_20x20x1_5
+tags:
+  - profile
+  - tube
+  - carbon-fiber
+  - x-beam
+  - structure
+verification: measured
+specs:
+  profile_type: tube
+  outer_width_mm: 20.0
+  outer_height_mm: 20.0
+  wall_thickness_mm: 1.5
+  area_mm2: 107.781
+  iy_mm4: 6074.5
+  iz_mm4: 6074.5
+  j_mm4: 9704.58
+  mass_g_per_m: 168.0
+  default_material_id: materials/carbon-fiber-torsional-45-high-tg
+sources:
+  - type: measurement
+    title: Monolith Discord — Siboor 9mm AWD Printed Scale Comparison (Ingstronmentalist, msg 1423920761264930856)
+    url: https://discord.com/channels/1227971059764953230/1313726459948568577/1423920761264930856
+    accessed: "2026-12-05"
+    notes: DYMO scale photo IMG_4861.jpg shows 102 g for the 300 mm drilled CarbonTime 1.5 mm CF beam with inserts vs 128 g for Carbonara 2.0 mm (IMG_4862.jpg, +26 g).
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/gantry-beam-deflection
+    notes: Section properties for 20x20x1.5 mm hollow square tube (2 mm corner radius).
+  - rel: governed_by
+    target_id: references/materials_mechanics/newmark-composite-beam-rail
+    notes: Bolted MGN12 rail composite shear-lag on hollow 1.5 mm wall CF tube.
+notes: "Off-the-shelf 20x20x1.5 mm wall square carbon-fiber X-beam tube (CarbonTime / Reboom) for 300 mm Voron Trident / Monolith builds. Directly weighed side-by-side by Ingstronmentalist on a DYMO digital scale (2025-10-04): CarbonTime 1.5 mm drilled w/ internal inserts weighed 102 g (IMG_4861.jpg), vs Carbonara 2.0 mm drilled w/ inserts at 128 g (IMG_4862.jpg, +26 g)."
+updated: "2026-12-05"

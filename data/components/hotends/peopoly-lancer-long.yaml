@@ -1,0 +1,51 @@
+schema_version: 1
+record_type: component
+id: components/hotends/peopoly-lancer-long
+category: hotends
+name: Peopoly Lancer Long Hotend (120W 45mm Melt Zone)
+manufacturer: Peopoly
+model: Lancer Long
+aliases:
+  - Peopoly Lancer Long
+  - Lancer Long
+  - Lancer Longboi
+verification: datasheet
+updated: "2026-12-05"
+tags:
+  - hotend
+  - uhf
+  - ultra-high-flow
+  - ceramic
+  - volcano
+  - peopoly
+specs:
+  mass_g: 50.0
+  block_mass_g: 18.3
+  heater_power_w: 120.0
+  heater_voltage_v: 24.0
+  max_temp_c: 300.0
+  max_flow_mm3_per_s: 100.0
+  overall_length_mm: 75.0
+  meltzone_length_mm: 45.0
+  mount_pattern: "3x M2.5 / 4x M2.5 Rigid Flange (Lancer / Goliath Adapter)"
+  nozzle_standard: "Volcano / M6 (16 mm thread)"
+  tip_stiffness_n_per_mm: 494.4
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: "120 W 24V dual ceramic-ring heater core (14.3 g copper melt core, 45 mm melt zone)."
+  - rel: governed_by
+    target_id: references/thermal/polymer-extrusion-rheology-graetz
+    notes: "45 mm Volcano-nozzle melt zone supports >90 mm3/s volumetric flow."
+sources:
+  - title: "Peopoly Magneto X / Lancer Hotend Official Wiki & Design Files"
+    type: datasheet
+    url: "https://wiki.peopoly.net/en/magneto/magneto-x/magneto-x-design-files"
+    accessed: "2026-12-05"
+    notes: "Lancer Long (Longboi): 120 W 24V dual ceramic-ring heater, 45 mm melt zone, 300 C max, Volcano M6 nozzle, ~50 g dressed."
+  - title: "Peopoly Official Lancer-ToolHead.STEP CAD Assembly"
+    type: cad
+    url: "https://wiki.peopoly.net/en/magneto/magneto-x/magneto-x-design-files"
+    accessed: "2026-12-05"
+    notes: "Lancer-ToolHead.STEP Long cluster (Google Drive 1jBJ_lABy2rAumbZENPBUUD2NbBwpDljn): OAL 75.00 mm, 4.52 cm3 Al heatsink, Ti heatbreak Ø2.5/2.0 mm + 3x SS304 M2/Ø3.0 mm standoffs on R=9.0 mm bolt circle, 2.15 cm3 Cu/ceramic melt core, 0.43 cm3 hardened steel Volcano nozzle. Multi-material Tet4 CAD CMS: 48.74 g bare metal, 494.4 N/mm lateral tip stiffness."
+notes: "Peopoly Lancer Long ('Longboi') 120 W dual ceramic-ring ultra-high-flow hotend with 45 mm melt zone, 75.0 mm overall length, cylindrical finned Al heatsink, Ø2.5/2.0 mm Ti heatbreak, and 3x M2+Ø3.0 mm stainless anti-rotation standoffs on an 18 mm bolt circle. Used by Ingstronmentalist (Greg Trident 300 AWD) on Fiberstream CPAP in Dec 2024 – Feb 2025."

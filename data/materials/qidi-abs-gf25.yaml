@@ -1,0 +1,50 @@
+id: materials/qidi-abs-gf25
+schema_version: 1
+record_type: material
+category: materials
+name: Qidi Tech ABS-GF25
+manufacturer: Qidi Tech
+model: ABS-GF25
+aliases:
+  - Qidi ABS-GF25
+  - ABS-GF25
+  - ABS-GF
+tags:
+  - filament
+  - abs-gf
+  - glass-fiber
+  - structural
+  - gantry
+verification: datasheet
+specs:
+  material_class: filament
+  polymer_or_alloy: ABS + 25% Short Glass Fiber
+  density_g_per_cm3: 1.15
+  tensile_modulus_mpa: 3752.13
+  flexural_modulus_mpa: 3531.71
+  z_tensile_modulus_mpa: 2843.56
+  z_modulus_ratio: 0.758
+  tensile_strength_mpa: 48.48
+  z_tensile_strength_mpa: 30.48
+  yield_strength_mpa: 48.48
+  glass_transition_c: 103.0
+  hd_temp_c: 81.0
+  print_temp_c: 265.0
+  bed_temp_c: 100.0
+sources:
+  - type: datasheet
+    title: Qidi Tech ABS-GF25 Technical Data Sheet (TDS v5.0)
+    url: https://qidi3d.com/products/qidi-tech-abs-gf25-filament
+    accessed: "2026-12-05"
+    notes: "ISO 1183 density 1.15 g/cm^3; ISO 527 tensile modulus XY 3752.13 MPa, Z 2843.56 MPa, tensile breaking strength XY 48.48 MPa, Z 30.48 MPa; ISO 178 flexural modulus 3531.71 MPa, flexural strength 78.8 MPa; ISO 11357 Tg 103 C; ISO 75 HDT 81 C (1.8 MPa) / 87 C (0.45 MPa)."
+  - type: product_page
+    title: Monolith Discord — Siboor 9mm AWD Printed (Ingstronmentalist, msg 1313974607929147394)
+    url: https://discord.com/channels/1227971059764953230/1313726459948568577/1313974607929147394
+    accessed: "2026-12-05"
+    notes: Linked directly as the ABS-GF25 gantry filament in Ingstronmentalist's Printed Monolith 9mm AWD build.
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/short-fiber-composites-halpin-tsai-orientation
+    notes: Short glass-fiber filled polymer with orthotropic road/layer modulus anisotropy (Z/XY = 0.758).
+notes: "25% short glass-fiber reinforced ABS filament (Qidi Tech TDS v5.0). ISO 1183 density 1.15 g/cm^3, ISO 527 X-Y tensile modulus 3752.13 +/- 68.39 MPa (Z 2843.56 +/- 69.9 MPa, Z/XY ratio 0.758), ISO 178 flexural modulus 3531.71 +/- 75.79 MPa, tensile strength 48.48 MPa (Z 30.48 MPa), flexural strength 78.8 MPa, Tg 103 C (ISO 11357), HDT 81 C @ 1.8 MPa / 87 C @ 0.45 MPa (ISO 75)."
+updated: "2026-12-05"
