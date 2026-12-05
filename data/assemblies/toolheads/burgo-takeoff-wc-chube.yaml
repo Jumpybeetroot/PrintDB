@@ -1,0 +1,103 @@
+id: assemblies/toolheads/burgo-takeoff-wc-chube
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Takeoff v2.2 Water-Cooled SLM Toolhead (Chube Conduction + LGX Lite Pro + Dual 3628 + Beacon)
+manufacturer: Burgo (Kizime123)
+model: Takeoff v2.2 Watercooled
+aliases:
+  - Takeoff Toolhead
+  - Takeoff WC
+  - Takeoff v2.2 Watercooled
+tags:
+  - toolhead
+  - slm-aluminum
+  - water-cooled
+  - direct-drive
+  - chube
+  - dual-3628
+  - beacon
+  - monolith
+  - cad-cms
+verification: cad_estimate
+field_provenance:
+  dressed_mass_g: calculated
+  hardware_mass_g: calculated
+  printed_mass_g: cad_estimate
+  cg_offset_mm: cad_estimate
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  printed_mass_g: 93.35
+  hardware_mass_g: 397.72
+  misc_mass_g: 18.93
+  dressed_mass_g: 510.0
+  cg_datum: MGN12H carriage bolt face (+X right, -Y front, +Z up)
+  cg_offset_mm:
+    - 0.0
+    - -15.7
+    - 7.9
+printed_parts:
+  - name: Takeoff v2.1 Watercooled Mainbody (SLM AlSi10Mg, 20.79 cm3)
+    material_id: materials/aluminum-6061-t6
+    mass_g: 55.52
+    verification: cad_estimate
+    notes: Takeoff_v2_1_Mainbody_Watercooled_v5 in Files/Takeoff v2.2 Assembly.step (rho=2.67 g/cm3).
+  - name: Takeoff v2.1 Top Plate A (SLM AlSi10Mg, 4.26 cm3)
+    material_id: materials/aluminum-6061-t6
+    mass_g: 11.38
+    verification: cad_estimate
+    notes: Takeoff_v2_Top_Plate_A_v35 in Files/Takeoff v2.2 Assembly.step (rho=2.67 g/cm3).
+  - name: Takeoff v2 SLM Ducts (SLM AlSi10Mg, 9.00 cm3)
+    material_id: materials/aluminum-6061-t6
+    mass_g: 24.03
+    verification: cad_estimate
+    notes: Takeoff_V2_SLM_Ducts_v28 in Files/Takeoff v2.2 Assembly.step (rho=2.67 g/cm3).
+  - name: Takeoff Belt Clamps x2 (Laser-cut metal, 0.90 cm3 total)
+    material_id: materials/aluminum-6061-t6
+    mass_g: 2.42
+    verification: cad_estimate
+    notes: 2x Belt_Clamps_v18 in Files/Takeoff v2.2 Assembly.step.
+bom:
+  - component_id: components/hotends/lukes-lab-chube-conduction
+    qty: 1
+    notes: Direct 6x M3x12 18 mm PCD conduction mount into water-cooled SLM AlSi10Mg mainbody.
+  - component_id: components/extruders/bondtech-lgx-lite-pro
+    qty: 1
+    notes: Mounted on Takeoff v2.1 Top Plate A (or custom Magneto filament-cutter top plate).
+  - component_id: components/fans/delta-ffb03612ehnycl
+    qty: 2
+    notes: Dual front-and-back 3628 12V PWM axial part-cooling fans straddling the hotend along Y.
+  - component_id: components/linear_rails/ldo-mgn12h
+    qty: 1
+    notes: 4x M3x6 SHCS direct-bolt 20x20 mm carriage mount.
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
+    notes: Mounted on SLM duct Beacon boss (x_offset -23.48 mm).
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/ldo-mgn12h
+    notes: 4x M3x6 SHCS 20x20 mm MGN12H front-rail carriage mount.
+  - rel: compatible_with
+    target_id: components/hotends/lukes-lab-chube-conduction
+    notes: Native 6x M3x12 18 mm PCD conduction seat at Port 1 [0, -19.0, -2.0] mm from carriage face.
+  - rel: governed_by
+    target_id: references/dynamics/craig-bampton-cms-superelements
+    notes: "77,155-elem Tet4 explicit-bolt CMS on Takeoff_v2_1_Mainbody_Watercooled_v5 (SLM AlSi10Mg 68 GPa, 4x M3x6 + 6x M3x12): k=[46,719, 146,200, 36,739] N/mm, kr=[5,219, 10,996, 17,281] N.m/rad, 1,588 N/mm harmonic projected at 66 mm nozzle, rb_max=0.0061 Hz."
+sources:
+  - title: Kizime123/Takeoff-Toolhead Official Repository & Takeoff v2.2 Assembly.step
+    type: cad
+    url: https://github.com/Kizime123/Takeoff-Toolhead
+    accessed: "2026-12-04"
+    notes: Exact STEP solid volumes and bolt geometry for Watercooled Mainbody (20.79 cm3), Top Plate A (4.26 cm3), SLM Ducts (9.00 cm3), and Belt Clamps (0.90 cm3); Beacon x_offset -23.48 mm.
+  - title: Monolith Discord — Hero's 4040/4020 AWD Build (Water-Cooled Takeoff + Chube Conduction + LGX Lite Pro + dual 3628)
+    type: measurement
+    url: https://discord.com/channels/1227971059764953230/1366900007038615552/1524054017414795284
+    accessed: "2026-12-04"
+    notes: Real-world build running Takeoff WC with Chube Conduction, Bondtech LGX Lite Pro, dual Delta 3628 fans, and Beacon RevH.
+updated: "2026-12-04"
+notes: >-
+  Open-source SLM AlSi10Mg water-cooled Voron/Monolith toolhead (Kizime123/Takeoff-Toolhead,
+  v2.1/v2.2 mainbody redrawn by TurtleCrawler) with front-and-back dual 3628 part-cooling fans
+  (zero X loss), native 6x M3 18 mm PCD Chube Conduction boss, Beacon RevH duct mount (x_offset
+  -23.48 mm), and Option A top plate for Bondtech LGX Lite Pro. Dressed mass ~510 g on-rail
+  (~420 g excl. Chube Conduction; nozzle offset [0, -42.0, -68.0] mm from X-beam center).

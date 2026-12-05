@@ -1,54 +1,50 @@
-id: assemblies/toolheads/microwaved-bowden-tricorn-v2
 schema_version: 1
+id: assemblies/toolheads/microwaved-bowden-tricorn-v2
 record_type: assembly
 category: toolheads
-name: Microwaved Bowden SLM Toolhead (Tricorn Long + Ti Bottom Brace + Beacon)
+name: Microwaved Bowden SLM Toolhead (Tricorn Long + SLM Ti Bottom Brace & Nozzle Shield + Beacon)
 manufacturer: micreathonn
 aliases:
-- Microwaved Bowden Tricorn V2
-- MBT Tricorn V2
-tags:
-- toolhead
-- slm-aluminum
-- cpap
-- bowden
-- cad-cms
-- beacon
+  - Microwaved Bowden Tricorn V2
+  - MBT Tricorn V2
 verification: cad_estimate
+updated: "2026-12-04"
+notes: >-
+  Ultra-lightweight SLM 3D-printed aluminum (AlSi10Mg) CPAP Bowden toolhead with SLM 3D-printed
+  titanium (Ti-6Al-4V) hotend bottom brace and nozzle shield, CoG centered between CoreXY belts
+  (-2 mm Z, -35.5 mm nozzle drop).
+tags:
+  - toolhead
+  - slm-aluminum
+  - slm-titanium
+  - cpap
+  - bowden
+  - cad-cms
+  - beacon
 specs:
-  mount_interface: monolith-mgn12h-carriage
-  printed_mass_g: 0.0
-  hardware_mass_g: 114.5
-  misc_mass_g: 77.5
   dressed_mass_g: 192.0
-  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
-  cg_offset_mm:
-  - 0.0
-  - -8.5
-  - -2.0
-printed_parts: []
+  hardware_mass_g: 114.5
+  printed_mass_g: 0.0
+  misc_mass_g: 77.5
+  cg_offset_mm: [0.0, -8.5, -2.0]
+  cg_datum: "X-rail carriage center (+X right, -Y front, -Z down)"
+  mount_interface: monolith-mgn12h-carriage
 bom:
-- component_id: components/hotends/tricorn-long
-  qty: 1
-- component_id: components/linear_rails/ldo-mgn12h
-  qty: 1
-- component_id: components/sensors/beacon-rev-h
-  qty: 1
+  - component_id: components/hotends/tricorn-long
+    qty: 1
+  - component_id: components/linear_rails/ldo-mgn12h
+    qty: 1
+  - component_id: components/sensors/beacon-rev-h
+    qty: 1
 relations:
-- rel: mounts_to
-  target_id: components/linear_rails/ldo-mgn12h
-- rel: governed_by
-  target_id: references/dynamics/craig-bampton-cms-superelements
-  notes: Coupled 125,357-element Tet4 Craig-Bampton CMS proves Ti bottom brace (0.31 g Ti + 3x M3) lifts Tricorn
-    Long stiffness 8.7x (262 -> 2,285 N/mm).
+  - rel: mounts_to
+    target_id: components/linear_rails/ldo-mgn12h
+  - rel: governed_by
+    target_id: references/dynamics/craig-bampton-cms-superelements
+    notes: "Coupled 125,357-element Tet4 Craig-Bampton CMS proves SLM Ti bottom brace (0.31 g Ti + 3x M3) lifts Tricorn Long stiffness 8.7x (262 -> 2,285 N/mm)."
 sources:
-- type: cad
-  title: micreathonn/Microwaved-Bowden-Toolhead MBT_Tricorn_V2.STEP Exact Solid Volume Rollup
-  url: https://github.com/micreathonn/Microwaved-Bowden-Toolhead
-  accessed: '2026-11-26'
-  notes: SLM AlSi10Mg body (43.4 g), Ti brace/shield (1.1 g), LDO MGN12H (48.3 g), Monolith SLM belt clamp (~16
-    g), Beacon Rev H (4.2 g), ECAS/screws = 130 g excl. hotend + 62 g Tricorn Long = 192 g dressed; nozzle drop
-    -35.5 mm.
-notes: Ultra-lightweight SLM aluminum CPAP Bowden toolhead with CoG centered between CoreXY belts (-2 mm Z, -35.5
-  mm nozzle drop).
-updated: '2026-11-26'
+  - title: "micreathonn/Microwaved-Bowden-Toolhead MBT_Tricorn_V2.STEP Exact Solid Volume Rollup"
+    type: cad
+    url: "https://github.com/micreathonn/Microwaved-Bowden-Toolhead"
+    accessed: "2026-12-04"
+    notes: "SLM 3D-printed AlSi10Mg body (43.4 g), SLM Ti-6Al-4V bottom brace & nozzle shield (1.1-2.9 g), LDO MGN12H (48.3 g), Monolith SLM belt clamp (~16 g), Beacon Rev H (4.2 g), ECAS/screws = 130 g excl. hotend + 62 g Tricorn Long = 192 g dressed; nozzle drop -35.5 mm."

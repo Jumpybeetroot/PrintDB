@@ -25,6 +25,8 @@ specs:
   specific_heat_j_per_kgk: 1200.0
   cte_um_per_mk: 68.0
   shear_modulus_mpa: 860.0
+  glass_transition_c: 147.0
+  hd_temp_c: 132.0
 relations:
 - rel: governed_by
   target_id: references/materials_mechanics/gantry-beam-deflection
@@ -39,7 +41,7 @@ sources:
 - type: datasheet
   title: MatWeb Extruded Polycarbonate Sheet Properties
   url: https://www.matweb.com/
-  accessed: '2026-11-26'
-  notes: Synced from PrintSim MATERIAL_CATALOG (polycarbonate).
-notes: Engineering properties for Polycarbonate Sheet (Lexan / PC) (E = 2350.0 MPa, rho = 1.2 g/cm^3).
-updated: '2026-11-26'
+  accessed: '2026-12-05'
+  notes: Synced from PrintSim MATERIAL_CATALOG (polycarbonate); Tg 147 C and HDT (1.8 MPa) 132 C added for Mahieux-Reifsnider heated-chamber panel softening.
+notes: Engineering properties for Polycarbonate Sheet (Lexan / PC) (E = 2350.0 MPa, rho = 1.2 g/cm^3, Tg = 147 C, HDT = 132 C).
+updated: '2026-12-05'

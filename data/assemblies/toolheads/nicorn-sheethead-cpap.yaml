@@ -1,0 +1,57 @@
+id: assemblies/toolheads/nicorn-sheethead-cpap
+schema_version: 1
+record_type: assembly
+category: toolheads
+name: Sheethead Sheet-Metal CPAP Toolhead (Orbiter 2/2.5 + Rapido UHF / Contender)
+manufacturer: Nicorn
+model: Sheethead VZDuct v1
+aliases:
+  - Sheethead
+  - Nicorn Sheethead CPAP
+tags:
+  - toolhead
+  - sheethead
+  - monolith
+  - cpap
+  - sheet-metal
+  - aluminum-5052
+  - direct-drive
+  - mgn12h
+verification: community_reported
+field_provenance:
+  dressed_mass_g: calculated
+specs:
+  mount_interface: monolith-mgn12h-carriage
+  misc_mass_g: 161.0
+  dressed_mass_g: 350.0
+bom:
+  - component_id: components/extruders/ldo-orbiter-v2-5
+    qty: 1
+    notes: Printables BOM lists Orbiter 2/2.5 (Orbiter 2.0 in STEP assembly); also supports Sherpa Micro and VZ Hextrudort.
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: "Printables description: 'It is presumed that you have MGN12 X rail.' Catalog 54.0 g MGN12H block."
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: measurement
+    title: Sheethead (Voron sheet metal printhead for Monolith gantry)
+    url: https://www.printables.com/model/1748827-sheethead-voron-sheet-metal-printhead-for-monolith
+    accessed: "2026-12-04"
+    notes: Printables model page, BOM, and Sheethead_VZDuct v1.step assembly by Nicorn (@Nicorn_574492, updated 2026-06-09).
+  - type: measurement
+    title: Monolith Discord #user-projects Sheethead release thread
+    url: https://discord.com/channels/1227971059764953230/1362176132971102460/1362176132971102460
+    accessed: "2026-12-04"
+    notes: "Nicorn, 2025-04-16: Sheet metal toolhead inspired by Monolith sheet-metal gantry and VzBoT; Contender hotend has same mounting pattern and full length as Rapido UHF."
+notes: >-
+  Laser-cut aluminum sheet-metal CPAP toolhead for Monolith gantry (4 mm Top/Bottom/Carrier/2x Clamp
+  + 2 mm Shim = 59.5 g Al 5052 + 4x M3x5x27 standoffs 3.6 g = 62.9 g structural CAD metal mass;
+  ~26 g printed VZDuct CPAP duct; ~10 g fasteners; ~7 g probe/ADXL; 135 g Orbiter 2/2.5; 54 g MGN12H
+  = 295 g on-rail excl. hotend, ~350 g w/ Rapido UHF or Contender UHF). Author states ~270 g assembled
+  printhead (e.g. w/ Sherpa Micro or excl. carriage). Port 1 hotend seat at (0, -21.61, +13.5) mm from
+  MGN12H bolt face.
+updated: "2026-12-04"

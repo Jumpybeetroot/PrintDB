@@ -26,6 +26,8 @@ specs:
   specific_heat_j_per_kgk: 1470.0
   cte_um_per_mk: 70.0
   shear_modulus_mpa: 1130.0
+  glass_transition_c: 105.0
+  hd_temp_c: 95.0
 relations:
 - rel: governed_by
   target_id: references/materials_mechanics/gantry-beam-deflection
@@ -40,7 +42,7 @@ sources:
 - type: datasheet
   title: MatWeb Cast Acrylic (PMMA) Sheet Properties
   url: https://www.matweb.com/
-  accessed: '2026-11-26'
-  notes: Synced from PrintSim MATERIAL_CATALOG (acrylic_pmma).
-notes: Engineering properties for Cast Acrylic Sheet (PMMA) (E = 3100.0 MPa, rho = 1.19 g/cm^3).
-updated: '2026-11-26'
+  accessed: '2026-12-05'
+  notes: Synced from PrintSim MATERIAL_CATALOG (acrylic_pmma); Tg 105 C and HDT (1.8 MPa) 95 C added for Mahieux-Reifsnider heated-chamber panel softening.
+notes: Engineering properties for Cast Acrylic Sheet (PMMA) (E = 3100.0 MPa, rho = 1.19 g/cm^3, Tg = 105 C, HDT = 95 C).
+updated: '2026-12-05'

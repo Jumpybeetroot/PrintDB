@@ -57,6 +57,8 @@ constants:
   unresolved_upper_mode_height_ratio: 0.15
   fe_secondary_peak_cap_ratio: 0.25
 related_ids:
+  - components/motors/ldo-42sth48-2004mah-vrn
+  - references/dynamics/belt-thermal-tension-corexy-mismatch
   - references/dynamics/input-shaping-zv-mzv-ei
   - references/materials_mechanics/bolted-enclosure-panels-mitc4
   - references/materials_mechanics/newmark-composite-beam-rail
@@ -65,6 +67,22 @@ related_ids:
   - assemblies/gantries/carbonara-300-cf-x-beam-kit
   - references/dynamics/klipper-resonance-measurement-shaper-autotune
 sources:
+  - type: measurement
+    title: "JeffK, 08:41 cold Trident belt retension, both Shake&Tune v6 graphs"
+    url: "https://discord.com/channels/460117602945990666/1547740267950514189/1548005379265531925"
+    accessed: "2026-12-04"
+  - type: measurement
+    title: "JeffK, Trident TMC5160 cold Shake&Tune v6.0.0 graph attachment pair, September 11, 2026"
+    url: "https://discord.com/channels/460117602945990666/1547740267950514189/1547986648057516052"
+    accessed: "2026-12-04"
+  - type: datasheet
+    title: PF Makes GT2 Belt Tensiometer manual, p. 5, static force calibration for 6 and 9 mm belts
+    url: https://github.com/Diyshift/3D-Printer/blob/main/GT2%20Belt%20Tension%20Meter/Manual/GT2_Tensiometer_Manual.pdf
+    accessed: "2026-12-04"
+  - type: measurement
+    title: Cold Trident 300 resonance test, dial readings and resonance_tester configuration
+    url: https://discord.com/channels/460117602945990666/1547740267950514189/1547986648057516052
+    accessed: "2026-12-04"
   - type: measurement
     title: Voron Design, Klipper Discourse, RatRig, VzBoT & Monolith Discord SHAPER_CALIBRATE Archive
     url: https://github.com/Jumpybeetroot/printsim/blob/main/docs/community_touchstones.md
@@ -106,7 +124,7 @@ sources:
     url: https://raw.githubusercontent.com/Frix-x/klippain-shaketune/main/shaketune/helpers/common_func.py
     accessed: "2026-11-30"
     notes: "half_power = max_power / math.sqrt(2) on the PSD, then zeta = sqrt(0.5 - sqrt(1 / (4 + 4 bw^2 - bw^4))). On a mobility peak this reads 0.64 of the half-power (P_max / 2) damping ratio, checked numerically at zeta 0.04-0.10 (shaketune_damping_reading_ratio)."
-updated: "2026-11-30"
+updated: "2026-12-04"
 ---
 
 ## Overview
@@ -184,3 +202,15 @@ PrintSim's simulated graph was one clean peak on most machines, so ZV left about
 | Annex K3 Y (raw CSV) | 0.63 % | 0.55 % | nothing above about 3 % |
 
 PrintSim draws one unresolved mode at `unresolved_upper_mode_freq_ratio` times the main frequency, `unresolved_upper_mode_height_ratio` as tall, at the main peak's damping, and caps its FE secondary modes at `fe_secondary_peak_cap_ratio` of the main peak (the former 0.85 left ZV 12–13 % on the two Voron X axes above). ZV's residual at 1.4x its frequency is 0.61 and MZV's 0.18 (design damping 0.1), so a 15 % mode counts against ZV and not against MZV. Over PrintSim's real-machine benchmark this takes Klipper-before-c339bb0c agreement from 17 to 26 of 34 axes and recorded recommendations from 18 to 22 of 36, with matched-type frequency MAPE 8.37 → 8.18 %. The four recommendations it loses are ZV on clean graphs (CloakedWayne's testbed, where ZV left 0.7 %). One ratio and height serve every machine: a clean real graph such as Annex K3 Y would now read MZV. Details: PrintSim `docs/physics/02_modal_adjoint_shaper.md` §4.6.
+
+## Interpreting PF Makes tension readings
+
+The meter reports deflection on its own dial scale. For a 2.1 reading, the manual gives 11.12 N for EPDM and 13.34 N for neoprene. At 2.2 it gives 13.34 N for EPDM. Interpolating the adjacent neoprene entries gives 14.455 N. An unstated compound introduces a range even for a calibrated meter. The published force table covers 8.90–29.40 N. The Trident owner's cold reading of 1.4 and the Tridentbert reading near 4 lie outside that table. Preserve the readings and one-sided limits. The cold Trident config specifies a pulse-only test at 100 mm/s²/Hz and a probe position of (155,155,20) mm. The chamber temperature at the time of the hot shaper run is uncertain.
+
+### Cold Trident 300 graph and config reconciliation
+
+The original TMC5160 064005 plots label dominant X/Y peaks 56.3/34.4 Hz, MZV 54.8/34.2 Hz, and damping 0.069/0.076. Their MZV smoothing column is 0.068/0.175. The TMC2209 repeat has the same peaks, MZV 55.4/34.4 Hz, and damping 0.077/0.080, with smoothing 0.067/0.173 (https://discord.com/channels/460117602945990666/1547740267950514189/1547986917558329534). Both posted configs use smoothing as damping. The axis-map plot gives x,-z,y with machine Z extrapolated. The motor config names the LDO-42STH48-2004MAH on A and B (https://discord.com/channels/460117602945990666/1547740267950514189/1547788284082786404).
+
+### Same-morning Trident belt adjustment
+
+At 07:23 before the belt adjustment the reported X/Y MZV settings were 55.4/34.4 Hz. The original graphs show peaks at 56.3/34.4 Hz and damping 0.077/0.080. At 08:41 after both belts were set to PF Makes dial 2.0 at a roughly 150 mm span, MZV settings were 63.6/41.4 Hz, spectral peaks 62.6/40.7 Hz, and damping 0.065/0.068. Chamber temperature changed from about 26 to 27 °C. The prior dial 1.4 had been checked at a different carriage position and lies below the published force table. The PF Makes table gives 11.12 N for neoprene at 2.0 and 10.01 N by interpolation for EPDM. The belt compound and exact initial force are unknown. [07:23 plots](https://discord.com/channels/460117602945990666/1547740267950514189/1547986917558329534) · [08:41 plots and gauge span](https://discord.com/channels/460117602945990666/1547740267950514189/1548005379265531925)

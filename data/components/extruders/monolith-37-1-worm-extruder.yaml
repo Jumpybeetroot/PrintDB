@@ -2,11 +2,12 @@ id: components/extruders/monolith-37-1-worm-extruder
 schema_version: 1
 record_type: component
 category: extruders
-name: Monolith 37:1 Double-Start Worm Extruder
+name: Monolith 37:2 Double-Start Worm Extruder
 manufacturer: Monolith3D
-model: Monolith-Worm-37-1
+model: Monolith-Worm-37-2
 aliases:
   - Monolith Worm Extruder
+  - Monolith 37:2 Extruder
   - Monolith 37:1 Extruder
 tags:
   - extruder
@@ -25,21 +26,26 @@ field_provenance:
   default_motor_id: datasheet
 specs:
   drive_type: single_gear
-  gear_ratio: "37:1"
+  gear_ratio: "37:2"
   filament_diameter_mm: 1.75
   max_push_force_n: 72.0
   mass_without_motor_g: 26.0
   mass_with_motor_g: 96.0
-  default_motor_id: components/motors/ldo-36sth17-1004ahg
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
 relations:
   - rel: governed_by
     target_id: references/dynamics/pressure-advance-extruder-flow
-    notes: 37:1 double-start worm reduction driving a plastic LGX/HGX large filament gear (rotation_distance 55) with 15.8 mm OD grooved idler.
+    notes: 37:2 (18.5:1) double-start worm reduction driving a genuine Bondtech plastic LGX/HGX gear with U 3x15.8x4 grooved ball-bearing idler and 2x F3-8M thrust bearings.
 sources:
   - type: product_page
-    title: Monolith3D 37:1 Double-Start Worm Extruder Project Updates & Klipper Config
+    title: Monolith Toolhead BOM V0.20 (Google Sheets, #members-updates msg 1448034925713555509)
+    url: https://docs.google.com/spreadsheets/d/1x50a4QNXg-_TPIghzgsktWtkPTym6i2RmYKyAYM3-6c/edit?usp=sharing
+    accessed: "2026-12-03"
+    notes: BOM V0.20 specifies 37:2 gear ratio with integrated double-start worm 20 mm LDO stepper (works on 24 V; single-start 0.5-module steel worm was 37:1 and required 48 V), genuine Bondtech plastic LGX/HGX gearset (steel gearset no longer recommended due to worm wear), U 3x15.8x4 U-groove ball bearing idler, 2x F3-8M thrust ball bearings, 2x M3x6x0.25 3-point wave washers.
+  - type: product_page
+    title: Monolith3D Toolhead Development & Klipper Config
     url: https://monolith3d.xyz/updates/toolhead/klipper-config-toolhead-development.html
     accessed: "2026-11-26"
-    notes: Double-start worm gear drive (37:1 ratio, Klipper rotation_distance 55), plastic LGX/HGX gear + 15.8 mm OD grooved idler; supports LDO-36STH17-1004AHG (70 g @ 0.50 A, used in 750 g comparison) or LDO-36STH20-1004AHG (85 g @ 0.80 A, integrated double-start worm). Internals (~26 g integrated into SLM toolhead body) + 70 g 17 mm motor = ~96 g (~111-115 g w/ 20 mm integrated-worm stepper).
-notes: Integrated 37:1 double-start worm-drive direct extruder using a plastic LGX/HGX drive gear and 15.8 mm OD grooved idler (rotation_distance 55; ~26 g internals + 70 g LDO-36STH17 = ~96 g, or ~111 g w/ 85 g LDO-36STH20).
-updated: "2026-11-26"
+    notes: Supports LDO-36STH17-1004AHG 17 mm pancake (70 g, used in 750 g comparison; ~96 g w/ ~26 g internals) or integrated double-start worm 20 mm LDO stepper (~85 g motor, ~111 g total).
+notes: Integrated 37:2 (18.5:1) double-start worm-drive direct extruder using a genuine Bondtech plastic LGX/HGX drive gear, U 3x15.8x4 grooved ball-bearing idler, and 2x F3-8M thrust bearings (~26 g internals + 70 g LDO-36STH17 = ~96 g, or ~111 g w/ 20 mm integrated-worm LDO stepper; runs on 24 V without performance loss; older single-start worm was 37:1 on 48 V).
+updated: "2026-12-03"

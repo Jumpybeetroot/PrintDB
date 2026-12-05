@@ -77,6 +77,10 @@ related_ids:
   - references/fluid_cooling/fan-acoustics-noise-scaling
 sources:
   - type: github
+    title: "Shake&Tune v6 shaper calibration implementation"
+    url: "https://github.com/Frix-x/klippain-shaketune/blob/v6.0.0/shaketune/graph_creators/computations/shaper_computation.py"
+    accessed: "2026-12-04"
+  - type: github
     title: Klipper klippy/extras/shaper_calibrate.py (master)
     url: https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/shaper_calibrate.py
     accessed: "2026-11-26"
@@ -106,7 +110,7 @@ sources:
     url: https://raw.githubusercontent.com/KalicoCrew/kalico/bleeding-edge-v2/klippy/extras/shaper_calibrate.py
     accessed: "2026-11-26"
     notes: Modified normalization (tanh), frequency-weighted vibration score, changed score formula, smoother support.
-updated: "2026-11-26"
+updated: "2026-12-04"
 ---
 
 ## Overview
@@ -191,3 +195,7 @@ MZV at $f = 50$ Hz, $\zeta = 0.1$, $v_{\text{scv}} = 5$ mm/s (recomputed in Pyth
 - Cross-check against the Klipper doc example (`mzv` 34.6 Hz → smoothing 0.170, max_accel ≤ 3500): the same code gives 0.1701 mm and 3527 mm/s².
 - Synthetic end-to-end run (single mode 50 Hz, $\zeta = 0.1$, PSD $\propto f^2 |T|^2$ with $T$ the base-motion transmissibility, 1.5625 Hz bins, Kalico main rules): fitted `zv` 50.2 Hz ($v_r$ 2.5 %, $s$ 0.067), `mzv` 50.0 Hz (0.0 %, 0.081), `ei` 60.2 Hz (0.0 %, 0.089) → recommended `mzv` @ 50.0 Hz, max_accel ≤ 7400.
 - Sweep kinematics at `accel_per_hz = 60`: peak velocity 15 mm/s; half-cycle travel 0.75 mm at 5 Hz and 0.075 mm at 50 Hz; commanded acceleration 8100 mm/s² at 135 Hz; 5→135 Hz at 1 Hz/s takes 130 s.
+
+### Shake&Tune filter design damping
+
+The normal calibration path reads the width of the normalized summed spectrum and passes the estimate as damping_ratio to Klipper. If the width cannot be read, it uses 0.1. Its test_damping_ratios argument stays unset, which leaves Klipper’s robustness range in effect. Older incompatible firmware follows a fallback path. The sweep end controls excitation bandwidth and is distinct from the shaper frequency search ceiling.

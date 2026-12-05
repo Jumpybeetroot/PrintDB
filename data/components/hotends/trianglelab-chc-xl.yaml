@@ -1,0 +1,50 @@
+schema_version: 1
+id: components/hotends/trianglelab-chc-xl
+record_type: component
+category: hotends
+name: Trianglelab CHC XL Hotend (128W Ceramic)
+manufacturer: Trianglelab
+model: CHC XL
+aliases:
+  - CHC XL
+  - Trianglelab CHC XL
+  - CHC XL MZE
+verification: datasheet
+updated: "2026-12-04"
+tags:
+  - hotend
+  - uhf
+  - ultra-high-flow
+  - ceramic
+  - goliath-mount
+specs:
+  mass_g: 48.0
+  overall_length_mm: 68.8
+  meltzone_length_mm: 46.0
+  heater_power_w: 128.0
+  heater_voltage_v: 24.0
+  max_temp_c: 330.0
+  block_mass_g: 21.8
+  mount_pattern: "4x M2.5 Goliath / Dragon Rigid Flange"
+  nozzle_standard: "V6 / M6 (7.5 mm thread)"
+  max_flow_mm3_per_s: 130.0
+  tip_stiffness_n_per_mm: 70.0
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-lumped-thermal-model
+    notes: "128 W 24V MCH ceramic heater core (21.8 g copper core, 46 mm melt zone)."
+  - rel: governed_by
+    target_id: references/thermal/polymer-extrusion-rheology-graetz
+    notes: "46 mm extended ceramic melt zone supports up to 130 mm3/s peak flow with MZE and 1.2 mm nozzle."
+sources:
+  - title: "Trianglelab CHC XL Official Datasheet & Product Specifications"
+    type: datasheet
+    url: "https://www.trianglelab.net/"
+    accessed: "2026-12-04"
+    notes: "48 g complete assembly with wiring + V6 nozzle, 128 W 24V MCH ceramic heater, 330 C max, Goliath mount pattern, up to 130 mm3/s w/ MZE."
+  - title: "Printables 1545102 UAP_Goliath_CHC_XL_ECAS_Duct_Assembly.step (Triangle_Lab_CHC_XL_MZE_v1)"
+    type: cad
+    url: "https://www.printables.com/model/1545102-uap-v6-chc-xl-goliath-ecas"
+    accessed: "2026-12-04"
+    notes: "CAD overall length 68.8 mm (Z 54.11 to -14.69), 46.0 mm ceramic heater core (2.44 cm3), 3.41 cm3 Al heatsink; multi-material Tet4 CAD CMS gives 43.2 g bare metal and 69.5 N/mm cantilevered lateral tip stiffness."
+notes: "Compact high-flow 128 W ceramic-ring hotend using the Goliath 4-bolt mounting pattern (68.8 mm OAL, 46 mm melt zone, 48 g dressed, ~70 N/mm cantilevered tip stiffness)."

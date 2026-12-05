@@ -1,0 +1,39 @@
+schema_version: 1
+id: components/motors/creality-42-34-jk42hs34-0844ya
+record_type: component
+category: motors
+name: "Creality 42-34 (JK42HS34-0844YA)"
+manufacturer: "Creality / JKongmotor"
+model: "42-34 / JK42HS34-0844YA"
+aliases:
+  - "Creality 42-34"
+  - "Ender 3 V2 X/Y Stepper"
+  - "BJ42D15-26V10"
+verification: datasheet
+tags:
+  - nema17
+  - bedslinger
+  - ender3
+  - creality
+notes: >-
+  Stock 34 mm NEMA 17 X/Y/Z axis stepper motor fitted to Creality Ender 3 / Ender 3 V2 bedslingers.
+  Rated 0.84 A peak phase current (~0.58 A RMS default in Klipper printer-creality-ender3-v2-2020.cfg)
+  with 0.40 N*m holding torque.
+specs:
+  frame_size: NEMA17
+  body_length_mm: 34.0
+  step_angle_deg: 1.8
+  holding_torque_nm: 0.40
+  rated_current_a: 0.84
+  mass_g: 220.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: "Standard 1.8 deg 2-phase hybrid stepper motor magnetic stiffness and torque scaling"
+sources:
+  - type: datasheet
+    title: "Creality 42-34 / JK42HS34-0844YA NEMA 17 Stepper Motor Specification"
+    url: "https://github.com/Klipper3d/klipper/blob/master/config/printer-creality-ender3-v2-2020.cfg"
+    accessed: "2026-12-05"
+    notes: "42x42x34 mm, 1.8 deg, 0.84 A rated current, 0.40 N*m holding torque; Klipper stock Ender 3 V2 TMC2208 run_current ~0.58 A RMS."
+updated: "2026-12-05"

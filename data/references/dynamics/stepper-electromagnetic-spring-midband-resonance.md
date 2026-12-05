@@ -54,6 +54,7 @@ constants:
   midband_oscillation_max_hz: 150.0
   active_damping_min_speed_rev_per_s: 2.0
 related_ids:
+  - components/motors/ldo-42sth48-2004mah-vrn
   - references/electromechanical/stepper-torque-bemf
   - references/dynamics/belt-tooth-wrap-and-2dof-coupling
   - references/dynamics/belt-stiffness-resonance
@@ -64,6 +65,18 @@ related_ids:
   - references/electromechanical/stepper-microstepping-physics
   - references/electromechanical/tmc-chopper-current-regulation
 sources:
+  - type: paper
+    title: "Hojati, Baktash and Mukhopadhyay, 2024, static torque measurements (Tables 1 and 2)"
+    url: "https://reference-global.com/article/10.2478/ijssis-2024-0020?tab=figures-and-tables"
+    accessed: "2026-12-04"
+  - type: datasheet
+    title: Oriental Motor CVD brochure, p. 8, PKP266D28A2 and PKP266MD28A2 angle–torque curves
+    url: https://www.orientalmotor.com/products/pdfs/2018-2019/559_CVD_Brochure.pdf
+    accessed: "2026-12-04"
+  - type: paper
+    title: Jolliffe, The Design of Hybrid Stepping Motors aided by Three Dimensional Finite Element Analysis, Fig. 5.11
+    url: https://wrap.warwick.ac.uk/id/eprint/3842/1/WRAP_THESIS_Jolliffe_1999.pdf
+    accessed: "2026-12-04"
   - type: paper
     title: Control of Stepping Motors - A Tutorial, Section 2 Stepping Motor Physics (Douglas W. Jones, University of Iowa)
     url: https://homepage.divms.uiowa.edu/~jones/step/physics.html
@@ -84,7 +97,7 @@ sources:
     url: https://www.machinedesign.com/mechanical-motion-systems/linear-motion/article/21826369/keeping-step-motors-from-stalling
     accessed: "2026-11-26"
     notes: Resonance characterized by natural frequency (stiffness K, inertia J) and damping ratio; effective viscous coefficient can go negative at medium speed; active damping usable only above about 2 rev/s.
-updated: "2026-11-26"
+updated: "2026-12-04"
 ---
 
 ## Overview
@@ -162,3 +175,13 @@ Detent torque (typically about 10 % of holding torque, with an equilibrium at ev
 - Load lag at $a = 20\ \text{m/s}^2$ (20,000 mm/s², no friction): toolhead $7.64\ \text{N} \times r_p = 0.0486$ N·m plus rotor inertia $J_{\text{rot}}a/r_p = 0.0265$ N·m gives $T_L = 0.0752$ N·m. At rated current this is 13.7 % of $h$: electrical lag 7.86°, mechanical 0.157°, i.e. 17.5 µm at the belt. At 1.4 A: 24.4 % of $h$, 31.4 µm. At $50\ \text{m/s}^2$ and 1.4 A: $T_L = 0.188$ N·m, 61 % of $h$, 83.6 µm, tangent stiffness factor 0.79.
 - Softening: oscillation amplitude of half a full step (45° electrical) lowers the frequency by 3.8 %; one full step (90°) by 15.3 %.
 - Excitation speeds: full-step travel 0.2 mm, so the full-step rate equals 170.6 Hz at 34 mm/s and the electrical frequency equals it at 136 mm/s. The vendor-quoted mid-band range of 6–15 rev/s corresponds to 240–600 mm/s on this pulley.
+
+## Static torque–angle cross-checks
+
+Oriental Motor's printed standard and high-resolution curves peak near 1.40 N·m. Digitizing their tangent at zero gives about 70 and 140 N·m/rad respectively, consistent with 50 and 100 electrical radians per shaft radian. The catalog plot illustrates the specified characteristics without reporting experimental scatter.
+
+Jolliffe's Fig. 5.11 separates experimental and three-dimensional FEA curves. At about 0.45° mechanical displacement, the experimental single-phase points read approximately 0.60 N·m (3.5 A) and 1.50 N·m (7 A). The experimental peaks are about 1.50 and 2.42 N·m. Anchoring a sine independently to each peak predicts 0.57 and 0.93 N·m. At high current, the measured finite-angle stiffness on that motor is about 191 N·m/rad, against 118 N·m/rad from the sine. These are secants from zero to the first measured point. The chart cannot resolve the zero-angle derivative or a correction for other motor families.
+
+### Current dependence of holding torque
+
+Table 2 reports currents of 1.05, 1.53, 1.96, 2.35 and 2.73 A with torques of 0.1308, 0.1782, 0.2238, 0.2598 and 0.2862 N m. A normalized tanh curve fit only to the first and last measurements has a current scale of 3.209 A in the paper’s excitation convention. On the three intermediate currents its mean absolute percentage error is 1.43%, compared with 7.78% for a line through zero and the highest measurement. This checks amplitude interpolation on one motor. It does not identify the torque-angle derivative, the back-EMF constant, or a scale for an LDO printer motor.

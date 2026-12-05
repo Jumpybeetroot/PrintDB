@@ -2,7 +2,7 @@ id: assemblies/toolheads/monolith-toolhead-cpap-baseline
 schema_version: 1
 record_type: assembly
 category: toolheads
-name: Monolith Front-Rail MGN12H Belt-Coplanar CPAP Toolhead (Baseline)
+name: Monolith Front-Rail MGN12H Belt-Coplanar CPAP Toolhead (BOM V0.20)
 manufacturer: Monolith3D
 aliases:
   - Monolith CPAP Toolhead
@@ -21,50 +21,60 @@ specs:
   hardware_mass_g: 207.1
   misc_mass_g: 7.9
   dressed_mass_g: 270.0
-  cg_datum: X-rail carriage center (+X right, -Y front, -Z down)
+  cg_datum: X-rail carriage center (+X right, -Y front, -Z down); corresponds to [0, -28.0, -1.5] mm from 20x20 X-beam center
   cg_offset_mm: [0.0, -11.5, -1.5]
 printed_parts:
   - name: Monolith Toolhead Main Body & Integrated CPAP Ducts-as-Heatsink (SLM AlSi10Mg)
     material_id: materials/slm-alsi10mg-aluminum
-    mass_g: 48.0
+    mass_g: 45.0
     verification: calculated
-    notes: Toolhead_body.stl ordered in SLM Aluminum-Glassbead blasted ($30.02, 19 Jul 2025 update); uses CPAP ducts as hotend heatsink.
-  - name: Monolith Hotend Shield / Bottom Brace (SLM Ti-6Al-4V)
+    notes: SLM_toolhead_body_aluminum (BOM V0.20); single-piece SLM AlSi10Mg body using CPAP airflow ducts as hotend heatsink (requires Kalico min-fan-speed tie to hotend temp).
+  - name: Monolith Hotend Airflow Shield (SLM)
+    material_id: materials/slm-alsi10mg-aluminum
+    mass_g: 3.0
+    verification: calculated
+    notes: SLM_shield added in BOM V0.20 to protect the hotend block from part-cooling CPAP airflow.
+  - name: Monolith Hotend Bottom Brace (SLM Ti-6Al-4V)
     material_id: materials/titanium-grade5-ti6al4v
     mass_g: 7.0
     verification: calculated
-    notes: Hotend_brace.stl ordered in SLM Titanium-Glassbead blasted ($12.40, 19 Jul 2025 update).
+    notes: SLM_Hotend_brace_titanium (BOM V0.20).
 bom:
   - component_id: components/hotends/monolith-50mm-hf-hotend
     qty: 1
-    notes: Monolith 50mm+V6 80W HF hotend (52.0 g; SS/Cu vs Al block varies +/-15 g)
+    notes: Monolith HF3 45mm+V6 aluminum-block hotend w/ 47 mm Supervolcano heater (80-100 W), K1 Ti heatbreak, PT1000 (~52 g; SS block +20 g)
   - component_id: components/extruders/monolith-37-1-worm-extruder
     qty: 1
-    notes: Monolith 37:1 double-start worm extruder internals + LDO-36STH17-1004AHG 17 mm pancake (96.0 g; +15 g w/ 20 mm motor)
+    notes: Monolith 37:2 (18.5:1) double-start worm extruder w/ Bondtech plastic LGX/HGX gearset, U 3x15.8x4 idler, 2x F3-8M thrust bearings (~96 g w/ 17 mm LDO pancake; ~111 g w/ integrated-worm 20 mm LDO stepper)
   - component_id: assemblies/gantries/monolith-belt-clamp-slm
     qty: 1
-    notes: Exact CAD 2.472 cm^3 SLM AlSi10Mg MGN12H belt clamp (6.6 g bare, 7.5 g w/ fasteners)
+    notes: Exact CAD 2.472 cm^3 SLM AlSi10Mg MGN12H belt clamp (6.6 g bare, 7.5 g w/ fasteners; BOM V0.20 uses dedicated SLM_Belt_clamp_aluminum; LDO milled universal clamp also released Sep 2026)
   - component_id: components/linear_rails/ldo-mgn12h
     qty: 1
-    notes: Scale-weighed bare LDO MGN12H carriage block (48.3 g)
+    notes: Scale-weighed bare LDO MGN12H Z2-preload carriage block (48.3 g)
   - component_id: components/sensors/beacon-rev-h
     qty: 1
-    notes: Rear-mounted Beacon Rev H eddy probe (3.3 g; 15-18 mm Y offset)
+    notes: Rear-mounted Beacon RevH Normal profile eddy probe (3.3 g; 15-18 mm Y offset; requires Trident rear leadscrew spacer)
 relations:
   - rel: mounts_to
     target_id: components/linear_rails/monolith-hollow-mgn12h
-    notes: Front-mounted MGN12H carriage with belt-coplanar clamp minimizing X-beam torsional moment.
+    notes: Front-mounted Z2-preload MGN12H carriage with belt-coplanar straight-clamp belt retention (>=6 engaged teeth).
   - rel: compatible_with
     target_id: components/fans/ws7040-24-v200-cpap
-    notes: Remote CPAP part cooling delivered via 15 mm HT flexible hose.
+    notes: Remote CPAP part cooling & shared heatsink cooling via 15 mm ID flexible hose (WS7040 or WM9290).
   - rel: governed_by
     target_id: references/kinematics/corexy-motion
     notes: Back-solved ~265 +/-15 g on-rail dressed mass from CloakedWayne ~750 g 300 mm AWD moving Y-gantry benchmark (218 g excl. 52 g hotend, incl. 48.3 g MGN12H).
 sources:
   - type: product_page
-    title: Monolith3D A 750g Comparison, XY-Joint Weigh-In & SLM Part Prices
+    title: Monolith Toolhead BOM V0.20 (Google Sheets, #members-updates msg 1448034925713555509)
+    url: https://docs.google.com/spreadsheets/d/1x50a4QNXg-_TPIghzgsktWtkPTym6i2RmYKyAYM3-6c/edit?usp=sharing
+    accessed: "2026-12-03"
+    notes: Full BOM V0.20 with 4 SLM structural parts (SLM_toolhead_body_aluminum, SLM_shield, SLM_Belt_clamp_aluminum, SLM_Hotend_brace_titanium), 37:2 double-start worm w/ Bondtech plastic LGX/HGX gears & U 3x15.8x4 idler, 47 mm Supervolcano heater, K1 smooth Ti heatbreak, V6 nozzle, Beacon RevH Normal profile, 15 mm ID CPAP hose, Z2 MGN12H, Kalico min-fan-speed prerequisite.
+  - type: product_page
+    title: Monolith3D A 750g Comparison (Discord #updates msg 1534636361850683614, Apr 2026)
     url: https://monolith3d.xyz/updates/gantry/a-750g-comparison.html
-    accessed: "2026-11-26"
-    notes: Isolated toolhead weight is not published on monolith3d.xyz. Back-solved from CloakedWayne ~750 g moving Y-mass minus 210 g LDO CNC XY-joints w/ MGN9H (verified by 67.6 g Dderg delta = 2x101.1 - 2x67.3 g), 121 g Carbonara 300 mm, and ~154 g 350 mm hollow MGN12 X-rail = ~265 g dressed on-rail (+/-15 g). Matches bottom-up SLM BOM (48 g SLM Al body + 7 g SLM Ti brace + 7.5 g SLM Al clamp + 48.3 g LDO MGN12H + 96 g 37:1 worm w/ 17 mm motor + 3.3 g Beacon + 7.9 g fasteners = 218 g excl. hotend; 270 g dressed w/ 52 g hotend).
-notes: SLM AlSi10Mg front-rail belt-coplanar CPAP toolhead (~218 g on-rail excl. hotend / ~270 g dressed w/ 17 mm motor, LDO MGN12H, and 50 mm HF hotend; ~285 g w/ 20 mm motor). Back-solved from CloakedWayne ~750 g moving Y-gantry benchmark.
-updated: "2026-11-26"
+    accessed: "2026-12-03"
+    notes: Back-solved ~265 +/-15 g on-rail dressed mass from ~750 g moving Y-mass minus 210 g LDO CNC XY-joints, 121 g Carbonara 300 mm, and ~154 g hollow MGN12 X-rail. Fixed-gantry config uses Al hotend block + press-fit worm (-20 g vs SS block + set-screw worm).
+notes: "SLM AlSi10Mg front-rail belt-coplanar CPAP toolhead (BOM V0.20: SLM Al body w/ ducts-as-heatsink, SLM airflow shield, SLM Ti bottom hotend brace, SLM/milled Al belt clamp, 37:2 double-start worm extruder w/ Bondtech plastic LGX/HGX gear, HF3 45 mm Al-block hotend, rear Beacon RevH Normal profile, 15 mm CPAP hose). ~218 g on-rail excl. hotend / ~270 g dressed w/ 17 mm pancake (~285 g w/ 20 mm integrated-worm stepper)."
+updated: "2026-12-03"

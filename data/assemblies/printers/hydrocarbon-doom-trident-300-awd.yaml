@@ -1,0 +1,114 @@
+schema_version: 1
+id: assemblies/printers/hydrocarbon-doom-trident-300-awd
+record_type: assembly
+category: printers
+name: HydroCarbon (Hydrorubi's Doom Trident 300 AWD 10mm)
+manufacturer: Community (HydroRubi16)
+model: HydroCarbon
+verification: measured
+updated: "2026-12-04"
+aliases:
+  - HydroCarbon
+  - Hydrorubi's Doom Trident
+  - HydroCarbon Doom Trident 300 AWD
+tags:
+  - printer
+  - corexy
+  - trident
+  - doomcube
+  - monolith
+  - awd
+  - 10mm
+  - "4040"
+  - "2040"
+  - carbonara
+  - trinity
+  - chube-compact
+  - kalico
+specs:
+  mount_interface: doomcube-4040-2040-trident-300
+  heater_power_w: 1100.0
+  heater_voltage_v: 120.0
+  dressed_mass_g: 8908.1
+  hardware_mass_g: 8528.1
+  printed_mass_g: 380.0
+  misc_mass_g: 0.0
+field_provenance:
+  dressed_mass_g: cad_estimate
+bom:
+  - component_id: components/motors/ldo-42sth48-2504ah-s45r
+    qty: 4
+    notes: "4x LDO-42STH48-2504AH(S45R) 45 mm shaft AWD XY steppers driven at 48 V (BTT EZ5160RGB)"
+  - component_id: components/profiles/misumi-hfs8-4040
+    qty: 3
+    mass_override_g: 700.0
+    notes: "3x HFSB5-4040-420 bottom sides and bottom back extrusions (with LDO Trident 300 Cube 550 mm Doom corners, 3rd fastener hole drilled)"
+  - component_id: components/profiles/misumi-hfs5-2040
+    qty: 7
+    mass_override_g: 340.0
+    notes: "6x HFSB5-2040-420 (top sides, top back, bottom front, Y rails) + 1x HFSB5-2040-378 (door bottom)"
+  - component_id: components/profiles/misumi-hfs5-2020
+    qty: 8
+    mass_override_g: 210.0
+    notes: "2x HFSB5-2020-420 (top front/bed mount), 1x 360 (Z vertical), 1x 290 (rear gantry), 1x 282 (bed mount), 1x 378 (door top), 2x 550 (door uprights)"
+  - component_id: assemblies/gantries/carbonara-300-cf-x-beam-kit
+    qty: 1
+    notes: "Carbonara 300 mm CF X-beam with Airtac X linear rail"
+  - component_id: assemblies/gantries/monolith-sheet-metal-xy-joints-9mm-mgn9h-pair
+    qty: 1
+    notes: "Sheet-metal Monolith AWD XY joints with West3D Berserker hybrid ceramic bearings (10 mm belt path)"
+  - component_id: components/belts/gates-2gt-10mm-ll
+    qty: 1
+    mass_override_g: 75.0
+    notes: "10 mm EPDM closed-loop AWD timing belts (200 Hz cold / 2.0 reg factor, rising to 253.3 Hz / 17.0 lbf / 2.55 reg factor at chamber temp on 150 mm span)"
+  - component_id: assemblies/toolheads/wv-design-trinity-1-6-chube-compact
+    qty: 1
+    notes: "Trinity modded for 10 mm belts (2.7-3.2 mm clamp spacing fix on 2026-09-12) + Chube Compact + CNC Sherpa Mini V3"
+printed_parts:
+  - name: Monolith AWD 10mm Gantry Motor Mounts & Tensioners (3DXTech ezPC+CF)
+    material_id: materials/3dxtech-carbonx-ezpc-cf
+    mass_g: 380.0
+    infill_pct: 40.0
+    walls: 6
+    layer_height_mm: 0.2
+    verification: cad_estimate
+    notes: "Printed Monolith AWD 10 mm gantry stations in 3DXTech CarbonX ezPC+CF; paired with sheet-metal XY joints"
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/monolith-gantry-cad-configurations
+    notes: "Uses Printed Monolith AWD 10 mm gantry mounts paired with sheet-metal XY joints and 45 mm shaft LDO steppers."
+  - rel: governed_by
+    target_id: references/dynamics/monolith-awd-scaling-and-m0-benchmarks
+    notes: "AWD 10 mm CoreXY gantry on stiffened 4040/2040 DoomCube Trident frame."
+notes: >-
+  Community high-stiffness DoomCube Voron Trident 300 AWD build by HydroRubi16 ("HydroCarbon").
+  Dressed mass covers the BOM-listed frame extrusions, gantry, belts, XY motors, toolhead, and printed mounts only (full machine mass excl. structural panels/bed/Z/PSUs not weighed).
+  Frame: LDO Trident 300 Cube Doom corners (550 mm), 4040 bottom sides/back, 2040 Y/top/front,
+  corner braces, 4.7 mm aluminum structural side/back panels, 6.3 mm aluminum bottom plate with
+  integrated filter/Z-motor mounts, ACM top plate, 10-15 mm foam insulation, and 3.5 mm carbon-fiber
+  interior panels. Build volume 300x300x238 mm Z travel (300 mm LDO-42STH40-1684L300E leadscrews).
+  Rails: Airtac X, Hiwin Y, BST Z (GPL-226 lube). Electronics: BTT Octopus Max EZ, EZ5160RGB (48 V XY),
+  EZ2209 (24 V Z), Dragon Dinghy, 600 W bed + 500 W Spicy Meatball chamber heater, Kalico firmware.
+  Measured input-shaper performance (ApH 125.0):
+  - X axis (Kalico calibrate_shaper, 2026-09-14, fixed 10 mm Trinity belt spacing):
+    ZV 149.4 Hz (4.8%, 87,000 mm/s^2), MZV 141.6 Hz (0.0%, 59,100 mm/s^2, recommended),
+    EI 169.0 Hz (0.0%, 53,200 mm/s^2).
+  - X axis (Shake&Tune v6.0.0, 2026-04-02, 200 Hz cold belts):
+    w0 132.3 Hz (zeta 0.085), ZV 136.8 Hz (4.4%, 72,630 mm/s^2), MZV 132.0 Hz (0.1%, 51,170 mm/s^2),
+    EI 158.0 Hz (0.0%, 46,260 mm/s^2); Relative Belts 99.4% similarity (alpha ~90 Hz, beta ~112 Hz, gamma ~132-137 Hz).
+  - Y axis (Shake&Tune v5.1.1 pulse-only, 2026-03-31, 1.3 reg factor cold):
+    w0 91.3 Hz (zeta 0.032), ZV 96.8 Hz (7.0%, 36,030 mm/s^2), MZV 92.0 Hz (1.4%, 24,690 mm/s^2, performance),
+    EI 106.0 Hz (0.0%, 20,580 mm/s^2, low vibrations).
+  - Hot-chamber belt tension (2026-04-03): 253.3 Hz / 17.0 lbf (75.6 N, reg factor 2.55 on 150 mm span).
+  - Steady-state print profile: 500 mm/s @ 25,000 mm/s^2 in 80 C chamber.
+sources:
+  - type: measurement
+    title: "Monolith Discord #monolith-builds — Hydrorubi's Doom Trident (opening spec, frame updates, Shake&Tune/Kalico shaper graphs)"
+    url: "https://discord.com/channels/1227971059764953230/1456035054814757068/1456035054814757068"
+    accessed: "2026-12-04"
+    notes: "Key messages: 1456035054814757068 (opening spec), 1488705998104559728 (Y Shake&Tune), 1489266917679304854 (X Shake&Tune + 99.4% belts), 1489625143541235772 (253.3 Hz / 17.0 lbf hot tension), 1504093426130616450 (2040 Y extrusions), 1512156421301469344 (Kalico), 1549124305449787485 (X MZV 141.6 Hz after 10 mm belt spacing fix)."
+  - type: github
+    title: "HydroRubi16/HydroCarbon GitHub Repository (README, Frame BOM, CAD STEP, Panel DXFs, STLs)"
+    url: "https://github.com/HydroRubi16/HydroCarbon"
+    accessed: "2026-12-04"
+    notes: "Full extrusion BOM (Misumi HFSB5-4040/2040/2020), CAD/Trident Doom Frame.step, panel DXFs, and hardware summary."

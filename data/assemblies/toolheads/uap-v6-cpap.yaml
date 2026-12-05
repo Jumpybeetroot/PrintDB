@@ -1,0 +1,63 @@
+schema_version: 1
+id: assemblies/toolheads/uap-v6-cpap
+record_type: assembly
+category: toolheads
+name: UAP V6 CPAP Toolhead (Smolboi, FDM X-Carriage + Monolith SLM Belt Clamp)
+manufacturer: Smolboi
+model: UAP V6
+aliases:
+  - UAP V6
+  - UAP Toolhead
+  - UAP V6 CPAP
+verification: calculated
+updated: "2026-12-04"
+tags:
+  - toolhead
+  - cpap
+  - front-rail
+  - mgn12h
+  - monolith
+  - pet-cf
+specs:
+  dressed_mass_g: 360.0
+  printed_mass_g: 101.0
+  hardware_mass_g: 103.8
+  misc_mass_g: 155.2
+  mount_interface: mgn12h-front-rail
+  cg_offset_mm: [0.0, -5.0, 5.0]
+  cg_datum: "MGN12H carriage bolt face (+X right, -Y front, +Z up)"
+bom:
+  - component_id: components/hotends/trianglelab-chc-xl
+    qty: 1
+    notes: "48 g Trianglelab CHC XL (68.8 mm OAL, Goliath 4-bolt pattern); also fits Mellow Goliath Air (96 g, 69.2 mm OAL)."
+  - component_id: assemblies/gantries/monolith-belt-clamp-slm
+    qty: 1
+    notes: "2.47 cm3 SLM AlSi10Mg Monolith universal belt clamp (6.6 g bare, supports up to 10 mm belts)."
+  - component_id: components/linear_rails/ldo-mgn12h
+    qty: 1
+    notes: "Front-mounted MGN12H linear carriage block (48.3 g bare)."
+printed_parts:
+  - name: "UAP V6 FDM X-Carriage, Duct, Beacon Mount, Wire Guide & Strain Relief (PET-CF)"
+    material_id: materials/bambu-pet-cf
+    mass_g: 101.0
+    verification: calculated
+    notes: "95.37 cm3 printed CAD volume in UAP_V6_FDM_X at 1.29 g/cm3 x 0.82 fill."
+relations:
+  - rel: compatible_with
+    target_id: components/fans/ws7040-24-v200-cpap
+    notes: "Remote CPAP part cooling via 15 mm flexible hose."
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "312 g on-rail excl. hotend (360 g w/ 48 g CHC XL; 408 g w/ 96 g Goliath Air)."
+sources:
+  - title: "Smolboi UAP V6 Official Printables Release (UAP-V6.step)"
+    type: cad
+    url: "https://www.printables.com/model/1353685-uap-v6"
+    accessed: "2026-12-04"
+    notes: "Official UAP-V6.step (UAP_V6_FDM_X sub-assembly): 95.37 cm3 printed parts, SLM Monolith belt clamp (2.47 cm3), LDO-36STH20-1004 + Sherpa fixed-idler 5:1 BMG gearset, 2510 heatsink fan, Beacon/Cartographer mount, MGN12H carriage."
+  - title: "Monolith Discord — Sayos Trident250 AWD build thread"
+    type: product_page
+    url: "https://discord.com/channels/1227971059764953230/1467900205054689483/1467900205054689483"
+    accessed: "2026-12-04"
+    notes: "Used on Sayomi's Trident 250 Monolith AWD with SLM clamp, CPAP 7040, CHC XL, Cartographer, and externally mounted EBB36."
+notes: "UAP V6 CPAP direct-drive toolhead by Smolboi (FDM X-carriage + Monolith SLM belt clamp up to 10 mm belt). Integrated Sherpa-style fixed-idler 5:1 extruder with rear-mounted LDO-36STH20-1004 pancake motor keeps CoG close to the X-rail. Misc hardware (155.2 g): LDO-36STH20-1004 (85 g), Sherpa gears/pins (20 g), 2510 fan (6.4 g), eddy probe (3.5 g), fasteners/heatsets/standoffs (40.3 g)."
