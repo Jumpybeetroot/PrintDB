@@ -1,0 +1,34 @@
+schema_version: 1
+id: components/linear_rails/pbc-linear-mr12
+record_type: component
+category: linear_rails
+name: PBC Linear Mini-Rail MR12 (FrelonGOLD Aluminum)
+manufacturer: PBC Linear
+model: MRC12 / MR12
+aliases:
+  - PBC MR12
+  - PBC MRC12
+  - PBC Linear Mini-Rail 12
+verification: datasheet
+updated: "2026-12-05"
+notes: Plain-bearing miniature linear guide with an anodized aluminum carriage lined with self-lubricating FrelonGOLD polymer (20.0 g carriage, W=27 mm, L=34 mm, H=13 mm) riding on a ceramic-coated aluminum rail (~220 g/m). Cuts carriage mass ~41% vs HIWIN MGN12C (34 g) and ~63% vs MGN12H (54 g), with plain-bearing trade-offs (higher sliding friction, stick-slip, and lower moment stiffness than preloaded ball rails).
+specs:
+  profile: MGN12
+  carriage_type: C
+  carriage_mass_g: 20.0
+  rail_mass_g_per_m: 220.0
+  stack_height_mm: 13.0
+  static_load_n: 1334.0
+sources:
+  - title: PBC Linear Mini-Rail Precision Series Technical Data (MR12 / MRC12)
+    type: datasheet
+    url: https://www.pbclinear.com/products/linear-guides/mini-rail
+    accessed: "2026-12-05"
+    notes: "MRC12 carriage: 20.0 g (0.044 lbs), W=27 mm, L=34 mm, assembly H=13 mm, ceramic-coated aluminum rail ~0.22 kg/m, FrelonGOLD liner, static radial load F1=1334 N, Mx=9.0 N*m, My/Mz=5.6 N*m."
+tags:
+  - linear-rail
+  - pbc-linear
+  - mini-rail
+  - plain-bearing
+  - aluminum
+  - lightweight

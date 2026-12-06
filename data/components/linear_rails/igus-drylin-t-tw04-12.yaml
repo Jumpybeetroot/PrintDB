@@ -1,0 +1,34 @@
+schema_version: 1
+id: components/linear_rails/igus-drylin-t-tw04-12
+record_type: component
+category: linear_rails
+name: igus drylin T Miniature Guide TW-04-12 / TS-04-12
+manufacturer: igus
+model: TW-04-12 / TS-04-12
+aliases:
+  - drylin T 12
+  - TW-04-12
+  - TWE-04-12
+verification: datasheet
+updated: "2026-12-05"
+notes: MGN12-footprint plain-bearing linear guide pairing a hard-anodized aluminum rail (TS-04-12, ~195 g/m) with a die-cast zinc carriage lined with iglidur J polymer pads (TW-04-12, 34 g). Rail is ~70% lighter than steel MGN12 (650 g/m), though the zinc carriage itself matches HIWIN MGN12C mass (34 g). Also available as TWE-04-12 with adjustable clearance; subject to plain-bearing stick-slip and lower stiffness than preloaded ball guides.
+specs:
+  profile: MGN12
+  carriage_type: C
+  carriage_mass_g: 34.0
+  rail_mass_g_per_m: 195.0
+  stack_height_mm: 13.0
+  static_load_n: 480.0
+sources:
+  - title: igus drylin T Miniature Guide TW-04-12 / TS-04-12 Datasheet
+    type: datasheet
+    url: https://www.igus.com/product/drylin_T_miniature_guide
+    accessed: "2026-12-05"
+    notes: "TW-04-12 carriage: 34 g (die-cast zinc + iglidur J), W=27 mm, L=34 mm, H=13 mm, Coz=480 N, Coy=960 N, Mox=9.2 N*m, Moy/Moz=4.4 N*m. TS-04-12 hard-anodized AlMgSi0.5 rail: 0.19-0.20 kg/m."
+tags:
+  - linear-rail
+  - igus
+  - drylin
+  - plain-bearing
+  - aluminum-rail
+  - lightweight

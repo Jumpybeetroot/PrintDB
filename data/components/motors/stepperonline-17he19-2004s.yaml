@@ -1,0 +1,45 @@
+schema_version: 1
+id: components/motors/stepperonline-17he19-2004s
+record_type: component
+category: motors
+name: STEPPERONLINE 17HE19-2004S
+manufacturer: STEPPERONLINE
+model: 17HE19-2004S
+aliases:
+  - 17HE19-2004S
+  - StepperOnline E-Series 2A 48mm
+verification: datasheet
+updated: '2026-12-05'
+specs:
+  frame_size: NEMA17
+  body_length_mm: 48.0
+  mass_g: 270.0
+  rated_current_a: 2.0
+  holding_torque_nm: 0.55
+  phase_resistance_ohm: 1.3
+  phase_inductance_mh: 2.4
+  rotor_inertia_g_cm2: 62.0
+  step_angle_deg: 1.8
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 24.0
+  max_temp_c: 130.0
+relations:
+  - rel: governed_by
+    target_id: references/electromechanical/stepper-torque-bemf
+    notes: Lower phase inductance (2.4 mH) and lower rotor inertia (62 g*cm^2) than 17HS19-2004S1 (3.0 mH, 82 g*cm^2) yield stronger 24 V high-RPM torque and faster PA acceleration.
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: Budget lightweight 48 mm 2.0 A NEMA 17 drive/extruder actuator.
+sources:
+  - type: datasheet
+    title: STEPPERONLINE 17HE19-2004S Official Datasheet & Product Page
+    url: https://www.omc-stepperonline.com/e-series-nema-17-bipolar-55ncm-77-88oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17he19-2004s
+    accessed: '2026-12-05'
+    notes: 'E-series 48 mm 1.8 deg 2.0 A NEMA 17: 55 N*cm (0.55 N*m), R = 1.3 ohm +/-10%, L = 2.4 mH +/-20%, J_rotor = 62 g*cm^2, 0.27 kg, 5x24 mm shaft with 15 mm D-cut, 1 m cable w/ connector.'
+tags:
+  - nema17
+  - 1-8deg
+  - budget
+  - low-inertia
+  - extruder
+notes: 'E-series 48 mm 2.0 A NEMA 17 stepper with 2.4 mH inductance, 62 g*cm^2 rotor inertia, 270 g mass, and 5x24 mm shaft with 15 mm D-cut (Amazon ASIN B0B93HTR87).'

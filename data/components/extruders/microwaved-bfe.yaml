@@ -1,16 +1,60 @@
-id: components/extruders/microwaved-bfe
 schema_version: 1
+id: components/extruders/microwaved-bfe
 record_type: component
 category: extruders
 name: Microwaved BFE (Big Fucking Extruder)
 manufacturer: micreathonn
-model: BFE V1
+model: BFE V1.1
 aliases:
   - BFE
   - BFE V1
+  - BFE V1.1
   - Microwaved BFE
   - Big Fucking Extruder
   - FEB
+verification: community_reported
+updated: '2026-12-05'
+specs:
+  default_motor_id: components/motors/moons-ms17hd6p420i-04
+  drive_type: dual_gear
+  filament_diameter_mm: 1.75
+  gear_ratio: '37:17'
+  mass_with_motor_g: 895.0
+  mass_without_motor_g: 175.0
+  max_push_force_n: 130.0
+field_provenance:
+  default_motor_id: community_reported
+  drive_type: cad_estimate
+  filament_diameter_mm: datasheet
+  gear_ratio: cad_estimate
+  mass_with_motor_g: cad_estimate
+  mass_without_motor_g: cad_estimate
+  max_push_force_n: community_reported
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: Dual-NEMA17 (2x 2.0 A) + dual synchronized 37:17 (2.1765:1) LGX/HGX gearsets; ~25.3 mm/motor-rev keeps high-accel Bowden PA spikes inside flat NEMA17 torque band; filament grinding limit ~100 mm^3/s ABS @ 300 C.
+sources:
+  - type: github
+    title: 'micreathonn/BFE Official GitHub Repository (README, BOM, STLs, BFEV1.STEP)'
+    url: https://github.com/micreathonn/BFE
+    accessed: '2026-11-26'
+    notes: 'Full BOM: 2x NEMA17, 2x LGX (preferred) or HGX gearsets, 2x 17T stainless motor hobs, 2x PC4-M10, 23 mm 1.9 mm ID PTFE guide, 1x 3 mm ID 8-12 mm spring, 1x M3x50 SHCS, 8x M3x8 BHCS + washers, 2x M3x26 SHCS, 3x M3 hex nuts, 1x M3 heat-set insert, 2x M3x24 pins, 4x M3x16 pins.'
+  - type: cad
+    title: 'BFEV1.STEP Exact CAD Inspection (66 solids)'
+    url: https://github.com/micreathonn/BFE/blob/main/CAD/BFEV1.STEP
+    accessed: '2026-11-26'
+    notes: 'Envelope 114.9 x 102.5 x 80.9 mm; 2x NEMA17 48 mm spaced 43.0 mm C-C; 17T Mod 0.5 pinion (OD 9.9 mm) -> 37T Mod 0.5 LGX gear (OD 19.5 mm, 13.50 mm C-C, 18.60 mm meshed pair C-C); 63.2 cm^3 printed parts + 4x steel LGX gears (~74 g) + 2x stainless hobs (~8.4 g) + hardware (~37.5 g) = ~175 g excl. motors, ~895 g w/ 2x Moons MS17HD6P420I-04.'
+  - type: cad
+    title: 'BFEV1.1.STEP Exact Onshape CAD Inspection'
+    url: https://cad.onshape.com/documents/5ee20ee97754372175c7122e/w/bdab2c125a968a3d57161848/e/077c284e101074f7ced3fcdf
+    accessed: '2026-12-05'
+    notes: 'Retains 43.00 mm NEMA17 C-C (0.7 mm inter-motor gap), dia 23.0 x 3.7 mm pilot counterbores, 4.5-5.0 mm motor plate web, open dia 12.0 mm shaft through-bores through Y=28.2 mm upper casing (no blind shaft-length cap; modeled 5x24.1 mm shaft), 13.50 mm pinion-to-LGX C-C and 18.58 mm LGX-pair C-C. 17T pinion (13.0 mm long, 9.9 mm hub OD) mounts hub-down (Y=4.0-17.0 mm, teeth Y=10.0-17.0 mm meshing LGX 37T spur Y=12.0-17.0 mm; hub-up collides by 0.45 mm with dia 18.0 mm LGX wheel at Y=17.2-20.8 mm), placing M3 grub screw at Y=6.4 mm from motor flange (needs >=20 mm D-flat on 24 mm shaft or filed flat). V1.1 adds extruder-side Bowden sheath screw-tensioning mount (ScrewMount, Clamp, ECAS Fitting, InnerStopper, M3x20 SHCS, 59 mm PTFE tube).'
+  - type: measurement
+    title: 'Monolith Discord #user-projects BFE Thread (139 messages)'
+    url: https://discord.com/channels/1227971059764953230/1567989441379700766
+    accessed: '2026-11-26'
+    notes: 'Microwave (OP) benchmarks on 350 mm Trident w/ MBT Tricorn: grinds at 100 mm^3/s ABS @ 300 C (vs ~65 mm^3/s DK, 50-60 mm^3/s Boombox); 2 A per NEMA17; 500 mm/s @ 25k-50k mm/s^2 & 20 SCV with PA 0.08-0.12 s, smooth_time 0.01-0.02 s; cost ~$50-$140.'
 tags:
   - extruder
   - bowden
@@ -23,42 +67,4 @@ tags:
   - monolith
   - microwaved
   - open-source
-verification: community_reported
-field_provenance:
-  default_motor_id: community_reported
-  drive_type: cad_estimate
-  filament_diameter_mm: datasheet
-  gear_ratio: cad_estimate
-  mass_without_motor_g: cad_estimate
-  mass_with_motor_g: cad_estimate
-  max_push_force_n: community_reported
-specs:
-  drive_type: dual_gear
-  gear_ratio: "37:17"
-  filament_diameter_mm: 1.75
-  max_push_force_n: 130.0
-  mass_without_motor_g: 175.0
-  mass_with_motor_g: 895.0
-  default_motor_id: components/motors/moons-ms17hd6p420i-04
-relations:
-  - rel: governed_by
-    target_id: references/dynamics/pressure-advance-extruder-flow
-    notes: Dual-NEMA17 (2x 2.0 A) + dual synchronized 37:17 (2.1765:1) LGX/HGX gearsets; ~25.3 mm/motor-rev keeps high-accel Bowden PA spikes inside flat NEMA17 torque band; filament grinding limit ~100 mm^3/s ABS @ 300 C.
-sources:
-  - type: github
-    title: micreathonn/BFE Official GitHub Repository (README, BOM, STLs, BFEV1.STEP)
-    url: https://github.com/micreathonn/BFE
-    accessed: "2026-11-26"
-    notes: "Full BOM: 2x NEMA17, 2x LGX (preferred) or HGX gearsets, 2x 17T stainless motor hobs, 2x PC4-M10, 23 mm 1.9 mm ID PTFE guide, 1x 3 mm ID 8-12 mm spring, 1x M3x50 SHCS, 8x M3x8 BHCS + washers, 2x M3x26 SHCS, 3x M3 hex nuts, 1x M3 heat-set insert, 2x M3x24 pins, 4x M3x16 pins."
-  - type: cad
-    title: BFEV1.STEP Exact CAD Inspection (66 solids)
-    url: https://github.com/micreathonn/BFE/blob/main/CAD/BFEV1.STEP
-    accessed: "2026-11-26"
-    notes: "Envelope 114.9 x 102.5 x 80.9 mm; 2x NEMA17 48 mm spaced 43.0 mm C-C; 17T Mod 0.5 pinion (OD 9.9 mm) -> 37T Mod 0.5 LGX gear (OD 19.5 mm, 13.50 mm C-C, 18.60 mm meshed pair C-C); 63.2 cm^3 printed parts + 4x steel LGX gears (~74 g) + 2x stainless hobs (~8.4 g) + hardware (~37.5 g) = ~175 g excl. motors, ~895 g w/ 2x Moons MS17HD6P420I-04."
-  - type: measurement
-    title: "Monolith Discord #user-projects BFE Thread (139 messages)"
-    url: https://discord.com/channels/1227971059764953230/1567989441379700766
-    accessed: "2026-11-26"
-    notes: "Microwave (OP) benchmarks on 350 mm Trident w/ MBT Tricorn: grinds at 100 mm^3/s ABS @ 300 C (vs ~65 mm^3/s DK, 50-60 mm^3/s Boombox); 2 A per NEMA17; 500 mm/s @ 25k-50k mm/s^2 & 20 SCV with PA 0.08-0.12 s, smooth_time 0.01-0.02 s; cost ~$50-$140."
-notes: "High-performance frame-mounted dual-NEMA17 Bowden extruder by Microwave (micreathonn) for the Microwaved Bowden Toolhead (MBT) and extreme-acceleration Bowden printers. Two 48 mm NEMA17 motors (43 mm C-C) with 17T stainless hobs drive two synchronized pairs of 37T Mod 0.5 LGX (preferred) or HGX large drive gears (37:17 = 2.1765:1). One shared M3x50 SHCS + 3 mm ID 8-12 mm spring thumbscrew tensions both idler arms equally; all pins are double-sheared between Motor Plate and Main Body. PC4-M10 couplers + 23 mm 1.9 mm ID PTFE guide reduce PA slack. Externally top-center mounted (angled for bend radius; +50 mm above stock Trident ~80 mm clearance recommended) with heatsinks + 6015 fan; adds 0 g moving toolhead mass. Empirical ABS @ 300 C (2 A/motor): grinds at 100 mm^3/s (~130 N dual-LGX grip est.), sustaining 500 mm/s at 40k-50k mm/s^2 (20 SCV, PA 0.08-0.09 s, smooth_time 0.01-0.02 s) on a 350 mm printer."
-updated: "2026-11-26"
+notes: 'High-performance frame-mounted dual-NEMA17 Bowden extruder by Microwave (micreathonn) for the Microwaved Bowden Toolhead (MBT) and extreme-acceleration Bowden printers. Two 48 mm NEMA17 motors (43.00 mm C-C, 0.7 mm inter-motor gap) with 17T stainless hobs mounted hub-down (M3 grub screw at 6.4 mm from flange; >=20 mm D-flat on 24 mm shaft avoids filing) drive two synchronized pairs of 37T Mod 0.5 LGX (preferred) or HGX large drive gears (37:17 = 2.1765:1). One shared M3x50 SHCS + 3 mm ID 8-12 mm spring thumbscrew tensions both idler arms equally; all pins are double-sheared between Motor Plate and Main Body; open dia 12 mm shaft through-bores clear standard 24 mm shafts. V1.1 adds the extruder-side Bowden sheath screw-tensioning mount (ECAS + clamp). Externally top-center mounted (angled for bend radius; +50 mm above stock Trident ~80 mm clearance recommended) with heatsinks + 6015 fan; adds 0 g moving toolhead mass. Empirical ABS @ 300 C (2 A/motor): grinds at 100 mm^3/s (~130 N dual-LGX grip est.), sustaining 500 mm/s at 40k-50k mm/s^2 (20 SCV, PA 0.08-0.09 s, smooth_time 0.01-0.02 s) on a 350 mm printer.'

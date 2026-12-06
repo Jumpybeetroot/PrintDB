@@ -124,7 +124,7 @@ sources:
     url: https://raw.githubusercontent.com/Frix-x/klippain-shaketune/main/shaketune/helpers/common_func.py
     accessed: "2026-11-30"
     notes: "half_power = max_power / math.sqrt(2) on the PSD, then zeta = sqrt(0.5 - sqrt(1 / (4 + 4 bw^2 - bw^4))). On a mobility peak this reads 0.64 of the half-power (P_max / 2) damping ratio, checked numerically at zeta 0.04-0.10 (shaketune_damping_reading_ratio)."
-updated: "2026-12-04"
+updated: "2026-12-05"
 ---
 
 ## Overview
@@ -187,7 +187,7 @@ Calibrated directly from verbatim Klipper `resonances_*.csv` PSD files (via `pri
 - **Mass redistribution on 10 mm belts:** Moving mass off the toolhead into the XY joints (`368 g` toolhead -> `185 g` toolhead + `182 g` XY joints, constant total Y mass) shifted MZV accel only slightly (**14,470 -> 14,810 mm/s^2**), confirming Y resonance is governed primarily by total moving Y mass while X resonance tracks toolhead-only mass.
 - **Damping-ratio estimator bias:** Shake&Tune estimates damping ratio from the `peak / sqrt(2)` (-3 dB amplitude) half-power width on PSD plots, whereas stock Klipper uses `peak / 2` (-3 dB power); compare `zeta` values across tools accordingly.
 
-## 4. Content Above the Main Resonance on Measured Graphs (PrintSim PSD calibration, 2026-11-30)
+## 4. Content Above the Main Resonance on Measured Graphs (PrintSim PSD calibration, 2026-11-30; hardware-derived refinement, 2026-12-05)
 
 PrintSim's simulated graph was one clean peak on most machines, so ZV left about 0.5 % and Klipper's pre-2025-11 rule kept ZV where the real machines got MZV (15 of 34 axes agreed). Measured graphs carry more. "Bare peak" below is one mobility peak at the graph's own peak and half-power damping (a Shake&Tune damping ratio divided by 0.644, `shaketune_damping_reading_ratio`), fitted with Klipper's legacy rule.
 
@@ -201,7 +201,7 @@ PrintSim's simulated graph was one clean peak on most machines, so ZV left about
 | Annex K3 X (raw CSV) | 1.06 % | 0.68 % | +14 % at 1.07x (heavy upper skirt) |
 | Annex K3 Y (raw CSV) | 0.63 % | 0.55 % | nothing above about 3 % |
 
-PrintSim draws one unresolved mode at `unresolved_upper_mode_freq_ratio` times the main frequency, `unresolved_upper_mode_height_ratio` as tall, at the main peak's damping, and caps its FE secondary modes at `fe_secondary_peak_cap_ratio` of the main peak (the former 0.85 left ZV 12–13 % on the two Voron X axes above). ZV's residual at 1.4x its frequency is 0.61 and MZV's 0.18 (design damping 0.1), so a 15 % mode counts against ZV and not against MZV. Over PrintSim's real-machine benchmark this takes Klipper-before-c339bb0c agreement from 17 to 26 of 34 axes and recorded recommendations from 18 to 22 of 36, with matched-type frequency MAPE 8.37 → 8.18 %. The four recommendations it loses are ZV on clean graphs (CloakedWayne's testbed, where ZV left 0.7 %). One ratio and height serve every machine: a clean real graph such as Annex K3 Y would now read MZV. Details: PrintSim `docs/physics/02_modal_adjoint_shaper.md` §4.6.
+Initially (2026-11-30), PrintSim drew a flat unresolved mode at `unresolved_upper_mode_freq_ratio` (1.4x) with height `unresolved_upper_mode_height_ratio` (0.15) on every machine while capping FE secondary modes at `fe_secondary_peak_cap_ratio` (0.25). On 2026-12-05, `unresolved_upper_mode_height_ratio` became the quadrature ceiling of `unresolved_upper_mode_height(assembly)` in `fea/modal.py` — combining multi-piece toolhead shroud/seam compliance, sliding-rail Tap probe chatter, printed/single-shear gantry brackets, flying-gantry Z-belt suspension (`belted_quad_z`), and asymmetric 2WD drive loops in quadrature (deducting FE-resolved upper modes in quadrature via `effective_unresolved_upper_mode_height`), while adding exact 3-axis (`psd_xyz`) FE toolhead Z-pitch readout (`cx_*`/`cy_*`/`cz_*`). Rigid metal CNC/SLM monoblock fixed-gantry AWD builds with rigid static probes now drop cleanly to `0.0` (recovering ZV on CloakedWayne AWD Y, CloakedWayne 2.8 A Y, OneWayne X/Y, and VzBot Travis90x X; 65-machine overall MAPE 6.84 %, Tier 1 6.32 %, sweeps 35/35, `klipper_pre_2025_10` 31/44 = 70.5 %, `own_rule` 73/116). Details: PrintSim `docs/physics/02_modal_adjoint_shaper.md` §4.6.
 
 ## Interpreting PF Makes tension readings
 

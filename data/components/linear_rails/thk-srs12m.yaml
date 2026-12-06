@@ -1,0 +1,39 @@
+schema_version: 1
+id: components/linear_rails/thk-srs12m
+record_type: component
+category: linear_rails
+name: THK SRS12M Caged Ball Miniature Linear Guide
+manufacturer: THK
+model: SRS12M
+aliases:
+  - SRS12M
+  - THK SRS12M
+verification: datasheet
+updated: "2026-12-05"
+notes: Standard-length 12 mm THK caged-ball miniature linear guide with insert-molded resin ball-return body and stainless steel raceways/rail. At 27 g block mass (L=34.4 mm, W=27 mm, M=13 mm), it is ~21% lighter than a standard HIWIN MGN12C (34 g) and half the mass of an MGN12H (54 g) while carrying higher dynamic load (4.39 kN).
+specs:
+  profile: MGN12
+  carriage_type: C
+  carriage_mass_g: 27.0
+  rail_mass_g_per_m: 650.0
+  stack_height_mm: 13.0
+  dynamic_load_n: 4390.0
+  static_load_n: 3660.0
+  ball_rows_count: 2
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: 2-row stainless steel caged-ball contact governs radial/moment stiffness while insert-molded resin return structure cuts carriage mass.
+sources:
+  - title: THK Caged Ball LM Guide Model SRS Catalog
+    type: datasheet
+    url: https://tech.thk.com/en/products/pdfs/en_a01_292.pdf
+    accessed: "2026-12-05"
+    notes: "SRS12M: M=13 mm, W=27 mm, L=34.4 mm, C=4.39 kN, C0=3.66 kN, block mass 0.027 kg (27 g), rail mass 0.65 kg/m."
+tags:
+  - linear-rail
+  - thk
+  - srs12
+  - lightweight
+  - caged-ball
+  - miniature
