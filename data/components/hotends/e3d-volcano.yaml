@@ -1,0 +1,55 @@
+schema_version: 1
+id: components/hotends/e3d-volcano
+record_type: component
+category: hotends
+name: E3D Volcano Hotend (40W Al Block, 21mm Melt Zone)
+manufacturer: E3D
+model: Volcano
+aliases:
+  - E3D Volcano
+  - Volcano 40W
+verification: datasheet
+updated: "2026-12-05"
+tags:
+  - hotend
+  - volcano
+  - groove-mount
+  - 24v
+  - high-flow
+specs:
+  mass_g: 49.0
+  block_mass_g: 17.5
+  heater_power_w: 40.0
+  heater_voltage_v: 24.0
+  max_temp_c: 285.0
+  overall_length_mm: 70.8
+  meltzone_length_mm: 21.0
+  max_flow_mm3_per_s: 20.0
+  mount_pattern: J-Head Groove Mount (16mm)
+  nozzle_standard: Volcano
+  thermistor_type: ATC Semitec 104NT-4-R025H42G
+  tip_stiffness_n_per_mm: 36.0
+field_provenance:
+  meltzone_length_mm: datasheet
+  max_flow_mm3_per_s: datasheet
+  overall_length_mm: datasheet
+  heater_power_w: datasheet
+relations:
+  - rel: compatible_with
+    target_id: components/nozzles/e3d-volcano-brass-0-4
+    notes: Uses M6x1 21 mm overall-length Volcano nozzles inside a vertically oriented 20 mm aluminum heater block.
+  - rel: governed_by
+    target_id: references/thermal/hotend-melt-flow-benchmarks-and-physics
+    notes: Official E3D 0.4 mm brass flow = 20 mm^3/s PLA @ 220 C; CNC Kitchen 0.6 mm brass = 30 mm^3/s (5% under) and 1.0 mm = 45 mm^3/s PLA @ 215 C.
+sources:
+  - type: datasheet
+    title: "E3D Classics Support: Volcano Nozzles & Hotend Documentation"
+    url: https://e3d-online.com/pages/e3d-classics-support-volcano-nozzles
+    accessed: "2026-12-05"
+    notes: "21 mm overall Volcano nozzle length (+8.5 mm over V6 -> 70.8 mm OAL), 2.00 mm inlet bore, 60 deg included cone, 0.6 mm land; official 0.40 mm brass max PLA flow = 20 mm^3/s at 220 C."
+  - type: measurement
+    title: "CNC Kitchen — Bondtech CHT High Flow Nozzle Reviewed (V6 vs Volcano vs CHT controlled Hemera tests)"
+    url: https://www.cnckitchen.com/blog/bondtech-cht-high-flow-nozzle-reviewed
+    accessed: "2026-12-05"
+    notes: "Same E3D Hemera & 40W cartridge, PLA 215 C: 0.6 mm Volcano = 30 mm^3/s at 5% underextrusion (vs 15 mm^3/s V6 and 40 mm^3/s CHT); 1.0 mm Volcano = 45 mm^3/s."
+notes: "Classic E3D Volcano extended-melt-zone hotend (+8.5 mm longer than V6, 21 mm melt zone). Canonical high-flow step-change benchmark against E3D V6 across 0.4, 0.6, and 1.0 mm orifices."

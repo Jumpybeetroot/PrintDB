@@ -22,6 +22,14 @@ specs:
   nozzle_standard: Revo
   mount_pattern: Voron Rigid Mount
   mass_g: 25.0
+  meltzone_length_mm: 13.2
+  max_flow_mm3_per_s: 15.0
+field_provenance:
+  heater_power_w: datasheet
+  max_temp_c: datasheet
+  mass_g: datasheet
+  meltzone_length_mm: measured
+  max_flow_mm3_per_s: measured
 relations:
   - rel: compatible_with
     target_id: components/sensors/atc-semitec-104nt-4
@@ -29,11 +37,19 @@ relations:
   - rel: governed_by
     target_id: references/thermal/hotend-lumped-thermal-model
     notes: 40W PTC-style ceramic HeaterCore thermal dynamics
+  - rel: governed_by
+    target_id: references/thermal/hotend-melt-flow-benchmarks-and-physics
+    notes: CNC Kitchen Revo 40 W idle duty (19/39/33/65/41/82%) and flow (14-16 mm^3/s Std, 23.5-24 mm^3/s HF)
 sources:
   - type: datasheet
     title: E3D Revo Voron Official Product Documentation & Datasheet
     url: https://e3d-online.com/products/revo-voron
     accessed: "2026-11-26"
-    notes: Official mass 25 g, 40 W standard HeaterCore (60 W high-flow variant also exists), max temperature 300 C, Semitec 104NT-4 thermistor.
+    notes: Official mass 25 g, 40 W standard HeaterCore (60 W high-flow variant also exists), max temperature 300 C, Semitec 104NT-4 thermistor, ~10.5 mm ceramic ring + exposed brass tip (~13.2 mm active melt zone).
+  - type: measurement
+    title: CNC Kitchen — E3D Revo High Flow Review (40W Idle Calorimetry & Flow Tests)
+    url: https://www.cnckitchen.com/blog/e3d-revo-high-flow-review
+    accessed: "2026-12-05"
+    notes: Standard 0.4 mm Revo = 14 mm^3/s meander / 16 mm^3/s blob (63% duty); Revo HF = 23.5 mm^3/s meander / 24 mm^3/s blob (71% duty).
 notes: Lightweight rigid-mount hotend with tool-free Revo nozzles and integrated HeaterCore (2026-11-27 28.0k-tet multi-material Tet4 CAD CMS port stiffness 137/136 N/mm, 49.1 mm mount-to-tip).
-updated: "2026-11-27"
+updated: "2026-12-05"

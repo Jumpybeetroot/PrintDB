@@ -1,0 +1,40 @@
+schema_version: 1
+id: materials/obxidian-copper-steel-composite
+record_type: material
+category: materials
+name: E3D ObXidian Composite (Copper Alloy Body + DLC Hardened Steel Wear Tip)
+manufacturer: E3D
+model: ObXidian Composite
+aliases:
+  - ObXidian Copper-Steel
+  - E3D ObXidian Composite
+verification: calculated
+updated: "2026-12-05"
+tags:
+  - metal
+  - composite
+  - nozzle
+  - obxidian
+  - abrasive
+specs:
+  material_class: metal
+  polymer_or_alloy: Copper Alloy + DLC-Coated Tool Steel Composite
+  density_g_per_cm3: 8.6
+  tensile_modulus_mpa: 145000.0
+  poissons_ratio: 0.32
+  yield_strength_mpa: 420.0
+  thermal_conductivity_w_per_mk: 180.0
+  specific_heat_j_per_kgk: 400.0
+  cte_um_per_mk: 15.5
+  damping_ratio: 0.010
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-melt-flow-benchmarks-and-physics
+    notes: "Composite nozzle combining high-conductivity copper alloy body (~330 W/mK) with thin DLC-coated hardened steel orifice insert (~24 W/mK)."
+sources:
+  - type: datasheet
+    title: "E3D Revo ObXidian Technical Documentation (Copper Carrier + E3DLC Hardened Steel Insert)"
+    url: https://e3d-online.com/products/revo-obxidian-nozzles
+    accessed: "2026-12-05"
+    notes: "Composite copper-alloy body with DLC-coated tool-steel wear insert; matches or exceeds brass melt rate while resisting carbon- and glass-fiber abrasion."
+notes: "Effective bulk composite properties representing E3D ObXidian nozzles (high-conductivity copper alloy body + thin DLC hardened-steel wear insert). Effective axial thermal conductivity (~180 W/mK) exceeds C360 brass (115 W/mK) despite the wear-resistant steel tip."

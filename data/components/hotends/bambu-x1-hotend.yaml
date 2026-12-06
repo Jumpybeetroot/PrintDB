@@ -1,0 +1,54 @@
+schema_version: 1
+id: components/hotends/bambu-x1-hotend
+record_type: component
+category: hotends
+name: Bambu Lab X1/P1 Hotend (48W Ceramic, Hardened Steel)
+manufacturer: Bambu Lab
+model: X1 / P1 Complete Hotend (0.4mm Hardened Steel)
+aliases:
+  - Bambu Lab X1C Hotend
+  - Bambu X1 Complete Hotend
+verification: datasheet
+updated: "2026-12-05"
+specs:
+  mass_g: 26.0
+  block_mass_g: 7.5
+  overall_length_mm: 47.3
+  meltzone_length_mm: 16.5
+  heater_power_w: 48.0
+  heater_voltage_v: 24.0
+  max_temp_c: 300.0
+  max_flow_mm3_per_s: 22.0
+  mount_pattern: Bambu 2-bolt M3 front flange
+  nozzle_standard: Bambu Integrated
+  thermistor_type: Bambu 100k NTC ceramic cartridge
+  tip_stiffness_n_per_mm: 280.0
+field_provenance:
+  heater_power_w: datasheet
+  max_temp_c: datasheet
+  max_flow_mm3_per_s: measured
+  meltzone_length_mm: measured
+  overall_length_mm: datasheet
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-melt-flow-benchmarks-and-physics
+    notes: CNC Kitchen (2023) controlled Bambu X1/P1 stock vs CHT flow benchmarks (~22 mm^3/s stock PLA @ 220 C -> ~33 mm^3/s CHT).
+sources:
+  - type: datasheet
+    title: Bambu Lab X1 Series Complete Hotend Technical Specifications
+    url: https://wiki.bambulab.com/en/x1/maintenance/complete-hotend-assembly
+    accessed: "2026-12-05"
+    notes: 48 W 24 V ceramic heater plate, 300 C max temp, press-fit hardened steel integrated nozzle and titanium throat, ~16.5 mm heated melt zone, 21-24 mm^3/s PLA rating.
+  - type: measurement
+    title: CNC Kitchen — CHT High Flow nozzle for the BambuLab X1 & P1P
+    url: https://www.cnckitchen.com/blog/cht-high-flow-nozzle-for-the-bambulab-x1-amp-p1p
+    accessed: "2026-12-05"
+    notes: Controlled Bambu X1/P1 stock (~22 mm^3/s) vs CHT (~33 mm^3/s) PLA flow and layer tensile strength tests (36 MPa @ 12 mm^3/s sliding to 31 MPa at high flow).
+notes: >-
+  Monolithic press-fit hardened-steel nozzle and thin titanium throat with 48 W flat ceramic heater plate clipped onto a thin copper heater block (~16.5 mm heated melt zone). Canonical modern integrated-nozzle benchmark against CHT insert upgrades.
+tags:
+  - hotend
+  - bambu
+  - ceramic-heater
+  - hardened-steel
+  - integrated-nozzle

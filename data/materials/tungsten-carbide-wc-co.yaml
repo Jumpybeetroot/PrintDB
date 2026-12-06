@@ -1,0 +1,42 @@
+schema_version: 1
+id: materials/tungsten-carbide-wc-co
+record_type: material
+category: materials
+name: Cemented Tungsten Carbide (WC-6%Co, High-Conductivity Abrasive Nozzles)
+manufacturer: Generic
+model: WC-6Co
+aliases:
+  - Tungsten Carbide
+  - WC-Co
+  - TC Nozzle Material
+verification: datasheet
+updated: "2026-12-05"
+tags:
+  - metal
+  - carbide
+  - tungsten-carbide
+  - nozzle
+  - hotend
+  - abrasive
+specs:
+  material_class: metal
+  polymer_or_alloy: Cemented Tungsten Carbide WC-6wt%Co
+  density_g_per_cm3: 14.9
+  tensile_modulus_mpa: 620000.0
+  poissons_ratio: 0.22
+  yield_strength_mpa: 1500.0
+  thermal_conductivity_w_per_mk: 95.0
+  specific_heat_j_per_kgk: 200.0
+  cte_um_per_mk: 4.9
+  damping_ratio: 0.004
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-melt-flow-benchmarks-and-physics
+    notes: High thermal conductivity (~95 W/mK, close to C360 brass 115 W/mK) with extreme abrasive wear resistance for CF/GF filaments.
+sources:
+  - type: datasheet
+    title: "MatWeb / ASM Handbook — Cemented Tungsten Carbide (WC-6%Co) Typical Physical & Thermal Properties"
+    url: https://www.matweb.com/search/datasheet.aspx?matguid=e68b647b8610441a9498f88316025792
+    accessed: "2026-12-05"
+    notes: "WC-6wt%Co typical properties: density 14.9 g/cm^3, Young's modulus 620 GPa, Poisson's ratio 0.22, thermal conductivity 85-105 W/(m*K) (nominal 95 W/(m*K)), specific heat ~200 J/(kg*K), CTE 4.9 ppm/K."
+notes: "Cemented tungsten carbide (WC-6wt%Co) used in high-flow wear-resistant 3D printer nozzles (Bozo/Tricorn/West3D/3DMakerEngineering). Preserves near-brass heat conduction into the nozzle cone while resisting CF/GF abrasion; low CTE (4.9 ppm/K vs 17-23 ppm/K for steel/Cu/Al blocks) requires adequate thread ductility and boron nitride paste."
