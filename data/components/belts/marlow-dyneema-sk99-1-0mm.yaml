@@ -1,0 +1,48 @@
+schema_version: 1
+id: components/belts/marlow-dyneema-sk99-1-0mm
+record_type: component
+category: belts
+name: Dyneema SK99 Pre-Stretched Braided Cord 1.0mm (12-Strand)
+manufacturer: Marlow / DSM Dyneema
+model: SK99-12S-1.0mm
+aliases:
+  - Dyneema SK99 1.0mm Braid
+  - UHMWPE SK99 1.0mm Capstan Line
+verification: datasheet
+updated: "2026-12-05"
+tags:
+  - capstan
+  - fiber-braid
+  - dyneema
+  - sk99
+  - uhmwpe
+  - zero-tooth-shear
+specs:
+  profile: other
+  pitch_mm: 2.0
+  width_mm: 1.0
+  total_height_mm: 1.0
+  core_material: other
+  body_material: fiber_braid
+  mass_g_per_m: 0.90
+  tensile_stiffness_n_per_strain: 42000.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 1000000.0
+  min_pulley_diameter_mm: 10.0
+  max_working_tension_n: 180.0
+  breaking_strength_n: 2400.0
+notes: >-
+  Pre-stretched 12-strand UHMWPE (Dyneema SK99) braided capstan line (1.0 mm OD, 0.90 g/m, MBL ~ 2400 N,
+  working elastic elongation ~0.51% at 10% MBL -> EA ~ 42 kN after braid bedding-in). Ultra-low linear mass
+  and tight bend tolerance (D/d >= 10, >= 10 mm pulley OD) with negative axial CTE (-12 ppm/K), low drum
+  friction (mu ~ 0.10, needs >= 3.5 wraps or mechanical clamp), and creep sensitivity above 45-55 C.
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/capstan-cable-drive-mechanics
+    notes: Pre-stretched UHMWPE SK99 braided capstan cord with negative CTE and low drum friction.
+sources:
+  - title: Marlow Ropes Kiteline Race SK99 & Liros D-Pro Technical Data Sheets
+    type: datasheet
+    url: https://www.marlowropes.com/
+    accessed: "2026-12-05"
+    notes: SK99 12-strand braid mass ~0.9 g/m at 1.0 mm, elongation 0.51% at 10% MBL, MBL ~ 240-270 kgf, melting point ~144-152 C.

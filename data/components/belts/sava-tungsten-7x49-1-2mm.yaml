@@ -1,0 +1,47 @@
+schema_version: 1
+id: components/belts/sava-tungsten-7x49-1-2mm
+record_type: component
+category: belts
+name: Sava Tungsten Ultra-Flex Wire Rope 1.2mm (7x49, 3/64 in)
+manufacturer: Carl Stahl Sava Industries
+model: W-7x49-1.2mm
+aliases:
+  - Tungsten Wire Rope 1.2mm 7x49
+  - 3/64 in 7x49 Tungsten Capstan Cable
+verification: calculated
+updated: "2026-12-05"
+tags:
+  - capstan
+  - wire-rope
+  - tungsten
+  - 7x49
+  - zero-tooth-shear
+specs:
+  profile: other
+  pitch_mm: 2.0
+  width_mm: 1.2
+  total_height_mm: 1.2
+  core_material: other
+  body_material: wire_rope
+  mass_g_per_m: 11.75
+  tensile_stiffness_n_per_strain: 100600.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 1000000.0
+  min_pulley_diameter_mm: 21.6
+  max_working_tension_n: 260.0
+  breaking_strength_n: 1280.0
+notes: >-
+  Ultra-flexible 7x49 (343 micro-wire) tungsten robotic cable (1.20 mm / 3/64 in OD, outer wire d_w ~ 0.048 mm,
+  metallic area A_m ~ 0.565 mm^2, Costello 7x49 effective modulus ~178 GPa on metallic area -> EA ~ 100.6 kN).
+  Matches 301 SS 10 mm steel-band axial stiffness with tight D/d >= 18 (>= 21.6 mm) bending tolerance, zero
+  elastomer tooth shear, and high-temperature stability.
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/capstan-cable-drive-mechanics
+    notes: Ultra-flex 7x49 tungsten cable combining >100 kN EA with 18:1 Sava D/d pulley ratio.
+sources:
+  - title: Carl Stahl Sava Industries 7x49 Miniature Tungsten Robotic Cable Design Guidelines
+    type: datasheet
+    url: https://www.savacable.com/
+    accessed: "2026-12-05"
+    notes: 7x49 construction allows D/d ~ 15-18 vs 25 for 7x19; drawn tungsten E = 405 GPa, rho = 19.25 g/cm^3, CTE = 4.5 ppm/K.

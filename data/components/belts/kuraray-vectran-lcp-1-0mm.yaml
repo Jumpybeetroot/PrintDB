@@ -1,0 +1,49 @@
+schema_version: 1
+id: components/belts/kuraray-vectran-lcp-1-0mm
+record_type: component
+category: belts
+name: Kuraray Vectran LCP Braided Cord 1.0mm (12-Strand)
+manufacturer: Kuraray
+model: VECTRAN-HT-1.0mm
+aliases:
+  - Vectran LCP 1.0mm Braid
+  - Vectran 1.0mm Capstan Line
+verification: datasheet
+updated: "2026-12-05"
+tags:
+  - capstan
+  - fiber-braid
+  - vectran
+  - lcp
+  - zero-creep
+  - high-temp
+specs:
+  profile: other
+  pitch_mm: 2.0
+  width_mm: 1.0
+  total_height_mm: 1.0
+  core_material: other
+  body_material: fiber_braid
+  mass_g_per_m: 1.15
+  tensile_stiffness_n_per_strain: 38000.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 1000000.0
+  min_pulley_diameter_mm: 10.0
+  max_working_tension_n: 180.0
+  breaking_strength_n: 1800.0
+notes: >-
+  Zero-creep, high-temperature 12-strand Liquid Crystal Polymer (Kuraray Vectran HT/UM) braided capstan cord
+  (1.0 mm OD, 1.15 g/m, rho = 1.41 g/cm^3, MBL ~ 1800 N, working EA ~ 38 kN). Unlike UHMWPE, Vectran
+  exhibits virtually zero creep under permanent static preload, withstands heated 3D printer chambers up to
+  150 C (decomposition > 400 C), grips aluminum drums with higher friction (mu ~ 0.18), and tolerates tight
+  pulley bends (D/d >= 10, >= 10 mm).
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/capstan-cable-drive-mechanics
+    notes: Zero-creep, high-temperature Vectran LCP braided capstan cord for enclosed heated-chamber cable drives.
+sources:
+  - title: Kuraray Vectran Liquid Crystal Polymer Fiber Engineering Data Sheet
+    type: datasheet
+    url: https://vectranfiber.com/
+    accessed: "2026-12-05"
+    notes: Vectran HT/UM rho = 1.41 g/cm^3, fiber modulus 75-100 GPa, elongation at break 3.6-3.8%, negligible creep, continuous temp > 150 C, CTE -4.8 ppm/K.

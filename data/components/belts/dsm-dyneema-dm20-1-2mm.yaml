@@ -1,0 +1,48 @@
+schema_version: 1
+id: components/belts/dsm-dyneema-dm20-1-2mm
+record_type: component
+category: belts
+name: Dyneema DM20 Zero-Creep Braided Cord 1.2mm (12-Strand)
+manufacturer: Avient / DSM Dyneema
+model: DM20-12S-1.2mm
+aliases:
+  - Dyneema DM20 1.2mm Braid
+  - Zero-Creep HMPE 1.2mm Capstan Line
+verification: datasheet
+updated: "2026-12-05"
+tags:
+  - capstan
+  - fiber-braid
+  - dyneema
+  - dm20
+  - uhmwpe
+  - zero-creep
+specs:
+  profile: other
+  pitch_mm: 2.0
+  width_mm: 1.2
+  total_height_mm: 1.2
+  core_material: other
+  body_material: fiber_braid
+  mass_g_per_m: 1.25
+  tensile_stiffness_n_per_strain: 48000.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 1000000.0
+  min_pulley_diameter_mm: 12.0
+  max_working_tension_n: 200.0
+  breaking_strength_n: 2600.0
+notes: >-
+  Creep-engineered 12-strand UHMWPE (Dyneema DM20) braided capstan line (1.2 mm OD, 1.25 g/m, MBL ~ 2600 N,
+  working EA ~ 48 kN). Eliminates long-term room-temperature static preload creep typical of standard SK78/SK99
+  on permanently tensioned capstan reducers and gantries; D/d >= 10 (>= 12 mm pinion/pulley), low friction
+  (mu ~ 0.11), max continuous chamber temperature ~70 C (creep-safe <= 55 C).
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/capstan-cable-drive-mechanics
+    notes: Creep-resistant DM20 braided UHMWPE capstan cord for permanent-preload capstan reducers and gantries.
+sources:
+  - title: Avient / DSM Dyneema DM20 Fibre Technical Datasheet (Permanent Mooring & Robotics Capstans)
+    type: datasheet
+    url: https://www.dyneema.com/
+    accessed: "2026-12-05"
+    notes: DM20 branched HMPE polymer designed for negligible permanent creep under sustained static preload, D/d >= 10, rho = 0.97 g/cm^3.

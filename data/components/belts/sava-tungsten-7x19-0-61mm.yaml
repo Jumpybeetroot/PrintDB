@@ -1,0 +1,47 @@
+schema_version: 1
+id: components/belts/sava-tungsten-7x19-0-61mm
+record_type: component
+category: belts
+name: Sava Tungsten Miniature Wire Rope 0.61mm (7x19, 0.024 in)
+manufacturer: Carl Stahl Sava Industries
+model: W-7x19-0.61mm
+aliases:
+  - Tungsten Wire Rope 0.61mm 7x19
+  - 0.024 in Tungsten Capstan Cable
+verification: calculated
+updated: "2026-12-05"
+tags:
+  - capstan
+  - wire-rope
+  - tungsten
+  - 7x19
+  - zero-tooth-shear
+specs:
+  profile: other
+  pitch_mm: 2.0
+  width_mm: 0.61
+  total_height_mm: 0.61
+  core_material: other
+  body_material: wire_rope
+  mass_g_per_m: 3.28
+  tensile_stiffness_n_per_strain: 30700.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 1000000.0
+  min_pulley_diameter_mm: 15.2
+  max_working_tension_n: 90.0
+  breaking_strength_n: 370.0
+notes: >-
+  Ultra-fine 7x19 miniature tungsten wire rope (0.61 mm / 0.024 in OD, outer wire d_w ~ 0.041 mm, solid W
+  modulus E_w = 405 GPa, rho = 19250 kg/m^3, metallic area A_m ~ 0.158 mm^2 -> Costello 7x19 effective
+  modulus ~194 GPa on metallic area, EA ~ 30.7 kN). Ideal for compact high-reduction stage-1 capstan pinions
+  and lightweight precision gantries; zero elastomer tooth shear, CTE 4.5 ppm/K, D/d >= 25 (>= 15.2 mm).
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/capstan-cable-drive-mechanics
+    notes: Fine tungsten 7x19 wire rope governed by Costello axial/bending stiffness and Drucker-Tachau outer-wire fatigue stress.
+sources:
+  - title: Carl Stahl Sava Industries & Asahi Intecc Miniature Tungsten Cable Engineering Guidelines
+    type: datasheet
+    url: https://www.savacable.com/
+    accessed: "2026-12-05"
+    notes: Drawn tungsten wire E = 405 GPa, rho = 19.25 g/cm^3, CTE = 4.5 ppm/K, 7x19 metallic fill ~0.54 and Costello lay stiffness factor ~0.48.

@@ -1,0 +1,47 @@
+schema_version: 1
+id: components/belts/sava-ss304-7x19-0-8mm
+record_type: component
+category: belts
+name: Sava 304 Stainless Wire Rope 0.8mm (7x19, 1/32 in)
+manufacturer: Carl Stahl Sava Industries
+model: SS304-7x19-0.8mm
+aliases:
+  - 304 SS Wire Rope 0.8mm 7x19
+  - 1/32 in 7x19 Stainless Capstan Cable
+verification: datasheet
+updated: "2026-12-05"
+tags:
+  - capstan
+  - wire-rope
+  - stainless-304
+  - 7x19
+  - zero-tooth-shear
+specs:
+  profile: other
+  pitch_mm: 2.0
+  width_mm: 0.8
+  total_height_mm: 0.8
+  core_material: steel
+  body_material: wire_rope
+  mass_g_per_m: 2.32
+  tensile_stiffness_n_per_strain: 25000.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 1000000.0
+  min_pulley_diameter_mm: 20.0
+  max_working_tension_n: 75.0
+  breaking_strength_n: 380.0
+notes: >-
+  Flexible 7x19 (133-wire) AISI 304 stainless steel miniature wire rope (0.80 mm / ~1/32 in OD, outer wire
+  d_w ~ 0.053 mm, metallic area A_m ~ 0.271 mm^2, effective 7x19 modulus E_eff ~ 92 GPa on metallic area ->
+  EA ~ 25.0 kN). Zero elastomer tooth shear, zero chordal VFA, CTE 16.5 ppm/K (close to aluminum frames),
+  and >= 20 mm minimum pulley root diameter (D/d >= 25 per Sava 7x19 guideline).
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/capstan-cable-drive-mechanics
+    notes: 7x19 miniature stainless steel wire rope governed by Costello axial/bending mechanics, Werkmeister-Slocum wrap stiffness, and Sava D/d >= 25 fatigue rule.
+sources:
+  - title: Carl Stahl Sava Industries Miniature Cable & Pulley Engineering Design Guide
+    type: datasheet
+    url: https://www.savacable.com/
+    accessed: "2026-12-05"
+    notes: 7x19 Type 304 SS 1/32 in (~0.8 mm) miniature cable breaking load (~85 lb / 380 N), D/d >= 25 guideline, and E_eff ~ 13-14e6 psi on metallic area.

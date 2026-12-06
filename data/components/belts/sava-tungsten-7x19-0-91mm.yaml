@@ -1,0 +1,47 @@
+schema_version: 1
+id: components/belts/sava-tungsten-7x19-0-91mm
+record_type: component
+category: belts
+name: Sava Tungsten Miniature Wire Rope 0.91mm (7x19, 0.036 in)
+manufacturer: Carl Stahl Sava Industries
+model: W-7x19-0.91mm
+aliases:
+  - Tungsten Wire Rope 0.91mm 7x19
+  - 0.036 in Tungsten Capstan Cable
+verification: calculated
+updated: "2026-12-05"
+tags:
+  - capstan
+  - wire-rope
+  - tungsten
+  - 7x19
+  - zero-tooth-shear
+specs:
+  profile: other
+  pitch_mm: 2.0
+  width_mm: 0.91
+  total_height_mm: 0.91
+  core_material: other
+  body_material: wire_rope
+  mass_g_per_m: 7.30
+  tensile_stiffness_n_per_strain: 68200.0
+  dynamic_stiffening_ratio: 1.0
+  tooth_stiffness_n_per_m_mm: 1000000.0
+  min_pulley_diameter_mm: 22.8
+  max_working_tension_n: 200.0
+  breaking_strength_n: 820.0
+notes: >-
+  High-stiffness 7x19 miniature tungsten wire rope (0.91 mm / 0.036 in OD, outer wire d_w ~ 0.061 mm,
+  metallic area A_m ~ 0.351 mm^2, E_eff ~ 194 GPa on metallic area -> EA ~ 68.2 kN, 7.30 g/m). Matches or
+  exceeds 9 mm Gates 2GT axial stiffness at ~58% of the linear mass with zero elastomer tooth shear and zero
+  thermal softening; D/d >= 25 (>= 22.8 mm pulley root diameter).
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/capstan-cable-drive-mechanics
+    notes: High-stiffness 0.91 mm 7x19 tungsten wire rope for robotic and high-accel CoreXY capstan drives.
+sources:
+  - title: Carl Stahl Sava Industries & Asahi Intecc Miniature Tungsten Cable Engineering Guidelines
+    type: datasheet
+    url: https://www.savacable.com/
+    accessed: "2026-12-05"
+    notes: Drawn tungsten wire E = 405 GPa, rho = 19.25 g/cm^3, CTE = 4.5 ppm/K, 7x19 construction scaled from metallic cross-section and MBL.
