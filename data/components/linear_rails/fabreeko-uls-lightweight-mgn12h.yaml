@@ -1,0 +1,64 @@
+schema_version: 1
+record_type: component
+id: components/linear_rails/fabreeko-uls-lightweight-mgn12h
+name: Fabreeko / ULS Lightweight Drilled MGN12H Linear Guideway (Scale-Weighed)
+manufacturer: Fabreeko / ULS
+model: FBCS12NH-LW-350
+category: linear_rails
+verification: measured
+updated: '2026-12-06'
+aliases:
+  - ULS Lightweight MGN12H
+  - Fabreeko Lightweight ULS MGN12H
+  - ULS FBCS12NH
+specs:
+  profile: MGN12
+  carriage_type: H
+  preload: Z1
+  rail_length_mm: 350.0
+  mass_g: 206.0
+  rail_mass_g_per_m: 446.0
+  carriage_mass_g: 50.0
+  stack_height_mm: 13.0
+  dynamic_load_n: 3720.0
+  static_load_n: 5880.0
+field_provenance:
+  mass_g: measured
+  rail_length_mm: measured
+  preload: community_reported
+  rail_mass_g_per_m: calculated
+  carriage_mass_g: calculated
+relations:
+  - rel: variant_of
+    target_id: components/linear_rails/hiwin-mgn12h
+    notes: "Weight-reduced MGN12H 350 mm rail with 2 circular through-holes (~6.8-7.0 mm) drilled per 25 mm mounting pitch bay and yellow end-cap FBCS12NH carriage block."
+  - rel: related_to
+    target_id: components/linear_rails/monolith-hollow-mgn12h
+    notes: "Achieves similar linear bar density (~446-456 g/m vs 440 g/m underside C-channel hollow) while retaining closed full-height sidewalls around the raceways."
+  - rel: related_to
+    target_id: components/linear_rails/fabreeko-berserker-mgn12h
+    notes: "Direct controlled A/B comparison by @komikaze (2026-03-31): 206 g vs 274 g (-68 g, -24.8%) yielded +3.7% Y MZV frequency (+7.4% Y MZV accel, +4.1% Y ZV) and -1.0% X MZV on a Voron Trident 300."
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: "Preserves standard MGN12H 2-row Gothic-arch ball raceways at Z1 preload."
+sources:
+  - type: measurement
+    title: "Monolith Discord Silverback Build Thread - ULS Lightweight 350mm Rail Weigh-In & A/B Test (@komikaze)"
+    url: https://discord.com/channels/1227971059764953230/1444167462643044372/1484385429724725388
+    accessed: '2026-12-06'
+    notes: "Digital scale photo (PXL_20260320_025529592.jpg) shows 206 g for complete 350 mm ULS FBCS12NH lightweight drilled MGN12H rail + carriage (-68 g vs 274 g Berserker MGN12H). Z1 preload confirmed in msg 1574461969971282032. Controlled same-day Trident 300 Shake&Tune v6.0.0 A/B test in msgs 1488377885709308096 and 1488378592122503358."
+tags:
+  - linear-rail
+  - mgn12
+  - mgn12h
+  - lightweight
+  - drilled-rail
+  - fabreeko
+  - uls
+notes: >-
+  Fabreeko prototype ULS lightweight MGN12H 350 mm rail (carriage stamped ULS FBCS12NH BBABEKBG, yellow end caps,
+  Z1 preload) with two circular through-holes drilled between every pair of M3 mounting holes (25 mm pitch).
+  Scale-weighed at 206 g complete vs 274 g for a standard 350 mm HoneyBadger Berserker MGN12H (-68 g, -24.8%).
+  In a controlled same-day swap on komikaze's Voron Trident 300 (same belt tension, Shake&Tune v6.0.0), Y MZV
+  increased from 37.8 Hz (4,180 mm/s^2) to 39.2 Hz (4,490 mm/s^2, +3.7% freq / +7.4% accel) and Y ZV increased
+  from 39.4 to 41.0 Hz (+4.1%), while X MZV remained essentially unchanged (59.2 -> 58.6 Hz, -1.0%).

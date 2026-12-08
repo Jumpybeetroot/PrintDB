@@ -1,0 +1,92 @@
+schema_version: 1
+record_type: assembly
+id: assemblies/printers/silverback-v24-300-doomolith-awd
+name: "Silverback (V2.7611) 300 - Doomolith AWD 9mm Build (@komikaze)"
+manufacturer: "Community (@komikaze)"
+model: "Silverback V2.7611 (Voron 2.4 300 Doomolith AWD)"
+category: printers
+verification: community_reported
+updated: '2026-12-06'
+aliases:
+  - Silverback V2.7611
+  - Silverback 300 Doomolith AWD
+  - komikaze Silverback 300
+specs:
+  kinematics: corexy
+  build_volume_mm: [300.0, 300.0, 300.0]
+  dressed_mass_g: 27970.3
+  hardware_mass_g: 14720.3
+  printed_mass_g: 350.0
+  misc_mass_g: 12900.0
+  mount_interface: voron-v24-doomcube-4040
+field_provenance:
+  dressed_mass_g: calculated
+  hardware_mass_g: calculated
+  printed_mass_g: calculated
+  misc_mass_g: calculated
+bom:
+  - component_id: components/profiles/misumi-hfs8-4040
+    qty: 12
+    mass_override_g: 875.0
+    notes: "Fabreeko Badger Box 4040 DoomCube frame (rounded 4040 verticals, notched 4040 side horizontals, flush-mount 2020 door)."
+  - component_id: assemblies/gantries/ldo-monolith-cnc-awd-9mm-gantry-kit
+    qty: 1
+    notes: "Monolith CNC 9 mm AWD gantry kit + CNC Z joints (originally printed in 3DXTech ezPC-CF before upgrading to CNC)."
+  - component_id: components/motors/stepperonline-17hs19-2504s
+    qty: 4
+    notes: "4x OMC 17HS19-2504S-H-V1 (S55, Class H 180 C) XY motors driven by 4x external TMC5160 Plus at 48 V (350 W Meanwell UHP) on BTT Octopus Pro."
+  - component_id: assemblies/gantries/carbonara-300-cf-x-beam-kit
+    qty: 1
+    notes: "Carbonara 20x20 mm torsional CF X-beam with Ti hardware (replaced earlier ChaoticLabs CF tube X-beam)."
+  - component_id: components/linear_rails/fabreeko-uls-lightweight-mgn12h
+    qty: 1
+    notes: "Fabreeko/ULS Lightweight Drilled MGN12H 350 mm X-rail (scale-weighed 206 g complete, Z1 preload, -68 g vs 274 g Berserker MGN12H)."
+  - component_id: components/linear_rails/airtac-lrm9l
+    qty: 2
+    mass_override_g: 165.0
+    notes: "Matched bearing-steel / AirTAC-class MGN9H Y rails; dual-carriage BST MGN9 Z rails on four corners."
+  - component_id: components/belts/gates-2gt-9mm-ll
+    qty: 2
+    mass_override_g: 36.0
+    notes: "2x 2.4 m closed-loop 9 mm Gates EPDM 2GT belts."
+  - component_id: assemblies/toolheads/ahi-a4t-wristwatch-g2-dragon
+    qty: 1
+    notes: "Baseline & initial toolhead: A4T + WWG2 + Dragon Ace + Beacon Rev H + Vitalii beta 9 mm Monolith/Mammoth carriage (+2 mm ezPC-CF spacer); Chube Compact / Aire Fuego or PPS-CF Dreadnaught planned for 80 C chamber."
+printed_parts:
+  - name: "Monolith bed fans (PPS-CF), panel holders, top passthrough stack, Vitalii 2 mm belt spacer, skirts (3DXTech ezPC-CF)"
+    material_id: materials/3dxtech-carbonx-ezpc-cf
+    mass_g: 350.0
+    infill_pct: 40.0
+    walls: 4
+    layer_height_mm: 0.2
+    verification: community_reported
+    notes: "High-temp 3DXTech ezPC-CF and PPS-CF functional parts targeting 80 C chamber; 2x Xometry 0.188 in (4.76 mm) powder-coated 5052 Al structural side panels + melamine acoustic/thermal foam."
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "300 mm AWD 9 mm CoreXY flying gantry targeting >20k Y accel and 80 C chamber."
+  - rel: related_to
+    target_id: references/dynamics/empirical-printer-shaper-benchmarks
+    notes: "Thread documents pre-conversion V2.4 300 baseline shaper graphs (2025-11-28) and controlled Trident 300 Berserker vs ULS LW rail A/B shaper test (2026-03-31); final Doomolith AWD shaper graphs pending completion."
+sources:
+  - type: measurement
+    title: "Monolith Discord Build Log: Silverback (V2.7611) 300 - Doomolith AWD 9mm Build (@komikaze)"
+    url: https://discord.com/channels/1227971059764953230/1444167462643044372/1444167462643044372
+    accessed: '2026-12-06'
+    notes: "Full 2,212-message build log (2025-11-29 to 2026-11-23). OP lists initial parts & goals; msg 1444171076383932507 posts baseline pre-conversion V2.4 shaper graphs; msgs 1484385429724725388 and 1488377514685628466..1488378788638232666 document 274 g vs 206 g MGN12H rail weigh-in and controlled Trident 300 A/B shaper test (+3.7% Y MZV / +7.4% accel); msgs 1533671902931980318, 1555394765535576125, 1566626666703364166, and 1570141498488528936 document Badger Box 4040 frame, 0.188 in 5052 Al side panels, CNC Z joints, and installed Monolith CNC AWD + Carbonara + ULS LW gantry."
+tags:
+  - printer
+  - corexy
+  - voron-24
+  - doomcube
+  - monolith-awd
+  - badger-box
+  - carbonara
+  - uls-lightweight-rail
+notes: >-
+  Community Voron 2.4 300 (V2.7611 'Silverback') overhaul by @komikaze to a Fabreeko Badger Box 4040 DoomCube
+  with 0.188 in (4.76 mm) powder-coated 5052 Al structural side panels (Xometry, free upgrade from 0.125 in),
+  Monolith CNC AWD 9 mm gantry + CNC Z joints, 4x OMC 17HS19-2504S-H-V1 (S55) @ 48 V TMC5160 Plus, Carbonara
+  CF X-beam, Fabreeko/ULS Lightweight Drilled MGN12H 350 mm X-rail (206 g), 9 mm closed-loop Gates EPDM belts,
+  and top-mounted electronics (Octopus Pro, 350 W 48 V + 200 W 24 V Meanwell UHP, upper Z drives, melamine foam).
+  Gantry was installed on 2026-11-11 (belting/toolhead/shaper calibration still pending as of 2026-11-23).

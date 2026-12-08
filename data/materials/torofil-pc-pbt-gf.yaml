@@ -1,0 +1,50 @@
+schema_version: 1
+id: materials/torofil-pc-pbt-gf
+record_type: material
+category: materials
+name: Torofil PC-PBT-GF (Glass-Fiber Reinforced)
+manufacturer: Toro3D
+model: Torofil PC-PBT-GF
+aliases:
+  - Torofil PC-PBT-GF
+  - Toro3D PC-PBT-GF
+  - Toro PC-PBT-GF
+verification: datasheet
+updated: "2026-12-06"
+tags:
+  - filament
+  - pc-pbt
+  - glass-fiber
+  - high-temp
+  - monolith
+  - structural
+specs:
+  material_class: filament
+  polymer_or_alloy: PC-PBT-GF
+  density_g_per_cm3: 1.38
+  tensile_modulus_mpa: 7100.0
+  tensile_strength_mpa: 118.0
+  hd_temp_c: 120.0
+  print_temp_c: 295.0
+  bed_temp_c: 100.0
+field_provenance:
+  print_temp_c: community_reported
+  bed_temp_c: community_reported
+notes: >-
+  Glass-fiber reinforced PC-PBT structural engineering filament by Toro3D (distributed in North
+  America via SM3D Labs / Diode King Supply). Official Toro3D TDS V1.0 (ISO specimens): density
+  1.38 g/cm^3 (ISO 1183), tensile modulus 7.1 GPa (ISO 527), tensile strength 118 MPa (ISO 527),
+  elongation at break 3%, HDT 120 C @ 1.8 MPa and 180 C @ 0.45 MPa (ISO 75). Community printing
+  profile on Mitsulith Trident 250/300 (unannealed Trinity toolhead + bed relocation Z mounts):
+  290-300 C nozzle, 100 C bed, 65 C chamber (Qidi Q2).
+sources:
+  - title: Toro3D Torofil PC-PBT-GF Technical Datasheet (V 1.0)
+    type: datasheet
+    url: https://toro3d.eu/
+    accessed: "2026-12-06"
+    notes: "ISO 1183 density 1.38 g/cm^3, ISO 527 tensile modulus 7.1 GPa, tensile strength 118 MPa, elongation 3%, ISO 75 HDT 120 C @ 1.8 MPa / 180 C @ 0.45 MPa."
+  - title: "Monolith Discord #Mitsulith (Trident 250) — Torofil PC-PBT-GF print profile & unannealed service"
+    type: measurement
+    url: https://discord.com/channels/1227971059764953230/1496885518892273805/1559257230069596361
+    accessed: "2026-12-06"
+    notes: "Msgs 1559257230069596361 & 1559260688684421232: 290-300 C nozzle, 100 C bed, 65 C chamber, held up unannealed on 250 and 300 Trident toolhead/Z parts."

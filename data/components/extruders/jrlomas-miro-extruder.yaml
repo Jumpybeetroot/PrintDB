@@ -1,0 +1,42 @@
+schema_version: 1
+record_type: component
+id: components/extruders/jrlomas-miro-extruder
+name: Miró Dual-BMG Direct Extruder (jrlomas)
+manufacturer: Community (JR Lomas)
+model: Miró Extruder
+category: extruders
+verification: community_reported
+updated: '2026-12-06'
+aliases:
+  - Miro Extruder
+  - Miró Extruder
+specs:
+  drive_type: dual_gear
+  gear_ratio: '50:10'
+  filament_diameter_mm: 1.75
+  mass_with_motor_g: 150.0
+  default_motor_id: components/motors/ldo-36sth20-1004ahg
+field_provenance:
+  drive_type: datasheet
+  mass_with_motor_g: community_reported
+  default_motor_id: community_reported
+relations:
+  - rel: related_to
+    target_id: components/extruders/ahi-wristwatch-g2
+    notes: Uses the Sherpa Mini mounting pattern for compact toolheads such as A4T and Xol.
+sources:
+  - type: github
+    title: jrlomas/miro-extruder Official Repository
+    url: https://github.com/jrlomas/miro-extruder
+    accessed: '2026-12-06'
+    notes: Compact dual-set BMG extruder using Sherpa Mini mount pattern; ~150 g complete with NEMA14 pancake motor.
+tags:
+  - extruder
+  - dual-gear
+  - bmg
+  - direct-drive
+  - sherpa-mini-mount
+  - open-source
+notes: >-
+  Compact dual-set BMG direct-drive extruder designed by JR Lomas using the Sherpa Mini mounting footprint
+  (~150 g assembled with NEMA14 pancake stepper). Used on komikaze's Voron Trident 300 A4T + KutteR test mule.

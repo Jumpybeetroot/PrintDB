@@ -1,0 +1,85 @@
+schema_version: 1
+record_type: assembly
+id: assemblies/toolheads/raidy-rx-toolhead-v55-5015-h2d
+category: toolheads
+name: "Raidy RX Toolhead V5.5 (5015 Blower, Bambu H2S/A1 Extruder, H2D Hotend)"
+manufacturer: "Raidy (Ray Lenses / raidycv)"
+model: "RX Toolhead V5.5"
+aliases:
+  - RX Toolhead V5.5
+  - RX Toolhead V4
+  - RX Toolhead 5015
+verification: measured
+updated: "2026-12-06"
+specs:
+  dressed_mass_g: 366.0
+  printed_mass_g: 115.0
+  hardware_mass_g: 220.35
+  misc_mass_g: 30.65
+  mount_interface: voron-mgn12h-carriage
+  cg_datum: "X-beam 2020 centerline w/ front MGN12H rail (+X right, -Y front, +Z up)"
+  cg_offset_mm: [1.3, -39.8, 10.5]
+bom:
+  - component_id: components/extruders/bambu-h2s-a1-extruder
+    qty: 1
+    notes: "Bambu Lab H2S hardened steel 9:53 helical dual-drive gearset + MR104ZZ bearing + Bambu P1S/X1C helical extruder motor (~92 g combined)"
+  - component_id: components/hotends/bambu-h2d-hotend
+    qty: 1
+    notes: "Bambu Lab H2D Right Heating Assembly + quick-swap H2D hotend + silicone sock (38.0 g, OAL 49.5 mm)"
+  - component_id: components/linear_rails/hiwin-mgn12h
+    qty: 1
+    notes: "Standard HIWIN MGN12H carriage block (54.0 g); RX also provides Monolith 6/9mm, SV08, and MGN9 carriages"
+  - component_id: components/fans/gdstime-gdb5015-24v-dual-ball
+    qty: 1
+    mass_override_g: 24.5
+    notes: "Single 5015 radial part-cooling blower mounted vertically in magnetic front cover"
+  - component_id: components/fans/delta-asb02505sha-ay6b
+    qty: 1
+    notes: "Side-mounted 2510 axial heatsink cooling fan (6.35 g)"
+  - component_id: components/sensors/btt-eddy-duo
+    qty: 1
+    mass_override_g: 5.5
+    notes: "Rear-mounted BTT Eddy / Beacon / Cartographer / MicroProbe (38.3 mm behind nozzle, 2.84 mm above nozzle tip)"
+printed_parts:
+  - name: "RX Toolhead V5.5 Printed Parts (137.67 cm^3 CAD)"
+    material_id: materials/generic-pa12-cf15
+    mass_g: 115.0
+    infill_pct: 50.0
+    walls: 6
+    layer_height_mm: 0.2
+    verification: cad_estimate
+    notes: "Exact CAD volumes from rx-h2sa1-gear-toolhead-5015-v552-4.step (Main Body 33.28 cm^3 @ 6 walls/8T/4B/50%, Back Housing 25.13 cm^3, MGN12H Carriage + belt clamps 20.19 cm^3 @ 8 walls/8T/4B/50%, Extruder Gearbox 19.04 cm^3, Front Cover + Duct 34.21 cm^3, Cutter Arm + Probe Shield 5.82 cm^3)."
+relations:
+  - rel: mounts_to
+    target_id: components/linear_rails/hiwin-mgn12h
+  - rel: compatible_with
+    target_id: components/hotends/bambu-x1-hotend
+    notes: "Supports old-style Bambu X1C/P1S hotends via printed adapter mount."
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+sources:
+  - type: cad
+    title: "Raidy RX TOOLHEAD V5.5 using Bambu H2S/A1 gear & H2D Hotend (Printables 1779906)"
+    url: "https://www.printables.com/model/1779906-rx-toolhead-v55-using-bambu-h2sa1-gear-h2d-hotend"
+    accessed: "2026-12-06"
+    notes: "Author scale-weighed 312 g off-rail dressed (366 g on-rail w/ 54 g HIWIN MGN12H; 328 g on-rail excl. 38 g H2D hotend) vs 310 g Voron Downdraft. Full V5.5.2 STEP assembly + V5.5.3 OrcaSlicer 3MF profile. Nozzle at [+0.28, -57.42, -50.59] mm from 2020 X-beam centerline on front MGN12H."
+  - type: measurement
+    title: "Monolith Discord RX Toolhead Thread"
+    url: "https://discord.com/channels/1227971059764953230/1485208399837794344"
+    accessed: "2026-12-06"
+    notes: "Monolith 6/9 mm gantry carriage release, 312 g vs 310 g Downdraft confirmation, and 2026-12-02 nozzle-mounted Shake&Tune shaper plot (X MZV 81.6 Hz / 19440 mm/s^2, Y MZV 69.2 Hz / 13980 mm/s^2)."
+  - type: github
+    title: "raidycv/RX-Toolhead-Configurator"
+    url: "https://github.com/raidycv/RX-Toolhead-Configurator"
+    accessed: "2026-12-06"
+    notes: "Interactive V5.5 configurator hosting all variant STLs and GLBs."
+tags:
+  - toolhead
+  - corexy
+  - voron
+  - monolith
+  - bambu-h2d
+  - bambu-h2s
+  - "5015"
+  - filament-cutter
+notes: "Compact DIY CoreXY toolhead by Raidy integrating Bambu Lab H2S/A1 helical dual-drive extruder gears, P1S/X1C helical motor, Bambu H2D/A1/X1C quick-swap hotend, single 5015 part-cooling blower in magnetic front cover, 2510 side HEF, integrated filament cutter, optional OZNLAB auto-PA / dual filament sensors, and rear EBB36 housing. Scale-weighed at 312 g off-rail dressed (366 g on-rail w/ MGN12H; 328 g on-rail excl. hotend)."

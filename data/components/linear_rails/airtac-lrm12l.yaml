@@ -1,0 +1,59 @@
+schema_version: 1
+id: components/linear_rails/airtac-lrm12l
+record_type: component
+category: linear_rails
+name: AirTAC LRM12L (MGN12H) Miniature Linear Guideway
+manufacturer: AirTAC
+model: LRM12L
+aliases:
+  - AirTAC MGN12H
+  - AirTAC LRM12L
+verification: datasheet
+updated: "2026-12-06"
+tags:
+  - mgn12
+  - linear-rail
+  - airtac
+  - motion
+  - monolith
+specs:
+  profile: MGN12
+  carriage_type: H
+  preload: Z0
+  dynamic_load_n: 3720.0
+  static_load_n: 5880.0
+  carriage_mass_g: 54.0
+  rail_mass_g_per_m: 650.0
+  stack_height_mm: 13.0
+  effective_block_length_mm: 32.4
+  ball_diameter_mm: 2.381
+  ball_rows_count: 2
+  roll_half_span_mm: 6.5
+  seal_drag_n: 0.5
+field_provenance:
+  carriage_mass_g: calculated
+  rail_mass_g_per_m: calculated
+  seal_drag_n: calculated
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: "2-row Gothic-arch miniature linear guideway (MGN12H drop-in envelope, AirTAC preload codes A=clearance, B=light, C=medium)."
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Used as front-mounted X-axis rail on Carbonara CF X-beams (e.g., Mitsulith Trident 250, HydroCarbon Doom Trident 300)."
+notes: >-
+  AirTAC LRM12L long-block 12 mm miniature linear guideway (drop-in MGN12H envelope: 12 mm rail,
+  45.4 mm block length, 13 mm stack height, C = 3.72 kN, C0 = 5.88 kN). Popular precision mid-tier
+  X-axis rail in Monolith AWD builds (distributed by Diode King Supply) with blue end-seals and
+  AirTAC preload classes A (standard clearance), B (light preload), and C (medium preload).
+sources:
+  - title: AirTAC LRM Series Miniature Linear Guide Catalog
+    type: datasheet
+    url: https://www.airtac.com/
+    accessed: "2026-12-06"
+    notes: "LRM12L (MGN12H long-block equivalent): 12 mm rail, 45.4 mm block length, C ~3.72 kN, C0 ~5.88 kN; preload codes A/B/C."
+  - title: "Monolith Discord #Mitsulith (Trident 250) — AirTAC MGN12H X-axis rail on Carbonara"
+    type: measurement
+    url: https://discord.com/channels/1227971059764953230/1496885518892273805/1512608933947113685
+    accessed: "2026-12-06"
+    notes: "IMG_9605.jpg & IMG_9880.jpeg clearly show AirTAC MGN12H carriage block through-bolted to Carbonara 20x20 CF X-beam."

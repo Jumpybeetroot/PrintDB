@@ -1,0 +1,99 @@
+schema_version: 1
+record_type: assembly
+id: assemblies/printers/komikaze-testbed-trident-300
+category: printers
+name: "Komikaze's Testbed Voron Trident 300 (Multi-Stage Stock -> Monolith 2WD Resonance Study)"
+manufacturer: "Community (@komikaze)"
+model: "Voron Trident 300 Testbed (TC1-TC8 + 6/9/10mm Belt & COM Mass Sweeps)"
+verification: community_reported
+updated: '2026-12-06'
+aliases:
+  - "Komikaze Testbed Trident"
+  - "Komikaze Testbed Trident 300"
+specs:
+  kinematics: corexy
+  build_volume_mm: [300.0, 300.0, 250.0]
+  dressed_mass_g: 13306.0
+  hardware_mass_g: 5386.0
+  printed_mass_g: 420.0
+  misc_mass_g: 7500.0
+  mount_interface: voron-trident-300-2020
+field_provenance:
+  dressed_mass_g: calculated
+  hardware_mass_g: calculated
+  printed_mass_g: calculated
+  misc_mass_g: calculated
+bom:
+  - component_id: components/profiles/misumi-hfs5-2020
+    qty: 12
+    mass_override_g: 310.0
+    notes: "LDO Voron Trident 300 2020 cube frame (3720 g total) with inverted electronics and 3 mm clip polycarbonate panels."
+  - component_id: assemblies/gantries/carbonara-300-cf-x-beam-kit
+    qty: 1
+    notes: "Lightweight X-axis stage: Carbonara 20x20 CF tube + Fabreeko/ULS LW MGN12H 350 mm rail scale-weighed at 362.0 g (-180.0 g vs 542.0 g standard 2020 Alu + Ti backer + Berserker MGN12H; 368.0 g with 6x Al M5 BHCS vs 561.0 g with 6x steel M5 BHCS)."
+  - component_id: components/linear_rails/fabreeko-uls-lightweight-mgn12h
+    qty: 1
+    notes: "ULS FBCS12NH 350 mm drilled lightweight MGN12H X-rail (206.0 g complete vs 274.0 g HoneyBadger Berserker MGN12H)."
+  - component_id: components/motors/ldo-42sth48-2504ah-s45r
+    qty: 2
+    notes: "2x LDO-42STH48-2504AH (short shaft in TC1/TC2 stock Trident; S45R long shaft in TC3-TC8 Monolith 2WD), tested at 0.8 A, 1.4 A (TMC2209 24 V), and 2.5 A (Vex Little Big Stepper TMC5160 0.075 Ohm @ 24 V and 48 V)."
+  - component_id: components/belts/gates-2gt-9mm-ll
+    qty: 2
+    mass_override_g: 30.0
+    notes: "9 mm Gates PowerGrip LL-2GT EPDM (214 Hz @ 150 mm span, ~11.5 lbf / 51.3 N); swept against 6 mm GT2 RF (212 Hz @ 150 mm, ~7.6 lbf / 33.6 N) and 10 mm closed-loop Gates EPDM (219 Hz @ 150 mm, ~12.8 lbf / 56.9 N)."
+  - component_id: components/belts/gates-2gt-10mm-ll
+    qty: 2
+    mass_override_g: 34.0
+    notes: "10 mm closed-loop Gates PowerGrip LL-2GT EPDM belts (2050 mm loop, 219 Hz @ 150 mm span, ~12.8 lbf / 56.9 N) used in 10 mm COM sweep, TC7 Full LDO CNC Monolith, Mass-to-Joints, 48 V test, and TC8 annealed PPS-CF Monolith."
+  - component_id: components/hotends/trianglelab-dragon-ace-volcano
+    qty: 1
+    notes: "Trianglelab Dragon Ace Volcano hotend inside A4T toolhead (scale-weighed complete off-rail A4T + Dragon Ace Volcano + Crossbow + WW-BMG + NH36 + Beacon Rev H + Dr. Oof 49 g SLM carriage + SLM clips = 368.0 g; later 32.0 g CNC Xol Monolith carriage = ~351.0 g off-rail)."
+  - component_id: assemblies/toolheads/ahi-a4t-wristwatch-g2-dragon
+    qty: 1
+    mass_override_g: 422.0
+    notes: "Scale-weighed 368.0 g off-rail (msg 1517362938393133099) + ~54.0 g MGN12H rail block = 422.0 g on-rail; swapped to Zruncho/komikaze COM-balanced MGN12 washer-stack mock toolhead (225-394 g off-rail in 13.14 g steps, FYSETC PIS ADXL on carriage) for TC6M/TC7 sweeps."
+printed_parts:
+  - name: "Monolith 2WD printed gantry sets (PP-GF30 + ezPC-CF in TC3-TC6; annealed PPS-CF in TC8)"
+    material_id: materials/generic-abs
+    mass_g: 420.0
+    infill_pct: 40.0
+    walls: 4
+    layer_height_mm: 0.2
+    verification: community_reported
+    notes: "Tested sequentially across stock Trident printed (TC1-TC2), Monolith printed PP-GF30/ezPC-CF (TC3-TC4), Hybrid LDO CNC front/rear + PP-GF30 XY joints (TC5-TC6), Full LDO CNC Monolith 2WD (TC7), and annealed PPS-CF printed Monolith 2WD (TC8)."
+relations:
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Controlled 2WD CoreXY resonance progression across current, X-beam mass, gantry material/kit, belt width/tension, toolhead mass, mass-to-XY-joints redistribution, H2 rubber feet, and 24 V vs 48 V."
+  - rel: related_to
+    target_id: references/dynamics/empirical-printer-shaper-benchmarks
+    notes: "Full multi-stage dataset and 14-point 6/9/10 mm mass sweeps wired into PrintSim shaper_benchmarks.yaml."
+  - rel: related_to
+    target_id: assemblies/printers/silverback-v24-300-doomolith-awd
+    notes: "Same owner (@komikaze); shares the 274 g Berserker vs 206 g ULS LW MGN12H rails and Carbonara X-beam."
+sources:
+  - type: measurement
+    title: "Monolith Discord Build Log: Komikaze's Testbed Trident (@komikaze, 679 msgs)"
+    url: https://discord.com/channels/1227971059764953230/1509025761632325702/1509025761632325702
+    accessed: '2026-12-06'
+    notes: "Full multi-stage Shake&Tune v6.0.0 + native Klipper TEST_RESONANCES dataset (2026-05-08 to 2026-09-05), scale weigh-in photos (542 g vs 362 g X-axis, 368 g off-rail A4T, 49 g Dr. Oof SLM vs 32 g CNC Xol Monolith carriage), and Complied_Graphs.xlsx (14-point 225-394 g sweeps across 6 mm RF, 9 mm EPDM, and 10 mm EPDM belts)."
+tags:
+  - printer
+  - corexy
+  - voron-trident
+  - monolith-2wd
+  - carbonara
+  - uls-lightweight-rail
+  - controlled-sweep
+  - input-shaper
+notes: >-
+  Gold-standard controlled multi-stage CoreXY testbed by @komikaze on an LDO Voron Trident 300 (2020 frame,
+  PC panels). Quantifies isolated single-variable resonance effects: (1) motor current 0.8 -> 1.4 A (+4.8% X /
+  +4.1% Y) and 1.4 -> 2.5 A (+6.4% X / +6.7% Y); (2) -180 g LW X-beam (Carbonara + ULS LW 362 g vs 2020 + Ti
+  backer + Berserker 542 g): +10.3% Y on stock 6 mm, +4.7% Y on printed Monolith 9 mm, +7.3% Y (+15% MZV accel)
+  on COM mock 9 mm; (3) Stock Trident 6 mm -> Printed Monolith 9 mm EPDM: +35% X / +47% Y; (4) Belt width on
+  368 g COM mock (Y MZV): 6 mm GT2 RF 58.2 Hz -> 9 mm EPDM 70.4 Hz (+21.0%) -> 10 mm EPDM 70.8 Hz (+0.6%);
+  (5) Toolhead mass 394 -> 225 g on 9 mm EPDM: X MZV 99.6 -> 125.2 Hz (+25.7%), Y MZV 69.0 -> 76.6 Hz (+11.0%);
+  (6) Mass-to-XY-joints redistribution (368 g TH -> 185 g TH + 182 g XY joints): Y MZV 70.4 -> 71.2 Hz (+1.1%,
+  EI accel +5.4%); (7) 24 V vs 48 V @ 2.5 A: sweeping Y 69.4 -> 69.2 Hz (~0% static IS change); (8) H2 rubber
+  feet: primary X/Y unchanged (99.4 / 68.4 Hz), secondary 102 Hz Y peak doubled in PSD.

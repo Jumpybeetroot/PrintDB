@@ -1,0 +1,48 @@
+schema_version: 1
+record_type: component
+id: components/extruders/bambu-h2s-a1-extruder
+category: extruders
+name: "Bambu Lab H2S / A1 Helical Dual-Drive Extruder Gearset + P1S/X1C Motor"
+manufacturer: Bambu Lab
+model: "H2S / A1 Hardened Steel Extruder Gear Assembly"
+aliases:
+  - Bambu H2S Extruder
+  - Bambu A1 Extruder Gearset
+verification: community_reported
+updated: "2026-12-06"
+specs:
+  drive_type: dual_gear
+  filament_diameter_mm: 1.75
+  gear_ratio: "53:9"
+  mass_with_motor_g: 92.0
+  mass_without_motor_g: 30.0
+  max_push_force_n: 75.0
+field_provenance:
+  drive_type: datasheet
+  gear_ratio: datasheet
+  mass_with_motor_g: cad_estimate
+  mass_without_motor_g: cad_estimate
+relations:
+  - rel: governed_by
+    target_id: references/dynamics/pressure-advance-extruder-flow
+    notes: "9:53 (5.89:1) helical reduction driven by Bambu P1S/X1C helical extruder stepper (Klipper rotation_distance = 4.7979 mm per Printables 1779906)."
+sources:
+  - type: datasheet
+    title: "Bambu Lab A1 / H2S / P1S Extruder Gear Assembly Specifications"
+    url: "https://wiki.bambulab.com/en/a1/maintenance/extruder-unit"
+    accessed: "2026-12-06"
+    notes: "Hardened steel dual-drive gear assembly with 9:53 (5.89:1) helical reduction; uses MR104ZZ bearing on H2S gearset."
+  - type: cad
+    title: "Raidy RX Toolhead V5.5 BOM & STEP (Printables 1779906)"
+    url: "https://www.printables.com/model/1779906-rx-toolhead-v55-using-bambu-h2sa1-gear-h2d-hotend"
+    accessed: "2026-12-06"
+    notes: "H2S Extruder Gear Assembly + MR104ZZ bearing + 0.8x5x10 mm tensioner spring (7.72 cm^3 hardware ~30 g) driven by Bambu P1S/X1C helical stepper motor (20.14 cm^3 ~62 g); Klipper rotation_distance 4.7979."
+tags:
+  - extruder
+  - bambu
+  - h2s
+  - a1
+  - helical-gear
+  - dual-gear
+  - direct-drive
+notes: "Bambu Lab H2S/A1 hardened-steel helical dual-drive extruder gearset (9:53 = 5.89:1 reduction, Klipper rotation_distance 4.7979 mm) paired with a Bambu P1S/X1C helical-pinion extruder stepper motor."

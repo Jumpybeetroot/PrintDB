@@ -1,0 +1,55 @@
+schema_version: 1
+record_type: component
+id: components/hotends/bambu-h2d-hotend
+category: hotends
+name: "Bambu Lab H2D Complete Hotend & Right Heating Assembly (350 C, Quick-Swap)"
+manufacturer: Bambu Lab
+model: "H2D Complete Hotend (Standard / High-Flow 0.4mm Hardened Steel)"
+aliases:
+  - Bambu H2D Hotend
+  - Bambu Lab H2D High Flow Hotend
+verification: datasheet
+updated: "2026-12-06"
+specs:
+  overall_length_mm: 49.5
+  meltzone_length_mm: 24.0
+  heater_power_w: 82.0
+  heater_voltage_v: 24.0
+  max_temp_c: 350.0
+  max_flow_mm3_per_s: 42.0
+  mass_g: 38.0
+  block_mass_g: 9.5
+  nozzle_standard: Bambu H2D Quick-Swap Integrated
+  mount_pattern: Bambu H2D 3-bolt triangular M3 rear flange
+  thermistor_type: "Generic 3950 (100k NTC ceramic)"
+  tip_stiffness_n_per_mm: 310.0
+field_provenance:
+  overall_length_mm: cad_estimate
+  heater_power_w: datasheet
+  max_temp_c: datasheet
+  max_flow_mm3_per_s: datasheet
+  mass_g: cad_estimate
+relations:
+  - rel: governed_by
+    target_id: references/thermal/hotend-melt-flow-benchmarks-and-physics
+    notes: "Standard H2D hotend rated 40-42 mm^3/s (ABS @ 280 C / PLA); optional High-Flow H2D variant rated 58-65 mm^3/s; 24 V ceramic heater measures ~7 Ohm at room temp (~82 W)."
+sources:
+  - type: datasheet
+    title: "Bambu Lab H2D Technical Specifications & Hotend Wiki"
+    url: "https://wiki.bambulab.com/en/h2/h2d"
+    accessed: "2026-12-06"
+    notes: "350 C max nozzle temp, 49.2 mm nominal hotend length (49.5 mm in STEP), 40 mm^3/s standard / 65 mm^3/s High-Flow ABS @ 280 C, ~7 Ohm ceramic heater + 100k NTC thermistor."
+  - type: cad
+    title: "Raidy RX Toolhead V5.5.2 Full Assembly STEP (Printables 1779906)"
+    url: "https://www.printables.com/model/1779906-rx-toolhead-v55-using-bambu-h2sa1-gear-h2d-hotend"
+    accessed: "2026-12-06"
+    notes: "H2D Right Heating Assembly + quick-swap hotend solid (8.71 cm^3, OAL 49.50 mm) + silicone sock (2.96 cm^3); 3-bolt M3 triangular rear flange on 12 mm horizontal / 10.4 mm vertical spacing; ~38 g combined hotend + heating assembly + sock."
+tags:
+  - hotend
+  - bambu
+  - h2d
+  - ceramic-heater
+  - quick-swap
+  - high-temp
+  - hardened-steel
+notes: "Bambu Lab H2D quick-swap integrated hardened-steel nozzle and heatsink paired with the H2D Right Heating Assembly (3-bolt M3 rear flange, ~7 Ohm 24 V ceramic heater, 350 C max). Standard flow 40-42 mm^3/s; optional High-Flow nozzle reaches 58-65 mm^3/s."

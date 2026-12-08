@@ -1,0 +1,54 @@
+schema_version: 1
+record_type: component
+id: components/linear_rails/fabreeko-berserker-mgn12h
+name: Fabreeko HoneyBadger Berserker MGN12H Linear Guideway (Scale-Weighed)
+manufacturer: Fabreeko / HoneyBadger
+model: BSRK-LR12H-350
+category: linear_rails
+verification: measured
+updated: '2026-12-06'
+aliases:
+  - HoneyBadger Berserker MGN12H
+  - BSRK-LR12H-350
+  - Berzerker MGN12H
+specs:
+  profile: MGN12
+  carriage_type: H
+  preload: Z1
+  rail_length_mm: 350.0
+  mass_g: 274.0
+  rail_mass_g_per_m: 640.0
+  carriage_mass_g: 50.0
+  stack_height_mm: 13.0
+  dynamic_load_n: 3720.0
+  static_load_n: 5880.0
+field_provenance:
+  mass_g: measured
+  rail_length_mm: measured
+  rail_mass_g_per_m: calculated
+  carriage_mass_g: calculated
+relations:
+  - rel: variant_of
+    target_id: components/linear_rails/hiwin-mgn12h
+    notes: Solid-bar MGN12H 350 mm rail + H carriage block sold by Fabreeko under HoneyBadger Berserker brand.
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: 2-row Gothic-arch Hertzian contact governs MGN12H radial/roll/pitch stiffness.
+sources:
+  - type: measurement
+    title: Monolith Discord Silverback Build Thread - 350mm Rail Weigh-In (@komikaze)
+    url: https://discord.com/channels/1227971059764953230/1444167462643044372/1484385429724725388
+    accessed: '2026-12-06'
+    notes: Digital scale photo (PXL_20260320_025556439.jpg) shows 274 g for complete 350 mm HoneyBadger MGN12H rail + carriage; confirmed on a second independent scale photo (PXL_20260331_020508357.jpg, msg 1488377514685628466) reading 274 g for BSRK-LR12H-350.
+tags:
+  - linear-rail
+  - mgn12
+  - mgn12h
+  - fabreeko
+  - honeybadger
+  - berserker
+notes: >-
+  Solid 350 mm MGN12H linear rail + H-carriage scale-weighed at 274 g across two independent digital scale
+  photos (msgs 1484385429724725388 and 1488377514685628466). Used as the baseline control rail in komikaze's
+  2026-03-31 controlled same-day Trident 300 A/B rail-swap test against the 206 g Fabreeko/ULS lightweight
+  drilled MGN12H rail (-68 g).

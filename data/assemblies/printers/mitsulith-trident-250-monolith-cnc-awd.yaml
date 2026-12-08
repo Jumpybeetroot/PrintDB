@@ -1,0 +1,132 @@
+schema_version: 1
+id: assemblies/printers/mitsulith-trident-250-monolith-cnc-awd
+record_type: assembly
+category: printers
+name: Mitsulith (Mitsu Makes Voron Trident 250 Monolith CNC AWD)
+manufacturer: Community (Mitsu Makes / Mitsubishi)
+model: Mitsulith (Voron Trident 250)
+aliases:
+  - Mitsulith
+  - Mitsu Makes Trident 250
+  - Mitsulith Trident 250 Monolith CNC AWD
+verification: cad_estimate
+updated: "2026-12-06"
+tags:
+  - printer
+  - corexy
+  - trident
+  - monolith
+  - monolith-cnc
+  - awd
+  - 9mm
+  - carbonara
+  - trinity
+  - dragon-ace-volcano
+  - stainless-panels
+  - qidi-plus4-heater
+specs:
+  mount_interface: voron-trident-250-2020-monolith-cnc-awd
+  build_volume_mm: [250.0, 250.0, 250.0]
+  kinematics: corexy
+  heater_power_w: 850.0
+  heater_voltage_v: 120.0
+  dressed_mass_g: 23773.6
+  hardware_mass_g: 8288.6
+  printed_mass_g: 185.0
+  misc_mass_g: 15300.0
+field_provenance:
+  dressed_mass_g: calculated
+  hardware_mass_g: cad_estimate
+  printed_mass_g: calculated
+  misc_mass_g: calculated
+bom:
+  - component_id: components/motors/ldo-42sth48-2504ah-s45r
+    qty: 4
+    notes: "4x LDO-42STH48-2504AH(S45R) Speedy Power HT 45 mm round-shaft double-shear AWD steppers @ 24 V / 1.6 A (BTT Octopus + TMC2209)"
+  - component_id: components/profiles/misumi-hfs5-2020
+    qty: 18
+    mass_override_g: 205.0
+    notes: "Stock Voron Trident 250 2020 aluminum extrusion frame (410 x 410 x 450 mm outer envelope)"
+  - component_id: assemblies/gantries/ldo-monolith-cnc-awd-9mm-gantry-kit
+    qty: 1
+    notes: "LDO Monolith CNC 6061-T6 9 mm AWD double-shear gantry kit (front/rear motor mounts + XY joints)"
+  - component_id: components/profiles/carbonara-20x20-cf-xbeam
+    qty: 1
+    mass_override_g: 105.0
+    notes: "Carbonara 20x20 mm high-Tg torsional carbon-fiber X-beam (250-spec length, through-bolted MGN12H rail)"
+  - component_id: components/linear_rails/airtac-lrm12l
+    qty: 1
+    mass_override_g: 208.0
+    notes: "AirTAC LRM12L (MGN12H) X-axis rail (320 mm rail mass; carriage included in Trinity 1.6 BOM)"
+  - component_id: components/linear_rails/airtac-lrm9l
+    qty: 2
+    mass_override_g: 152.0
+    notes: "2x AirTAC LRM9L (MGN9H) inner-mounted Y-axis linear rails + carriages (330 mm)"
+  - component_id: components/belts/gates-2gt-9mm-ll
+    qty: 1
+    mass_override_g: 60.0
+    notes: "9 mm Gates 2GT open-loop AWD timing belts (with Apex clips + Monolith SLM Al belt clamp)"
+  - component_id: assemblies/toolheads/wv-design-trinity-1-6-dav
+    qty: 1
+    notes: "WV-Design Trinity (v1.57/1.6) unibody printed in Torofil PC-PBT-GF (unannealed), direct-wired (no toolhead PCB), CNC Sherpa Mini, Dual Delta 3628, Beacon probe, Monolith SLM Al belt clamp, Dragon Ace Volcano PT1000 w/ upgraded 100 W heater"
+  - component_id: assemblies/printers/qidi-plus4-400w-ptc-chamber-heater
+    qty: 1
+    notes: "Qidi Plus 4 400 W AC PTC drop-in chamber heater bolted directly to rear 3.2 mm 304 stainless panel (targeting 75-80 C ABS chamber)"
+printed_parts:
+  - name: The_Adeo Trident Bed Relocation Z-Axis Mounts & Modified Clicky-Clack Door Parts (Torofil PC-PBT-GF)
+    material_id: materials/torofil-pc-pbt-gf
+    mass_g: 185.0
+    infill_pct: 40.0
+    walls: 5
+    layer_height_mm: 0.2
+    verification: calculated
+    notes: "Bed relocation mod (rearward bed shift for full 250x250 AWD travel using M5 washer/shim stack in place of GE5C spherical joints), plus Clicky-Clack door mods for 6 mm structural panel stack (Printables 1872387/1872394)."
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/monolith-gantry-cad-configurations
+    notes: "LDO Monolith CNC AWD 9 mm gantry kit with inner MGN9H Y-rails and Carbonara CF X-beam."
+  - rel: governed_by
+    target_id: references/dynamics/monolith-awd-scaling-and-m0-benchmarks
+    notes: "Voron Trident 250 9 mm AWD CoreXY dynamics with bolted 3.2 mm 304 stainless structural side/rear panels."
+  - rel: governed_by
+    target_id: references/thermal/enclosure-chamber-heat-balance
+    notes: "3.2 mm 304 stainless panels + 25.4 mm PIR + 4x 5015 bed fans yielded ~40 C passive chamber without active heater; Qidi Plus 4 400 W PTC heater installed for 75-80 C ABS printing."
+notes: >-
+  Community Voron Trident 250 Monolith CNC AWD build by Mitsu Makes (@Mitsubishi) documented in
+  Monolith Discord #Mitsulith (Trident 250) and YouTube "Pushing My Voron to Its LIMITS"
+  (https://youtu.be/Q0JCpVwbKdo).
+  Frame: 2020 aluminum extrusion Voron Trident 250 (410x410x450 mm) stiffened with 3x laser-cut
+  1/8 in (~3.2 mm) 304 stainless steel structural side & rear panels (Printables 1872400) bolted
+  with M5x10 bolts + T-nuts across continuous ~3 mm aluminum flat-bar perimeter spacer strips
+  (6 mm total stack; misc_mass_g includes ~14.1 kg SS panels + 0.65 kg Al strips + 0.35 kg M5
+  hardware + 0.24 kg Carvera Air CNC Al Z motor mounts). Front door is a modified Clicky-Clack
+  polycarbonate door (Printables 1872387/1872394); clear polycarbonate top panel; 25.4 mm (1 in)
+  PIR rigid foam insulation over structural panels; 4x 5015 under-bed fans + Qidi Plus 4 400 W AC
+  PTC rear chamber heater.
+  Gantry & Toolhead: LDO Monolith CNC AWD 9 mm kit, Carbonara 20x20 CF X-beam, AirTAC MGN12H X
+  & MGN9H inner Y rails, 9 mm open-loop Gates 2GT belts, 4x LDO-42STH48-2504AH(S45R) @ 24 V /
+  1.6 A on BTT Octopus + TMC2209, direct-wired WV-Design Trinity (v1.57/1.6) unibody in unannealed
+  Torofil PC-PBT-GF with CNC Sherpa Mini, Dual Delta 3628 fans (75% normal / 100% bridge),
+  JustWay SLM aluminum Monolith belt clamp, Beacon probe (used for motors_sync), and Trianglelab
+  Dragon Ace Volcano PT1000 w/ 100 W heater.
+  Thermal observation: passive chamber without active heater plateaued around ~40 C despite 1 in
+  PIR + 4x 5015 bed fans (high thermal mass / conduction bridging of 3.2 mm stainless panels and
+  sealing gaps); active Qidi Plus 4 400 W PTC heater targets 75-80 C.
+  Input shaper status: no ADXL/Shake&Tune graphs were published (builder reported Klipper graphing
+  error in msg 1556760118941716544 and tuned visually).
+sources:
+  - type: measurement
+    title: "Monolith Discord #Mitsulith (Trident 250) Build Thread (592 messages, Apr-Dec 2026)"
+    url: "https://discord.com/channels/1227971059764953230/1496885518892273805/1496885569672974518"
+    accessed: "2026-12-06"
+    notes: "Key messages: 1496885569672974518 (Phase 1 spec), 1503604341368557668 (9mm open-loop belts), 1505971785802453154 (Al spacer strips), 1512584486628364410/1512584802518306846 (photos of CNC gantry, AirTAC rails, Z relocation), 1513639026941493329 (Qidi Plus 4 heater), 1513728103409520650 (side/rear SS panels), 1554485497768976546 (24V LDO 2504), 1556760118941716544 (no IS graphs), 1557776032122151024 (direct wire), 1559240126960500870/1559240299845390492 (DAV PT1000 + 100W), 1559591196026998805/1559597693678911589 (Octopus + 2209 @ 1.6A), 1573407163253268541 (~40 C passive)."
+  - type: product_page
+    title: "Mitsu Makes YouTube — Pushing My Voron to Its LIMITS (Build Walkthrough)"
+    url: "https://youtu.be/Q0JCpVwbKdo"
+    accessed: "2026-12-06"
+    notes: "Full build documentation: LDO Monolith CNC AWD, AirTAC rails, Carbonara X-beam, Trinity v1.57 w/ JustWay SLM Al belt clamp + CNC Sherpa Mini + Dual 3628 + DAV, 1/8 in (~3.2 mm) laser-cut SS structural panels w/ Al spacer strips + 1 in PIR + Qidi Plus 4 chamber heater, Beacon probe + motors_sync."
+  - type: cad
+    title: "Printables 1872400 / 1872387 / 1872394 — Structural Panels & 6mm Clicky-Clack Door for Voron Trident"
+    url: "https://www.printables.com/model/1872400-structural-panels-for-voron-trident"
+    accessed: "2026-12-06"
+    notes: "Laser-cut structural side/rear metal panel DXF/CAD and modified Clicky-Clack door hinges/clips for 6 mm structural panel + spacer stack."

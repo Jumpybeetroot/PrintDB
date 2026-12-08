@@ -1,0 +1,49 @@
+id: components/boards/isik-tech-ouroboros-v1-0
+schema_version: 1
+record_type: component
+category: boards
+name: Isik's Tech Ouroboros v1.0 (Dual TMC4671 FOC Motor Controller)
+manufacturer: Isik's Tech
+model: Ouroboros v1.0
+aliases:
+  - Ouroboros
+  - Ouroboros v1.0
+  - Isik Ouroboros
+  - Isik's Tech Ouroboros
+tags:
+  - mcu
+  - motor-controller
+  - foc
+  - closed-loop
+  - tmc4671
+  - stm32h723
+  - high-voltage
+  - 48v
+  - isik-tech
+verification: datasheet
+specs:
+  board_type: mcu
+  mcu: STM32H723VGT6
+  bus: usb_can
+  onboard_driver: 2x TMC4671-LA (FOC, 24-48V, 15A peak/ch)
+  mount_pattern: 107x107mm (4x dia 3.6mm, 4mm inset)
+relations:
+  - rel: compatible_with
+    target_id: components/motors/isik-tech-ouroboros-encstp
+    notes: Closed-loop FOC driving of ENCSTP 1000 PPR optical-encoder steppers via 8-pin JST-XH optical encoder header.
+  - rel: governed_by
+    target_id: references/electromechanical/foc-closed-loop-stepper-servo-control
+    notes: Dual TMC4671-LA hardware FOC current/velocity/position loop controller.
+sources:
+  - type: datasheet
+    title: Isik's Tech Ouroboros Official Documentation (Overview & Wiring)
+    url: https://docs.isiks.tech/ouroboros/
+    accessed: "2026-12-06"
+    notes: STM32H723, dual TMC4671, 24-48 V DC input, 15 A peak/motor (30 A total), onboard brake resistors, USB-C + 1.27 mm expansion header, 8-pin optical / 5-pin Hall / 8-pin analog JST-XH encoder headers.
+  - type: cad
+    title: xbst/Ouroboros-CAD Official Integration CAD (Ouroboros CAD.step v2 & board photo)
+    url: https://github.com/xbst/Ouroboros-CAD
+    accessed: "2026-12-06"
+    notes: Direct STEP vertex & cylinder inspection — 115.0 x 115.0 mm square PCB, 115.0 x 119.5 x 35.7 mm overall envelope (incl. USB-C/MCU_PWR switch & CNC heatsink), 4x dia 3.6 mm corner holes at 107.0 x 107.0 mm pitch (4.0 mm inset), 10-pos 9.5 mm pitch barrier terminal strip, onboard 30 A fuse, horizontal CNC heatsink fins parallel to barrier strip.
+notes: Dual-axis closed-loop FOC motor controller (STM32H723VGT6 + 2x TMC4671-LA, 24-48 V DC, 15 A peak/motor, 30 A total w/ onboard 30 A fuse and brake resistors). 115.0 x 115.0 mm PCB (115.0 x 119.5 x 35.7 mm overall), 107.0 x 107.0 mm M3 mount pattern; heatsink fins run parallel to the 10-pos power/motor barrier strip so cooling airflow should blow left-to-right across the fins.
+updated: "2026-12-06"

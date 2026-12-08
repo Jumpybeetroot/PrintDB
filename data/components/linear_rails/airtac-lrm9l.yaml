@@ -1,0 +1,59 @@
+schema_version: 1
+id: components/linear_rails/airtac-lrm9l
+record_type: component
+category: linear_rails
+name: AirTAC LRM9L (MGN9H) Miniature Linear Guideway
+manufacturer: AirTAC
+model: LRM9L
+aliases:
+  - AirTAC MGN9H
+  - AirTAC LRM9L
+verification: datasheet
+updated: "2026-12-06"
+tags:
+  - mgn9
+  - linear-rail
+  - airtac
+  - motion
+  - monolith
+specs:
+  profile: MGN9
+  carriage_type: H
+  preload: Z0
+  dynamic_load_n: 2550.0
+  static_load_n: 4020.0
+  carriage_mass_g: 26.0
+  rail_mass_g_per_m: 380.0
+  stack_height_mm: 10.0
+  effective_block_length_mm: 29.9
+  ball_diameter_mm: 1.588
+  ball_rows_count: 2
+  roll_half_span_mm: 4.88
+  seal_drag_n: 0.35
+field_provenance:
+  carriage_mass_g: calculated
+  rail_mass_g_per_m: calculated
+  seal_drag_n: calculated
+relations:
+  - rel: governed_by
+    target_id: references/materials_mechanics/hertzian-linear-rail-contact
+    notes: "2-row Gothic-arch miniature linear guideway (MGN9H drop-in envelope, AirTAC preload codes A=clearance, B=light, C=medium)."
+  - rel: governed_by
+    target_id: references/kinematics/corexy-motion
+    notes: "Used as inner-mounted Y-axis rails on Monolith CNC AWD gantries such as Mitsulith Trident 250."
+notes: >-
+  AirTAC LRM9L long-block 9 mm miniature linear guideway (drop-in MGN9H envelope: 9 mm rail,
+  39.9 mm block length, 10 mm stack height, C = 2.55 kN, C0 = 4.02 kN). Popular precision mid-tier
+  rail in the Monolith community (distributed by Diode King Supply) with smooth raceway finish
+  and AirTAC preload classes A (standard clearance), B (light preload), and C (medium preload).
+sources:
+  - title: AirTAC LRM Series Miniature Linear Guide Catalog
+    type: datasheet
+    url: https://www.airtac.com/
+    accessed: "2026-12-06"
+    notes: "LRM9L (MGN9H long-block equivalent): 9 mm rail, 39.9 mm block length, C ~2.55 kN, C0 ~4.02 kN; preload codes A/B/C."
+  - title: "Monolith Discord #Mitsulith (Trident 250) — AirTAC Y-axis rails"
+    type: measurement
+    url: https://discord.com/channels/1227971059764953230/1496885518892273805/1512608933947113685
+    accessed: "2026-12-06"
+    notes: "Msg 1512608933947113685 & IMG_9605.jpg: AirTAC MGN9H inner Y-rails supplied by Diode King Supply."

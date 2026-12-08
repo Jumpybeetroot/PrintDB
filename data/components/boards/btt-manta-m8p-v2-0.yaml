@@ -32,7 +32,12 @@ sources:
   - type: datasheet
     title: BIGTREETECH Manta M8P V2.0 - official BTT wiki specification page
     url: https://global.bttwiki.com/M8P-V2_0.html
-    accessed: "2026-11-26"
-    notes: "mcu (ARM Cortex-M7 STM32H723ZET6 550MHz); bus (Type-C PC communication, USB 2.0 x3, CAN listed under expansion interfaces); eight motor drive interfaces Motor1-Motor8 (Motor3 dual); supported drivers TMC5160, TMC2209, TMC2225, TMC2226, TMC2208, TMC2130, ST820, LV8729, DRV8825, A4988; driver input voltage 24V or HV (24-60V) selectable; overall dimensions 170 x 102.7 mm."
-notes: "Eight-socket mainboard with a CM4/CB1 compute-module slot; drivers are plug-in modules, so onboard_driver is empty. Board outline is 170 x 102.7 mm; the mounting-hole pattern is only given in a separate SIZE drawing that was not read, so mount_pattern is omitted. No mass is published. The earlier M8P V1.0/V1.1 uses a different MCU (STM32G0B1VET6) and is not covered by this record."
-updated: "2026-11-26"
+    accessed: "2026-12-06"
+    notes: "mcu (ARM Cortex-M7 STM32H723ZET6 550MHz); bus (Type-C PC communication, USB 2.0 x3 via onboard FE1.1S hub chip, CAN listed under expansion interfaces); eight motor drive interfaces Motor1-Motor8 (Motor3 dual); supported drivers TMC5160, TMC2209, TMC2225, TMC2226, TMC2208, TMC2130, ST820, LV8729, DRV8825, A4988; driver input voltage 24V or HV (24-60V) selectable; onboard TPS5450 5V 5A (6A peak) buck; HE0-HE3 max 5.5A (6A peak), HB max 10A (10.5A peak), shared POWER rail max 12A; CNC fan ports 5V/12V/24V jumper-selectable (1A max); overall dimensions 170 x 102.7 mm."
+  - type: product_page
+    title: Beacon3D USB Connection & BTT Manta Board Guidance
+    url: https://docs.beacon3d.com/
+    accessed: "2026-12-06"
+    notes: "Beacon3D advises against connecting Beacon probes directly to BTT Manta USB ports (ground/shield ESD risk and warranty concern); place an inline USB hub between the Manta board and Beacon."
+notes: "Eight-socket mainboard with a CM4/CB1/CM5 compute-module slot; drivers are plug-in modules, so onboard_driver is empty. Board outline is 170 x 102.7 mm. Onboard TPS5450 supplies 5V 5A (6A peak); HE0-HE3 max 5.5A (use 10A HB for 120W hotends when bed is AC SSR); onboard USB-A ports share an FE1.1S hub chip (use an inline USB hub for Beacon probes per Beacon3D guidance). The earlier M8P V1.0/V1.1 uses a different MCU (STM32G0B1VET6) and is not covered by this record."
+updated: "2026-12-06"

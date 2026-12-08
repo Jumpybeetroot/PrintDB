@@ -1,0 +1,55 @@
+schema_version: 1
+id: assemblies/printers/qidi-plus4-400w-ptc-chamber-heater
+record_type: assembly
+category: printers
+name: Qidi Plus 4 400W AC PTC Chamber Heater Module
+manufacturer: Qidi Tech
+model: Plus 4 Chamber Heater (2nd Gen PTC)
+aliases:
+  - Qidi Plus 4 Chamber Heater
+  - qidi_plus4_400w_ptc
+verification: datasheet
+updated: "2026-12-06"
+tags:
+  - chamber-heater
+  - ptc
+  - 400w
+  - thermal
+  - drop-in
+specs:
+  heater_power_w: 400.0
+  heater_voltage_v: 120.0
+  dressed_mass_g: 420.0
+  hardware_mass_g: 420.0
+  printed_mass_g: 0.0
+  misc_mass_g: 0.0
+  mount_interface: rear-panel-flush-bolted
+field_provenance:
+  dressed_mass_g: calculated
+  hardware_mass_g: calculated
+bom: []
+printed_parts: []
+relations:
+  - rel: governed_by
+    target_id: references/thermal/enclosure-chamber-heat-balance
+    notes: "Drop-in 400W AC mains PTC chamber heater with integrated 24V circulation blower, commonly retrofitted onto Voron Trident / 2.4 rear panels."
+  - rel: governed_by
+    target_id: references/thermal/stepper-ptfe-thermal-isolation-and-chamber-heaters
+    notes: "Self-regulating AC PTC ceramic core switched via SSR with internal thermal cutoff; rated 400 W nominal for 65-80 C chambers."
+notes: >-
+  OEM replacement 2nd-generation active chamber heater module from the Qidi Plus 4 (400 W nominal
+  AC mains PTC ceramic heating element switched via SSR, integrated 24 V DC circulation fan in a
+  self-contained high-temp polymer/metal enclosure). Popular drop-in retrofit for Voron Trident
+  and 2.4 builds (e.g., Mitsulith Trident 250 bolted directly to its 3.2 mm 304 stainless rear
+  panel targeting 75-80 C ABS chamber).
+sources:
+  - title: Qidi Tech Plus 4 Official Specifications (400W Active Chamber Heating)
+    type: product_page
+    url: https://qidi3d.com/products/plus4-3d-printer
+    accessed: "2026-12-06"
+    notes: "Official 2nd-generation active chamber heating rated 400 W AC (100-240 VAC regional models) with integrated 24 V circulation fan."
+  - title: "Monolith Discord #Mitsulith (Trident 250) — Qidi Plus 4 rear-panel chamber heater retrofit"
+    type: measurement
+    url: https://discord.com/channels/1227971059764953230/1496885518892273805/1513639026941493329
+    accessed: "2026-12-06"
+    notes: "Msgs 1513627980923011303 (IMG_9921.jpg) & 1513639026941493329 plus YouTube Q0JCpVwbKdo: Qidi Plus 4 drop-in chamber heater bolted to 3.2 mm stainless rear panel targeting 75-80 C."
